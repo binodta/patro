@@ -1,7 +1,7 @@
 # patro.400bc.com on the hh-ktm cluster (.arch/0005). Static files only:
 # no state, no egress, no service account token.
 # The image is pinned by digest; a deploy changes only that line
-# (kubectl set image deployment/patro-web web=ghcr.io/binodta/patro-web@sha256:…).
+# (kubectl set image deployment/patro-web web=ghcr.io/binodta/patro-web@sha256:77e3b5e1f0221c3e88fdeb2679e344276f0d316b47a4580df720c96d68cfc098…).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/binodta/patro-web@sha256:feb97ca5c211fd8f3548994b38aaff97fe0c3db96b867dcbc9e0f091467eeea5
+          image: ghcr.io/binodta/patro-web@sha256:77e3b5e1f0221c3e88fdeb2679e344276f0d316b47a4580df720c96d68cfc098
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
