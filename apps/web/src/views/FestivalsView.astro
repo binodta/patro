@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import Upcoming from "../components/Upcoming.astro";
 import { eventYears } from "../lib/data";
 import { dictionary } from "../lib/i18n";
+import { suffix } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -14,7 +15,7 @@ const { lang } = Astro.props;
 const t = dictionary[lang];
 ---
 
-<Base lang={lang} path="/festivals" title={`${t.festivalsTitle} | ${t.siteName}`} description={t.festivalsIntro}>
+<Base lang={lang} path="/festivals" title={`${t.festivalsTitle}${suffix(lang)}`} description={t.festivalsIntro}>
   <div class="intro">
     <h1>{t.festivalsTitle}</h1>
     <p>{t.festivalsIntro}</p>

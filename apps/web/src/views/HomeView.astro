@@ -1,6 +1,6 @@
 ---
 /** The homepage is today: the date, this month, and what is coming up. */
-import { monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import { monthInfo, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import DayHero from "../components/DayHero.astro";
 import MonthBar from "../components/MonthBar.astro";
@@ -9,6 +9,8 @@ import Upcoming from "../components/Upcoming.astro";
 import Converter from "../components/Converter.astro";
 import { dayView, range, today, type DayView } from "../lib/data";
 import { dictionary } from "../lib/i18n";
+import { homeFaq, homeMeta, webApp } from "../lib/seo";
+import HomeFaq from "../components/HomeFaq.astro";
 
 interface Props {
   lang: Locale;
@@ -18,14 +20,17 @@ const { lang } = Astro.props;
 const t = dictionary[lang];
 const view = dayView(today) as DayView;
 const info = monthInfo(range, today.year, today.month) as MonthInfo;
+const meta = homeMeta(range, today, view.ad, view.event.tithi, lang);
+const faq = homeFaq(range, today, view.ad, view.event.tithi, lang);
 ---
 
-<Base lang={lang} path="/" title={t.homeTitle(numeral(today.year, lang))} description={t.tagline}>
+<Base lang={lang} path="/" title={meta.title} description={meta.description} jsonLd={[webApp(lang)]}>
   <DayHero view={view} lang={lang} live />
   <MonthBar info={info} lang={lang} />
   <MonthGrid info={info} lang={lang} todayDay={today.day} />
   <Converter lang={lang} />
   <Upcoming lang={lang} />
+  <HomeFaq title={lang === "en" ? "Questions" : "प्रश्नहरू"} faq={faq} />
 </Base>
 
 <script>

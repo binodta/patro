@@ -10,6 +10,7 @@ import type { Locale } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import { DAY_PAGES } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
+import { suffix } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -19,7 +20,7 @@ const { lang } = Astro.props;
 const t = dictionary[lang];
 ---
 
-<Base lang={lang} path="/404" title={`${t.notFoundTitle} | ${t.siteName}`} description={t.notFoundBody} noindex>
+<Base lang={lang} path="/404" title={`${t.notFoundTitle}${suffix(lang)}`} description={t.notFoundBody} noindex>
   <div class="fallback" data-fallback data-day-from={DAY_PAGES.from} data-day-to={DAY_PAGES.to}>
     <h1 data-field="title">{t.notFoundTitle}</h1>
     <p data-field="body">{t.notFoundBody}</p>

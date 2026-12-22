@@ -1,0 +1,46 @@
+---
+/**
+ * The home page's short questions and answers (.arch/0006): plain text a
+ * search engine can read, below the tool, never instead of it.
+ */
+import type { Faq } from "../lib/seo";
+
+interface Props {
+  title: string;
+  faq: Faq[];
+}
+
+const { title, faq } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">{title}</h2>
+  <dl>
+    {
+      faq.map(({ q, a, today }) => (
+        <div data-built-day-only={today ? "" : undefined}>
+          <dt>{q}</dt>
+          <dd>{a}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .faq {
+    margin-top: 3rem;
+    max-width: 48rem;
+  }
+  dl {
+    margin: 1rem 0 0;
+  }
+  dt {
+    font-weight: 600;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  dd {
+    margin: 0.35rem 0 0.9rem;
+  }
+</style>

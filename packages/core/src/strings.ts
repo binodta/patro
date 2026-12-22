@@ -10,7 +10,6 @@ export const dictionary = {
   ne: {
     siteName: "पात्रो",
     tagline: "नेपाली पात्रो: तिथि, चाडपर्व र सार्वजनिक बिदा",
-    homeTitle: (year: string) => `नेपाली पात्रो ${year}: तिथि, चाडपर्व र बिदा | Nepali Patro`,
     today: "आज",
     tomorrow: "भोलि",
     inDays: (n: string) => `${n} दिनमा`,
@@ -75,7 +74,6 @@ export const dictionary = {
   en: {
     siteName: "Patro",
     tagline: "Nepali calendar: tithi, festivals and public holidays",
-    homeTitle: (year: string) => `Nepali Calendar ${year} – Nepali Patro with Tithi & Holidays`,
     today: "Today",
     tomorrow: "Tomorrow",
     inDays: (n: string) => `in ${n} days`,

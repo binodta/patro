@@ -40,8 +40,8 @@ jobs:
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: roll out on hh-ktm
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -105,11 +105,18 @@ jobs:
             || echo "::warning::the cache purge failed; pages refresh when their edge TTL ends"
       - name: live check
         run: |
+          fail=0
           for p in "" /en /2083/09 /data/manifest.json; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
-            echo "$SITE$p -> $code"
-            [ "$code" = 200 ] || exit 1
+            headers=$(curl -s -D - -o /dev/null --retry 3 --retry-all-errors "$SITE$p" || true)
+            code=$(head -1 <<<"$headers" | awk '{print $2}')
+            mitigated=$(grep -i '^cf-mitigated:' <<<"$headers" | tr -d '\r' || true)
+            echo "$SITE$p -> ${code:-no answer} $mitigated"
+            if [ "$code" != 200 ]; then
+              echo "::error::$SITE$p answered ${code:-nothing}${mitigated:+ ($mitigated: Cloudflare challenged this runner)}"
+              fail=1
+            fi
           done
+          exit $fail
 
   lighthouse:
     # The timing budget of .arch/0001 §3b, measured on the live site.
@@ -117,8 +124,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: lighthouse

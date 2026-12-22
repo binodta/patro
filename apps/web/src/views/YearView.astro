@@ -4,6 +4,7 @@ import { eventFor, monthInfo, numeral, type Locale, type MonthInfo } from "@patr
 import Base from "../layouts/Base.astro";
 import { eventsFor, pad2, range, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
+import { breadcrumbs, yearMeta } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -28,8 +29,9 @@ const INITIALS = {
 <Base
   lang={lang}
   path={`/${year}`}
-  title={`${t.yearTitle(numeral(year, lang))} | ${t.siteName}`}
-  description={`${t.yearTitle(numeral(year, lang))}: ${t.tagline}`}
+  title={yearMeta(year, lang).title}
+  description={yearMeta(year, lang).description}
+  jsonLd={[breadcrumbs(lang, range, { year })]}
 >
   <div class="bar">
     <h1>{t.yearTitle(numeral(year, lang))}</h1>

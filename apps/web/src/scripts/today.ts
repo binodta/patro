@@ -36,6 +36,9 @@ for (const el of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
 }
 
 if (document.documentElement.dataset.builtDay !== day) {
+  // Text that names the build day (the home page's first question) would be
+  // wrong now; the hero is corrected, the rest is hidden.
+  for (const el of document.querySelectorAll<HTMLElement>("[data-built-day-only]")) el.hidden = true;
   void correctHero();
 }
 

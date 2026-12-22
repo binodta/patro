@@ -7,6 +7,7 @@
 import type { Locale } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import { dictionary } from "../lib/i18n";
+import { suffix } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -20,7 +21,7 @@ const feeds = [
 ];
 ---
 
-<Base lang={lang} path="/subscribe" title={`${t.subscribeTitle} | ${t.siteName}`} description={t.subscribeIntro}>
+<Base lang={lang} path="/subscribe" title={`${t.subscribeTitle}${suffix(lang)}`} description={t.subscribeIntro}>
   <div class="intro">
     <h1>{t.subscribeTitle}</h1>
     <p>{t.subscribeIntro}</p>

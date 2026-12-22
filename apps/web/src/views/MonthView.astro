@@ -6,6 +6,7 @@ import MonthBar from "../components/MonthBar.astro";
 import MonthGrid from "../components/MonthGrid.astro";
 import { pad2, range, today } from "../lib/data";
 import { dictionary } from "../lib/i18n";
+import { breadcrumbs, monthMeta } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -18,13 +19,15 @@ const t = dictionary[lang];
 const info = monthInfo(range, year, month) as MonthInfo;
 const name = lang === "en" ? info.nameEn : info.nameNe;
 const isThisMonth = year === today.year && month === today.month;
+const meta = monthMeta(info, lang);
 ---
 
 <Base
   lang={lang}
   path={`/${year}/${pad2(month)}`}
-  title={`${name} ${numeral(year, lang)} | ${t.siteName}`}
-  description={`${name} ${numeral(year, lang)}: ${t.tagline}`}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={[breadcrumbs(lang, range, { year, month })]}
 >
   <div class="month-page">
     <MonthBar info={info} lang={lang} level="h1" print />
