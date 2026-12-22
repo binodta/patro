@@ -8,7 +8,10 @@ A commit on main that touches the questions is reviewed if it is the merge
 (or squash) of a pull request whose `content` check passed. The newest such
 commit whose questions still pass the checks today is the one published; with
 none, no questions are. So a direct push to the questions is not published,
-and it never stops the rest of the site from being deployed.
+and nothing here stops the rest of the site from being deployed: questions
+that do not build are passed over, and when GitHub's API does not answer, the
+commits found reviewed by earlier runs (KNOWN, kept in the workflow's cache)
+still count.
 """
 import json
 import os
@@ -19,6 +22,7 @@ import time
 import urllib.request
 
 QUESTIONS = "apps/tools/content/loksewa/questions"
+KNOWN = ".loksewa-reviewed"
 
 
 def git(*args):
@@ -60,21 +64,43 @@ def place(sha):
 
 
 def passes():
-    return subprocess.run(["node", "apps/tools/scripts/check-loksewa.mjs"]).returncode == 0
+    """Whether the questions in place pass the checks, and the site builds with them."""
+    return all(
+        subprocess.run(command).returncode == 0
+        for command in (["node", "apps/tools/scripts/check-loksewa.mjs"], ["npm", "run", "build", "--silent", "--workspace", "@patro/tools"])
+    )
+
+
+def known():
+    try:
+        with open(KNOWN) as f:
+            return f.read().split()
+    except FileNotFoundError:
+        return []
 
 
 def main(ask=api, check=passes):
     os.chdir(git("rev-parse", "--show-toplevel").strip())
     touched = git("log", "--first-parent", "--format=%H", "--", QUESTIONS).split()
+    found, answers = known(), True
     for sha in touched:
-        if not reviewed(sha, ask):
+        if sha not in found and answers:
+            try:
+                if reviewed(sha, ask):
+                    found.append(sha)
+            except Exception as e:  # An outage, or an answer that is not what the API documents.
+                answers = False
+                print(f"::warning::GitHub's API did not answer ({e!r}): only questions already known to be reviewed are published")
+        if sha not in found:
             print(f"::warning::{sha[:12]} changed the questions outside a reviewed pull request: not published")
             continue
         place(sha)
         if check():
+            with open(KNOWN, "w") as f:
+                f.write("\n".join(found) + "\n")
             print(f"questions as reviewed in {sha[:12]}")
             return sha
-        print(f"::warning::the questions reviewed in {sha[:12]} no longer pass the checks: not published")
+        print(f"::warning::the questions reviewed in {sha[:12]} do not pass the checks or do not build: not published")
     place(None)
     print("no reviewed questions yet")
     return None

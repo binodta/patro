@@ -54,6 +54,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The merges earlier runs found reviewed, for when GitHub's API is down.
+      - uses: actions/cache@v4
+        with:
+          path: .loksewa-reviewed
+          key: loksewa-reviewed-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: loksewa-reviewed-
       - name: only reviewed Loksewa questions (.arch/0010, D10)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

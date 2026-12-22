@@ -1,6 +1,6 @@
 # Checks a pull request that changes Loksewa's questions (.arch/0010, D8):
-# every rule, every quote against the constitution, and that no published
-# question was removed. image.yml publishes only questions merged from a pull
+# every rule, every quote against the constitution, that no published question
+# was removed, and that the site builds with them. image.yml publishes only questions merged from a pull
 # request whose `content` job passed.
 name: content
 
@@ -8,6 +8,10 @@ on:
   pull_request:
     paths:
       - "apps/tools/content/loksewa/**"
+      # A stricter check must not unpublish what is already live.
+      - "apps/tools/src/lib/loksewa/**"
+      - "apps/tools/scripts/check-loksewa.mjs"
+      - "tools/loksewa/**"
 
 permissions:
   contents: read
@@ -25,8 +29,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
       - name: the rules, and nothing removed
         run: node apps/tools/scripts/check-loksewa.mjs before
+      - run: npm ci
+      - name: the site builds with them
+        run: npm run build --workspace @patro/tools
       - name: every quote is in its article
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils

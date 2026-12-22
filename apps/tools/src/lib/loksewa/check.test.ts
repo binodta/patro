@@ -75,6 +75,15 @@ test("a question that breaks a rule is named", () => {
   assert.match(broken((q) => (q.format = "matching")), /plain choice/);
   assert.match(broken((q) => (q.slug = "Not A Slug")), /slug/);
   assert.match(broken((q) => (q.source = { doc: "economic-survey" })), /a url and a page/);
+  // A typo in the kind must not switch off the answer's check.
+  assert.match(broken((q) => (q.kind = "artcle" as "article")), /unknown kind artcle/);
+  assert.match(broken((q) => (q.lang = "np" as "ne")), /unknown lang np/);
+  // A worked answer's source is shown too, so half of one is refused.
+  assert.match(broken((q) => { q.kind = "reasoning"; q.source = { doc: "survey", url: "https://x.gov.np/a.pdf", page: 2 }; }), /a title in both languages/);
+  assert.match(broken((q) => (q.validUntil = "2027-13-45")), /not a date/);
+  assert.match(broken((q) => (q.validUntil = "2027-02-30")), /not a date/);
+  assert.equal(broken((q) => (q.validUntil = "2027-07-16")), "");
+  assert.match(broken((q) => (q.retired = { ne: "पुरानो", en: "" })), /in both languages/);
   assert.match(broken((q) => { q.kind = "reasoning"; delete q.source; }), /fewer than two steps/);
   assert.match(checkQuestions([good, good], topics).join("\n"), /number is used twice/);
 });

@@ -59,6 +59,7 @@ class Reviewed(unittest.TestCase):
         os.chdir(self.tmp.name)
         self.git("init", "-q", "-b", "main")
         self.pulls = {}
+        self.down = False
 
     def tearDown(self):
         os.chdir(self.home)
@@ -86,6 +87,8 @@ class Reviewed(unittest.TestCase):
         return sha
 
     def ask(self, path):
+        if self.down:
+            raise OSError("503")
         sha = path.split("/")[2]
         if path.endswith("/pulls"):
             return [{"merged_at": "x", "merge_commit_sha": s, "base": {"ref": "main"}, "head": {"sha": h}} for s, (h, _) in self.pulls.items() if sha in (s, h)]
@@ -119,6 +122,23 @@ class Reviewed(unittest.TestCase):
         # Questions that no longer pass fall back to the last that do.
         self.git("checkout", "-q", "--", ".")
         self.assertEqual(self.published(check=lambda: not Path(q, "b.json").exists()), (merged, ["a.json"]))
+
+    def test_api_down(self):
+        """The build goes on, with what an earlier run found reviewed."""
+        q = reviewed.QUESTIONS
+        self.commit("README")
+        merged = self.merge(f"{q}/a.json")
+        self.down = True
+        self.assertEqual(self.published(), (None, []))
+        self.git("checkout", "-q", "--", ".")
+        self.down = False
+        self.assertEqual(self.published(), (merged, ["a.json"]))
+        self.merge(f"{q}/b.json")
+        self.down = True
+        self.assertEqual(self.published(), (merged, ["a.json"]))
+        # So does an answer of another shape.
+        self.git("checkout", "-q", "--", ".")
+        self.assertEqual(reviewed.main(lambda path: {"message": "x"}, lambda: True), merged)
 
     def test_head_pushed_to_main(self):
         """A pull request's own commit, pushed straight to main, is not its merge."""

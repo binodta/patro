@@ -54,5 +54,7 @@ jobs:
         # packages/core is checked against data/golden/days.json, every day
         # in the range, so a client lookup that disagrees with the engine fails.
         run: npm test
+      - name: the questions still pass Loksewa's checks
+        run: node apps/tools/scripts/check-loksewa.mjs
       - name: test the Loksewa tools
         run: python3 -m unittest discover tools/loksewa

@@ -54,7 +54,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
-    {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
   </head>
   <body>
     <header class="top page">

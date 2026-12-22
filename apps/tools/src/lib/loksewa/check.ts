@@ -19,7 +19,7 @@ interface PaperBase extends Localized {
   full: number;
   minutes?: number;
   /** Where in the syllabus each figure is written. */
-  cite: { scheme: string; pass?: string; negative?: string; sections?: string };
+  cite: { scheme: string; pass?: string; negative?: string; sections?: string; law?: string };
 }
 export interface Objective extends PaperBase {
   type: "objective";
@@ -64,6 +64,11 @@ export const commissions: Record<string, Localized> = {
 };
 /** Level I is the plain four-option question; the others are Level II. */
 export const FORMATS = ["choice", "true-false", "matching", "blank", "cause-effect", "odd-one-out"];
+/** What an answer rests on: an article's number, a sourced fact, or worked steps. */
+export const KINDS = ["article", "fact", "reasoning"];
+const LANGS = ["both", "ne", "en"];
+const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(`${s}T00:00:00Z`).toJSON()?.slice(0, 10) === s;
+const isPage = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
 
 type Text = Partial<Localized>;
 export interface LoksewaQuestion {
@@ -106,7 +111,7 @@ export function checkExam(exam: Exam, topics: readonly string[]): string[] {
     if (!p.cite?.scheme) bad(`${p.en}: no cite for the scheme`);
     if (p.type === "written" && p.parts.reduce((t, x) => t + x.questions * x.marks, 0) !== p.full) bad(`${p.en}: the parts do not add up to ${p.full} marks`);
     if (p.type !== "objective") continue;
-    for (const k of ["pass", "negative", "sections"] as const) if (!p.cite[k]) bad(`${p.en}: no cite for ${k}`);
+    for (const k of ["pass", "negative", "sections", "law"] as const) if (!p.cite[k]) bad(`${p.en}: no cite for ${k}`);
     if (p.questions * p.marks !== p.full) bad(`${p.en}: ${p.questions} × ${p.marks} is not ${p.full}`);
     if (!(p.pass > 0 && p.pass < p.full) || !(p.negative >= 0 && p.negative < 1)) bad(`${p.en}: pass or negative marking out of range`);
     const picks = p.sections.reduce((t, s) => t + s.pick, 0);
@@ -139,6 +144,8 @@ export function checkQuestions(questions: readonly LoksewaQuestion[], topics: re
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.slug)) bad("the slug is not lower-case words");
     if (!topics.includes(q.topic)) bad(`unknown topic ${q.topic}`);
     if (!FORMATS.includes(q.format)) bad(`unknown format ${q.format}`);
+    if (!KINDS.includes(q.kind)) bad(`unknown kind ${q.kind}`);
+    if (!LANGS.includes(q.lang)) bad(`unknown lang ${q.lang}`);
     if (q.options.length !== 4) bad("not four options");
     if (!Number.isInteger(q.answer) || !q.options[q.answer]) bad("the answer is not one of the options");
     const langs = q.lang === "both" ? (["ne", "en"] as const) : ([q.lang] as const);
@@ -156,9 +163,16 @@ export function checkQuestions(questions: readonly LoksewaQuestion[], topics: re
         if (isNumber(ne) && isNumber(en) && numbers(ne)[0] !== numbers(en)[0]) bad(`option ${i + 1} is ${ne} in Nepali but ${en} in English`);
       });
     }
-    if (q.validUntil && !/^\d{4}-\d{2}-\d{2}$/.test(q.validUntil)) bad("validUntil is not a date");
+    if (q.validUntil && !isDay(q.validUntil)) bad("validUntil is not a date");
+    if (q.retired && !(q.retired.ne?.trim() && q.retired.en?.trim())) bad("a retired question needs its reason in both languages");
 
+    // Any source is shown on the page, so it is checked whatever the kind.
     const s = q.source;
+    if (s?.doc === "constitution") {
+      if (!isPage(s.article) || !s.quote) bad("a constitution question needs its article and a quote");
+      if (s.clause !== undefined && !isPage(s.clause)) bad("the clause is not a number");
+      if (q.lang !== "en" && !isPage(s.nePage)) bad("the Nepali has not been compared with a page (nePage)");
+    } else if (s && !(/^https:\/\//.test(s.url ?? "") && isPage(s.page) && s.title?.ne && s.title.en)) bad("the source needs a title in both languages, a url and a page");
     if (q.kind === "reasoning") {
       for (const l of langs) if ((q.why[l] ?? "").split(/[।.?!]\s+|\n/).filter((x) => x.trim()).length < 2) bad(`the ${l} solution has fewer than two steps`);
       continue;
@@ -167,10 +181,6 @@ export function checkQuestions(questions: readonly LoksewaQuestion[], topics: re
       bad("no source");
       continue;
     }
-    if (s.doc === "constitution") {
-      if (!s.article || !s.quote) bad("a constitution question needs its article and a quote");
-      if (q.lang !== "en" && !s.nePage) bad("the Nepali has not been compared with a page (nePage)");
-    } else if (!s.url || !s.page || !s.title) bad("the source needs a title, a url and a page");
     if (q.kind === "article") {
       if (q.format !== "choice") bad("an article question is a plain choice");
       for (const l of langs) {

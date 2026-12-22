@@ -55,6 +55,7 @@ const t = lang === "en"
       wrongs: "Wrong answers",
       source: "Source",
       page: "This question's page",
+      gone: "Some questions in this link are no longer asked.",
     }
   : {
       question: "प्रश्न",
@@ -80,6 +81,7 @@ const t = lang === "en"
       wrongs: "गलत उत्तर",
       source: "स्रोत",
       page: "यो प्रश्नको पृष्ठ",
+      gone: "यो लिङ्कका केही प्रश्न अब सोधिँदैनन्।",
     };
 ---
 
@@ -296,8 +298,12 @@ const t = lang === "en"
     }
   };
   const bankId = () => T.bank ?? document.querySelector<HTMLInputElement>('input[name="bank"]:checked')!.value;
+  // Once the bank is here, a mistake whose question it no longer has is left
+  // out, but stays saved: a question can be back in the next day's build.
+  let asked: { id: string; ids: Set<string> } | undefined;
+  const mistakes = (id: string) => saved(id).filter((x) => asked?.id !== id || asked.ids.has(x));
   const count = () => {
-    const n = saved(bankId()).length;
+    const n = mistakes(bankId()).length;
     $("[data-count]").textContent = n ? ` (${d(n)})` : "";
   };
   count();
@@ -309,6 +315,8 @@ const t = lang === "en"
   let answers: (number | null)[] = [];
   let at = 0;
   let ends = 0;
+  // A shared set some of whose questions are gone: it is practice, not graded.
+  let partial = false;
   let tick = 0;
   let last: { mode: Mode; section: number } = { mode: "mock", section: 0 };
 
@@ -330,6 +338,8 @@ const t = lang === "en"
       status.textContent = T.failedLoad;
       return;
     }
+    asked = { id: bank.id, ids: new Set(bank.questions.map((q) => q.id)) };
+    count();
     const seed = (Math.random() * 2 ** 32) >>> 0;
     mode = m;
     questions =
@@ -338,13 +348,15 @@ const t = lang === "en"
       : m === "quick" ? paper(bank, seed, 20)
       : m === "daily" ? daily(bank, nepalDay(Date.now()))
       : m === "subject" ? drill(bank, seed, { section })
-      : drill(bank, seed, { ids: saved(bank.id) });
+      : drill(bank, seed, { ids: mistakes(bank.id) });
     if (!questions.length) {
       show("menu");
-      status.textContent = T.none;
+      status.textContent = ids ? T.gone : T.none;
       return;
     }
-    status.hidden = true;
+    partial = !!ids && questions.length < ids.length;
+    status.hidden = !partial;
+    status.textContent = T.gone;
     answers = questions.map(() => null);
     seen = new Set();
     at = 0;
@@ -514,7 +526,7 @@ const t = lang === "en"
     }
     const s = score(bank, questions, answers);
     // Pass or not only means something for a whole paper drawn as the exam's.
-    const graded = mode === "mock" || (mode === "daily" && whole);
+    const graded = mode === "mock" || (mode === "daily" && whole && !partial);
     $("[data-verdict]").textContent = graded ? (s.passed ? T.passed : T.failed) : `${T.correct}: ${d(s.correct)}/${d(s.total)}`;
     const row = (label: string, value: string, total = false) => {
       const div = document.createElement("div");
@@ -587,7 +599,7 @@ const t = lang === "en"
 
   /** A shared link (#set=<bank>:<ids>) opens the set it names. */
   function shared() {
-    const m = /^#set=([\w-]+):([\w,-]+)$/.exec(decodeURIComponent(location.hash));
+    const m = /^#set=([\w-]+):([\w,-]+)$/.exec(location.hash.replace(/%3A/gi, ":").replace(/%2C/gi, ","));
     if (!m) return;
     const radio = document.querySelector<HTMLInputElement>(`input[name="bank"][value="${m[1]}"]`);
     if (radio) radio.checked = true;

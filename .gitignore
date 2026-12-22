@@ -30,3 +30,6 @@ apps/web/public/*.ics
 
 # Python
 __pycache__/
+
+# The reviewed merges tools/loksewa/reviewed.py found, in CI
+.loksewa-reviewed
