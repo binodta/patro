@@ -322,7 +322,7 @@
   ],
   "answer": 3,
   "why": {
-   "ne": "धारा ३३ रोजगारीको हक हो। धारा ३४ श्रमको हक हो, त्यसैले यी दुई झुक्किन सकिन्छ।",
+   "ne": "धारा ३३ रोजगारीको हक हो। धारा ३४ श्रमको हक हो, त्यसैले यी दुईमा झुक्किन सकिन्छ।",
    "en": "Article 33 is the right to employment. Article 34 is the right to labour, so the two are easily confused."
   },
   "source": {
@@ -645,8 +645,8 @@
     "en": "Danphe (Lophophorus)"
    },
    {
-    "ne": "मुनाल",
-    "en": "Munal"
+    "ne": "काँडे भ्याकुर",
+    "en": "Spiny babbler"
    },
    {
     "ne": "काग",
@@ -721,7 +721,7 @@
   },
   "options": [
    {
-    "ne": "सङ्घीय संसदले दुई तिहाइले कानून बनाउन सक्छ",
+    "ne": "संघीय संसदले दुई तिहाइले कानून बनाउन सक्छ",
     "en": "Parliament may provide for it by a two-thirds majority"
    },
    {
@@ -806,7 +806,7 @@
   "options": [
    {
     "ne": "१ वर्ष",
-    "en": "1 years"
+    "en": "1 year"
    },
    {
     "ne": "२ वर्ष",
@@ -864,7 +864,7 @@
   ],
   "answer": 1,
   "why": {
-   "ne": "धारा ६३(१) अनुसार पाँच वर्ष। संवैधानिक निकायका पदाधिकारीको छ वर्षको पदावधिसँग यो झुक्किन सकिन्छ।",
+   "ne": "धारा ६३(१) अनुसार पाँच वर्ष। संवैधानिक निकायका पदाधिकारीको छ वर्षको पदावधिसँग यसमा झुक्किन सकिन्छ।",
    "en": "Five years, under Article 63(1). It is easily confused with the six-year term of officials of constitutional bodies."
   },
   "source": {
@@ -931,19 +931,19 @@
   "options": [
    {
     "ne": "२ पटक",
-    "en": "2 times"
+    "en": "Twice"
    },
    {
     "ne": "१ पटक",
-    "en": "1 times"
+    "en": "Once"
    },
    {
     "ne": "३ पटक",
-    "en": "3 times"
+    "en": "Three times"
    },
    {
     "ne": "४ पटक",
-    "en": "4 times"
+    "en": "Four times"
    }
   ],
   "answer": 0,
@@ -990,7 +990,7 @@
   ],
   "answer": 2,
   "why": {
-   "ne": "धारा ८४(१) अनुसार २७५ जना: प्रत्यक्षतर्फ १६५ र समानुपातिकतर्फ ११०। राष्ट्रिय सभाका ५९ जोड्दा सङ्घीय संसदमा ३३४ हुन्छन्।",
+   "ne": "धारा ८४(१) अनुसार २७५ जना: प्रत्यक्षतर्फ १६५ र समानुपातिकतर्फ ११०। राष्ट्रिय सभाका ५९ जोड्दा संघीय संसदमा ३३४ हुन्छन्।",
    "en": "275 under Article 84(1): 165 by first past the post and 110 by proportional election. With the National Assembly's 59, the Federal Parliament has 334."
   },
   "source": {
@@ -1158,7 +1158,7 @@
   ],
   "answer": 2,
   "why": {
-   "ne": "धारा ८५(२) अनुसार सङ्घीय ऐनले एक वर्षमा नबढ्ने गरी थप्न सक्छ। छ महिना भने सङ्कटकाल हटेपछि थपिएको कार्यकाल सकिने समय हो।",
+   "ne": "धारा ८५(२) अनुसार संघीय ऐनले एक वर्षमा नबढ्ने गरी थप्न सक्छ। छ महिना भने सङ्कटकाल हटेपछि थपिएको कार्यकाल सकिने समय हो।",
    "en": "Under Article 85(2) a Federal Act may extend it by up to one year. Six months is how soon the extended term ends once the emergency is lifted."
   },
   "source": {
@@ -1229,7 +1229,7 @@
    },
    {
     "ne": "१ जना",
-    "en": "1 members"
+    "en": "1 member"
    },
    {
     "ne": "५ जना",
@@ -1687,7 +1687,7 @@
   "options": [
    {
     "ne": "१ जना",
-    "en": "1 women"
+    "en": "1 woman"
    },
    {
     "ne": "२ जना",
@@ -1704,8 +1704,8 @@
   ],
   "answer": 1,
   "why": {
-   "ne": "धारा २२२(३) अनुसार प्रत्येक वडाबाट कम्तीमा दुई जना महिला। वडाबाट चुनिने सदस्य भने जम्मा चार जना हुन्छन्।",
-   "en": "At least two women from each ward, under Article 222(3). Each ward elects four members in all."
+   "ne": "धारा २२२(३) अनुसार प्रत्येक वडाबाट कम्तीमा दुई जना महिला। प्रत्येक वडाबाट वडा अध्यक्ष र चार जना सदस्य निर्वाचित हुन्छन्।",
+   "en": "At least two women from each ward, under Article 222(3). Each ward elects a Ward Chairperson and four members."
   },
   "source": {
    "doc": "constitution",
@@ -1858,7 +1858,7 @@
     "en": "Senior advocates"
    },
    {
-    "ne": "बीस वर्ष वा बढी सरकारी सेवामा रहेका",
+    "ne": "बीस वर्ष वा सोभन्दा बढी सरकारी सेवामा रहेका व्यक्ति",
     "en": "Those with twenty years or more in government service"
    },
    {
@@ -1956,8 +1956,8 @@
   ],
   "answer": 3,
   "why": {
-   "ne": "धारा २७३(३) ले एक महिना तोकेको छ। अनुमोदन भएपछि घोषणा तीन महिनासम्म कायम रहन्छ, त्यसैले यी दुई झुक्किन सकिन्छ।",
-   "en": "Article 273(3) sets one month. Once approved, the proclamation lasts three months, so the two are easily confused."
+   "ne": "धारा २७३(३) ले घोषणा भएको मितिले एक महिना तोकेको छ। अनुमोदन भएमा घोषणा जारी भएकै मितिले तीन महिनासम्म कायम रहन्छ, त्यसैले यी दुई अवधिमा झुक्किन सकिन्छ।",
+   "en": "Article 273(3) sets one month from the date of the proclamation. If approved, it stays in force for three months from that same date, so the two are easily confused."
   },
   "source": {
    "doc": "constitution",
@@ -2017,7 +2017,7 @@
   "lang": "both",
   "format": "odd-one-out",
   "q": {
-   "ne": "तलका मध्ये को संवैधानिक परिषद्को सदस्य होइन?",
+   "ne": "तलकामध्ये को संवैधानिक परिषद्का सदस्य होइनन्?",
    "en": "Which of these is not a member of the Constitutional Council?"
   },
   "options": [
@@ -2106,19 +2106,19 @@
   },
   "options": [
    {
-    "ne": "१० सदस्य",
+    "ne": "१० सदस्यीय",
     "en": "10 members"
    },
    {
-    "ne": "११ सदस्य",
+    "ne": "११ सदस्यीय",
     "en": "11 members"
    },
    {
-    "ne": "२५ सदस्य",
+    "ne": "२५ सदस्यीय",
     "en": "25 members"
    },
    {
-    "ne": "१५ सदस्य",
+    "ne": "१५ सदस्यीय",
     "en": "15 members"
    }
   ],

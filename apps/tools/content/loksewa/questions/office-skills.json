@@ -77,8 +77,8 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "मूल: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/१४, फोन ९८४१२३०५६७'। प्रतिलिपि: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/४१, फोन ९८४१२३०५६७'। गल्ती कहाँ छ?",
-   "en": "Original: 'Sunita Rai, Ward No. 7, born 2052/08/14, phone 9841230567'. Copy: 'Sunita Rai, Ward No. 7, born 2052/08/41, phone 9841230567'. Where is the mistake?"
+   "ne": "मूल: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/१४, दर्ता नं. ४१२३०५'। प्रतिलिपि: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/४१, दर्ता नं. ४१२३०५'। गल्ती कहाँ छ?",
+   "en": "Original: 'Sunita Rai, Ward No. 7, born 2052/08/14, Registration No. 412305'. Copy: 'Sunita Rai, Ward No. 7, born 2052/08/41, Registration No. 412305'. Where is the mistake?"
   },
   "options": [
    {
@@ -90,8 +90,8 @@
     "en": "Ward number"
    },
    {
-    "ne": "फोन नम्बर",
-    "en": "Phone number"
+    "ne": "दर्ता नम्बर",
+    "en": "Registration number"
    },
    {
     "ne": "जन्ममिति",
@@ -100,8 +100,8 @@
   ],
   "answer": 3,
   "why": {
-   "ne": "नाम, वडा र फोन दुवैमा उस्तै छन्। जन्ममितिको गते १४ बदलेर ४१ लेखिएको छ। महिनामा ४१ गते हुँदै हुँदैन, त्यसैले गल्ती जन्ममितिमा छ।",
-   "en": "The name, ward and phone are the same in both. The day of the birth date, 14, was copied as 41. No month has a 41st day, so the mistake is in the date of birth."
+   "ne": "नाम, वडा र दर्ता नम्बर दुवैमा उस्तै छन्। जन्ममितिको गते १४ बदलेर ४१ लेखिएको छ। महिनामा ४१ गते हुँदै हुँदैन, त्यसैले गल्ती जन्ममितिमा छ।",
+   "en": "The name, ward and registration number are the same in both. The day of the birth date, 14, was copied as 41. No month has a 41st day, so the mistake is in the date of birth."
   }
  },
  {
@@ -397,10 +397,6 @@
   },
   "options": [
    {
-    "ne": "१६",
-    "en": "16"
-   },
-   {
     "ne": "२५",
     "en": "25"
    },
@@ -409,14 +405,18 @@
     "en": "36"
    },
    {
+    "ne": "४९",
+    "en": "49"
+   },
+   {
     "ne": "४८",
     "en": "48"
    }
   ],
   "answer": 3,
   "why": {
-   "ne": "१६, २५ र ३६ क्रमशः ४, ५ र ६ का वर्ग हुन्। ४८ कुनै पूर्ण संख्याको वर्ग होइन। त्यसैले ४८ फरक हो।",
-   "en": "16, 25 and 36 are the squares of 4, 5 and 6. 48 is not the square of a whole number. So 48 is the odd one out."
+   "ne": "२५, ३६ र ४९ क्रमशः ५, ६ र ७ का वर्ग हुन्। ४८ कुनै पूर्ण संख्याको वर्ग होइन। त्यसैले ४८ फरक हो।",
+   "en": "25, 36 and 49 are the squares of 5, 6 and 7. 48 is not the square of a whole number. So 48 is the odd one out."
   }
  },
  {
@@ -567,8 +567,8 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "४ : १६ :: ७ : ?",
-   "en": "4 : 16 :: 7 : ?"
+   "ne": "५ : २५ :: ७ : ?",
+   "en": "5 : 25 :: 7 : ?"
   },
   "options": [
    {
@@ -590,8 +590,8 @@
   ],
   "answer": 1,
   "why": {
-   "ne": "१६ भनेको ४ को वर्ग हो (४ × ४)। ७ को वर्ग ७ × ७ = ४९ हो।",
-   "en": "16 is the square of 4 (4 × 4). The square of 7 is 7 × 7 = 49."
+   "ne": "२५ भनेको ५ को वर्ग हो (५ × ५)। ७ को वर्ग ७ × ७ = ४९ हो।",
+   "en": "25 is the square of 5 (5 × 5). The square of 7 is 7 × 7 = 49."
   }
  },
  {
@@ -858,8 +858,8 @@
     "en": "2081/12/28"
    },
    {
-    "ne": "२०८१/११/३०",
-    "en": "2081/11/30"
+    "ne": "२०८१/११/२९",
+    "en": "2081/11/29"
    }
   ],
   "answer": 1,
@@ -1086,7 +1086,7 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "५ जना सहायकले एउटा काम १२ दिनमा सक्छन्। त्यही गतिमा १० जनाले कति दिनमा सक्छन्?",
+   "ne": "५ जना सहायकले एउटा काम १२ दिनमा पूरा गर्छन्। त्यही गतिमा १० जनाले कति दिनमा पूरा गर्छन्?",
    "en": "5 clerks finish a job in 12 days. At the same rate, in how many days do 10 clerks finish it?"
   },
   "options": [
@@ -1261,7 +1261,7 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "A=1, B=2, C=3, ... भए CAB को जोड कति हुन्छ?",
+   "ne": "A=१, B=२, C=३, ... भए CAB को जोड कति हुन्छ?",
    "en": "If A=1, B=2, C=3 and so on, what is the sum of CAB?"
   },
   "options": [
@@ -1366,7 +1366,7 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "A=4, B=7, C=2, D=9 भए BDA को कोड के हुन्छ?",
+   "ne": "A=४, B=७, C=२, D=९ भए BDA को कोड के हुन्छ?",
    "en": "If A=4, B=7, C=2 and D=9, what is the code for BDA?"
   },
   "options": [
@@ -1401,7 +1401,7 @@
   "lang": "both",
   "format": "choice",
   "q": {
-   "ne": "राम श्यामभन्दा अग्लो छ। श्याम हरिभन्दा अग्लो छ। गीता रामभन्दा अग्ली छिन्। सबैभन्दा होचो को हो?",
+   "ne": "राम श्यामभन्दा अग्ला छन्। श्याम हरिभन्दा अग्ला छन्। गीता रामभन्दा अग्ली छिन्। सबैभन्दा होचो को हुन्?",
    "en": "Ram is taller than Shyam. Shyam is taller than Hari. Gita is taller than Ram. Who is the shortest?"
   },
   "options": [
@@ -1424,7 +1424,7 @@
   ],
   "answer": 3,
   "why": {
-   "ne": "अग्लोदेखि होचो क्रम मिलाउनुहोस्: गीता, राम, श्याम, हरि। सबैभन्दा पछाडि हरि पर्छ।",
+   "ne": "अग्लोदेखि होचो क्रम मिलाउनुहोस्: गीता, राम, श्याम, हरि। सबैभन्दा पछाडि हरि पर्छन्।",
    "en": "Put them from tallest to shortest: Gita, Ram, Shyam, Hari. Hari comes last."
   }
  },
