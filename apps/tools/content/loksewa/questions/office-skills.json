@@ -1,0 +1,1746 @@
+[
+ {
+  "n": 2001,
+  "slug": "identical-number-pair",
+  "topic": "skills/verification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन जोडाका दुवै संख्या ठ्याक्कै एउटै छन्?",
+   "en": "In which pair are the two numbers exactly the same?"
+  },
+  "options": [
+   {
+    "ne": "४७८३९२१६ / ४७८९३२१६",
+    "en": "47839216 / 47893216"
+   },
+   {
+    "ne": "६०२५१७४८ / ६०२५१७८४",
+    "en": "60251748 / 60251784"
+   },
+   {
+    "ne": "९३८४७१२० / ९३८४७१२०",
+    "en": "93847120 / 93847120"
+   },
+   {
+    "ne": "१५७२०८६३ / १५७०२८६३",
+    "en": "15720863 / 15702863"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "हरेक जोडा बायाँबाट एक-एक अङ्क दाँज्नुहोस्। पहिलोमा ३९/९३, दोस्रोमा ४८/८४ र चौथोमा २०/०२ उल्टिएका छन्। तेस्रो जोडा मात्र पूरै मिल्छ।",
+   "en": "Compare each pair digit by digit from the left. The first swaps 39/93, the second 48/84 and the fourth 20/02. Only the third pair matches throughout."
+  }
+ },
+ {
+  "n": 2002,
+  "slug": "count-mismatched-pairs",
+  "topic": "skills/verification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "यी पाँच जोडामध्ये कतिवटा मिल्दैनन्? ७०४१८–७०४१८, २८३५६–२८५३६, ९१०४२–९१०४२, ५५६७३–५५६३७, ३०९८७–३०९८७",
+   "en": "How many of these five pairs do not match? 70418–70418, 28356–28536, 91042–91042, 55673–55637, 30987–30987"
+  },
+  "options": [
+   {
+    "ne": "१",
+    "en": "1"
+   },
+   {
+    "ne": "२",
+    "en": "2"
+   },
+   {
+    "ne": "३",
+    "en": "3"
+   },
+   {
+    "ne": "४",
+    "en": "4"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "दोस्रो जोडामा ३५ र ५३ फरक छन्। चौथो जोडामा ७३ र ३७ फरक छन्। बाँकी तीन जोडा मिल्छन्, त्यसैले नमिल्ने २ वटा हुन्।",
+   "en": "The second pair differs, 35 against 53. The fourth differs, 73 against 37. The other three match, so 2 do not."
+  }
+ },
+ {
+  "n": 2003,
+  "slug": "find-the-copying-mistake",
+  "topic": "skills/verification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मूल: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/१४, फोन ९८४१२३०५६७'। प्रतिलिपि: 'सुनिता राई, वडा नं. ७, जन्ममिति २०५२/०८/४१, फोन ९८४१२३०५६७'। गल्ती कहाँ छ?",
+   "en": "Original: 'Sunita Rai, Ward No. 7, born 2052/08/14, phone 9841230567'. Copy: 'Sunita Rai, Ward No. 7, born 2052/08/41, phone 9841230567'. Where is the mistake?"
+  },
+  "options": [
+   {
+    "ne": "नाम",
+    "en": "Name"
+   },
+   {
+    "ne": "वडा नम्बर",
+    "en": "Ward number"
+   },
+   {
+    "ne": "फोन नम्बर",
+    "en": "Phone number"
+   },
+   {
+    "ne": "जन्ममिति",
+    "en": "Date of birth"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "नाम, वडा र फोन दुवैमा उस्तै छन्। जन्ममितिको गते १४ बदलेर ४१ लेखिएको छ। महिनामा ४१ गते हुँदै हुँदैन, त्यसैले गल्ती जन्ममितिमा छ।",
+   "en": "The name, ward and phone are the same in both. The day of the birth date, 14, was copied as 41. No month has a 41st day, so the mistake is in the date of birth."
+  }
+ },
+ {
+  "n": 2004,
+  "slug": "verify-the-bill-total",
+  "topic": "skills/verification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "बिलमा रु. १२५०, रु. ८७५ र रु. ३४० का तीन रकम छन्, जम्मा रु. २५६५ लेखिएको छ। सही जम्मा कति हो?",
+   "en": "A bill lists Rs 1250, Rs 875 and Rs 340, with a written total of Rs 2565. What is the correct total?"
+  },
+  "options": [
+   {
+    "ne": "२४६५",
+    "en": "2465"
+   },
+   {
+    "ne": "२५६५",
+    "en": "2565"
+   },
+   {
+    "ne": "२४५५",
+    "en": "2455"
+   },
+   {
+    "ne": "२३६५",
+    "en": "2365"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "१२५० + ८७५ = २१२५। २१२५ + ३४० = २४६५। लेखिएको जम्मा १०० ले बढी छ।",
+   "en": "1250 + 875 = 2125. 2125 + 340 = 2465. The written total is 100 too much."
+  }
+ },
+ {
+  "n": 2005,
+  "slug": "match-the-registration-code",
+  "topic": "skills/verification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "दर्ता कोड 'KTM-5082-B' सँग ठ्याक्कै मिल्ने कुन हो?",
+   "en": "Which is exactly the same as the registration code 'KTM-5082-B'?"
+  },
+  "options": [
+   {
+    "ne": "KTM-5028-B",
+    "en": "KTM-5028-B"
+   },
+   {
+    "ne": "KTM-5082-B",
+    "en": "KTM-5082-B"
+   },
+   {
+    "ne": "KMT-5082-B",
+    "en": "KMT-5082-B"
+   },
+   {
+    "ne": "KTM-5082-D",
+    "en": "KTM-5082-D"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पहिलोमा अङ्क ८२ को ठाउँमा २८ छ। तेस्रोमा अक्षर KMT छ र चौथोको अन्त्यमा D छ। दोस्रो मात्र पूरै मिल्छ।",
+   "en": "The first has 28 in place of 82. The third begins with KMT, and the fourth ends in D. Only the second matches throughout."
+  }
+ },
+ {
+  "n": 2006,
+  "slug": "series-doubling",
+  "topic": "skills/completion",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्रम पूरा गर्नुहोस्: ३, ६, १२, २४, ?",
+   "en": "Complete the series: 3, 6, 12, 24, ?"
+  },
+  "options": [
+   {
+    "ne": "३६",
+    "en": "36"
+   },
+   {
+    "ne": "४२",
+    "en": "42"
+   },
+   {
+    "ne": "४८",
+    "en": "48"
+   },
+   {
+    "ne": "५४",
+    "en": "54"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "हरेक संख्या अघिल्लोको दोब्बर हो। २४ × २ = ४८।",
+   "en": "Each number is twice the one before it. 24 × 2 = 48."
+  }
+ },
+ {
+  "n": 2007,
+  "slug": "series-growing-gaps",
+  "topic": "skills/completion",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्रम पूरा गर्नुहोस्: २, ५, १०, १७, २६, ?",
+   "en": "Complete the series: 2, 5, 10, 17, 26, ?"
+  },
+  "options": [
+   {
+    "ne": "३३",
+    "en": "33"
+   },
+   {
+    "ne": "३५",
+    "en": "35"
+   },
+   {
+    "ne": "३६",
+    "en": "36"
+   },
+   {
+    "ne": "३७",
+    "en": "37"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "फरक ३, ५, ७, ९ गरी दुईले बढ्छ। अर्को फरक ११ हो। २६ + ११ = ३७।",
+   "en": "The gaps are 3, 5, 7, 9, growing by two. The next gap is 11. 26 + 11 = 37."
+  }
+ },
+ {
+  "n": 2008,
+  "slug": "series-divide-by-three",
+  "topic": "skills/completion",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्रम पूरा गर्नुहोस्: १६२, ५४, १८, ६, ?",
+   "en": "Complete the series: 162, 54, 18, 6, ?"
+  },
+  "options": [
+   {
+    "ne": "२",
+    "en": "2"
+   },
+   {
+    "ne": "१",
+    "en": "1"
+   },
+   {
+    "ne": "३",
+    "en": "3"
+   },
+   {
+    "ne": "४",
+    "en": "4"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "हरेक संख्या अघिल्लोलाई ३ ले भाग गर्दा आउँछ। ६ ÷ ३ = २।",
+   "en": "Each number is the one before it divided by 3. 6 ÷ 3 = 2."
+  }
+ },
+ {
+  "n": 2009,
+  "slug": "letter-series-growing-steps",
+  "topic": "skills/completion",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्रम पूरा गर्नुहोस्: A, C, F, J, ?",
+   "en": "Complete the series: A, C, F, J, ?"
+  },
+  "options": [
+   {
+    "ne": "M",
+    "en": "M"
+   },
+   {
+    "ne": "O",
+    "en": "O"
+   },
+   {
+    "ne": "N",
+    "en": "N"
+   },
+   {
+    "ne": "P",
+    "en": "P"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "अक्षर २, ३, ४ गरी अगाडि सर्छन्। अर्को सराइ ५ हो। J पछि पाँचौँ अक्षर O हो (K, L, M, N, O)।",
+   "en": "The letters move on by 2, 3 and 4. The next step is 5. The fifth letter after J is O (K, L, M, N, O)."
+  }
+ },
+ {
+  "n": 2010,
+  "slug": "missing-square-number",
+  "topic": "skills/completion",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "खाली ठाउँमा कुन संख्या आउँछ? ४, ९, ?, २५, ३६",
+   "en": "Which number goes in the gap? 4, 9, ?, 25, 36"
+  },
+  "options": [
+   {
+    "ne": "१२",
+    "en": "12"
+   },
+   {
+    "ne": "१५",
+    "en": "15"
+   },
+   {
+    "ne": "१६",
+    "en": "16"
+   },
+   {
+    "ne": "२०",
+    "en": "20"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "यी २, ३, ५, ६ का वर्ग हुन्। बीचमा ४ को वर्ग छुटेको छ। ४ × ४ = १६।",
+   "en": "These are the squares of 2, 3, 5 and 6. The square of 4 is missing. 4 × 4 = 16."
+  }
+ },
+ {
+  "n": 2011,
+  "slug": "odd-number-not-prime",
+  "topic": "skills/classification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन संख्या समूहमा मिल्दैन?",
+   "en": "Which number does not belong with the others?"
+  },
+  "options": [
+   {
+    "ne": "३",
+    "en": "3"
+   },
+   {
+    "ne": "५",
+    "en": "5"
+   },
+   {
+    "ne": "९",
+    "en": "9"
+   },
+   {
+    "ne": "७",
+    "en": "7"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "३, ५ र ७ रूढ संख्या हुन्, जसलाई १ र आफैँले मात्र भाग जान्छ। ९ लाई ३ ले पनि भाग जान्छ। त्यसैले ९ फरक हो।",
+   "en": "3, 5 and 7 are prime: only 1 and the number itself divide them. 9 is also divided by 3. So 9 is the odd one out."
+  }
+ },
+ {
+  "n": 2012,
+  "slug": "not-a-square-number",
+  "topic": "skills/classification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन संख्या समूहमा मिल्दैन?",
+   "en": "Which number does not belong with the others?"
+  },
+  "options": [
+   {
+    "ne": "१६",
+    "en": "16"
+   },
+   {
+    "ne": "२५",
+    "en": "25"
+   },
+   {
+    "ne": "३६",
+    "en": "36"
+   },
+   {
+    "ne": "४८",
+    "en": "48"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "१६, २५ र ३६ क्रमशः ४, ५ र ६ का वर्ग हुन्। ४८ कुनै पूर्ण संख्याको वर्ग होइन। त्यसैले ४८ फरक हो।",
+   "en": "16, 25 and 36 are the squares of 4, 5 and 6. 48 is not the square of a whole number. So 48 is the odd one out."
+  }
+ },
+ {
+  "n": 2013,
+  "slug": "not-a-grain",
+  "topic": "skills/classification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन शब्द समूहमा मिल्दैन?",
+   "en": "Which word does not belong with the others?"
+  },
+  "options": [
+   {
+    "ne": "आलु",
+    "en": "Potato"
+   },
+   {
+    "ne": "धान",
+    "en": "Rice"
+   },
+   {
+    "ne": "गहुँ",
+    "en": "Wheat"
+   },
+   {
+    "ne": "मकै",
+    "en": "Maize"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धान, गहुँ र मकै अन्न हुन्। आलु जमिनमुनि फल्ने तरकारी हो। त्यसैले आलु फरक हो।",
+   "en": "Rice, wheat and maize are grains. Potato is a vegetable that grows underground. So potato is the odd one out."
+  }
+ },
+ {
+  "n": 2014,
+  "slug": "not-a-mountain",
+  "topic": "skills/classification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन नाम समूहमा मिल्दैन?",
+   "en": "Which name does not belong with the others?"
+  },
+  "options": [
+   {
+    "ne": "सगरमाथा",
+    "en": "Sagarmatha"
+   },
+   {
+    "ne": "कर्णाली",
+    "en": "Karnali"
+   },
+   {
+    "ne": "धौलागिरि",
+    "en": "Dhaulagiri"
+   },
+   {
+    "ne": "मनास्लु",
+    "en": "Manaslu"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सगरमाथा, धौलागिरि र मनास्लु हिमाल हुन्। कर्णाली नदीको नाम हो। त्यसैले कर्णाली फरक हो।",
+   "en": "Sagarmatha, Dhaulagiri and Manaslu are mountains. Karnali is the name of a river. So Karnali is the odd one out."
+  }
+ },
+ {
+  "n": 2015,
+  "slug": "not-a-writing-tool",
+  "topic": "skills/classification",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुन वस्तु समूहमा मिल्दैन?",
+   "en": "Which item does not belong with the others?"
+  },
+  "options": [
+   {
+    "ne": "कलम",
+    "en": "Pen"
+   },
+   {
+    "ne": "पेन्सिल",
+    "en": "Pencil"
+   },
+   {
+    "ne": "कैँची",
+    "en": "Scissors"
+   },
+   {
+    "ne": "चक",
+    "en": "Chalk"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "कलम, पेन्सिल र चक लेख्न प्रयोग हुन्छन्। कैँची काट्न प्रयोग हुन्छ। त्यसैले कैँची फरक हो।",
+   "en": "A pen, a pencil and chalk are used to write. Scissors are used to cut. So scissors are the odd one out."
+  }
+ },
+ {
+  "n": 2016,
+  "slug": "doctor-hospital-teacher",
+  "topic": "skills/analogy",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "चिकित्सक : अस्पताल :: शिक्षक : ?",
+   "en": "Doctor : hospital :: teacher : ?"
+  },
+  "options": [
+   {
+    "ne": "पुस्तक",
+    "en": "Book"
+   },
+   {
+    "ne": "विद्यार्थी",
+    "en": "Student"
+   },
+   {
+    "ne": "पाठ",
+    "en": "Lesson"
+   },
+   {
+    "ne": "विद्यालय",
+    "en": "School"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पहिलो जोडामा व्यक्ति र उसले काम गर्ने ठाउँको सम्बन्ध छ। शिक्षकले काम गर्ने ठाउँ विद्यालय हो।",
+   "en": "The first pair is a person and the place they work. A teacher works in a school."
+  }
+ },
+ {
+  "n": 2017,
+  "slug": "number-and-its-square",
+  "topic": "skills/analogy",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "४ : १६ :: ७ : ?",
+   "en": "4 : 16 :: 7 : ?"
+  },
+  "options": [
+   {
+    "ne": "२८",
+    "en": "28"
+   },
+   {
+    "ne": "४९",
+    "en": "49"
+   },
+   {
+    "ne": "४२",
+    "en": "42"
+   },
+   {
+    "ne": "५६",
+    "en": "56"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "१६ भनेको ४ को वर्ग हो (४ × ४)। ७ को वर्ग ७ × ७ = ४९ हो।",
+   "en": "16 is the square of 4 (4 × 4). The square of 7 is 7 × 7 = 49."
+  }
+ },
+ {
+  "n": 2018,
+  "slug": "month-and-the-next",
+  "topic": "skills/analogy",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वैशाख : जेठ :: असोज : ?",
+   "en": "Baisakh : Jestha :: Ashoj : ?"
+  },
+  "options": [
+   {
+    "ne": "भदौ",
+    "en": "Bhadra"
+   },
+   {
+    "ne": "मंसिर",
+    "en": "Mangsir"
+   },
+   {
+    "ne": "कात्तिक",
+    "en": "Kartik"
+   },
+   {
+    "ne": "पुस",
+    "en": "Poush"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "जेठ वैशाखपछि आउने महिना हो। असोजपछि आउने महिना कात्तिक हो।",
+   "en": "Jestha is the month after Baisakh. The month after Ashoj is Kartik."
+  }
+ },
+ {
+  "n": 2019,
+  "slug": "tool-and-its-use",
+  "topic": "skills/analogy",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कैँची : काट्नु :: कलम : ?",
+   "en": "Scissors : cut :: pen : ?"
+  },
+  "options": [
+   {
+    "ne": "मेट्नु",
+    "en": "Erase"
+   },
+   {
+    "ne": "लेख्नु",
+    "en": "Write"
+   },
+   {
+    "ne": "टाँस्नु",
+    "en": "Paste"
+   },
+   {
+    "ne": "नाप्नु",
+    "en": "Measure"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पहिलो जोडामा औजार र त्यसले गरिने कामको सम्बन्ध छ। कलमले गरिने काम लेख्नु हो।",
+   "en": "The first pair is a tool and what it does. A pen is used to write."
+  }
+ },
+ {
+  "n": 2020,
+  "slug": "currency-of-a-country",
+  "topic": "skills/analogy",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल : रुपैयाँ :: जापान : ?",
+   "en": "Nepal : rupee :: Japan : ?"
+  },
+  "options": [
+   {
+    "ne": "युआन",
+    "en": "Yuan"
+   },
+   {
+    "ne": "वन",
+    "en": "Won"
+   },
+   {
+    "ne": "डलर",
+    "en": "Dollar"
+   },
+   {
+    "ne": "येन",
+    "en": "Yen"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पहिलो जोडामा देश र त्यसको मुद्राको सम्बन्ध छ। जापानको मुद्रा येन हो। युआन चीनको र वन कोरियाको मुद्रा हो।",
+   "en": "The first pair is a country and its currency. Japan's currency is the yen. The yuan is China's and the won Korea's."
+  }
+ },
+ {
+  "n": 2021,
+  "slug": "third-file-in-number-order",
+  "topic": "skills/filing",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "फाइल नं. ३२०८, ३०८२, ३८२० र ३२८० लाई सानोदेखि ठूलो क्रममा राख्दा तेस्रो कुन हुन्छ?",
+   "en": "Files 3208, 3082, 3820 and 3280 are put in ascending order. Which is third?"
+  },
+  "options": [
+   {
+    "ne": "३२०८",
+    "en": "3208"
+   },
+   {
+    "ne": "३२८०",
+    "en": "3280"
+   },
+   {
+    "ne": "३८२०",
+    "en": "3820"
+   },
+   {
+    "ne": "३०८२",
+    "en": "3082"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सानोदेखि ठूलो क्रम ३०८२, ३२०८, ३२८०, ३८२० हो। तेस्रो स्थानमा ३२८० पर्छ।",
+   "en": "In ascending order they are 3082, 3208, 3280, 3820. The third is 3280."
+  }
+ },
+ {
+  "n": 2022,
+  "slug": "earliest-letter-by-date",
+  "topic": "skills/filing",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "यी मितिका चिठी पुरानोदेखि नयाँ क्रममा फाइल गर्दा सबैभन्दा अगाडि कुन पर्छ?",
+   "en": "Letters with these dates are filed oldest first. Which comes first?"
+  },
+  "options": [
+   {
+    "ne": "२०८१/०३/१५",
+    "en": "2081/03/15"
+   },
+   {
+    "ne": "२०८१/०२/३०",
+    "en": "2081/02/30"
+   },
+   {
+    "ne": "२०८०/११/२९",
+    "en": "2080/11/29"
+   },
+   {
+    "ne": "२०८०/१२/०१",
+    "en": "2080/12/01"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "पहिले वर्ष दाँज्नुहोस्: २०८० का दुई चिठी पुराना हुन्। तीमध्ये ११औँ महिना १२औँभन्दा अगाडि आउँछ। त्यसैले २०८०/११/२९ पहिलो हो।",
+   "en": "Compare the years first: the two letters of 2080 are older. Of those, month 11 comes before month 12. So 2080/11/29 is first."
+  }
+ },
+ {
+  "n": 2023,
+  "slug": "which-drawer-holds-the-file",
+  "topic": "skills/filing",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "फाइल नं. ४५१७ कुन दराजमा राखिन्छ?",
+   "en": "In which drawer does file number 4517 belong?"
+  },
+  "options": [
+   {
+    "ne": "४४०१–४४५०",
+    "en": "4401–4450"
+   },
+   {
+    "ne": "४४५१–४५००",
+    "en": "4451–4500"
+   },
+   {
+    "ne": "४५५१–४६००",
+    "en": "4551–4600"
+   },
+   {
+    "ne": "४५०१–४५५०",
+    "en": "4501–4550"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "४५१७ भनेको ४५०० भन्दा ठूलो र ४५५१ भन्दा सानो हो। त्यसैले यो ४५०१–४५५० को दराजमा पर्छ।",
+   "en": "4517 is greater than 4500 and less than 4551. So it belongs in the drawer for 4501–4550."
+  }
+ },
+ {
+  "n": 2024,
+  "slug": "nepali-alphabetical-second",
+  "topic": "skills/filing",
+  "kind": "reasoning",
+  "lang": "ne",
+  "format": "choice",
+  "q": {
+   "ne": "गणेश, कमला, घनश्याम र खगेन्द्र नामका फाइल वर्णानुक्रममा राख्दा दोस्रो कुन हुन्छ?"
+  },
+  "options": [
+   {
+    "ne": "खगेन्द्र"
+   },
+   {
+    "ne": "गणेश"
+   },
+   {
+    "ne": "कमला"
+   },
+   {
+    "ne": "घनश्याम"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "नेपाली वर्णमालामा क, ख, ग, घ क्रमले आउँछन्। त्यसैले क्रम कमला, खगेन्द्र, गणेश, घनश्याम हुन्छ। दोस्रो खगेन्द्र हो।"
+  }
+ },
+ {
+  "n": 2025,
+  "slug": "second-newest-letter",
+  "topic": "skills/filing",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "यी मितिका चिठी नयाँदेखि पुरानो क्रममा राख्दा दोस्रो कुन हुन्छ?",
+   "en": "Letters with these dates are arranged newest first. Which is second?"
+  },
+  "options": [
+   {
+    "ne": "२०८२/०१/१५",
+    "en": "2082/01/15"
+   },
+   {
+    "ne": "२०८२/०१/०५",
+    "en": "2082/01/05"
+   },
+   {
+    "ne": "२०८१/१२/२८",
+    "en": "2081/12/28"
+   },
+   {
+    "ne": "२०८१/११/३०",
+    "en": "2081/11/30"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नयाँ वर्ष २०८२ का दुई चिठी अगाडि आउँछन्। तीमध्ये १५ गते ५ गतेभन्दा नयाँ हो। त्यसैले पहिलो २०८२/०१/१५ र दोस्रो २०८२/०१/०५ हुन्छ।",
+   "en": "The two letters of 2082 come first, as the newer year. Of those, day 15 is newer than day 5. So 2082/01/15 is first and 2082/01/05 second."
+  }
+ },
+ {
+  "n": 2026,
+  "slug": "double-subtract-then-choose",
+  "topic": "skills/instructions",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "८ लाई दोब्बर गर्नुहोस्। ५ घटाउनुहोस्। नतिजा १० भन्दा बढी भए ३ जोड्नुहोस्, नभए ७ जोड्नुहोस्। उत्तर कति आउँछ?",
+   "en": "Double 8. Subtract 5. If the result is more than 10, add 3; if not, add 7. What is the answer?"
+  },
+  "options": [
+   {
+    "ne": "११",
+    "en": "11"
+   },
+   {
+    "ne": "१८",
+    "en": "18"
+   },
+   {
+    "ne": "१४",
+    "en": "14"
+   },
+   {
+    "ne": "१६",
+    "en": "16"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "८ × २ = १६। १६ − ५ = ११, जुन १० भन्दा बढी छ। त्यसैले ११ + ३ = १४।",
+   "en": "8 × 2 = 16. 16 − 5 = 11, which is more than 10. So 11 + 3 = 14."
+  }
+ },
+ {
+  "n": 2027,
+  "slug": "letter-left-then-right",
+  "topic": "skills/instructions",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "A B C D E F G मा E को ठिक बायाँको अक्षरबाट दुई स्थान दायाँ कुन अक्षर छ?",
+   "en": "In A B C D E F G, which letter is two places to the right of the letter just left of E?"
+  },
+  "options": [
+   {
+    "ne": "C",
+    "en": "C"
+   },
+   {
+    "ne": "G",
+    "en": "G"
+   },
+   {
+    "ne": "D",
+    "en": "D"
+   },
+   {
+    "ne": "F",
+    "en": "F"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "E को ठिक बायाँ D छ। D बाट दुई स्थान दायाँ E, अनि F आउँछ। उत्तर F हो।",
+   "en": "The letter just left of E is D. Two places to the right of D are E, then F. The answer is F."
+  }
+ },
+ {
+  "n": 2028,
+  "slug": "swap-ends-then-add",
+  "topic": "skills/instructions",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "४, ९, २, ७, ५ मा पहिलो र अन्तिम संख्या साट्नुहोस्। त्यसपछि तेस्रो र पाँचौँ संख्या जोड्नुहोस्। उत्तर कति आउँछ?",
+   "en": "In 4, 9, 2, 7, 5 swap the first and last numbers. Then add the third and the fifth. What is the answer?"
+  },
+  "options": [
+   {
+    "ne": "७",
+    "en": "7"
+   },
+   {
+    "ne": "६",
+    "en": "6"
+   },
+   {
+    "ne": "९",
+    "en": "9"
+   },
+   {
+    "ne": "११",
+    "en": "11"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "साटेपछि क्रम ५, ९, २, ७, ४ हुन्छ। तेस्रो २ र पाँचौँ ४ हो। २ + ४ = ६।",
+   "en": "After the swap the order is 5, 9, 2, 7, 4. The third is 2 and the fifth is 4. 2 + 4 = 6."
+  }
+ },
+ {
+  "n": 2029,
+  "slug": "which-colour-form",
+  "topic": "skills/instructions",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नियम: ६० वर्ष वा माथिकालाई नीलो फारम, ६० वर्षमुनिका महिलालाई हरियो फारम, अरू सबैलाई सेतो फारम दिनुहोस्। ४५ वर्षका पुरुषलाई कुन फारम दिने?",
+   "en": "Rule: give a blue form to anyone aged 60 or over, a green form to women under 60, and a white form to everyone else. Which form does a man of 45 get?"
+  },
+  "options": [
+   {
+    "ne": "सेतो",
+    "en": "White"
+   },
+   {
+    "ne": "नीलो",
+    "en": "Blue"
+   },
+   {
+    "ne": "हरियो",
+    "en": "Green"
+   },
+   {
+    "ne": "कुनै पनि होइन",
+    "en": "None"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "४५ वर्ष ६० भन्दा कम भएकाले नीलो होइन। हरियो महिलाका लागि हो। अरू सबैलाई सेतो दिने भएकाले उत्तर सेतो हो।",
+   "en": "45 is under 60, so not blue. Green is for women. Everyone else gets white, so the answer is white."
+  }
+ },
+ {
+  "n": 2030,
+  "slug": "cross-out-even-and-add",
+  "topic": "skills/instructions",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "३, ८, ५, ६, ९, २, ७ बाट जोर संख्या काट्नुहोस् र बाँकी जोड्नुहोस्। उत्तर कति आउँछ?",
+   "en": "Cross out the even numbers in 3, 8, 5, 6, 9, 2, 7 and add the rest. What is the answer?"
+  },
+  "options": [
+   {
+    "ne": "१६",
+    "en": "16"
+   },
+   {
+    "ne": "२२",
+    "en": "22"
+   },
+   {
+    "ne": "२४",
+    "en": "24"
+   },
+   {
+    "ne": "४०",
+    "en": "40"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "जोर संख्या ८, ६ र २ काटिन्छन्। बाँकी ३, ५, ९ र ७ हुन्। ३ + ५ + ९ + ७ = २४।",
+   "en": "The even numbers 8, 6 and 2 go. That leaves 3, 5, 9 and 7. 3 + 5 + 9 + 7 = 24."
+  }
+ },
+ {
+  "n": 2031,
+  "slug": "fifteen-percent-of-2400",
+  "topic": "skills/numerical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "२४०० को १५ प्रतिशत कति हुन्छ?",
+   "en": "What is 15 percent of 2400?"
+  },
+  "options": [
+   {
+    "ne": "२४०",
+    "en": "240"
+   },
+   {
+    "ne": "३६०",
+    "en": "360"
+   },
+   {
+    "ne": "३२०",
+    "en": "320"
+   },
+   {
+    "ne": "४८०",
+    "en": "480"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "२४०० को १० प्रतिशत २४० हो। ५ प्रतिशत त्यसको आधा, १२० हो। २४० + १२० = ३६०।",
+   "en": "10 percent of 2400 is 240. 5 percent is half of that, 120. 240 + 120 = 360."
+  }
+ },
+ {
+  "n": 2032,
+  "slug": "more-clerks-fewer-days",
+  "topic": "skills/numerical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "५ जना सहायकले एउटा काम १२ दिनमा सक्छन्। त्यही गतिमा १० जनाले कति दिनमा सक्छन्?",
+   "en": "5 clerks finish a job in 12 days. At the same rate, in how many days do 10 clerks finish it?"
+  },
+  "options": [
+   {
+    "ne": "२४ दिन",
+    "en": "24 days"
+   },
+   {
+    "ne": "१० दिन",
+    "en": "10 days"
+   },
+   {
+    "ne": "८ दिन",
+    "en": "8 days"
+   },
+   {
+    "ne": "६ दिन",
+    "en": "6 days"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "जम्मा काम ५ × १२ = ६० जना-दिन हो। १० जनाले ६० ÷ १० = ६ दिनमा सक्छन्।",
+   "en": "The whole job is 5 × 12 = 60 clerk-days. 10 clerks take 60 ÷ 10 = 6 days."
+  }
+ },
+ {
+  "n": 2033,
+  "slug": "divide-in-ratio-three-five",
+  "topic": "skills/numerical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "रु. ४००० लाई ३ : ५ को अनुपातमा बाँड्दा सानो भाग कति हुन्छ?",
+   "en": "Rs 4000 is divided in the ratio 3 : 5. How much is the smaller share?"
+  },
+  "options": [
+   {
+    "ne": "१५००",
+    "en": "1500"
+   },
+   {
+    "ne": "१२००",
+    "en": "1200"
+   },
+   {
+    "ne": "२५००",
+    "en": "2500"
+   },
+   {
+    "ne": "१६००",
+    "en": "1600"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "जम्मा भाग ३ + ५ = ८ हो। एक भाग ४००० ÷ ८ = ५०० हो। सानो भाग ३ × ५०० = १५०० हो।",
+   "en": "There are 3 + 5 = 8 parts. One part is 4000 ÷ 8 = 500. The smaller share is 3 × 500 = 1500."
+  }
+ },
+ {
+  "n": 2034,
+  "slug": "average-of-four-numbers",
+  "topic": "skills/numerical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "१२, १८, २४ र ३० को औसत कति हो?",
+   "en": "What is the average of 12, 18, 24 and 30?"
+  },
+  "options": [
+   {
+    "ne": "२०",
+    "en": "20"
+   },
+   {
+    "ne": "२२",
+    "en": "22"
+   },
+   {
+    "ne": "२१",
+    "en": "21"
+   },
+   {
+    "ne": "२४",
+    "en": "24"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "जोड १२ + १८ + २४ + ३० = ८४ हो। चार संख्या भएकाले ८४ ÷ ४ = २१।",
+   "en": "The sum is 12 + 18 + 24 + 30 = 84. There are four numbers, so 84 ÷ 4 = 21."
+  }
+ },
+ {
+  "n": 2035,
+  "slug": "profit-percent",
+  "topic": "skills/numerical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "रु. ८०० मा किनेको सामान रु. ९२० मा बेच्दा कति प्रतिशत नाफा हुन्छ?",
+   "en": "Goods bought for Rs 800 are sold for Rs 920. What is the profit percent?"
+  },
+  "options": [
+   {
+    "ne": "१२ %",
+    "en": "12 %"
+   },
+   {
+    "ne": "१५ %",
+    "en": "15 %"
+   },
+   {
+    "ne": "२० %",
+    "en": "20 %"
+   },
+   {
+    "ne": "१३ %",
+    "en": "13 %"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नाफा ९२० − ८०० = १२० हो। नाफा प्रतिशत किनेको मूल्यमा निकालिन्छ। १२० ÷ ८०० × १०० = १५।",
+   "en": "The profit is 920 − 800 = 120. Profit percent is taken on the cost price. 120 ÷ 800 × 100 = 15."
+  }
+ },
+ {
+  "n": 2036,
+  "slug": "next-letter-code",
+  "topic": "skills/coding",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "CAT लाई DBU लेखिन्छ भने DOG लाई कसरी लेखिन्छ?",
+   "en": "If CAT is written DBU, how is DOG written?"
+  },
+  "options": [
+   {
+    "ne": "CNF",
+    "en": "CNF"
+   },
+   {
+    "ne": "EPG",
+    "en": "EPG"
+   },
+   {
+    "ne": "EPH",
+    "en": "EPH"
+   },
+   {
+    "ne": "FQI",
+    "en": "FQI"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "हरेक अक्षरको ठाउँमा त्यसपछिको अक्षर लेखिएको छ: C→D, A→B, T→U। त्यसरी नै D→E, O→P, G→H। उत्तर EPH हो।",
+   "en": "Each letter is replaced by the one after it: C→D, A→B, T→U. In the same way D→E, O→P, G→H. The answer is EPH."
+  }
+ },
+ {
+  "n": 2037,
+  "slug": "letters-as-numbers-sum",
+  "topic": "skills/coding",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "A=1, B=2, C=3, ... भए CAB को जोड कति हुन्छ?",
+   "en": "If A=1, B=2, C=3 and so on, what is the sum of CAB?"
+  },
+  "options": [
+   {
+    "ne": "६",
+    "en": "6"
+   },
+   {
+    "ne": "५",
+    "en": "5"
+   },
+   {
+    "ne": "७",
+    "en": "7"
+   },
+   {
+    "ne": "३१२",
+    "en": "312"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "C=३, A=१ र B=२ हुन्छ। ३ + १ + २ = ६।",
+   "en": "C=3, A=1 and B=2. 3 + 1 + 2 = 6."
+  }
+ },
+ {
+  "n": 2038,
+  "slug": "digit-to-letter-table",
+  "topic": "skills/coding",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "१=K, २=L, ३=M, ४=N भए ३१४२ को कोड के हुन्छ?",
+   "en": "If 1=K, 2=L, 3=M and 4=N, what is the code for 3142?"
+  },
+  "options": [
+   {
+    "ne": "MKLN",
+    "en": "MKLN"
+   },
+   {
+    "ne": "MNKL",
+    "en": "MNKL"
+   },
+   {
+    "ne": "KMNL",
+    "en": "KMNL"
+   },
+   {
+    "ne": "MKNL",
+    "en": "MKNL"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "अङ्क क्रमैसँग बदल्नुहोस्: ३→M, १→K, ४→N, २→L। कोड MKNL हुन्छ।",
+   "en": "Change the digits in order: 3→M, 1→K, 4→N, 2→L. The code is MKNL."
+  }
+ },
+ {
+  "n": 2039,
+  "slug": "reversed-word-code",
+  "topic": "skills/coding",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "ROAD लाई DAOR लेखिन्छ भने DESK लाई कसरी लेखिन्छ?",
+   "en": "If ROAD is written DAOR, how is DESK written?"
+  },
+  "options": [
+   {
+    "ne": "KESD",
+    "en": "KESD"
+   },
+   {
+    "ne": "KSED",
+    "en": "KSED"
+   },
+   {
+    "ne": "SKED",
+    "en": "SKED"
+   },
+   {
+    "ne": "EDKS",
+    "en": "EDKS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "शब्दका अक्षर उल्टो क्रममा लेखिएका छन्। DESK लाई पछाडिबाट लेख्दा K, S, E, D हुन्छ। उत्तर KSED हो।",
+   "en": "The letters are written in reverse order. DESK from the end is K, S, E, D. The answer is KSED."
+  }
+ },
+ {
+  "n": 2040,
+  "slug": "letter-to-digit-table",
+  "topic": "skills/coding",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "A=4, B=7, C=2, D=9 भए BDA को कोड के हुन्छ?",
+   "en": "If A=4, B=7, C=2 and D=9, what is the code for BDA?"
+  },
+  "options": [
+   {
+    "ne": "७४९",
+    "en": "749"
+   },
+   {
+    "ne": "७९२",
+    "en": "792"
+   },
+   {
+    "ne": "७९४",
+    "en": "794"
+   },
+   {
+    "ne": "९७४",
+    "en": "974"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "अक्षर क्रमैसँग बदल्नुहोस्: B→७, D→९, A→४। कोड ७९४ हुन्छ।",
+   "en": "Change the letters in order: B→7, D→9, A→4. The code is 794."
+  }
+ },
+ {
+  "n": 2041,
+  "slug": "who-is-the-shortest",
+  "topic": "skills/analytical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राम श्यामभन्दा अग्लो छ। श्याम हरिभन्दा अग्लो छ। गीता रामभन्दा अग्ली छिन्। सबैभन्दा होचो को हो?",
+   "en": "Ram is taller than Shyam. Shyam is taller than Hari. Gita is taller than Ram. Who is the shortest?"
+  },
+  "options": [
+   {
+    "ne": "राम",
+    "en": "Ram"
+   },
+   {
+    "ne": "श्याम",
+    "en": "Shyam"
+   },
+   {
+    "ne": "गीता",
+    "en": "Gita"
+   },
+   {
+    "ne": "हरि",
+    "en": "Hari"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "अग्लोदेखि होचो क्रम मिलाउनुहोस्: गीता, राम, श्याम, हरि। सबैभन्दा पछाडि हरि पर्छ।",
+   "en": "Put them from tallest to shortest: Gita, Ram, Shyam, Hari. Hari comes last."
+  }
+ },
+ {
+  "n": 2042,
+  "slug": "all-clerks-carry-id",
+  "topic": "skills/analytical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सबै सहायक कर्मचारी हुन्। सबै कर्मचारीसँग परिचयपत्र छ। सीता सहायक हुन्। निश्चित रूपमा के भन्न सकिन्छ?",
+   "en": "All clerks are staff. All staff have an identity card. Sita is a clerk. What must be true?"
+  },
+  "options": [
+   {
+    "ne": "सीतासँग परिचयपत्र छ",
+    "en": "Sita has an identity card"
+   },
+   {
+    "ne": "सबै कर्मचारी सहायक हुन्",
+    "en": "All staff are clerks"
+   },
+   {
+    "ne": "सीता कर्मचारी होइनन्",
+    "en": "Sita is not staff"
+   },
+   {
+    "ne": "परिचयपत्र हुने सबै सहायक हुन्",
+    "en": "Everyone with an identity card is a clerk"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सीता सहायक भएकाले कर्मचारी हुन्। कर्मचारी भएकाले उनीसँग परिचयपत्र छ। अरू भनाइ दिइएका कुराबाट निस्कँदैनन्।",
+   "en": "Sita is a clerk, so she is staff. As staff, she has an identity card. The other statements do not follow."
+  }
+ },
+ {
+  "n": 2043,
+  "slug": "mothers-daughter-relation",
+  "topic": "skills/analytical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अनिता रमेशकी आमाकी छोरी हुन्। अनिता रमेशकी को हुन्?",
+   "en": "Anita is the daughter of Ramesh's mother. What is Anita to Ramesh?"
+  },
+  "options": [
+   {
+    "ne": "फुपू",
+    "en": "Aunt"
+   },
+   {
+    "ne": "दिदी वा बहिनी",
+    "en": "Sister"
+   },
+   {
+    "ne": "छोरी",
+    "en": "Daughter"
+   },
+   {
+    "ne": "भतिजी",
+    "en": "Niece"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "रमेश र अनिता दुवैकी आमा एउटै हुन्। एउटै आमाकी छोरी दिदी वा बहिनी हुन्छिन्।",
+   "en": "Ramesh and Anita have the same mother. A daughter of the same mother is a sister."
+  }
+ },
+ {
+  "n": 2044,
+  "slug": "day-after-ten-days",
+  "topic": "skills/analytical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आज बुधबार हो भने १० दिनपछि कुन बार पर्छ?",
+   "en": "If today is Wednesday, which day is it 10 days from now?"
+  },
+  "options": [
+   {
+    "ne": "बिहीबार",
+    "en": "Thursday"
+   },
+   {
+    "ne": "शुक्रबार",
+    "en": "Friday"
+   },
+   {
+    "ne": "शनिबार",
+    "en": "Saturday"
+   },
+   {
+    "ne": "आइतबार",
+    "en": "Sunday"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "७ दिनपछि फेरि बुधबार आउँछ। बाँकी ३ दिनमा बिहीबार, शुक्रबार, शनिबार हुन्छ। उत्तर शनिबार हो।",
+   "en": "After 7 days it is Wednesday again. The other 3 days are Thursday, Friday, Saturday. The answer is Saturday."
+  }
+ },
+ {
+  "n": 2045,
+  "slug": "position-from-both-ends",
+  "topic": "skills/analytical",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "एउटा लाइनमा सरिता बायाँबाट ७औँ र दायाँबाट ९औँ स्थानमा छिन्। लाइनमा जम्मा कति जना छन्?",
+   "en": "In a row, Sarita is 7th from the left and 9th from the right. How many people are in the row?"
+  },
+  "options": [
+   {
+    "ne": "१६ जना",
+    "en": "16 people"
+   },
+   {
+    "ne": "१४ जना",
+    "en": "14 people"
+   },
+   {
+    "ne": "१७ जना",
+    "en": "17 people"
+   },
+   {
+    "ne": "१५ जना",
+    "en": "15 people"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "७ + ९ = १६ मा सरिता दुई पटक गनिइन्। एक घटाउँदा १६ − १ = १५ जना हुन्छन्।",
+   "en": "7 + 9 = 16 counts Sarita twice. Taking one away, 16 − 1 = 15 people."
+  }
+ },
+ {
+  "n": 2046,
+  "slug": "three-north-four-east",
+  "topic": "skills/direction",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "एक व्यक्ति ३ कि.मि. उत्तर र त्यसपछि ४ कि.मि. पूर्व हिँड्छ। सुरुको ठाउँबाट सिधा दुरी कति हुन्छ?",
+   "en": "A person walks 3 km north and then 4 km east. How far are they from the start in a straight line?"
+  },
+  "options": [
+   {
+    "ne": "५ कि.मि.",
+    "en": "5 km"
+   },
+   {
+    "ne": "७ कि.मि.",
+    "en": "7 km"
+   },
+   {
+    "ne": "१ कि.मि.",
+    "en": "1 km"
+   },
+   {
+    "ne": "१२ कि.मि.",
+    "en": "12 km"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "उत्तर र पूर्वको बाटोले समकोण बनाउँछ। सिधा दुरी √(३² + ४²) = √२५ = ५ कि.मि. हो।",
+   "en": "The two legs make a right angle. The straight distance is √(3² + 4²) = √25 = 5 km."
+  }
+ },
+ {
+  "n": 2047,
+  "slug": "two-right-turns-from-north",
+  "topic": "skills/direction",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "उत्तर फर्केको व्यक्ति दायाँ मोडिन्छ र फेरि दायाँ मोडिन्छ। अब ऊ कता फर्केको छ?",
+   "en": "A person facing north turns right and then right again. Which way are they facing now?"
+  },
+  "options": [
+   {
+    "ne": "पूर्व",
+    "en": "East"
+   },
+   {
+    "ne": "पश्चिम",
+    "en": "West"
+   },
+   {
+    "ne": "दक्षिण",
+    "en": "South"
+   },
+   {
+    "ne": "उत्तर",
+    "en": "North"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "उत्तरबाट दायाँ मोडिँदा पूर्व हुन्छ। पूर्वबाट दायाँ मोडिँदा दक्षिण हुन्छ।",
+   "en": "Turning right from north gives east. Turning right from east gives south."
+  }
+ },
+ {
+  "n": 2048,
+  "slug": "two-left-turns-from-east",
+  "topic": "skills/direction",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पूर्व फर्केको व्यक्ति दुई पटक बायाँ मोडिन्छ। अब ऊ कता फर्केको छ?",
+   "en": "A person facing east turns left twice. Which way are they facing now?"
+  },
+  "options": [
+   {
+    "ne": "उत्तर",
+    "en": "North"
+   },
+   {
+    "ne": "पश्चिम",
+    "en": "West"
+   },
+   {
+    "ne": "दक्षिण",
+    "en": "South"
+   },
+   {
+    "ne": "पूर्व",
+    "en": "East"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पूर्वबाट बायाँ मोडिँदा उत्तर हुन्छ। उत्तरबाट बायाँ मोडिँदा पश्चिम हुन्छ।",
+   "en": "Turning left from east gives north. Turning left from north gives west."
+  }
+ },
+ {
+  "n": 2049,
+  "slug": "south-then-back-north",
+  "topic": "skills/direction",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "एक व्यक्ति १० मिटर दक्षिण र त्यसपछि ६ मिटर उत्तर हिँड्छ। अब ऊ सुरुको ठाउँबाट कति टाढा र कता छ?",
+   "en": "A person walks 10 metres south and then 6 metres north. How far and which way are they from the start?"
+  },
+  "options": [
+   {
+    "ne": "१६ मिटर दक्षिण",
+    "en": "16 metres south"
+   },
+   {
+    "ne": "४ मिटर उत्तर",
+    "en": "4 metres north"
+   },
+   {
+    "ne": "१६ मिटर उत्तर",
+    "en": "16 metres north"
+   },
+   {
+    "ne": "४ मिटर दक्षिण",
+    "en": "4 metres south"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "उत्तरतिर फर्केको ६ मिटरले दक्षिणको दुरी घटाउँछ। १० − ६ = ४ मिटर, र ऊ अझै दक्षिणमै छ।",
+   "en": "The 6 metres back north take away from the distance south. 10 − 6 = 4 metres, and they are still to the south."
+  }
+ },
+ {
+  "n": 2050,
+  "slug": "left-hand-facing-morning-sun",
+  "topic": "skills/direction",
+  "kind": "reasoning",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "बिहान सूर्यतिर फर्केर उभिँदा बायाँ हात कुन दिशामा हुन्छ?",
+   "en": "Standing and facing the sun in the morning, in which direction is your left hand?"
+  },
+  "options": [
+   {
+    "ne": "उत्तर",
+    "en": "North"
+   },
+   {
+    "ne": "दक्षिण",
+    "en": "South"
+   },
+   {
+    "ne": "पूर्व",
+    "en": "East"
+   },
+   {
+    "ne": "पश्चिम",
+    "en": "West"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "बिहान सूर्य पूर्वमा हुन्छ, त्यसैले मुख पूर्वतिर छ। पूर्व फर्कँदा बायाँतिर उत्तर पर्छ।",
+   "en": "In the morning the sun is in the east, so you face east. Facing east, north is on your left."
+  }
+ }
+]

@@ -1,0 +1,2138 @@
+[
+ {
+  "n": 1001,
+  "slug": "right-to-live-with-dignity-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सम्मानपूर्वक बाँच्न पाउने हक नेपालको संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution of Nepal gives the right to live with dignity?"
+  },
+  "options": [
+   {
+    "ne": "धारा १६",
+    "en": "Article 16"
+   },
+   {
+    "ne": "धारा १७",
+    "en": "Article 17"
+   },
+   {
+    "ne": "धारा १८",
+    "en": "Article 18"
+   },
+   {
+    "ne": "धारा २२",
+    "en": "Article 22"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा १६ को शीर्षक नै 'सम्मानपूर्वक बाँच्न पाउने हक' हो। धारा १७ स्वतन्त्रताको हक र धारा १८ समानताको हक हुन्।",
+   "en": "Article 16 is titled 'Right to live with dignity'. Article 17 is the right to freedom and Article 18 the right to equality."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 16,
+   "clause": 1,
+   "quote": "Every person shall have the right to live with dignity.",
+   "nePage": 7
+  }
+ },
+ {
+  "n": 1002,
+  "slug": "right-to-freedom-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नागरिकको स्वतन्त्रताको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives citizens the right to freedom?"
+  },
+  "options": [
+   {
+    "ne": "धारा १६",
+    "en": "Article 16"
+   },
+   {
+    "ne": "धारा १८",
+    "en": "Article 18"
+   },
+   {
+    "ne": "धारा १७",
+    "en": "Article 17"
+   },
+   {
+    "ne": "धारा २०",
+    "en": "Article 20"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा १७ स्वतन्त्रताको हक हो। यसले विचार र अभिव्यक्ति, भेला हुने, राजनीतिक दल खोल्नेलगायतका स्वतन्त्रता दिन्छ।",
+   "en": "Article 17 is the right to freedom. It covers opinion and expression, peaceful assembly, forming political parties and more."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 17,
+   "clause": 2,
+   "quote": "Every citizen shall have the following freedoms",
+   "nePage": 7
+  }
+ },
+ {
+  "n": 1003,
+  "slug": "right-to-information-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सूचनाको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right to information?"
+  },
+  "options": [
+   {
+    "ne": "धारा १९",
+    "en": "Article 19"
+   },
+   {
+    "ne": "धारा २८",
+    "en": "Article 28"
+   },
+   {
+    "ne": "धारा २५",
+    "en": "Article 25"
+   },
+   {
+    "ne": "धारा २७",
+    "en": "Article 27"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा २७ सूचनाको हक हो। यससँग झुक्किने धारा १९ सञ्चारको हक र धारा २८ गोपनीयताको हक हुन्।",
+   "en": "Article 27 is the right to information. It is easily confused with Article 19, the right to communication, and Article 28, the right to privacy."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 27,
+   "quote": "Every citizen shall have the right to demand and receive information on any matter of his or her interest or of public interest.",
+   "nePage": 14
+  }
+ },
+ {
+  "n": 1004,
+  "slug": "right-to-privacy-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "गोपनीयताको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right to privacy?"
+  },
+  "options": [
+   {
+    "ne": "धारा २७",
+    "en": "Article 27"
+   },
+   {
+    "ne": "धारा २८",
+    "en": "Article 28"
+   },
+   {
+    "ne": "धारा २९",
+    "en": "Article 29"
+   },
+   {
+    "ne": "धारा ३०",
+    "en": "Article 30"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा २८ ले जीउ, आवास, सम्पत्ति, लिखत, तथ्याङ्क, पत्राचार र चरित्रसम्बन्धी गोपनीयता सुरक्षित गर्छ।",
+   "en": "Article 28 protects the privacy of a person's body, residence, property, documents, data, correspondence and character."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 28,
+   "quote": "The privacy of any person, his or her residence, property, document, data, correspondence and matters relating to his or her character shall, except in accordance with law, be inviolable.",
+   "nePage": 14
+  }
+ },
+ {
+  "n": 1005,
+  "slug": "right-against-exploitation-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "शोषण विरुद्धको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right against exploitation?"
+  },
+  "options": [
+   {
+    "ne": "धारा २९",
+    "en": "Article 29"
+   },
+   {
+    "ne": "धारा २४",
+    "en": "Article 24"
+   },
+   {
+    "ne": "धारा २२",
+    "en": "Article 22"
+   },
+   {
+    "ne": "धारा २३",
+    "en": "Article 23"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा २९ शोषण विरुद्धको हक हो। धारा २२ यातना विरुद्धको, धारा २३ निवारक नजरबन्द विरुद्धको र धारा २४ छुवाछूत तथा भेदभाव विरुद्धको हक हुन्।",
+   "en": "Article 29 is the right against exploitation. Article 22 is against torture, Article 23 against preventive detention and Article 24 against untouchability and discrimination."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 29,
+   "clause": 1,
+   "quote": "Every person shall have the right against exploitation.",
+   "nePage": 14
+  }
+ },
+ {
+  "n": 1006,
+  "slug": "right-to-clean-environment-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "स्वच्छ वातावरणको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right to a clean environment?"
+  },
+  "options": [
+   {
+    "ne": "धारा ३५",
+    "en": "Article 35"
+   },
+   {
+    "ne": "धारा ३६",
+    "en": "Article 36"
+   },
+   {
+    "ne": "धारा ३०",
+    "en": "Article 30"
+   },
+   {
+    "ne": "धारा ३७",
+    "en": "Article 37"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ३० ले स्वच्छ र स्वस्थ वातावरणमा बाँच्न पाउने हक दिन्छ। धारा ३५ स्वास्थ्य, धारा ३६ खाद्य र धारा ३७ आवासको हक हुन्।",
+   "en": "Article 30 gives the right to live in a clean and healthy environment. Article 35 is on health, Article 36 on food and Article 37 on housing."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 30,
+   "clause": 1,
+   "quote": "Every citizen shall have the right to live in a clean and healthy environment.",
+   "nePage": 14
+  }
+ },
+ {
+  "n": 1007,
+  "slug": "right-to-education-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "शिक्षा सम्बन्धी हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right relating to education?"
+  },
+  "options": [
+   {
+    "ne": "धारा ३२",
+    "en": "Article 32"
+   },
+   {
+    "ne": "धारा ३१",
+    "en": "Article 31"
+   },
+   {
+    "ne": "धारा ३३",
+    "en": "Article 33"
+   },
+   {
+    "ne": "धारा ३९",
+    "en": "Article 39"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ३१ शिक्षा सम्बन्धी हक हो। धारा ३२ भाषा तथा संस्कृति, धारा ३३ रोजगारी र धारा ३९ बालबालिकाको हक हुन्।",
+   "en": "Article 31 is the right relating to education. Article 32 is on language and culture, Article 33 on employment and Article 39 on children."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 31,
+   "clause": 1,
+   "quote": "Every citizen shall have the right of access to basic education.",
+   "nePage": 15
+  }
+ },
+ {
+  "n": 1008,
+  "slug": "right-to-employment-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "रोजगारीको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution gives the right to employment?"
+  },
+  "options": [
+   {
+    "ne": "धारा ३४",
+    "en": "Article 34"
+   },
+   {
+    "ne": "धारा ४३",
+    "en": "Article 43"
+   },
+   {
+    "ne": "धारा ४२",
+    "en": "Article 42"
+   },
+   {
+    "ne": "धारा ३३",
+    "en": "Article 33"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा ३३ रोजगारीको हक हो। धारा ३४ श्रमको हक हो, त्यसैले यी दुई झुक्किन सकिन्छ।",
+   "en": "Article 33 is the right to employment. Article 34 is the right to labour, so the two are easily confused."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 33,
+   "clause": 1,
+   "quote": "Every citizen shall have the right to employment.",
+   "nePage": 15
+  }
+ },
+ {
+  "n": 1009,
+  "slug": "rights-of-the-child-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "बालबालिकाको हक संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution sets out the rights of the child?"
+  },
+  "options": [
+   {
+    "ne": "धारा ३८",
+    "en": "Article 38"
+   },
+   {
+    "ne": "धारा ४०",
+    "en": "Article 40"
+   },
+   {
+    "ne": "धारा ३९",
+    "en": "Article 39"
+   },
+   {
+    "ne": "धारा ४१",
+    "en": "Article 41"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ३९ बालबालिकाको हक हो। धारा ३८ महिलाको, धारा ४० दलितको र धारा ४१ ज्येष्ठ नागरिकको हक हुन्।",
+   "en": "Article 39 is the rights of the child. Article 38 is on women, Article 40 on Dalits and Article 41 on senior citizens."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 39,
+   "clause": 1,
+   "quote": "Every child shall have the right to name and birth registration along with his or her identity.",
+   "nePage": 17
+  }
+ },
+ {
+  "n": 1010,
+  "slug": "duties-of-citizens-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नागरिकका कर्तव्य संविधानको कुन धारामा उल्लेख छन्?",
+   "en": "Which article of the Constitution lists the duties of citizens?"
+  },
+  "options": [
+   {
+    "ne": "धारा ४८",
+    "en": "Article 48"
+   },
+   {
+    "ne": "धारा ४६",
+    "en": "Article 46"
+   },
+   {
+    "ne": "धारा ४७",
+    "en": "Article 47"
+   },
+   {
+    "ne": "धारा ४९",
+    "en": "Article 49"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ४८ मा नागरिकका चार कर्तव्य छन्। धारा ४६ संवैधानिक उपचारको हक र धारा ४७ मौलिक हकको कार्यान्वयन हुन्।",
+   "en": "Article 48 lists four duties of citizens. Article 46 is the right to constitutional remedies and Article 47 the implementation of fundamental rights."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 48,
+   "quote": "Every citizen shall have the following duties",
+   "nePage": 20
+  }
+ },
+ {
+  "n": 1011,
+  "slug": "public-service-commission-article",
+  "topic": "governance/constitution",
+  "kind": "article",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "लोक सेवा आयोगको गठन संविधानको कुन धारामा छ?",
+   "en": "Which article of the Constitution establishes the Public Service Commission?"
+  },
+  "options": [
+   {
+    "ne": "धारा २३८",
+    "en": "Article 238"
+   },
+   {
+    "ne": "धारा २४०",
+    "en": "Article 240"
+   },
+   {
+    "ne": "धारा २४५",
+    "en": "Article 245"
+   },
+   {
+    "ne": "धारा २४२",
+    "en": "Article 242"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "लोक सेवा आयोग भाग २३, धारा २४२ मा छ। धारा २३८ अख्तियार दुरुपयोग अनुसन्धान आयोग, धारा २४० महालेखा परीक्षक र धारा २४५ निर्वाचन आयोग हुन्।",
+   "en": "The Public Service Commission is in Part 23, Article 242. Article 238 is the Commission for the Investigation of Abuse of Authority, Article 240 the Auditor General and Article 245 the Election Commission."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 242,
+   "clause": 1,
+   "quote": "There shall be a Public Service Commission of Nepal, consisting of the Chairperson and four other Members.",
+   "nePage": 118
+  }
+ },
+ {
+  "n": 1012,
+  "slug": "sovereignty-vested-in",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानअनुसार नेपालको सार्वभौमसत्ता र राजकीयसत्ता कसमा निहित छ?",
+   "en": "Under the Constitution, in whom are the sovereignty and State power of Nepal vested?"
+  },
+  "options": [
+   {
+    "ne": "राष्ट्रपति",
+    "en": "The President"
+   },
+   {
+    "ne": "संघीय संसद",
+    "en": "The Federal Parliament"
+   },
+   {
+    "ne": "नेपाली जनता",
+    "en": "The Nepali people"
+   },
+   {
+    "ne": "मन्त्रिपरिषद्",
+    "en": "The Council of Ministers"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा २ ले सार्वभौमसत्ता र राजकीयसत्ता नेपाली जनतामा निहित रहेको भन्छ। राष्ट्रपति, संसद र मन्त्रिपरिषद्ले संविधानअनुसार दिइएको अधिकार मात्र प्रयोग गर्छन्।",
+   "en": "Article 2 vests both in the Nepali people. The President, Parliament and the Council of Ministers only use the powers the Constitution gives them."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 2,
+   "quote": "The sovereignty and State power of Nepal shall be vested in the Nepali people.",
+   "nePage": 3
+  }
+ },
+ {
+  "n": 1013,
+  "slug": "languages-of-the-nation",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानको धारा ६ अनुसार नेपालका राष्ट्रभाषा कुन हुन्?",
+   "en": "Under Article 6 of the Constitution, which are the languages of the nation?"
+  },
+  "options": [
+   {
+    "ne": "नेपालमा बोलिने सबै मातृभाषा",
+    "en": "All mother tongues spoken in Nepal"
+   },
+   {
+    "ne": "नेपाली भाषा मात्र",
+    "en": "Nepali only"
+   },
+   {
+    "ne": "नेपाली र अङ्ग्रेजी",
+    "en": "Nepali and English"
+   },
+   {
+    "ne": "प्रदेशले तोकेका भाषा मात्र",
+    "en": "Only languages chosen by the Provinces"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ६ ले सबै मातृभाषालाई राष्ट्रभाषा मान्छ। सरकारी कामकाजको भाषा भने धारा ७ मा छुट्टै छ।",
+   "en": "Article 6 makes every mother tongue a language of the nation. The official language is a separate matter, in Article 7."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 6,
+   "quote": "All languages spoken as the mother tongues in Nepal are the languages of the nation.",
+   "nePage": 3
+  }
+ },
+ {
+  "n": 1014,
+  "slug": "official-language-script",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानअनुसार नेपालको सरकारी कामकाजको भाषा कुन हो?",
+   "en": "Under the Constitution, what is the official language of Nepal?"
+  },
+  "options": [
+   {
+    "ne": "रोमन लिपिमा लेखिने नेपाली भाषा",
+    "en": "Nepali in the Roman script"
+   },
+   {
+    "ne": "देवनागरी लिपिमा लेखिने नेपाली भाषा",
+    "en": "Nepali in the Devanagari script"
+   },
+   {
+    "ne": "सबै राष्ट्रभाषा",
+    "en": "All languages of the nation"
+   },
+   {
+    "ne": "नेपाली र अङ्ग्रेजी भाषा",
+    "en": "Nepali and English"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ७(१) ले देवनागरी लिपिमा लेखिने नेपाली भाषा तोकेको छ। प्रदेशले नेपालीका अतिरिक्त अन्य राष्ट्रभाषालाई पनि आफ्नो सरकारी कामकाजको भाषा बनाउन सक्छ।",
+   "en": "Article 7(1) names Nepali in the Devanagari script. A Province may add other languages of the nation as its own official languages."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 7,
+   "clause": 1,
+   "quote": "The Nepali language in the Devnagari script shall be the official language of Nepal.",
+   "nePage": 3
+  }
+ },
+ {
+  "n": 1015,
+  "slug": "national-flag-sun-rays",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको राष्ट्रिय झण्डामा अंकित सूर्यमा कति कोण हुन्छन्?",
+   "en": "How many rays does the sun on Nepal's national flag have?"
+  },
+  "options": [
+   {
+    "ne": "८",
+    "en": "8"
+   },
+   {
+    "ne": "१६",
+    "en": "16"
+   },
+   {
+    "ne": "१४",
+    "en": "14"
+   },
+   {
+    "ne": "१२",
+    "en": "12"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा ८(१) अनुसार तल्लो भागको सूर्य बाह्र कोणको हुन्छ। माथिल्लो भागको चन्द्रमामा भने सोह्रमध्ये आठ कोण देखिन्छन्।",
+   "en": "Under Article 8(1) the sun in the lower part has twelve rays. The moon in the upper part shows eight rays out of sixteen."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 8,
+   "clause": 1,
+   "quote": "a white emblem of a twelve rayed sun in the lower part",
+   "nePage": 4
+  }
+ },
+ {
+  "n": 1016,
+  "slug": "national-bird",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानअनुसार नेपालको राष्ट्रिय पक्षी कुन हो?",
+   "en": "Under the Constitution, what is the national bird of Nepal?"
+  },
+  "options": [
+   {
+    "ne": "मयूर",
+    "en": "Peacock"
+   },
+   {
+    "ne": "डाँफे",
+    "en": "Danphe (Lophophorus)"
+   },
+   {
+    "ne": "मुनाल",
+    "en": "Munal"
+   },
+   {
+    "ne": "काग",
+    "en": "Crow"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ९(३) ले डाँफेलाई राष्ट्रिय पक्षी तोकेको छ। सोही उपधारामा राष्ट्रिय फूल लालीगुराँस, रङ्ग सिम्रिक र जनावर गाई छन्।",
+   "en": "Article 9(3) names the danphe. The same clause names the rhododendron as national flower, crimson as national colour and the cow as national animal."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 9,
+   "clause": 3,
+   "quote": "Lophophorus shall be the national bird of Nepal",
+   "nePage": 4
+  }
+ },
+ {
+  "n": 1017,
+  "slug": "national-symbols-matching",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "matching",
+  "q": {
+   "ne": "कुन जोडा संविधानको धारा ९ सँग मिल्दैन?",
+   "en": "Which pair does not match Article 9 of the Constitution?"
+  },
+  "options": [
+   {
+    "ne": "राष्ट्रिय फूल: लालीगुराँस",
+    "en": "National flower: rhododendron"
+   },
+   {
+    "ne": "राष्ट्रिय रङ्ग: सिम्रिक",
+    "en": "National colour: crimson"
+   },
+   {
+    "ne": "राष्ट्रिय जनावर: गैँडा",
+    "en": "National animal: rhinoceros"
+   },
+   {
+    "ne": "राष्ट्रिय पक्षी: डाँफे",
+    "en": "National bird: danphe"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "राष्ट्रिय जनावर गाई हो, गैँडा होइन। अरू तीन जोडा धारा ९(३) सँग मिल्छन्।",
+   "en": "The national animal is the cow, not the rhinoceros. The other three pairs match Article 9(3)."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 9,
+   "clause": 3,
+   "quote": "Cow shall be the national animal",
+   "nePage": 4
+  }
+ },
+ {
+  "n": 1018,
+  "slug": "death-penalty-law",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मृत्युदण्डबारे संविधानको व्यवस्था के हो?",
+   "en": "What does the Constitution say about the death penalty?"
+  },
+  "options": [
+   {
+    "ne": "सङ्घीय संसदले दुई तिहाइले कानून बनाउन सक्छ",
+    "en": "Parliament may provide for it by a two-thirds majority"
+   },
+   {
+    "ne": "सङ्कटकालमा मात्र दिन सकिन्छ",
+    "en": "It may be given only in an emergency"
+   },
+   {
+    "ne": "सर्वोच्च अदालतले मात्र दिन सक्छ",
+    "en": "Only the Supreme Court may give it"
+   },
+   {
+    "ne": "यस्तो सजाय दिने कानून बनाइने छैन",
+    "en": "No law providing for it shall be made"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा १६(२) ले कसैलाई पनि मृत्युदण्ड दिने गरी कानून बनाउन रोक्छ। यसमा कुनै अपवाद राखिएको छैन।",
+   "en": "Article 16(2) bars any law that provides for the death penalty for anyone. The clause has no exception."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 16,
+   "clause": 2,
+   "quote": "No law shall be made providing for the death penalty to anyone.",
+   "nePage": 7
+  }
+ },
+ {
+  "n": 1019,
+  "slug": "free-education-levels",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानअनुसार राज्यबाट कुन तहसम्मको शिक्षा अनिवार्य र निःशुल्क पाउने हक छ?",
+   "en": "Under the Constitution, up to which level is education both compulsory and free from the State?"
+  },
+  "options": [
+   {
+    "ne": "आधारभूत तह",
+    "en": "Basic level"
+   },
+   {
+    "ne": "माध्यमिक तह",
+    "en": "Secondary level"
+   },
+   {
+    "ne": "स्नातक तह",
+    "en": "Bachelor's level"
+   },
+   {
+    "ne": "प्रारम्भिक बाल विकास मात्र",
+    "en": "Early childhood only"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ३१(२) अनुसार आधारभूत तहसम्म अनिवार्य र निःशुल्क दुवै हो। माध्यमिक तहसम्म निःशुल्क छ, तर अनिवार्य भनिएको छैन।",
+   "en": "Under Article 31(2) education is both compulsory and free up to the basic level. Up to the secondary level it is free, but not called compulsory."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 31,
+   "clause": 2,
+   "quote": "compulsory and free education up to the basic level and free education up to the secondary level from the State",
+   "nePage": 15
+  }
+ },
+ {
+  "n": 1020,
+  "slug": "fundamental-rights-laws-deadline",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मौलिक हकको कार्यान्वयनका लागि संविधान प्रारम्भ भएको कति वर्षभित्र कानूनी व्यवस्था गर्नुपर्ने थियो?",
+   "en": "Within how many years of its commencement did the Constitution require laws to implement the fundamental rights?"
+  },
+  "options": [
+   {
+    "ne": "१ वर्ष",
+    "en": "1 years"
+   },
+   {
+    "ne": "२ वर्ष",
+    "en": "2 years"
+   },
+   {
+    "ne": "३ वर्ष",
+    "en": "3 years"
+   },
+   {
+    "ne": "५ वर्ष",
+    "en": "5 years"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ४७ ले तीन वर्षको समय तोकेको थियो। यो अवधि संविधान प्रारम्भ भएको मितिबाट गनिन्छ।",
+   "en": "Article 47 set three years. The period runs from the commencement of the Constitution."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 47,
+   "quote": "within three years of the commencement of this Constitution",
+   "nePage": 20
+  }
+ },
+ {
+  "n": 1021,
+  "slug": "president-term",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रपतिको पदावधि निर्वाचित भएको मितिले कति वर्षको हुन्छ?",
+   "en": "How long is the President's term of office, from the date of election?"
+  },
+  "options": [
+   {
+    "ne": "४ वर्ष",
+    "en": "4 years"
+   },
+   {
+    "ne": "५ वर्ष",
+    "en": "5 years"
+   },
+   {
+    "ne": "६ वर्ष",
+    "en": "6 years"
+   },
+   {
+    "ne": "७ वर्ष",
+    "en": "7 years"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ६३(१) अनुसार पाँच वर्ष। संवैधानिक निकायका पदाधिकारीको छ वर्षको पदावधिसँग यो झुक्किन सकिन्छ।",
+   "en": "Five years, under Article 63(1). It is easily confused with the six-year term of officials of constitutional bodies."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 63,
+   "clause": 1,
+   "quote": "The term of office of the President shall be five years from the date on which he or she is elected.",
+   "nePage": 35
+  }
+ },
+ {
+  "n": 1022,
+  "slug": "president-minimum-age",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रपति हुन कम्तीमा कति वर्ष उमेर पूरा भएको हुनुपर्छ?",
+   "en": "What is the minimum age to become President?"
+  },
+  "options": [
+   {
+    "ne": "३५ वर्ष",
+    "en": "35 years"
+   },
+   {
+    "ne": "४० वर्ष",
+    "en": "40 years"
+   },
+   {
+    "ne": "५० वर्ष",
+    "en": "50 years"
+   },
+   {
+    "ne": "४५ वर्ष",
+    "en": "45 years"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा ६४(१)(ख) ले पैँतालिस वर्ष तोकेको छ। पैँतीस वर्ष राष्ट्रिय सभाको सदस्यका लागि हो।",
+   "en": "Article 64(1)(b) sets forty-five years. Thirty-five is the age for a member of the National Assembly."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 64,
+   "clause": 1,
+   "quote": "completed the age of at least forty-five years",
+   "nePage": 36
+  }
+ },
+ {
+  "n": 1023,
+  "slug": "president-twice-elected",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "एउटै व्यक्ति बढीमा कति पटक राष्ट्रपति निर्वाचित हुन सक्छ?",
+   "en": "At most how many times can one person be elected President?"
+  },
+  "options": [
+   {
+    "ne": "२ पटक",
+    "en": "2 times"
+   },
+   {
+    "ne": "१ पटक",
+    "en": "1 times"
+   },
+   {
+    "ne": "३ पटक",
+    "en": "3 times"
+   },
+   {
+    "ne": "४ पटक",
+    "en": "4 times"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ६४(२) अनुसार दुई पटक निर्वाचित भइसकेको व्यक्ति फेरि उम्मेदवार हुन पाउँदैन। त्यसैले बढीमा दुई पटक हो।",
+   "en": "Under Article 64(2) a person already elected twice cannot be a candidate again. So the most is two."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 64,
+   "clause": 2,
+   "quote": "a person who has already been elected twice as the President shall not be eligible to be a candidate",
+   "nePage": 36
+  }
+ },
+ {
+  "n": 1024,
+  "slug": "house-of-representatives-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभामा जम्मा कति सदस्य रहन्छन्?",
+   "en": "How many members does the House of Representatives have in total?"
+  },
+  "options": [
+   {
+    "ne": "१६५ जना",
+    "en": "165 members"
+   },
+   {
+    "ne": "२०५ जना",
+    "en": "205 members"
+   },
+   {
+    "ne": "२७५ जना",
+    "en": "275 members"
+   },
+   {
+    "ne": "३३४ जना",
+    "en": "334 members"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ८४(१) अनुसार २७५ जना: प्रत्यक्षतर्फ १६५ र समानुपातिकतर्फ ११०। राष्ट्रिय सभाका ५९ जोड्दा सङ्घीय संसदमा ३३४ हुन्छन्।",
+   "en": "275 under Article 84(1): 165 by first past the post and 110 by proportional election. With the National Assembly's 59, the Federal Parliament has 334."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 84,
+   "clause": 1,
+   "quote": "The House of Representatives shall consist of a total of two hundred and seventy five members",
+   "nePage": 42
+  }
+ },
+ {
+  "n": 1025,
+  "slug": "house-first-past-the-post-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभामा पहिलो हुने निर्वाचित हुने निर्वाचन प्रणालीबाट कति सदस्य चुनिन्छन्?",
+   "en": "How many members of the House of Representatives are elected by first past the post?"
+  },
+  "options": [
+   {
+    "ne": "११० जना",
+    "en": "110 members"
+   },
+   {
+    "ne": "१६५ जना",
+    "en": "165 members"
+   },
+   {
+    "ne": "२४० जना",
+    "en": "240 members"
+   },
+   {
+    "ne": "२७५ जना",
+    "en": "275 members"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ८४(१)(क) अनुसार १६५ निर्वाचन क्षेत्रबाट एक-एक जना गरी १६५। बाँकी ११० समानुपातिकबाट आउँछन्।",
+   "en": "165, one from each of 165 constituencies, under Article 84(1)(a). The other 110 come from proportional election."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 84,
+   "clause": 1,
+   "quote": "One hundred and sixty-five members to be elected through the first past the post electoral system",
+   "nePage": 42
+  }
+ },
+ {
+  "n": 1026,
+  "slug": "house-proportional-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभामा समानुपातिक निर्वाचन प्रणालीबाट कति सदस्य चुनिन्छन्?",
+   "en": "How many members of the House of Representatives are elected by the proportional system?"
+  },
+  "options": [
+   {
+    "ne": "११० जना",
+    "en": "110 members"
+   },
+   {
+    "ne": "५९ जना",
+    "en": "59 members"
+   },
+   {
+    "ne": "१६५ जना",
+    "en": "165 members"
+   },
+   {
+    "ne": "१२० जना",
+    "en": "120 members"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ८४(१)(ख) अनुसार सम्पूर्ण देशलाई एक निर्वाचन क्षेत्र मानी ११० जना। यो कुल २७५ को ४० प्रतिशत हो।",
+   "en": "110, with the whole country as one constituency, under Article 84(1)(b). That is 40 percent of the total of 275."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 84,
+   "clause": 1,
+   "quote": "One hundred and ten members to be elected through the proportional electoral system",
+   "nePage": 42
+  }
+ },
+ {
+  "n": 1027,
+  "slug": "voting-age",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभाको निर्वाचनमा मतदान गर्न कति वर्ष उमेर पूरा भएको हुनुपर्छ?",
+   "en": "What age must a citizen have completed to vote for the House of Representatives?"
+  },
+  "options": [
+   {
+    "ne": "१६ वर्ष",
+    "en": "16 years"
+   },
+   {
+    "ne": "२१ वर्ष",
+    "en": "21 years"
+   },
+   {
+    "ne": "२५ वर्ष",
+    "en": "25 years"
+   },
+   {
+    "ne": "१८ वर्ष",
+    "en": "18 years"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा ८४(५) ले अठार वर्ष तोकेको छ। एक्काइस वर्ष गाउँ सभाको र पच्चीस वर्ष प्रतिनिधि सभाको उम्मेदवारका लागि हो।",
+   "en": "Article 84(5) sets eighteen years. Twenty-one is the age to stand for a Rural Municipal Assembly and twenty-five for the House of Representatives."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 84,
+   "clause": 5,
+   "quote": "Each citizen of Nepal who has completed the age of eighteen years shall have the right to vote",
+   "nePage": 42
+  }
+ },
+ {
+  "n": 1028,
+  "slug": "house-term-extension",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सङ्कटकालीन अवस्थामा प्रतिनिधि सभाको कार्यकाल बढीमा कति थप्न सकिन्छ?",
+   "en": "In a state of emergency, by how long at most can the term of the House of Representatives be extended?"
+  },
+  "options": [
+   {
+    "ne": "६ महिना",
+    "en": "6 months"
+   },
+   {
+    "ne": "३ महिना",
+    "en": "3 months"
+   },
+   {
+    "ne": "१ वर्ष",
+    "en": "1 year"
+   },
+   {
+    "ne": "२ वर्ष",
+    "en": "2 years"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ८५(२) अनुसार सङ्घीय ऐनले एक वर्षमा नबढ्ने गरी थप्न सक्छ। छ महिना भने सङ्कटकाल हटेपछि थपिएको कार्यकाल सकिने समय हो।",
+   "en": "Under Article 85(2) a Federal Act may extend it by up to one year. Six months is how soon the extended term ends once the emergency is lifted."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 85,
+   "clause": 2,
+   "quote": "may be extended by a Federal Act for a period not exceeding one year",
+   "nePage": 43
+  }
+ },
+ {
+  "n": 1029,
+  "slug": "national-assembly-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रिय सभामा जम्मा कति सदस्य रहन्छन्?",
+   "en": "How many members does the National Assembly have?"
+  },
+  "options": [
+   {
+    "ne": "५६ जना",
+    "en": "56 members"
+   },
+   {
+    "ne": "५९ जना",
+    "en": "59 members"
+   },
+   {
+    "ne": "६० जना",
+    "en": "60 members"
+   },
+   {
+    "ne": "७५ जना",
+    "en": "75 members"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ८६(२) अनुसार ५९ जना: निर्वाचित ५६ र मनोनीत ३। ५६ निर्वाचित सदस्यको मात्र संख्या हो।",
+   "en": "59 under Article 86(2): 56 elected and 3 nominated. 56 is only the elected members."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 86,
+   "clause": 2,
+   "quote": "The National Assembly shall consist of fifty-nine members",
+   "nePage": 43
+  }
+ },
+ {
+  "n": 1030,
+  "slug": "national-assembly-nominated-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रिय सभामा राष्ट्रपतिबाट कति जना सदस्य मनोनीत हुन्छन्?",
+   "en": "How many members of the National Assembly are nominated by the President?"
+  },
+  "options": [
+   {
+    "ne": "३ जना",
+    "en": "3 members"
+   },
+   {
+    "ne": "१ जना",
+    "en": "1 members"
+   },
+   {
+    "ne": "५ जना",
+    "en": "5 members"
+   },
+   {
+    "ne": "७ जना",
+    "en": "7 members"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ८६(२)(ख) अनुसार नेपाल सरकारको सिफारिसमा तीन जना। तीमध्ये कम्तीमा एक जना महिला हुनुपर्छ।",
+   "en": "Three, on the recommendation of the Government of Nepal, under Article 86(2)(b). At least one of them must be a woman."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 86,
+   "clause": 2,
+   "quote": "Three members consisting of at least one woman nominated by the President on the recommendation of the Government of Nepal.",
+   "nePage": 44
+  }
+ },
+ {
+  "n": 1031,
+  "slug": "national-assembly-member-term",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रिय सभाका सदस्यको पदावधि कति वर्षको हुन्छ?",
+   "en": "How long is the term of a member of the National Assembly?"
+  },
+  "options": [
+   {
+    "ne": "२ वर्ष",
+    "en": "2 years"
+   },
+   {
+    "ne": "४ वर्ष",
+    "en": "4 years"
+   },
+   {
+    "ne": "५ वर्ष",
+    "en": "5 years"
+   },
+   {
+    "ne": "६ वर्ष",
+    "en": "6 years"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा ८६(३) अनुसार छ वर्ष। एक तिहाइ सदस्यको पदावधि भने हरेक दुई वर्षमा सकिन्छ।",
+   "en": "Six years, under Article 86(3). One third of the members' terms end every two years."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 86,
+   "clause": 3,
+   "quote": "The term of office of the members of the National Assembly shall be six years.",
+   "nePage": 44
+  }
+ },
+ {
+  "n": 1032,
+  "slug": "house-candidate-age",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभाको सदस्य हुन कति वर्ष उमेर पूरा भएको हुनुपर्छ?",
+   "en": "What age must a person have completed to be a member of the House of Representatives?"
+  },
+  "options": [
+   {
+    "ne": "२१ वर्ष",
+    "en": "21 years"
+   },
+   {
+    "ne": "२५ वर्ष",
+    "en": "25 years"
+   },
+   {
+    "ne": "३० वर्ष",
+    "en": "30 years"
+   },
+   {
+    "ne": "३५ वर्ष",
+    "en": "35 years"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा ८७(१)(ख) अनुसार प्रतिनिधि सभाका लागि पच्चीस वर्ष। पैँतीस वर्ष राष्ट्रिय सभाका लागि हो।",
+   "en": "Twenty-five for the House of Representatives, under Article 87(1)(b). Thirty-five is for the National Assembly."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 87,
+   "clause": 1,
+   "quote": "One who has completed the age of twenty-five years, for the House of Representatives, and of thirty-five years for the National Assembly",
+   "nePage": 44
+  }
+ },
+ {
+  "n": 1033,
+  "slug": "national-assembly-permanent-house",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "true-false",
+  "q": {
+   "ne": "राष्ट्रिय सभाबारे तलका मध्ये कुन भनाइ सही हो?",
+   "en": "Which of these statements about the National Assembly is true?"
+  },
+  "options": [
+   {
+    "ne": "यो पाँच वर्षमा विघटन हुन्छ",
+    "en": "It is dissolved every five years"
+   },
+   {
+    "ne": "यसका सबै सदस्य मनोनीत हुन्छन्",
+    "en": "All its members are nominated"
+   },
+   {
+    "ne": "यो एक स्थायी सदन हो",
+    "en": "It is a permanent House"
+   },
+   {
+    "ne": "यसका २७५ सदस्य हुन्छन्",
+    "en": "It has 275 members"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा ८६(१) ले राष्ट्रिय सभालाई स्थायी सदन भन्छ। पाँच वर्षे कार्यकाल र २७५ सदस्य प्रतिनिधि सभाका हुन्।",
+   "en": "Article 86(1) calls the National Assembly a permanent House. The five-year term and the 275 members belong to the House of Representatives."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 86,
+   "clause": 1,
+   "quote": "The National Assembly shall be a permanent House.",
+   "nePage": 43
+  }
+ },
+ {
+  "n": 1034,
+  "slug": "speaker-election-deadline",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रतिनिधि सभाको पहिलो बैठक प्रारम्भ भएको कति दिनभित्र सभामुख र उपसभामुखको निर्वाचन गर्नुपर्छ?",
+   "en": "Within how many days of its first meeting must the House of Representatives elect a Speaker and Deputy Speaker?"
+  },
+  "options": [
+   {
+    "ne": "१५ दिन",
+    "en": "15 days"
+   },
+   {
+    "ne": "७ दिन",
+    "en": "7 days"
+   },
+   {
+    "ne": "३० दिन",
+    "en": "30 days"
+   },
+   {
+    "ne": "३५ दिन",
+    "en": "35 days"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा ९१(१) ले पन्ध्र दिन तोकेको छ। दुईमध्ये एक जना महिला हुनुपर्छ।",
+   "en": "Article 91(1) sets fifteen days. One of the two must be a woman."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 91,
+   "clause": 1,
+   "quote": "within fifteen days of the date of holding of the first meeting of the House of Representatives",
+   "nePage": 46
+  }
+ },
+ {
+  "n": 1035,
+  "slug": "supreme-court-justices",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सर्वोच्च अदालतमा प्रधान न्यायाधीशबाहेक बढीमा कति न्यायाधीश रहन्छन्?",
+   "en": "At most how many Justices does the Supreme Court have besides the Chief Justice?"
+  },
+  "options": [
+   {
+    "ne": "१४ जना",
+    "en": "14 Justices"
+   },
+   {
+    "ne": "१५ जना",
+    "en": "15 Justices"
+   },
+   {
+    "ne": "२० जना",
+    "en": "20 Justices"
+   },
+   {
+    "ne": "२१ जना",
+    "en": "21 Justices"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा १२९(१) अनुसार प्रधान न्यायाधीशका अतिरिक्त बढीमा बीस जना। प्रधान न्यायाधीश गन्दा मात्र २१ हुन्छ।",
+   "en": "At most twenty, in addition to the Chief Justice, under Article 129(1). It is 21 only if the Chief Justice is counted."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 129,
+   "clause": 1,
+   "quote": "The Supreme Court shall consist of a maximum of twenty Justices, in addition to the Chief Justice of Nepal.",
+   "nePage": 64
+  }
+ },
+ {
+  "n": 1036,
+  "slug": "chief-justice-term",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रधान न्यायाधीशको पदावधि कति वर्षको हुन्छ?",
+   "en": "How long is the Chief Justice's term of office?"
+  },
+  "options": [
+   {
+    "ne": "३ वर्ष",
+    "en": "3 years"
+   },
+   {
+    "ne": "५ वर्ष",
+    "en": "5 years"
+   },
+   {
+    "ne": "४ वर्ष",
+    "en": "4 years"
+   },
+   {
+    "ne": "६ वर्ष",
+    "en": "6 years"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा १२९(४) अनुसार छ वर्ष। तीन वर्ष भने प्रधान न्यायाधीश हुन चाहिने न्यायाधीश पदको अनुभव हो।",
+   "en": "Six years, under Article 129(4). Three years is the experience as a Justice needed to become Chief Justice."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 129,
+   "clause": 4,
+   "quote": "The term of office of the Chief Justice shall be six years.",
+   "nePage": 64
+  }
+ },
+ {
+  "n": 1037,
+  "slug": "chief-justice-recommended-by",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रधान न्यायाधीशको नियुक्ति कसको सिफारिसमा हुन्छ?",
+   "en": "On whose recommendation is the Chief Justice appointed?"
+  },
+  "options": [
+   {
+    "ne": "न्याय परिषद्",
+    "en": "The Judicial Council"
+   },
+   {
+    "ne": "संवैधानिक परिषद्",
+    "en": "The Constitutional Council"
+   },
+   {
+    "ne": "न्याय सेवा आयोग",
+    "en": "The Judicial Service Commission"
+   },
+   {
+    "ne": "मन्त्रिपरिषद्",
+    "en": "The Council of Ministers"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा १२९(२) अनुसार प्रधान न्यायाधीश संवैधानिक परिषद्को सिफारिसमा नियुक्त हुन्छन्। न्याय परिषद्ले सर्वोच्च अदालतका अरू न्यायाधीशको सिफारिस गर्छ।",
+   "en": "Under Article 129(2) the Chief Justice is recommended by the Constitutional Council. The Judicial Council recommends the other Justices."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 129,
+   "clause": 2,
+   "quote": "The President shall appoint the Chief Justice on recommendation of the Constitutional Council",
+   "nePage": 64
+  }
+ },
+ {
+  "n": 1038,
+  "slug": "constitutional-bench-size",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संवैधानिक इजलासमा प्रधान न्यायाधीशबाहेक कति न्यायाधीश रहन्छन्?",
+   "en": "How many Justices sit on the Constitutional Bench besides the Chief Justice?"
+  },
+  "options": [
+   {
+    "ne": "४ जना",
+    "en": "4 Justices"
+   },
+   {
+    "ne": "२ जना",
+    "en": "2 Justices"
+   },
+   {
+    "ne": "५ जना",
+    "en": "5 Justices"
+   },
+   {
+    "ne": "६ जना",
+    "en": "6 Justices"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा १३७(१) अनुसार प्रधान न्यायाधीश र अन्य चार जना न्यायाधीश। जम्मा पाँच जना हुन्छन्।",
+   "en": "The Chief Justice and four other Justices, under Article 137(1). That makes five in all."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 137,
+   "clause": 1,
+   "quote": "The Constitutional Bench shall consist of the Chief Justice and other four Justices designated by the Chief Justice on recommendation of the Judicial Council.",
+   "nePage": 67
+  }
+ },
+ {
+  "n": 1039,
+  "slug": "high-courts-per-province",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधानअनुसार उच्च अदालत कहाँ रहन्छ?",
+   "en": "Under the Constitution, where is there a High Court?"
+  },
+  "options": [
+   {
+    "ne": "प्रत्येक जिल्लामा एक",
+    "en": "One in each district"
+   },
+   {
+    "ne": "काठमाडौँमा मात्र",
+    "en": "Only in Kathmandu"
+   },
+   {
+    "ne": "प्रत्येक स्थानीय तहमा एक",
+    "en": "One at each Local Level"
+   },
+   {
+    "ne": "प्रत्येक प्रदेशमा एक",
+    "en": "One in each Province"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा १३९(१) अनुसार प्रत्येक प्रदेशमा एक उच्च अदालत रहन्छ। सात प्रदेश भएकाले सात उच्च अदालत हुन्छन्।",
+   "en": "Under Article 139(1) there is one High Court in each Province. With seven Provinces, that makes seven."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 139,
+   "clause": 1,
+   "quote": "There shall be a High Court in each Province.",
+   "nePage": 68
+  }
+ },
+ {
+  "n": 1040,
+  "slug": "bill-authentication-chief-of-province",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रमाणीकरणका लागि पेश भएको विधेयक प्रदेश प्रमुखले कति दिनभित्र प्रमाणीकरण गर्नुपर्छ?",
+   "en": "Within how many days must the Chief of Province authenticate a Bill presented for authentication?"
+  },
+  "options": [
+   {
+    "ne": "७ दिन",
+    "en": "7 days"
+   },
+   {
+    "ne": "१० दिन",
+    "en": "10 days"
+   },
+   {
+    "ne": "१५ दिन",
+    "en": "15 days"
+   },
+   {
+    "ne": "३० दिन",
+    "en": "30 days"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा २०१(२) ले पन्ध्र दिन तोकेको छ। प्रमाणीकरण गरेपछि प्रदेश सभालाई यथासम्भव चाँडो सूचना दिनुपर्छ।",
+   "en": "Article 201(2) sets fifteen days. The Provincial Assembly must then be told as soon as possible."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 201,
+   "clause": 2,
+   "quote": "A Bill presented to the Chief of Province for the authentication shall be authenticated within fifteen days",
+   "nePage": 96
+  }
+ },
+ {
+  "n": 1041,
+  "slug": "village-assembly-women-per-ward",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "गाउँ सभामा प्रत्येक वडाबाट कम्तीमा कति जना महिलाको प्रतिनिधित्व हुनुपर्छ?",
+   "en": "At least how many women from each ward must a Rural Municipal Assembly have?"
+  },
+  "options": [
+   {
+    "ne": "१ जना",
+    "en": "1 women"
+   },
+   {
+    "ne": "२ जना",
+    "en": "2 women"
+   },
+   {
+    "ne": "३ जना",
+    "en": "3 women"
+   },
+   {
+    "ne": "४ जना",
+    "en": "4 women"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा २२२(३) अनुसार प्रत्येक वडाबाट कम्तीमा दुई जना महिला। वडाबाट चुनिने सदस्य भने जम्मा चार जना हुन्छन्।",
+   "en": "At least two women from each ward, under Article 222(3). Each ward elects four members in all."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 222,
+   "clause": 3,
+   "quote": "shall have representation of at least two women from each ward",
+   "nePage": 106
+  }
+ },
+ {
+  "n": 1042,
+  "slug": "village-assembly-candidate-age",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "गाउँ सभाको सदस्यको उम्मेदवार हुन कति वर्ष उमेर पूरा भएको हुनुपर्छ?",
+   "en": "What age must a person have completed to stand for a Rural Municipal Assembly?"
+  },
+  "options": [
+   {
+    "ne": "२१ वर्ष",
+    "en": "21 years"
+   },
+   {
+    "ne": "१८ वर्ष",
+    "en": "18 years"
+   },
+   {
+    "ne": "२५ वर्ष",
+    "en": "25 years"
+   },
+   {
+    "ne": "३५ वर्ष",
+    "en": "35 years"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा २२२(६)(ख) ले एक्काइस वर्ष तोकेको छ। अठार वर्ष मतदानका लागि हो।",
+   "en": "Article 222(6)(b) sets twenty-one years. Eighteen is the age to vote."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 222,
+   "clause": 6,
+   "quote": "One who has completed the age of twenty-one years",
+   "nePage": 106
+  }
+ },
+ {
+  "n": 1043,
+  "slug": "ciaa-commissioners",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अख्तियार दुरुपयोग अनुसन्धान आयोगमा प्रमुख आयुक्तबाहेक कति आयुक्त रहन्छन्?",
+   "en": "How many Commissioners does the Commission for the Investigation of Abuse of Authority have besides the Chief Commissioner?"
+  },
+  "options": [
+   {
+    "ne": "२ जना",
+    "en": "2 Commissioners"
+   },
+   {
+    "ne": "३ जना",
+    "en": "3 Commissioners"
+   },
+   {
+    "ne": "५ जना",
+    "en": "5 Commissioners"
+   },
+   {
+    "ne": "४ जना",
+    "en": "4 Commissioners"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा २३८(१) अनुसार प्रमुख आयुक्त र अन्य चार जना आयुक्त। लोक सेवा आयोग र निर्वाचन आयोगमा पनि प्रमुखबाहेक चार-चार जना हुन्छन्।",
+   "en": "The Chief Commissioner and four others, under Article 238(1). The Public Service Commission and the Election Commission also have four besides their head."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 238,
+   "clause": 1,
+   "quote": "consisting of the Chief Commissioner and four other Commissioners",
+   "nePage": 113
+  }
+ },
+ {
+  "n": 1044,
+  "slug": "auditor-general-retirement-age",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कति वर्ष उमेर पूरा भएपछि महालेखा परीक्षकको पद रिक्त हुन्छ?",
+   "en": "At what age does the office of the Auditor General fall vacant?"
+  },
+  "options": [
+   {
+    "ne": "५८ वर्ष",
+    "en": "58 years"
+   },
+   {
+    "ne": "६३ वर्ष",
+    "en": "63 years"
+   },
+   {
+    "ne": "६५ वर्ष",
+    "en": "65 years"
+   },
+   {
+    "ne": "७० वर्ष",
+    "en": "70 years"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा २४०(४)(ख) अनुसार पैँसठ्ठी वर्ष। पदावधि छ वर्ष भए पनि त्यसअघि ६५ पुगे पद रिक्त हुन्छ।",
+   "en": "Sixty-five, under Article 240(4)(b). The term is six years, but the office falls vacant earlier if that age is reached first."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 240,
+   "clause": 4,
+   "quote": "In case he or she attains the age of sixty-five years",
+   "nePage": 116
+  }
+ },
+ {
+  "n": 1045,
+  "slug": "psc-government-service-members",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "लोक सेवा आयोगका कम्तीमा पचास प्रतिशत सदस्य कस्ता व्यक्तिबाट नियुक्त हुन्छन्?",
+   "en": "From whom are at least fifty percent of the Public Service Commission's Members appointed?"
+  },
+  "options": [
+   {
+    "ne": "वरिष्ठ अधिवक्ता",
+    "en": "Senior advocates"
+   },
+   {
+    "ne": "बीस वर्ष वा बढी सरकारी सेवामा रहेका",
+    "en": "Those with twenty years or more in government service"
+   },
+   {
+    "ne": "विश्वविद्यालयका प्राध्यापक",
+    "en": "University professors"
+   },
+   {
+    "ne": "पूर्व सांसद",
+    "en": "Former members of Parliament"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा २४२(३) अनुसार आधा वा बढी सदस्य लामो सरकारी सेवा गरेका हुनुपर्छ। बाँकी विज्ञान, कला, कानून, जनप्रशासन आदिमा ख्याति पाएकामध्येबाट हुन्छन्।",
+   "en": "Under Article 242(3) at least half must have long government service. The rest come from people of reputation in science, art, law, public administration and other fields."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 242,
+   "clause": 3,
+   "quote": "the persons who have worked for twenty years or more in any government service",
+   "nePage": 118
+  }
+ },
+ {
+  "n": 1046,
+  "slug": "fiscal-commission-size",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोगमा अध्यक्षसहित बढीमा कति सदस्य रहन्छन्?",
+   "en": "At most how many members, including the Chairperson, does the National Natural Resources and Fiscal Commission have?"
+  },
+  "options": [
+   {
+    "ne": "५ जना",
+    "en": "5 members"
+   },
+   {
+    "ne": "३ जना",
+    "en": "3 members"
+   },
+   {
+    "ne": "७ जना",
+    "en": "7 members"
+   },
+   {
+    "ne": "९ जना",
+    "en": "9 members"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा २५०(१) अनुसार अध्यक्षसहित बढीमा पाँच जना। यहाँ अध्यक्ष पनि संख्यामै गनिन्छ।",
+   "en": "At most five including the Chairperson, under Article 250(1). Here the Chairperson is part of the count."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 250,
+   "clause": 1,
+   "quote": "consisting of a maximum of five members including a Chairperson",
+   "nePage": 129
+  }
+ },
+ {
+  "n": 1047,
+  "slug": "emergency-approval-deadline",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सङ्कटकालीन अवस्थाको घोषणा कति समयभित्र अनुमोदनका लागि संघीय संसदका दुवै सदनमा पेश गर्नुपर्छ?",
+   "en": "Within what time must a proclamation of emergency be laid before both Houses of the Federal Parliament for approval?"
+  },
+  "options": [
+   {
+    "ne": "७ दिन",
+    "en": "7 days"
+   },
+   {
+    "ne": "१५ दिन",
+    "en": "15 days"
+   },
+   {
+    "ne": "३ महिना",
+    "en": "3 months"
+   },
+   {
+    "ne": "१ महिना",
+    "en": "1 month"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा २७३(३) ले एक महिना तोकेको छ। अनुमोदन भएपछि घोषणा तीन महिनासम्म कायम रहन्छ, त्यसैले यी दुई झुक्किन सकिन्छ।",
+   "en": "Article 273(3) sets one month. Once approved, the proclamation lasts three months, so the two are easily confused."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 273,
+   "clause": 3,
+   "quote": "for approval within one month from the date of issuance of such proclamation or order",
+   "nePage": 146
+  }
+ },
+ {
+  "n": 1048,
+  "slug": "constitution-unamendable",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संविधान संशोधन गर्दा कुन विषयको प्रतिकूल हुने गरी संशोधन गर्न सकिँदैन?",
+   "en": "To what may no amendment of the Constitution be prejudicial?"
+  },
+  "options": [
+   {
+    "ne": "प्रदेशको संख्या",
+    "en": "The number of Provinces"
+   },
+   {
+    "ne": "जनतामा निहित सार्वभौमसत्ता",
+    "en": "The sovereignty vested in the people"
+   },
+   {
+    "ne": "प्रतिनिधि सभाको सदस्य संख्या",
+    "en": "The size of the House of Representatives"
+   },
+   {
+    "ne": "निर्वाचन प्रणाली",
+    "en": "The electoral system"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "धारा २७४(१) ले नेपालको सार्वभौमिकता, भौगोलिक अखण्डता, स्वाधीनता र जनतामा निहित सार्वभौमसत्ताको प्रतिकूल संशोधन रोक्छ। यो उपधारा आफैँ पनि संशोधन गर्न सकिँदैन।",
+   "en": "Article 274(1) bars amendments against the sovereignty, territorial integrity and independence of Nepal and the sovereignty vested in the people. That clause itself cannot be amended either."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 274,
+   "clause": 1,
+   "quote": "sovereignty, territorial integrity, independence of Nepal and sovereignty vested in the people",
+   "nePage": 148
+  }
+ },
+ {
+  "n": 1049,
+  "slug": "constitutional-council-not-a-member",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "odd-one-out",
+  "q": {
+   "ne": "तलका मध्ये को संवैधानिक परिषद्को सदस्य होइन?",
+   "en": "Which of these is not a member of the Constitutional Council?"
+  },
+  "options": [
+   {
+    "ne": "प्रधान न्यायाधीश",
+    "en": "The Chief Justice"
+   },
+   {
+    "ne": "राष्ट्रिय सभाको अध्यक्ष",
+    "en": "The Chairperson of the National Assembly"
+   },
+   {
+    "ne": "गृह मन्त्री",
+    "en": "The Home Minister"
+   },
+   {
+    "ne": "प्रतिनिधि सभाको विपक्षी दलको नेता",
+    "en": "The Leader of the Opposition in the House of Representatives"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "धारा २८४(१) को सूचीमा गृह मन्त्री छैन। अध्यक्ष प्रधानमन्त्री हुन्छन्, र सदस्यमा प्रधान न्यायाधीश, सभामुख, राष्ट्रिय सभाका अध्यक्ष, विपक्षी दलका नेता र उपसभामुख छन्।",
+   "en": "The Home Minister is not in the list in Article 284(1). The Prime Minister chairs it, and the members are the Chief Justice, the Speaker, the Chairperson of the National Assembly, the Leader of the Opposition and the Deputy Speaker."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 284,
+   "clause": 1,
+   "quote": "The Chairperson of the National Assembly - Member (e) Leader of Opposition Party in the House of Representatives - Member (f) Deputy Speaker of the House of Representatives - Member",
+   "nePage": 152
+  }
+ },
+ {
+  "n": 1050,
+  "slug": "constitutional-council-secretary",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संवैधानिक परिषद्को सचिव भई कसले काम गर्छ?",
+   "en": "Who acts as the secretary to the Constitutional Council?"
+  },
+  "options": [
+   {
+    "ne": "नेपाल सरकारको मुख्य सचिव",
+    "en": "The Chief Secretary to the Government of Nepal"
+   },
+   {
+    "ne": "संघीय संसदको महासचिव",
+    "en": "The Secretary General of the Federal Parliament"
+   },
+   {
+    "ne": "कानून सचिव",
+    "en": "The Law Secretary"
+   },
+   {
+    "ne": "महान्यायाधिवक्ता",
+    "en": "The Attorney General"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "धारा २८४(५) ले नेपाल सरकारको मुख्य सचिवलाई तोकेको छ। मुख्य सचिव परिषद्को सदस्य भने होइनन्।",
+   "en": "Article 284(5) names the Chief Secretary to the Government of Nepal. The Chief Secretary is not a member of the Council."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 284,
+   "clause": 5,
+   "quote": "The Chief Secretary to the Government of Nepal shall act as the secretary to the Constitutional Council.",
+   "nePage": 152
+  }
+ },
+ {
+  "n": 1051,
+  "slug": "parliamentary-hearing-committee-size",
+  "topic": "governance/constitution",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संसदीय सुनुवाईका लागि कति सदस्यीय संयुक्त समिति गठन हुन्छ?",
+   "en": "How many members does the joint committee for parliamentary hearings have?"
+  },
+  "options": [
+   {
+    "ne": "१० सदस्य",
+    "en": "10 members"
+   },
+   {
+    "ne": "११ सदस्य",
+    "en": "11 members"
+   },
+   {
+    "ne": "२५ सदस्य",
+    "en": "25 members"
+   },
+   {
+    "ne": "१५ सदस्य",
+    "en": "15 members"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "धारा २९२(२) अनुसार संघीय संसदका दुवै सदनका सदस्य रहने पन्ध्र सदस्यीय संयुक्त समिति। यसले संवैधानिक निकाय, सर्वोच्च अदालत र राजदूतका नियुक्तिअघि सुनुवाई गर्छ।",
+   "en": "Fifteen, drawn from both Houses, under Article 292(2). It holds hearings before appointments to constitutional bodies, the Supreme Court and ambassadors' posts."
+  },
+  "source": {
+   "doc": "constitution",
+   "article": 292,
+   "clause": 2,
+   "quote": "a fifteen-member joint committee consisting of members of both Houses of the Federal Parliament",
+   "nePage": 157
+  }
+ }
+]
