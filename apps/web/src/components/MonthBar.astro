@@ -33,7 +33,8 @@ const name = lang === "en" ? info.nameEn : info.nameNe;
 
 <div class="bar">
   <Heading class="title">
-    <a href={`${prefix(lang)}/${info.year}/${pad2(info.month)}`}>{name} {numeral(info.year, lang)}</a>
+    <a href={`${prefix(lang)}/${info.year}/${pad2(info.month)}`}>{name}</a>
+    <a href={`${prefix(lang)}/${info.year}`}>{numeral(info.year, lang)}</a>
   </Heading>
   <nav class="nav no-print" aria-label={name}>
     {prev && <a href={prev} rel="prev" aria-label={t.prevMonth}>←</a>}
@@ -59,6 +60,9 @@ const name = lang === "en" ? info.nameEn : info.nameNe;
   }
   .title a {
     text-decoration: none;
+  }
+  .title a:hover {
+    text-decoration: underline;
   }
   .nav {
     display: flex;
