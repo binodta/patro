@@ -1,0 +1,115 @@
+---
+/** /license/<category>: every question of one DoTM collection, with its answer, by subject. */
+import Base from "../../layouts/Base.astro";
+import { digits } from "../../lib/format.ts";
+import type { Bank } from "../../lib/quiz/quiz.ts";
+import { SITE, href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  bank: Bank;
+}
+const { lang, bank } = Astro.props;
+const tool = toolBySlug("license");
+const en = lang === "en";
+const d = (x: number | string) => digits(String(x), lang);
+const name = bank.title[lang];
+const t = en
+  ? {
+      title: `Licence Written Test Questions and Answers, ${name} | 400bc.com`,
+      description: `All ${bank.questions.length} questions of the Department of Transport Management's ${bank.source.year} collection for ${name}, with the answer to each, by subject.`,
+      h1: `Questions and answers: ${name}`,
+      intro: `All ${bank.questions.length} questions of the Department of Transport Management's ${bank.source.year} collection, which the written test is drawn from, with the answer it marks.`,
+      practise: "Practise with a mock test",
+      answer: "Answer",
+      pdf: "DoTM's collection (PDF)",
+      sign: "Traffic sign",
+    }
+  : {
+      title: `लाइसेन्स लिखित परीक्षाका प्रश्न र उत्तर, ${name} | 400bc.com`,
+      description: `${name} का लागि यातायात व्यवस्था विभागको ${d(bank.source.year)} को सङ्ग्रहका सबै ${d(bank.questions.length)} प्रश्न, उत्तरसहित, विषयअनुसार।`,
+      h1: `प्रश्न र उत्तर: ${name}`,
+      intro: `लिखित परीक्षा लिइने यातायात व्यवस्था विभागको ${d(bank.source.year)} को सङ्ग्रहका सबै ${d(bank.questions.length)} प्रश्न, विभागले सही भनेको उत्तरसहित। प्रश्नहरू विभागकै अङ्ग्रेजी संस्करणबाट।`,
+      practise: "नमुना परीक्षा दिनुहोस्",
+      answer: "उत्तर",
+      pdf: "विभागको प्रश्न सङ्ग्रह (PDF)",
+      sign: "ट्राफिक चिन्ह",
+    };
+const path = `/${bank.id}`;
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    ["400bc.com", `${SITE}/`],
+    [tool[lang], SITE + href("license", lang)],
+    [name, SITE + href("license", lang, path)],
+  ].map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })),
+};
+---
+
+<Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <p class="more"><a class="button" href={href("license", lang)}>{t.practise}</a></p>
+  <nav class="toc">
+    {bank.sections.map((s, i) => <a href={`#s${i + 1}`}>{s[lang]} ({d(s.pool)})</a>)}
+  </nav>
+  {bank.sections.map((s, i) => (
+    <section>
+      <h2 id={`s${i + 1}`}>{s[lang]}</h2>
+      <ol class="qs">
+        {bank.questions.filter((q) => q.section === i).map((q) => (
+          <li value={q.n} id={`q${q.n}`}>
+            {q.image && <img src={`/license/signs/${q.image}`} alt={`${t.sign}: ${q.options[q.answer]}`} width="72" height="72" loading="lazy" decoding="async" />}
+            <p class="q">{q.q}</p>
+            <ol class="opts" type="A">
+              {q.options.map((o, k) => (k === q.answer ? <li><strong>{o}</strong> ✓</li> : <li>{o}</li>))}
+            </ol>
+            {q.why && <p class="note">{q.why[lang]}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <p class="more"><a href={bank.source.pdf} rel="noopener">{t.pdf}</a></p>
+</Base>
+
+<style>
+  .toc {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 1rem;
+  }
+  .toc a {
+    padding-block: 0.45rem;
+  }
+  .qs {
+    padding-inline-start: 2.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .qs > li {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 9rem;
+  }
+  .qs img {
+    display: block;
+    width: 72px;
+    height: auto;
+  }
+  .q {
+    margin: 0;
+    font-weight: 600;
+  }
+  .opts {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 1.5rem;
+  }
+  .opts strong {
+    color: var(--accent);
+  }
+  .note {
+    margin: 0.35rem 0 0;
+  }
+</style>

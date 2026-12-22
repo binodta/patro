@@ -1,0 +1,11 @@
+---
+import BankView from "../../../views/license/BankView.astro";
+import { banks } from "../../../lib/license/banks.ts";
+
+export function getStaticPaths() {
+  return banks.map((bank) => ({ params: { bank: bank.id }, props: { bank } }));
+}
+const { bank } = Astro.props;
+---
+
+<BankView lang="en" bank={bank} />

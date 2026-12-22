@@ -65,7 +65,7 @@ check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
 check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
 check /land/nope            404 "$html" "text/html" "404"
 # Every tool answers in both languages (.arch/0008).
-for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare; do
+for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
   check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
 done
@@ -73,6 +73,11 @@ worker=$(ls apps/tools/dist/_astro 2>/dev/null | grep -m1 '^pdf.worker.*\.mjs$' 
 [[ -n $worker ]] && check "/_astro/$worker" 200 "$year" "text/javascript"
 check /words/en             200 "$html" "text/html" "one lakh twenty-five thousand"
 check /preeti               200 "$html" "text/html" "नेपाल सुन्दर देश हो"
+check /license/en/ak        200 "$html" "text/html" "pass mark at 60"
+check /license/b            200 "$html" "text/html" 'lang="ne"'
+check /license/ak.json      200 "$html" "application/json" '"questions"'
+sign=$(ls apps/tools/dist/license/signs 2>/dev/null | head -1 || true)
+[[ -n $sign ]] && check "/license/signs/$sign" 200 "$year" "image/png"
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
 check /index.html           404 "$html" "text/html"

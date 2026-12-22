@@ -171,3 +171,55 @@ renewal fees, late fines and the age surcharge (they differ by province);
 provincial and district bus fares. These rates change by notice, so each
 page names its source and date, and a new notice means editing the table
 (or re-running `tools/fares/build.py`) and redeploying.
+
+## Fifth pass: the licence test and a shared quiz engine (2026-12)
+
+`/license` is practice for the driving licence written test, over the
+Department of Transport Management's own question collections for
+2082/83: category A/K (motorcycle, scooter, moped) and category B (car,
+jeep, van), 500 questions each. `/license/ak` and `/license/b` list every
+question with its answer, for study and for search.
+
+- **The exam, as DoTM sets it.** Each collection's "instructions to
+  offices" fix the test: 25 questions drawn 6, 5, 3, 2, 3 and 6 from its six
+  sections (pools of 130, 90, 80, 30, 60 and 110), 4 marks each, 30
+  minutes, 60 marks to pass. The mock test is drawn and scored the same way.
+- **Data from the PDFs, checked.** `tools/license/build.py` reads the
+  English edition's table (`parse.py`: words by position from `pdftotext`,
+  row and answer-column rules from the page drawn at 72 dpi) and writes
+  `apps/tools/public/license/{ak,b}.json` and the signs. It writes nothing
+  unless all 500 questions read with four options and one tick each, the
+  sections hold DoTM's pools, every picture belongs to one question, and
+  the Nepali edition ticks the same answer. Two misprints in the B
+  collection and one in A/K are fixed by name in `CATEGORIES`. Section
+  boundaries are checked against the PDF's own section headings.
+- **Where DoTM's editions disagree** (7 A/K questions, 2 B), `REVIEW`
+  records the option each edition ticks, which answer is followed and why;
+  the page shows that reason under the question. The build checks each
+  entry's recorded ticks against both PDFs, so a misreading stops it, as
+  does a new disagreement. Two more entries record ticks that differ only
+  in letter: B 379, whose options the Nepali edition orders differently
+  (both tick "No"), and A/K 454, which both editions answer "keep left" in
+  their own wording. Misprints are fixed as each row is read, and no
+  question may hold a section heading's words (B 220 once did). A random
+  sample of 24 stored answers was checked against the PDFs' ticks by eye:
+  all matched.
+- **English text on both pages.** The Nepali edition's Kalimati font maps
+  some letters wrongly in its text layer (व reads as ि), and no Nepali OCR
+  is installed, so the Nepali page shows DoTM's English questions with a
+  Nepali interface, and says why. Nepali questions wait for clean text.
+- **Signs** are drawn from the page itself at 3x (a picture taken out of
+  the PDF loses its transparency mask) and reduced to a 128-colour palette:
+  about 5 KB each, named by content and cached as immutable.
+- **No account, no server.** The bank (about 28 KB gzipped) is fetched
+  when a test starts. Wrong answers are kept in localStorage per bank until
+  answered right. The day's 10 are seeded by the Nepal day, so everyone
+  gets the same set, and it can be shared.
+
+`src/lib/quiz/quiz.ts` is the engine, written for any bank in this shape,
+not for driving alone: seeded draws by section quota (the exam's 25, the
+day's 10, or any other size), drills by section or by id, scoring
+with the pass mark scaled to the paper, and the review list. Options are
+never shuffled: "All of the above" and "Both (A) and (B)" depend on their
+order. A Loksewa bank, exported from its own content store, is meant to
+reuse it unchanged; that store and its schedule get their own record.

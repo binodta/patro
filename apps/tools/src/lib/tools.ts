@@ -42,6 +42,7 @@ export const tools: Tool[] = [
   { slug: "nea", ne: "बिजुली बिल", en: "Electricity bill", neNote: "युनिट र एम्पियरअनुसार", enNote: "By units and meter amperes" },
   { slug: "vehicle-tax", ne: "सवारी साधन कर", en: "Vehicle tax", neNote: "सातै प्रदेश, सीसी र विद्युतीय", enNote: "All seven provinces, by cc and EV" },
   { slug: "bus-fare", ne: "बस भाडा", en: "Bus fare", neNote: "अन्तरप्रदेश मार्ग, नर्मल र डिलक्स", enNote: "Inter-province routes, normal and deluxe" },
+  { slug: "license", ne: "लाइसेन्स परीक्षा", en: "Licence test", neNote: "विभागका ५०० प्रश्न, नमुना परीक्षा", enNote: "DoTM's 500 questions, mock test" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;

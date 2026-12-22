@@ -4,12 +4,14 @@
  */
 import type { APIRoute } from "astro";
 import { pairs } from "../lib/land/pairs.ts";
+import { banks } from "../lib/license/banks.ts";
 import { SITE, href } from "../lib/site.ts";
 import { tools } from "../lib/tools.ts";
 
 /** Each tool's pages besides its first. */
 const extra: Record<string, string[]> = {
   land: pairs.map((p) => `/${p.slug}`),
+  license: banks.map((bank) => `/${bank.id}`),
 };
 
 export const GET: APIRoute = () => {
