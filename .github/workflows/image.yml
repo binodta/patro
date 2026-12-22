@@ -1,16 +1,22 @@
-# Builds the site image for the hh-ktm cluster and pushes it to
-# ghcr.io/binodta/patro-web (.arch/0005), on every push to main or by hand.
-# It does not deploy: Phase 2 adds the daily 18:16 UTC run and the rollout
-# on the node.
+# Builds the calendar, tests it, pushes the image to ghcr.io/binodta/patro-web
+# and deploys it to the hh-ktm cluster (.arch/0005): on every push to main,
+# every day at 18:16 UTC (one minute after Nepal midnight, so the
+# pre-rendered "today" is the new Nepal day), and by hand.
 #
-# Only GitHub's own actions, plain docker commands, and the run's own
-# GITHUB_TOKEN: it can publish packages of this repository only, and lapses
-# when the run ends. No personal or organization token is involved.
+# Only GitHub's own actions and plain commands. The image is pushed with the
+# run's own GITHUB_TOKEN (packages of this repository only). The deploy uses
+# DEPLOY_SSH_KEY, which the node accepts for one command only: point
+# patro-web at a digest (hh-ktm-cluster scripts/patro-deploy/deploy.sh).
+# The cache purge uses CLOUDFLARE_PURGE_TOKEN and CLOUDFLARE_ZONE_ID (Zone,
+# Cache Purge, 400bc.com only). A step whose secret is missing is skipped
+# with a note, so the build never fails for want of one.
 name: image
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "16 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +29,7 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/binodta/patro-web
+  SITE: https://400bc.com/calendar
 
 jobs:
   image:
@@ -30,6 +37,8 @@ jobs:
     if: github.repository == 'binodta/patro'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,12 +57,76 @@ jobs:
       - name: image test
         run: deploy/test.sh "$IMAGE:$GITHUB_SHA"
       - name: push
+        id: push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$GITHUB_SHA"
-          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")
-          echo "pushed $digest"
-          echo "Pushed \`$digest\` (commit $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+          ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")
           docker logout ghcr.io
+          echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
+          echo "Pushed \`$ref\` (commit $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: roll out on hh-ktm
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::notice::DEPLOY_SSH_KEY is not set; the image is pushed but not deployed"
+            exit 0
+          fi
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
+          ssh -i "$key" -p 22222 -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o UserKnownHostsFile=deploy/known_hosts -o StrictHostKeyChecking=yes \
+            bomzzn@110.44.116.144 "$DIGEST"
+          echo "Deployed \`$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: purge the Cloudflare cache for /calendar
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ZONE" ]; then
+            echo "::notice::CLOUDFLARE_PURGE_TOKEN or CLOUDFLARE_ZONE_ID is not set; the edge cache expires by itself"
+            exit 0
+          fi
+          curl -sf -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            --data '{"prefixes":["400bc.com/calendar"]}' -o /dev/null \
+            || echo "::warning::the cache purge failed; pages refresh when their edge TTL ends"
+      - name: live check
+        run: |
+          for p in "" /en /2083/09 /data/manifest.json; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
+            echo "$SITE$p -> $code"
+            [ "$code" = 200 ] || exit 1
+          done
+
+  lighthouse:
+    # The timing budget of .arch/0001 §3b, measured on the live site.
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: lighthouse
+        run: |
+          for p in "" /2083/09; do
+            out="lh-$(echo "${p:-home}" | tr '/' '-').json"
+            npx --yes lighthouse@12.8.2 "$SITE$p" --quiet --output=json --output-path="$out" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox"
+          done
+          node deploy/lighthouse.mjs lh-*.json >> "$GITHUB_STEP_SUMMARY"

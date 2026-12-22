@@ -1,0 +1,49 @@
+# The account CI deploys with (.arch/0005 H4): it can read and patch the
+# patro-web Deployment and nothing else. Its token lives only in the
+# kubeconfig of the forced-command script on the node
+# (hh-ktm-cluster scripts/patro-deploy/). Rotate it by deleting the Secret
+# and re-running scripts/patro-deploy/install.sh.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: patro-deployer
+  namespace: hh-apps
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: patro-deployer-token
+  namespace: hh-apps
+  annotations:
+    kubernetes.io/service-account.name: patro-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: patro-deployer
+  namespace: hh-apps
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["patro-web"]
+    verbs: ["get", "watch", "patch"]
+  # `kubectl rollout status` lists the Deployment by name before watching it.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: patro-deployer
+  namespace: hh-apps
+subjects:
+  - kind: ServiceAccount
+    name: patro-deployer
+    namespace: hh-apps
+roleRef:
+  kind: Role
+  name: patro-deployer
+  apiGroup: rbac.authorization.k8s.io

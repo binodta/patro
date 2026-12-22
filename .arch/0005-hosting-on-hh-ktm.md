@@ -138,23 +138,35 @@ Phase 1: serve from the node, deployed by hand. Ship this alone.
    Full (strict).
 6. The cache rule (H1).
 
-Phase 2: CI deploys.
-1. On the node: a `deploy` user, the `patro-deployer` ServiceAccount and
-   kubeconfig, and `/usr/local/bin/patro-deploy`. The script checks its
-   argument against `^sha256:[0-9a-f]{64}$`, runs `set image` and
-   `rollout status --timeout=120s`, and exits non-zero on failure. Add the
-   key to `authorized_keys` with `restrict,command=…`. These node scripts go
-   in the cluster repo's `scripts/`, next to `node-dns-fix.sh` and the
-   others.
-2. `.github/workflows/deploy.yml` replaces the Wrangler step with:
-   - `docker/build-push-action` to GHCR, with `permissions: packages: write`
-   - the SSH step, with secrets `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`
-   - a Cloudflare cache purge by prefix (`400bc.com/calendar`), with secret
-     `CLOUDFLARE_PURGE_TOKEN`: Zone, Cache Purge, the 400bc.com zone only.
-     Purging by prefix leaves any other tool on 400bc.com cached
-
-   The daily 18:16 UTC schedule stays.
-3. Lighthouse CI against the live site (still to do, from `.arch/0001` §8).
+Phase 2: CI deploys (built 2026-12-22).
+1. `deploy/k8s/deployer.yaml`: the `patro-deployer` ServiceAccount, its
+   token Secret, and a Role with `get`, `watch` and `patch` on the
+   `patro-web` Deployment only (plus `list` on Deployments, which `rollout
+   status` needs). Checked with `kubectl auth can-i`: no other Deployment,
+   no Secrets, no deletes, no new pods.
+2. On the node: `hh-ktm-cluster/scripts/patro-deploy/install.sh` writes
+   `~/patro-deploy/{deploy.sh,kubeconfig}` and adds the CI key to
+   `~/.ssh/authorized_keys` as `restrict,command="…/deploy.sh"`.
+   **Deviation:** the plan named a separate `deploy` user, but `sudo` on
+   the node needs a password, so the key sits in `bomzzn`'s account. It is
+   still limited to the one command, with no shell, no port forwarding and
+   no pty (all three checked on the node). The way back: create the user
+   with `sudo`, move `~/patro-deploy` and the key line to it, and change
+   `bomzzn@` in `image.yml`.
+   `deploy.sh` accepts only `sha256:<64 lowercase hex>`, runs `set image`
+   and `rollout status --timeout=180s`, and logs every call to
+   `~/patro-deploy/deploy.log`.
+3. `.github/workflows/image.yml` runs on push, daily at 18:16 UTC and by
+   hand. The jobs are image (build, test, push), deploy (SSH with
+   `DEPLOY_SSH_KEY`, the Cloudflare purge by prefix `400bc.com/calendar`,
+   and a live check), and lighthouse (`deploy/lighthouse.mjs`: LCP under
+   1.5 s and CLS under 0.05 on `/calendar` and `/calendar/2083/09`). The
+   node's host keys are in `deploy/known_hosts`, checked against the
+   node's own key files, so no secret is needed for them. A step whose
+   secret is missing is skipped with a notice.
+4. After the first automatic deploy, the live digest is the source of
+   truth. The digest in `deploy/k8s/deployment.yaml` is only the starting
+   value for a fresh cluster.
 
 Phase 3: tidy up.
 - `CLAUDE.md` and `.arch/0001` D6 point here.
