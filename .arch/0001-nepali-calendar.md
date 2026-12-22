@@ -353,7 +353,11 @@ The only runtime dependency is the static CDN.
   every push. ✅ The byte budget (JS and first-view transfer) is enforced by
   `apps/web/scripts/budget.mjs` in CI and before each deploy. Still to come:
   Lighthouse CI for the timing budget (LCP, CLS), run against the deployed
-  site.
+  site. A local run on 2026-12-22 (Lighthouse 12.8.2, mobile, simulated Slow
+  4G, gzip on) scored 100 in all four categories on `/`, `/2083/09`,
+  `/en/festivals` and `/2083`. LCP was 1.1, 0.9, 1.4 and 0.9 s, CLS was 0,
+  and the pages were 9–18 KB in total. `/festivals` is the closest to the
+  budget, because it lists every festival on one page.
 - ✅ **Data check before launch, BS 2083:** every row of the Ministry's list
   was checked against the seed. Four days were wrong, so the list became the
   source of holidays (`.arch/0002`). The record is in
@@ -374,8 +378,17 @@ track, because BS 2084 starts on 2027-04-14)
 - Check upstream Sajilo for 2084. Otherwise write an importer from the
   Panchanga Samiti's published calendar into the same seed format, with the
   source recorded in `THIRD_PARTY_ATTRIBUTIONS.md`.
-- Extend `build.py`: keep saait (marriage and bratabandha) and build every
-  year Sajilo has (2066–2083).
+  - **Status on 2026-12-22:** Sajilo has no 2084. The Samiti called for
+    2084 calculations by Ashoj 20, 2083. The 2083 calendar went on sale on
+    Falgun 2 (2026-02-16), so the approved 2084 calendar is expected around
+    mid-February 2027. That leaves about eight weeks before 2084-01-01.
+  - The only 2084 festival dates online are ephemeris-computed panchangs and
+    a commercial app. Both are ruled out by §3 (published data only).
+  - Next check: early February 2027. Check Sajilo first, then the
+    Samiti's publication.
+  - `build.py` already refuses data that disagrees with the engine.
+- Extend `build.py`: keep saait (marriage and bratabandha). BS 2075–2083 are
+  built; 2066–2074 can follow if the fallback page gains festival text.
 
 **Phase 2: the app and widgets**
 - `apps/mobile/`: Expo app with today, month and converter screens, reusing

@@ -51,11 +51,12 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
     <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16172a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <header class="masthead page no-print">
-      <a class="wordmark" href={prefix(lang) || "/"} aria-label={t.siteName}>पात्रो</a>
+      <a class="wordmark" href={prefix(lang) || "/"} lang="ne">पात्रो</a>
       <nav class="site-nav" aria-label={t.siteName}>
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
         <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
