@@ -8,17 +8,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
-  daysBetween,
-  eventFor,
-  monthInfo,
+  dayView as coreDayView,
   nepalDay,
   toBS,
-  toAD,
+  upcomingFestivals as coreUpcoming,
   type BSDate,
-  type CalendarDay,
+  type DayView,
   type EventsFile,
-  type MonthInfo,
   type RangeFile,
+  type UpcomingFestival,
 } from "@patro/core";
 
 // Resolved from the working directory, not import.meta.url: Astro bundles this
@@ -57,43 +55,17 @@ export const builtDay = nepalDay(Date.now());
 /** Today's BS date at build time. The range covers decades either side. */
 export const today = toBS(range, builtDay) as BSDate;
 
-export interface DayView {
-  bs: BSDate;
-  ad: string;
-  event: CalendarDay;
-}
+export type { DayView, UpcomingFestival } from "@patro/core";
 
 /** Everything a page shows about one BS day, or null for a day that does not exist. */
 export function dayView(bs: BSDate): DayView | null {
-  const ad = toAD(range, bs);
-  if (!ad) return null;
-  return { bs, ad, event: eventFor(eventsFor(bs.year), bs) };
+  return coreDayView(range, eventsFor, bs);
 }
 
-export interface UpcomingFestival extends DayView {
-  /** Whole days from `from` at build time; the page script recomputes it. */
-  inDays: number;
-}
-
-/** The next festivals on or after an AD day, in date order. */
+/** The next festivals on or after an AD day, in date order. The page script
+ * recomputes the countdowns in the browser. */
 export function upcomingFestivals(from: string, count: number): UpcomingFestival[] {
-  const out: UpcomingFestival[] = [];
-  const start = toBS(range, from);
-  if (!start) return out;
-  for (const year of eventYears.filter((y) => y >= start.year)) {
-    for (let month = 1; month <= 12; month++) {
-      const info = monthInfo(range, year, month) as MonthInfo;
-      for (let day = 1; day <= info.days; day++) {
-        const view = dayView({ year, month, day });
-        if (!view?.event.festival) continue;
-        const inDays = daysBetween(from, view.ad);
-        if (inDays < 0) continue;
-        out.push({ ...view, inDays });
-        if (out.length === count) return out;
-      }
-    }
-  }
-  return out;
+  return coreUpcoming(range, eventsFor, from, count);
 }
 
 /** "2083" + "9" → "09": the zero-padded path segment. */

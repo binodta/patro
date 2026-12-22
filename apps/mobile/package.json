@@ -1,0 +1,30 @@
+{
+  "name": "@patro/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "@patro/core": "*",
+    "expo": "~58.1.4",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "data": "node scripts/bundle-data.mjs",
+    "start": "npm run data && expo start",
+    "android": "npm run data && expo run:android",
+    "web": "npm run data && expo start --web",
+    "typecheck": "npm run data && tsc --noEmit"
+  },
+  "private": true
+}

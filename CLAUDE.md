@@ -7,7 +7,9 @@ the web, as an iOS/Android app, and as home-screen widgets. `.arch/0001-nepali-c
 is the design of record. Read it before any architectural change, and record a
 new decision as a new `.arch/NNNN-*.md`.
 
-Status: Phase 1 in progress. The Go engine, generator and data are done.
+Status: Phase 1 built (deploy waits on the Cloudflare project); Phase 2 started:
+the Android app and widget run on a phone, the iOS widget waits for a Mac.
+Phase 1 detail: The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
 built: today (with the BS↔AD converter), month, day and year pages,
 `/festivals`, `/subscribe`, the sitemap, and a 404 page that renders days
@@ -27,6 +29,9 @@ npm run dev                # the site at localhost:4321
 npm run build              # apps/web/dist: ~14k static pages in ~15 s
 npm run typecheck          # tsc + astro check
 npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b
+npm run mobile             # the Expo app's dev server (press w for a browser preview)
+npm run android --workspace @patro/mobile   # build, install and run on a USB phone (ANDROID_HOME=~/Android/Sdk)
+(cd apps/mobile && npx expo prebuild -p android && cd android && ./gradlew :app:testDebugUnitTest)  # widget lookup vs golden
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the display font subsets
 ```
@@ -86,6 +91,10 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 - `tools/festivals/build.py`: builds `festivals/seed/` from Sajilo's dataset.
 - `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and
   formatting. Used by the web now, and by the Expo app in Phase 2.
+- `apps/mobile/`: the Expo app (`.arch/0003`): three tabs over `@patro/core`,
+  with the data bundled by `scripts/bundle-data.mjs`. `targets/android-widget/`
+  is the Glance widget (Kotlin), wired into the generated `android/` by
+  `plugins/withPatroWidget.js`. Never edit `android/`; it is regenerated.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`

@@ -42,9 +42,15 @@ const WEEKDAYS: Record<Locale, string[]> = {
   en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
 };
 
-/** The weekday's name, 0 = Sunday. */
-export function weekdayName(weekday: number, lang: Locale): string {
-  return WEEKDAYS[lang][weekday];
+// The column heads of a month grid, as printed patros write them.
+const WEEKDAYS_SHORT: Record<Locale, string[]> = {
+  ne: ["आइत", "सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+};
+
+/** The weekday's name, 0 = Sunday; `short` gives a month grid's column head. */
+export function weekdayName(weekday: number, lang: Locale, short = false): string {
+  return (short ? WEEKDAYS_SHORT : WEEKDAYS)[lang][weekday];
 }
 
 /** The weekday of an AD day (`YYYY-MM-DD`), 0 = Sunday. */

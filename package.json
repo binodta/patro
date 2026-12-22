@@ -5,14 +5,16 @@
   "description": "A fast, ad-free Nepali (Bikram Sambat) calendar for 400bc.com.",
   "workspaces": [
     "packages/core",
-    "apps/web"
+    "apps/web",
+    "apps/mobile"
   ],
   "scripts": {
     "dev": "npm run dev --workspace @patro/web",
     "build": "npm run build --workspace @patro/web",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "budget": "npm run budget --workspace @patro/web"
+    "budget": "npm run budget --workspace @patro/web",
+    "mobile": "npm run start --workspace @patro/mobile"
   },
   "engines": {
     "node": ">=20.9"

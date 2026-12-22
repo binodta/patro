@@ -1,0 +1,88 @@
+package com.binodta.patro.widget
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+/**
+ * Keeps the widget on the Nepal day (.arch/0001 §7): an exact alarm at each
+ * Nepal midnight (18:15 UTC) redraws it, as do a clock or time-zone change
+ * and a reboot. The 30-minute updatePeriodMillis in patro_widget_info.xml is
+ * the safety net if an alarm is ever late. No network, ever.
+ */
+class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = PatroWidget()
+
+    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        scheduleMidnight(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        alarms(context).cancel(midnightIntent(context))
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        when (intent.action) {
+            ACTION_MIDNIGHT,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            -> {
+                if (!hasWidgets(context)) return
+                val pending = goAsync()
+                CoroutineScope(Dispatchers.Default).launch {
+                    try {
+                        glanceAppWidget.updateAll(context)
+                    } finally {
+                        scheduleMidnight(context)
+                        pending.finish()
+                    }
+                }
+            }
+        }
+    }
+
+    companion object {
+        const val ACTION_MIDNIGHT = "com.binodta.patro.widget.NEPAL_MIDNIGHT"
+
+        private fun alarms(context: Context) = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+
+        private fun hasWidgets(context: Context): Boolean =
+            AppWidgetManager.getInstance(context)
+                .getAppWidgetIds(ComponentName(context, PatroWidgetReceiver::class.java)).isNotEmpty()
+
+        private fun midnightIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+            context,
+            0,
+            Intent(context, PatroWidgetReceiver::class.java).setAction(ACTION_MIDNIGHT),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        /** One alarm at the next Nepal midnight, a second after it so the new day has begun. */
+        fun scheduleMidnight(context: Context) {
+            val at = PatroCalendar.nextNepalMidnight(System.currentTimeMillis()) + 1_000
+            val manager = alarms(context)
+            val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
+            if (exact) {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, midnightIntent(context))
+            } else {
+                // Without exact alarms the system may run it a few minutes late.
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, midnightIntent(context))
+            }
+        }
+    }
+}

@@ -1,0 +1,140 @@
+/**
+ * Adds the Android home-screen widget (targets/android-widget) to the native
+ * project Expo generates at prebuild. android/ is never edited by hand: this
+ * plugin is the only place the widget is wired in (.arch/0003).
+ *
+ * - Copies the Kotlin sources, the unit test and the widget's resources.
+ * - Copies data/range.json and data/events/*.json, plus the display font, into
+ *   assets/patro, so the widget reads the same generated data as every client
+ *   and works with no network.
+ * - Adds Glance and the Compose compiler plugin at React Native's Kotlin
+ *   version, the receiver, and the alarm and boot permissions it needs.
+ */
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  AndroidConfig,
+  withAndroidManifest,
+  withAppBuildGradle,
+  withDangerousMod,
+  withGradleProperties,
+  withProjectBuildGradle,
+} = require("expo/config-plugins");
+
+const GLANCE = "androidx.glance:glance-appwidget:1.2.0";
+const TEST_DEPS = ["junit:junit:4.13.2", "org.json:json:20261213"];
+const MOBILE = path.join(__dirname, "..");
+const DATA = path.join(MOBILE, "../../data");
+const WIDGET = path.join(MOBILE, "targets/android-widget/src");
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const src = path.join(from, entry.name);
+    const dst = path.join(to, entry.name);
+    if (entry.isDirectory()) copyDir(src, dst);
+    else fs.copyFileSync(src, dst);
+  }
+}
+
+/** React Native's Kotlin version, so the Compose compiler plugin matches it exactly. */
+function reactNativeKotlinVersion() {
+  const pkg = require.resolve("react-native/package.json", { paths: [MOBILE] });
+  const toml = path.join(path.dirname(pkg), "gradle/libs.versions.toml");
+  const match = /^kotlin\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(toml, "utf8"));
+  if (!match) throw new Error(`no kotlin version in ${toml}`);
+  return match[1];
+}
+
+const withFiles = (config) =>
+  withDangerousMod(config, [
+    "android",
+    (config) => {
+      const app = path.join(config.modRequest.platformProjectRoot, "app/src");
+      copyDir(path.join(WIDGET, "main/java"), path.join(app, "main/java"));
+      copyDir(path.join(WIDGET, "main/res"), path.join(app, "main/res"));
+      copyDir(path.join(WIDGET, "test/java"), path.join(app, "test/java"));
+      const assets = path.join(app, "main/assets/patro");
+      fs.rmSync(assets, { recursive: true, force: true });
+      fs.mkdirSync(path.join(assets, "events"), { recursive: true });
+      fs.copyFileSync(path.join(DATA, "range.json"), path.join(assets, "range.json"));
+      for (const f of fs.readdirSync(path.join(DATA, "events"))) {
+        fs.copyFileSync(path.join(DATA, "events", f), path.join(assets, "events", f));
+      }
+      fs.copyFileSync(path.join(MOBILE, "assets/fonts/PatroDisplay.ttf"), path.join(assets, "PatroDisplay.ttf"));
+      return config;
+    },
+  ]);
+
+const withKotlinVersion = (config) =>
+  withGradleProperties(config, (config) => {
+    const key = "android.kotlinVersion";
+    config.modResults = config.modResults.filter((item) => !(item.type === "property" && item.key === key));
+    config.modResults.push({ type: "property", key, value: reactNativeKotlinVersion() });
+    return config;
+  });
+
+const withComposeClasspath = (config) =>
+  withProjectBuildGradle(config, (config) => {
+    const line = `    classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlinVersion")`;
+    if (!config.modResults.contents.includes("compose-compiler-gradle-plugin")) {
+      config.modResults.contents = config.modResults.contents.replace(
+        /(classpath\(kotlinVersion \?[^\n]*\n)/,
+        `$1${line}\n`,
+      );
+    }
+    return config;
+  });
+
+const withGlanceDependencies = (config) =>
+  withAppBuildGradle(config, (config) => {
+    let gradle = config.modResults.contents;
+    if (!gradle.includes("org.jetbrains.kotlin.plugin.compose")) {
+      gradle = gradle.replace(
+        'apply plugin: "org.jetbrains.kotlin.android"',
+        'apply plugin: "org.jetbrains.kotlin.android"\napply plugin: "org.jetbrains.kotlin.plugin.compose"',
+      );
+    }
+    if (!gradle.includes(GLANCE)) {
+      const deps = [`    implementation("${GLANCE}")`, ...TEST_DEPS.map((d) => `    testImplementation("${d}")`)].join("\n");
+      gradle = gradle.replace(/^dependencies \{\n/m, `dependencies {\n    // The home-screen widget (plugins/withPatroWidget.js)\n${deps}\n`);
+    }
+    config.modResults.contents = gradle;
+    return config;
+  });
+
+const withReceiver = (config) =>
+  withAndroidManifest(config, (config) => {
+    const manifest = config.modResults.manifest;
+    const permissions = (manifest["uses-permission"] ??= []);
+    const add = (name, extra = {}) => {
+      if (!permissions.some((p) => p.$["android:name"] === name)) permissions.push({ $: { "android:name": name, ...extra } });
+    };
+    // A calendar may use exact alarms (USE_EXACT_ALARM, Android 13+); older
+    // versions ask for SCHEDULE_EXACT_ALARM, which they grant by default.
+    add("android.permission.USE_EXACT_ALARM");
+    add("android.permission.SCHEDULE_EXACT_ALARM", { "android:maxSdkVersion": "32" });
+    add("android.permission.RECEIVE_BOOT_COMPLETED");
+
+    const application = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
+    application.receiver = (application.receiver ?? []).filter((r) => r.$["android:name"] !== ".widget.PatroWidgetReceiver");
+    application.receiver.push({
+      $: { "android:name": ".widget.PatroWidgetReceiver", "android:exported": "true", "android:label": "पात्रो" },
+      "intent-filter": [
+        {
+          action: [
+            "android.appwidget.action.APPWIDGET_UPDATE",
+            "android.intent.action.TIME_SET",
+            "android.intent.action.TIMEZONE_CHANGED",
+            "android.intent.action.BOOT_COMPLETED",
+            "android.intent.action.MY_PACKAGE_REPLACED",
+          ].map((name) => ({ $: { "android:name": name } })),
+        },
+      ],
+      "meta-data": [{ $: { "android:name": "android.appwidget.provider", "android:resource": "@xml/patro_widget_info" } }],
+    });
+    return config;
+  });
+
+module.exports = (config) =>
+  withReceiver(withGlanceDependencies(withComposeClasspath(withKotlinVersion(withFiles(config)))));

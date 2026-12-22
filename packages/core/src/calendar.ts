@@ -91,6 +91,16 @@ export function nepalDay(instant: Date | number): string {
   return new Date(Number(instant) + NEPAL_OFFSET_MS).toISOString().slice(0, 10);
 }
 
+/**
+ * The instant (ms) the next Nepal day starts: 18:15 UTC. A client that stays
+ * open sets a timer for it, so "today" turns over at Nepal midnight wherever
+ * the reader is.
+ */
+export function nextNepalMidnight(instant: Date | number): number {
+  const ms = typeof instant === "number" ? instant : instant.getTime();
+  return (Math.floor((ms + NEPAL_OFFSET_MS) / DAY_MS) + 1) * DAY_MS - NEPAL_OFFSET_MS;
+}
+
 /** Whether a BS year's month lengths are a projection, not yet published. */
 export function isProvisional(range: RangeFile, year: number): boolean {
   return year >= range.provisional_from && year <= range.last_year;

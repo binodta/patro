@@ -7,6 +7,7 @@ import {
   eventFor,
   monthInfo,
   nepalDay,
+  nextNepalMidnight,
   todayBS,
   toAD,
   toBS,
@@ -77,4 +78,11 @@ test("eventFor passes the source's text through and is empty when there is none"
 test("daysBetween counts calendar days", () => {
   assert.equal(daysBetween("2026-12-22", "2027-04-14"), 113);
   assert.equal(daysBetween("2027-04-14", "2026-12-22"), -113);
+});
+
+test("the next Nepal midnight is 18:15 UTC", () => {
+  assert.equal(new Date(nextNepalMidnight(Date.parse("2026-12-22T10:00:00Z"))).toISOString(), "2026-12-22T18:15:00.000Z");
+  // At 18:15 exactly it is already the new day, so the next one is tomorrow's.
+  assert.equal(new Date(nextNepalMidnight(Date.parse("2026-12-22T18:15:00Z"))).toISOString(), "2026-12-23T18:15:00.000Z");
+  assert.equal(nepalDay(nextNepalMidnight(Date.parse("2026-12-22T18:14:59Z"))), "2026-12-23");
 });

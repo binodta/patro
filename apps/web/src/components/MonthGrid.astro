@@ -22,10 +22,7 @@ interface Props {
 
 const { info, lang, todayDay, selectedDay } = Astro.props;
 const t = dictionary[lang];
-const SHORT = {
-  ne: ["आइत", "सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि"],
-  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-}[lang];
+const SHORT = [0, 1, 2, 3, 4, 5, 6].map((d) => weekdayName(d, lang, true));
 
 const hasDayPages = info.year >= DAY_PAGES.from && info.year <= DAY_PAGES.to;
 const days = Array.from({ length: info.days }, (_, i) => {

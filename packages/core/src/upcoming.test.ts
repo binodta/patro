@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import type { EventsFile, RangeFile } from "./calendar";
+import { upcomingFestivals } from "./upcoming";
+
+const data = path.join(__dirname, "../../../../data");
+const range = JSON.parse(readFileSync(path.join(data, "range.json"), "utf8")) as RangeFile;
+const eventsFor = (year: number): EventsFile | undefined => {
+  try {
+    return JSON.parse(readFileSync(path.join(data, `events/${year}.json`), "utf8")) as EventsFile;
+  } catch {
+    return undefined;
+  }
+};
+
+test("the next festivals from a day, in order, counted in days", () => {
+  const list = upcomingFestivals(range, eventsFor, "2026-12-22", 3);
+  assert.equal(list.length, 3);
+  assert.deepEqual(list[0].bs, { year: 2083, month: 9, day: 8 }); // tomorrow
+  assert.equal(list[0].inDays, 1);
+  assert.ok(list[1].inDays >= list[0].inDays && list[2].inDays >= list[1].inDays);
+});
+
+test("a festival on the day itself counts as zero days", () => {
+  const [first] = upcomingFestivals(range, eventsFor, "2026-12-25", 1); // Christmas, BS 2083-09-10
+  assert.equal(first.inDays, 0);
+  assert.equal(first.event.holiday, true);
+});
+
+test("the list stops where the festival data ends", () => {
+  const all = upcomingFestivals(range, eventsFor, "2027-04-01", 1000);
+  assert.ok(all.every((f) => f.bs.year === 2083));
+});

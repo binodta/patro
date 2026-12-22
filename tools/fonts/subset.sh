@@ -17,3 +17,16 @@ pyftsubset "$src/rozha-one-latin-400-normal.woff2" \
   --text="0123456789" --layout-features='*' --flavor=woff2 \
   --output-file="$out/patro-display-latin.woff2"
 ls -l "$out"
+
+# The app (apps/mobile) gets one TTF holding both sets: Android loads neither
+# woff2 nor CSS unicode-range, so the two subsets are merged into one face.
+app="$(dirname "$0")/../../apps/mobile/assets/fonts"
+mkdir -p "$app"
+tmp=$(mktemp -d)
+pyftsubset "$src/rozha-one-devanagari-400-normal.woff2" \
+  --text="०१२३४५६७८९पात्रो" --layout-features='*' --output-file="$tmp/deva.ttf"
+pyftsubset "$src/rozha-one-latin-400-normal.woff2" \
+  --text="0123456789" --layout-features='*' --output-file="$tmp/latin.ttf"
+fonttools merge --output-file="$app/PatroDisplay.ttf" "$tmp/deva.ttf" "$tmp/latin.ttf"
+rm -r "$tmp"
+ls -l "$app"

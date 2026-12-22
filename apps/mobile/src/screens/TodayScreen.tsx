@@ -1,0 +1,79 @@
+/**
+ * The app opens on today, as the web does: the day large, its month below,
+ * and the next festivals. Tapping a day, or a festival, shows that day in the
+ * hero; "back to today" returns.
+ */
+import { dictionary, monthInfo, upcomingFestivals, type BSDate, type Locale, type MonthInfo } from "@patro/core";
+import { useMemo } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { DayHero } from "../components/DayHero";
+import { FestivalRow } from "../components/FestivalRow";
+import { MonthGrid } from "../components/MonthGrid";
+import { eventsFor, range } from "../data";
+import { dayView } from "../view";
+import { usePalette } from "../theme";
+
+interface Props {
+  lang: Locale;
+  todayAD: string;
+  today: BSDate;
+  selected: BSDate;
+  /** The month the grid shows: { year, month }. */
+  shown: { year: number; month: number };
+  onSelect: (date: BSDate) => void;
+  onShow: (month: { year: number; month: number }) => void;
+}
+
+export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, onShow }: Props) {
+  const p = usePalette();
+  const t = dictionary[lang];
+  const view = dayView(selected);
+  const info = monthInfo(range, shown.year, shown.month) as MonthInfo;
+  const upcoming = useMemo(() => upcomingFestivals(range, eventsFor, todayAD, 8), [todayAD]);
+  const neighbour = (delta: number) => {
+    const index = shown.year * 12 + (shown.month - 1) + delta;
+    const next = { year: Math.floor(index / 12), month: (index % 12) + 1 };
+    return monthInfo(range, next.year, next.month) ? () => onShow(next) : null;
+  };
+  const isToday = selected.year === today.year && selected.month === today.month && selected.day === today.day;
+
+  return (
+    <ScrollView contentContainerStyle={styles.page}>
+      {view ? <DayHero view={view} lang={lang} /> : null}
+      <View style={styles.backRow}>
+        {!isToday ? (
+          <Pressable onPress={() => onSelect(today)} hitSlop={8} accessibilityRole="button">
+            <Text style={[styles.link, { color: p.ink }]}>{t.backToToday}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+      <MonthGrid
+        info={info}
+        lang={lang}
+        today={today}
+        selected={selected}
+        onSelect={onSelect}
+        onPrev={neighbour(-1)}
+        onNext={neighbour(1)}
+      />
+      {upcoming.length > 0 ? (
+        <View style={styles.upcoming}>
+          <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
+            {t.upcoming}
+          </Text>
+          {upcoming.map((item) => (
+            <FestivalRow key={item.ad} item={item} lang={lang} onPress={() => onSelect(item.bs)} />
+          ))}
+        </View>
+      ) : null}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { paddingHorizontal: 20, paddingBottom: 32 },
+  backRow: { minHeight: 36, justifyContent: "center", marginBottom: 8 },
+  link: { fontSize: 15, textDecorationLine: "underline" },
+  upcoming: { marginTop: 32 },
+  heading: { fontSize: 22, fontWeight: "700", marginBottom: 8 },
+});

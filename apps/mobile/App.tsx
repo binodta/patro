@@ -1,0 +1,137 @@
+/**
+ * patro's app shell: the पात्रो masthead with the language switch, three
+ * tabs (today, festivals, convert), and the shared state between them: the
+ * live Nepal day, the day shown in the hero and the month in the grid.
+ */
+import { dictionary, toBS, type BSDate, type Locale } from "@patro/core";
+import { useFonts } from "expo-font";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, Text, View, useColorScheme } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { range, useNepalToday } from "./src/data";
+import { ConvertScreen } from "./src/screens/ConvertScreen";
+import { FestivalsScreen } from "./src/screens/FestivalsScreen";
+import { TodayScreen } from "./src/screens/TodayScreen";
+import { DISPLAY, usePalette } from "./src/theme";
+
+type Tab = "today" | "festivals" | "convert";
+
+export default function App() {
+  const [fontsLoaded] = useFonts({ [DISPLAY]: require("./assets/fonts/PatroDisplay.ttf") });
+  const p = usePalette();
+  const scheme = useColorScheme();
+  const todayAD = useNepalToday();
+  const today = toBS(range, todayAD) as BSDate;
+  const [lang, setLang] = useState<Locale>("ne");
+  const [tab, setTab] = useState<Tab>("today");
+  const [selected, setSelected] = useState<BSDate>(today);
+  const [shown, setShown] = useState({ year: today.year, month: today.month });
+
+  // When the Nepal day turns over, follow it, unless the reader is looking
+  // at another day on purpose.
+  const [lastToday, setLastToday] = useState(todayAD);
+  useEffect(() => {
+    if (todayAD === lastToday) return;
+    const was = toBS(range, lastToday) as BSDate;
+    if (selected.year === was.year && selected.month === was.month && selected.day === was.day) {
+      setSelected(today);
+      setShown({ year: today.year, month: today.month });
+    }
+    setLastToday(todayAD);
+  }, [todayAD]);
+
+  const open = (date: BSDate) => {
+    setSelected(date);
+    setShown({ year: date.year, month: date.month });
+    setTab("today");
+  };
+
+  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: p.paper }} />;
+  const t = dictionary[lang];
+  const tabs: { key: Tab; label: string }[] = [
+    { key: "today", label: t.today },
+    { key: "festivals", label: t.navFestivals },
+    { key: "convert", label: t.convertTitle },
+  ];
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      <SafeAreaView style={[styles.app, { backgroundColor: p.paper }]} edges={["top", "bottom"]}>
+        <View style={styles.masthead}>
+          <Pressable onPress={() => open(today)} accessibilityRole="button" accessibilityLabel="पात्रो" accessibilityLanguage="ne">
+            <Text style={[styles.wordmark, { color: p.sindoor }]} allowFontScaling={false}>
+              पात्रो
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setLang(lang === "ne" ? "en" : "ne")}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLanguage={lang === "ne" ? "en" : "ne"}
+          >
+            <Text style={[styles.switch, { color: p.ink }]}>{t.switchLang}</Text>
+          </Pressable>
+        </View>
+        <View style={styles.body}>
+          {tab === "today" ? (
+            <TodayScreen
+              lang={lang}
+              todayAD={todayAD}
+              today={today}
+              selected={selected}
+              shown={shown}
+              onSelect={(d) => {
+                setSelected(d);
+                setShown({ year: d.year, month: d.month });
+              }}
+              onShow={setShown}
+            />
+          ) : tab === "festivals" ? (
+            <FestivalsScreen lang={lang} todayAD={todayAD} onOpen={open} />
+          ) : (
+            <ConvertScreen lang={lang} today={today} todayAD={todayAD} onOpen={open} />
+          )}
+        </View>
+        <View style={[styles.tabs, { borderColor: p.rule }]} accessibilityRole="tablist">
+          {tabs.map(({ key, label }) => {
+            const on = tab === key;
+            return (
+              <Pressable
+                key={key}
+                onPress={() => setTab(key)}
+                style={styles.tab}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+              >
+                <Text style={[styles.tabText, { color: on ? p.ink : p.muted, fontWeight: on ? "700" : "400" }]} numberOfLines={1}>
+                  {label}
+                </Text>
+                <View style={[styles.tabMark, { backgroundColor: on ? p.sindoor : "transparent" }]} />
+              </Pressable>
+            );
+          })}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  app: { flex: 1 },
+  masthead: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+  },
+  wordmark: { fontFamily: DISPLAY, fontSize: 30, includeFontPadding: false },
+  switch: { fontSize: 16, textDecorationLine: "underline" },
+  body: { flex: 1 },
+  tabs: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth },
+  tab: { flex: 1, minHeight: 56, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
+  tabText: { fontSize: 15 },
+  tabMark: { position: "absolute", bottom: 8, width: 20, height: 3, borderRadius: 2 },
+});
