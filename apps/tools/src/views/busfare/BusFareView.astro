@@ -1,0 +1,185 @@
+---
+/** /bus-fare: DoTM's inter-province bus fares by route, and by distance for other routes. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits, grouped } from "../../lib/format.ts";
+import { fareByKm, PER_KM, searchKey, type Route } from "../../lib/bus/fare.ts";
+import data from "../../lib/bus/routes.json";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("bus-fare");
+const en = lang === "en";
+const routes = data.routes as Route[];
+const n = (x: number) => digits(grouped(String(x)), lang);
+const first = fareByKm(100, "mid");
+const noticeDate = digits(data.notice.replaceAll("-", "/"), lang);
+const t = en
+  ? {
+      title: "Bus Fare Nepal: Inter-Province Bus Fares by Route, Normal and Deluxe | 400bc.com",
+      description: `The fare set by the Department of Transport Management for ${routes.length} inter-province bus routes, normal, deluxe and super deluxe, and the per-km rate for other routes.`,
+      h1: "Bus fare",
+      intro: `Inter-province bus fares set by the Department of Transport Management, from its notice of ${noticeDate}.`,
+      search: "Search a route",
+      placeholder: "Kathmandu Pokhara",
+      route: "Route",
+      km: "Km",
+      normal: "Normal",
+      deluxe: "Deluxe",
+      super: "Super deluxe",
+      none: "No route on the list matches. Work it out by distance below.",
+      byKmTitle: "By distance",
+      byKmIntro: "For a route the list does not name, the notice sets a rate per km for each person.",
+      distance: "Distance (km)",
+      road: "Road",
+      long: `Terai, over 250 km (Rs ${PER_KM.long})`,
+      mid: `25 to 250 km (Rs ${PER_KM.mid})`,
+      pokhara: `Kathmandu–Pokhara or Pokhara–Narayanghat (Rs ${PER_KM.pokhara})`,
+      invalid: "Type a distance of 25 km or more.",
+      notice: "The Department of Transport Management's notice",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "बस भाडा: अन्तरप्रदेश बसको मार्गअनुसार भाडा, नर्मल र डिलक्स | 400bc.com",
+      description: `यातायात व्यवस्था विभागले तोकेको ${n(routes.length)} अन्तरप्रदेश बस मार्गको भाडा, नर्मल, डिलक्स र सुपर डिलक्स, र अन्य मार्गका लागि प्रति किलोमिटर दर।`,
+      h1: "बस भाडा",
+      intro: `यातायात व्यवस्था विभागको ${noticeDate} को सूचनाअनुसार अन्तरप्रदेश बसको भाडा। मार्गका नाम विभागकै अङ्ग्रेजी सूचीबाट।`,
+      search: "मार्ग खोज्नुहोस्",
+      placeholder: "Kathmandu Pokhara",
+      route: "मार्ग",
+      km: "किमी",
+      normal: "नर्मल",
+      deluxe: "डिलक्स",
+      super: "सुपर डिलक्स",
+      none: "सूचीमा यो मार्ग भेटिएन। तल दूरीअनुसार निकाल्नुहोस्।",
+      byKmTitle: "दूरीअनुसार",
+      byKmIntro: "सूचीमा नभएका मार्गका लागि सूचनाले प्रति व्यक्ति प्रति किलोमिटर दर तोकेको छ।",
+      distance: "दूरी (किमी)",
+      road: "बाटो",
+      long: `तराईको २५० किमीभन्दा लामो (रु. ${digits(String(PER_KM.long), lang)})`,
+      mid: `२५ देखि २५० किमी (रु. ${digits(String(PER_KM.mid), lang)})`,
+      pokhara: `काठमाडौं–पोखरा वा पोखरा–नारायणघाट (रु. ${digits(String(PER_KM.pokhara), lang)})`,
+      invalid: "२५ किमी वा बढी दूरी लेख्नुहोस्।",
+      notice: "यातायात व्यवस्था विभागको सूचना",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Who sets bus fares in Nepal?", "The Department of Transport Management sets the fares of buses that run across two or more provinces, and adjusts them when the price of diesel moves by 5% or more. Buses within one province or district follow fares set there, which this page does not list."],
+      ["How much more can a deluxe bus charge?", "A bus whose bluebook shows a deluxe facility may charge 20% over the normal fare; a super deluxe bus 20% over the deluxe fare."],
+      ["What if a bus charges more?", "Charging more than the set fare is against the law. The notice asks passengers to report it to the Department's hotline, 01-4474767, or to Hello Sarkar on 1111."],
+    ]
+  : [
+      ["नेपालमा बस भाडा कसले तोक्छ?", "दुई वा बढी प्रदेश भएर चल्ने बसको भाडा यातायात व्यवस्था विभागले तोक्छ, र डिजेलको मूल्य ५% वा बढीले घटबढ हुँदा समायोजन गर्छ। एउटै प्रदेश वा जिल्लाभित्र चल्ने बसमा त्यहीँ तोकिएको भाडा लाग्छ, जुन यहाँ छैन।"],
+      ["डिलक्स बसले कति बढी लिन पाउँछ?", "ब्लुबुकमा डिलक्स सुविधा प्रमाणित बसले नर्मल भाडामा २०% थप, र सुपर डिलक्सले डिलक्स भाडामा २०% थप लिन पाउँछ।"],
+      ["बढी भाडा लिए के गर्ने?", "तोकिएभन्दा बढी भाडा लिनु कानुनविपरीत हो। सूचनाले विभागको हटलाइन ०१-४४७४७६७ वा हेलो सरकार ११११ मा जानकारी दिन अनुरोध गरेको छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" onsubmit="return false">
+    <label class="field">{t.search}<input name="q" type="search" autocomplete="off" placeholder={t.placeholder} data-route-search /></label>
+  </form>
+  <div class="scroll">
+    <table class="routes">
+      <thead><tr><th>{t.route}</th><th>{t.km}</th><th>{t.normal}</th><th>{t.deluxe}</th><th>{t.super}</th></tr></thead>
+      <tbody>
+        {routes.map((r) => (
+          <tr data-route={searchKey(r.route)}>
+            <td>{r.route}</td><td>{n(r.km)}</td><td>{n(r.normal)}</td><td>{n(r.deluxe)}</td><td>{n(r.super)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note" data-none hidden>{t.none}</p>
+  <h2>{t.byKmTitle}</h2>
+  <p class="intro">{t.byKmIntro}</p>
+  <form class="form" data-bykm data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.distance}<input name="km" inputmode="decimal" autocomplete="off" value={en ? "100" : "१००"} /></label>
+    <label class="field">{t.road}
+      <select name="road">
+        <option value="mid" selected>{t.mid}</option>
+        <option value="long">{t.long}</option>
+        <option value="pokhara">{t.pokhara}</option>
+      </select>
+    </label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows">
+      <div class="total"><dt>{t.normal}</dt><dd>Rs <span data-out="normal">{n(first.normal)}</span></dd></div>
+      <div><dt>{t.deluxe}</dt><dd>Rs <span data-out="deluxe">{n(first.deluxe)}</span></dd></div>
+      <div><dt>{t.super}</dt><dd>Rs <span data-out="super">{n(first.super)}</span></dd></div>
+    </dl>
+  </div>
+  <p class="more"><a href={data.source} rel="noopener">{t.notice}</a></p>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .scroll {
+    max-height: 26rem;
+    overflow: auto;
+    margin-top: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .routes {
+    font-size: 0.9rem;
+  }
+  .routes thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+  }
+  .routes td:first-child {
+    min-width: 10rem;
+  }
+  .note {
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { digits, grouped } from "../../lib/format.ts";
+  import { fareByKm, MIN_KM, queryWords, type Road } from "../../lib/bus/fare.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+
+  const search = document.querySelector<HTMLInputElement>("[data-route-search]");
+  const none = document.querySelector("[data-none]") as HTMLElement;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>("tr[data-route]")];
+  search?.addEventListener("input", () => {
+    const words = queryWords(search.value);
+    let shown = 0;
+    for (const row of rows) {
+      const hit = words.every((w) => row.dataset.route!.includes(w));
+      row.hidden = !hit;
+      if (hit) shown++;
+    }
+    none.hidden = shown > 0;
+  });
+
+  const form = document.querySelector<HTMLFormElement>("[data-bykm]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const update = () => {
+      const km = parseAmount((form.elements.namedItem("km") as HTMLInputElement).value);
+      const bad = !(km >= MIN_KM);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      const fare = fareByKm(km, (form.elements.namedItem("road") as HTMLSelectElement).value as Road);
+      for (const k of ["normal", "deluxe", "super"] as const) (document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = digits(grouped(String(fare[k])), lang);
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+  }
+</script>

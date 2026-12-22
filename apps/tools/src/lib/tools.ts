@@ -41,6 +41,7 @@ export const tools: Tool[] = [
   { slug: "cgpa", ne: "सीजीपीए गणना", en: "CGPA calculator", neNote: "टीयू, केयू, पीयूका सेमेस्टरबाट", enNote: "From TU, KU and PU semesters" },
   { slug: "nea", ne: "बिजुली बिल", en: "Electricity bill", neNote: "युनिट र एम्पियरअनुसार", enNote: "By units and meter amperes" },
   { slug: "vehicle-tax", ne: "सवारी साधन कर", en: "Vehicle tax", neNote: "सातै प्रदेश, सीसी र विद्युतीय", enNote: "All seven provinces, by cc and EV" },
+  { slug: "bus-fare", ne: "बस भाडा", en: "Bus fare", neNote: "अन्तरप्रदेश मार्ग, नर्मल र डिलक्स", enNote: "Inter-province routes, normal and deluxe" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;

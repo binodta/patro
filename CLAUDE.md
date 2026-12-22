@@ -41,6 +41,7 @@ npm run android --workspace @patro/mobile   # build, install and run on a USB ph
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
+python3 tools/fares/build.py <find-rental-rates.html> <notice.txt> <date> <url>  # refresh /bus-fare from a new DoTM notice
 ```
 
 ## Rules that are load-bearing
