@@ -350,8 +350,10 @@ The only runtime dependency is the static CDN.
   - `public/_headers` sets `max-age=300` on HTML and a year on hashed assets.
 - `.github/workflows/deploy.yml` (written; it runs once the Pages project
   and secrets exist) runs the daily 18:16 UTC deploy and the deploy on
-  every push. Still to come:
-  Lighthouse CI enforces the §3b budget on `/` and one month page.
+  every push. ✅ The byte budget (JS and first-view transfer) is enforced by
+  `apps/web/scripts/budget.mjs` in CI and before each deploy. Still to come:
+  Lighthouse CI for the timing budget (LCP, CLS), run against the deployed
+  site.
 - ✅ **Data check before launch, BS 2083:** every row of the Ministry's list
   was checked against the seed. Four days were wrong, so the list became the
   source of holidays (`.arch/0002`). The record is in

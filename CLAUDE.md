@@ -26,6 +26,7 @@ npm test                   # packages/core against data/golden/days.json
 npm run dev                # the site at localhost:4321
 npm run build              # apps/web/dist: ~14k static pages in ~15 s
 npm run typecheck          # tsc + astro check
+npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/
 tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the display font subsets
 ```
@@ -59,9 +60,10 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
   out of scope by decision (`.arch/0001` §2). Ask before adding one.
 - **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
   any conflict with design. That is why the web is Astro, not Next.js: a bare
-  Next 16 page ships about 137 KB of gzipped JS. Today the homepage is about
-  14 KB in all (HTML 4.3, CSS ~1.8, JS 3.3, font 5.4), and the converter
-  fetches range.json (4.4 KB) only when the form is first used.
+  Next 16 page ships about 137 KB of gzipped JS. Today the homepage's first
+  view is about 16 KB (JS 5.2 of it), and the converter fetches range.json
+  (4.4 KB) only when the form is first used. `npm run budget` fails CI over
+  budget.
 - **Fonts:** body text uses the reader's system Devanagari font (0 bytes).
   Rozha One is used only for the hero numeral and the पात्रो wordmark, and is
   subset to those glyphs (`tools/fonts/subset.sh`). Using it for any other

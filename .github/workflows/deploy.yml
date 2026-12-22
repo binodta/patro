@@ -36,6 +36,8 @@ jobs:
         run: npm test
       - name: build
         run: npm run build
+      - name: byte budget
+        run: npm run budget
       - name: deploy
         uses: cloudflare/wrangler-action@v3
         with:

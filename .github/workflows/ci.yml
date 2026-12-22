@@ -48,6 +48,8 @@ jobs:
         run: npm run typecheck
       - name: build
         run: npm run build
+      - name: byte budget (.arch/0001 §3b)
+        run: npm run budget
       - name: test
         # packages/core is checked against data/golden/days.json, every day
         # in the range, so a client lookup that disagrees with the engine fails.
