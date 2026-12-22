@@ -9,6 +9,7 @@
 //
 //	range.json          every BS month 1992-2090: its AD start date and length
 //	events/<year>.json  tithi, festival text and holiday flag, per covered year
+//	manifest.json       the two above with their sha256, for app updates
 //	golden/days.json    every AD day in the range and its BS date, for tests
 //	ics/holidays.ics    public holidays, for calendar subscriptions
 //	ics/festivals.ics   every day with festival text
@@ -42,14 +43,18 @@ func main() {
 }
 
 func run(out string) error {
-	if err := writeJSON(filepath.Join(out, "range.json"), buildRange()); err != nil {
+	m := manifestFile{Schema: schema}
+	if err := m.writeData(out, "range.json", buildRange()); err != nil {
 		return err
 	}
 	for _, year := range festivals.Years() {
-		path := filepath.Join(out, "events", strconv.Itoa(year)+".json")
-		if err := writeJSON(path, buildEvents(year)); err != nil {
+		if err := m.writeData(out, "events/"+strconv.Itoa(year)+".json", buildEvents(year)); err != nil {
 			return err
 		}
+	}
+	m.seal()
+	if err := writeJSON(filepath.Join(out, "manifest.json"), m); err != nil {
+		return err
 	}
 	if err := writeJSON(filepath.Join(out, "golden", "days.json"), buildGolden()); err != nil {
 		return err
@@ -165,11 +170,19 @@ func buildGolden() map[string][3]int {
 }
 
 func writeJSON(path string, v any) error {
+	raw, err := encodeJSON(path, v)
+	if err != nil {
+		return err
+	}
+	return writeFile(path, raw)
+}
+
+func encodeJSON(path string, v any) ([]byte, error) {
 	raw, err := json.Marshal(v)
 	if err != nil {
-		return fmt.Errorf("encode %s: %w", path, err)
+		return nil, fmt.Errorf("encode %s: %w", path, err)
 	}
-	return writeFile(path, append(raw, '\n'))
+	return append(raw, '\n'), nil
 }
 
 func writeFile(path string, data []byte) error {

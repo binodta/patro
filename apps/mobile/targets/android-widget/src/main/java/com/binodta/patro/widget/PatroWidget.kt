@@ -41,12 +41,15 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
 import com.binodta.patro.widget.PatroCalendar.BSDate
 
 /**
  * Today on the Home screen, as a printed patro: the BS day large, the month,
- * weekday and tithi, and on the wide size the next public holiday. It reads
- * only the bundled data, never the network (.arch/0001 §7).
+ * weekday and tithi, and on the wide size the next public holiday, in the
+ * app's language. It reads the data on the device (WidgetData), never the
+ * network (.arch/0001 §7).
  */
 class PatroWidget : GlanceAppWidget() {
     companion object {
@@ -84,7 +87,7 @@ class PatroWidget : GlanceAppWidget() {
             Day(today)
             if (wide && today.next != null) {
                 Spacer(GlanceModifier.width(16.dp))
-                Next(today.next, GlanceModifier.defaultWeight())
+                Next(today.next, today.en, GlanceModifier.defaultWeight())
             }
         }
     }
@@ -92,20 +95,21 @@ class PatroWidget : GlanceAppWidget() {
     @Composable
     private fun Day(today: WidgetData.Snapshot) {
         val context = LocalContext.current
+        val digits = digitsFor(today.en)
         Column(GlanceModifier.fillMaxHeight()) {
             Text(
-                "${today.monthName} ${PatroCalendar.nepaliDigits(today.date.year)}",
+                "${today.monthName} ${digits(today.date.year)}",
                 style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
             Image(
-                provider = ImageProvider(Numeral.render(context, PatroCalendar.nepaliDigits(today.date.day))),
-                contentDescription = "${today.monthName} ${PatroCalendar.nepaliDigits(today.date.day)}",
+                provider = ImageProvider(Numeral.render(context, digits(today.date.day))),
+                contentDescription = "${today.monthName} ${digits(today.date.day)}",
                 modifier = GlanceModifier.height(64.dp),
                 colorFilter = ColorFilter.tint(if (today.red) SINDOOR else INK),
             )
             Spacer(GlanceModifier.defaultWeight())
-            Text(PatroCalendar.WEEKDAYS_NE[today.weekday], style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text((if (today.en) PatroCalendar.WEEKDAYS_EN else PatroCalendar.WEEKDAYS_NE)[today.weekday], style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
             if (today.tithi != null) {
                 Text(today.tithi, style = TextStyle(color = INK, fontSize = 13.sp), maxLines = 1)
             }
@@ -113,15 +117,16 @@ class PatroWidget : GlanceAppWidget() {
     }
 
     @Composable
-    private fun Next(next: WidgetData.NextHoliday, modifier: GlanceModifier) {
-        val digits = PatroCalendar::nepaliDigits
-        val whenText = when (next.inDays) {
-            0 -> "आज"
-            1 -> "भोलि"
+    private fun Next(next: WidgetData.NextHoliday, en: Boolean, modifier: GlanceModifier) {
+        val digits = digitsFor(en)
+        val whenText = when {
+            next.inDays == 0 -> if (en) "Today" else "आज"
+            next.inDays == 1 -> if (en) "Tomorrow" else "भोलि"
+            en -> "In ${next.inDays} days"
             else -> "${digits(next.inDays)} दिनमा"
         }
         Column(modifier.fillMaxHeight()) {
-            Text("अर्को सार्वजनिक बिदा", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text(if (en) "Next public holiday" else "अर्को सार्वजनिक बिदा", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
             Spacer(GlanceModifier.height(4.dp))
             Text(next.name, style = TextStyle(color = SINDOOR, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 2)
             Spacer(GlanceModifier.defaultWeight())
@@ -130,6 +135,9 @@ class PatroWidget : GlanceAppWidget() {
         }
     }
 }
+
+/** Devanagari digits in Nepali, Latin in English, as on the web and in the app. */
+private fun digitsFor(en: Boolean): (Int) -> String = if (en) { n -> n.toString() } else PatroCalendar::nepaliDigits
 
 /** The hero numeral in Eczar ExtraBold, drawn white so Glance can tint it for light and dark. */
 private object Numeral {
@@ -150,9 +158,16 @@ private object Numeral {
     }
 }
 
-/** What the widget shows, read from the bundled data in assets/patro. */
+/**
+ * What the widget shows. The data is the set the app downloaded, when
+ * data/current.json in the app's files names one verified for this build's
+ * bundled data (.arch/0004), and otherwise the bundled copy in assets/patro.
+ * The language is the app's, from settings.json. Any unreadable file means
+ * the bundled data or Nepali, never an empty widget.
+ */
 object WidgetData {
     data class Snapshot(
+        val en: Boolean,
         val date: BSDate,
         val monthName: String,
         val weekday: Int,
@@ -163,42 +178,84 @@ object WidgetData {
 
     data class NextHoliday(val name: String, val date: BSDate, val monthName: String, val inDays: Int)
 
+    /** Where one data set's files are read from, and its version. */
+    private class Source(val version: String, val read: (String) -> String)
+
+    private var cachedVersion: String? = null
     private var range: PatroCalendar.Range? = null
     private val events = HashMap<Int, PatroCalendar.Events?>()
 
-    private fun range(context: Context): PatroCalendar.Range =
-        range ?: PatroCalendar.parseRange(context.assets.open("patro/range.json").bufferedReader().readText()).also { range = it }
-
-    private fun events(context: Context, year: Int): PatroCalendar.Events? = events.getOrPut(year) {
-        runCatching { PatroCalendar.parseEvents(context.assets.open("patro/events/$year.json").bufferedReader().readText()) }.getOrNull()
+    private fun bundled(context: Context): Source {
+        val read = { path: String -> context.assets.open("patro/$path").bufferedReader().use { it.readText() } }
+        return Source(JSONObject(read("manifest.json")).getString("version"), read)
     }
 
+    private fun source(context: Context): Source {
+        val bundled = bundled(context)
+        return runCatching {
+            val data = File(context.filesDir, "patro/data")
+            val current = JSONObject(File(data, "current.json").readText())
+            val version = current.getString("version")
+            val dir = File(data, version)
+            if (current.getString("base") != bundled.version || !File(dir, "range.json").isFile) return bundled
+            Source(version) { path -> File(dir, path).readText() }
+        }.getOrDefault(bundled)
+    }
+
+    private fun english(context: Context): Boolean = runCatching {
+        JSONObject(File(context.filesDir, "patro/settings.json").readText()).optString("lang") == "en"
+    }.getOrDefault(false)
+
+    /** Parses the set once per version; a new set clears what the old one cached. */
+    private fun load(context: Context): Pair<Source, PatroCalendar.Range> {
+        var source = source(context)
+        if (source.version != cachedVersion || range == null) {
+            val parsed = runCatching { PatroCalendar.parseRange(source.read("range.json")) }.getOrNull()
+                ?: bundled(context).also { source = it }.let { PatroCalendar.parseRange(it.read("range.json")) }
+            range = parsed
+            events.clear()
+            cachedVersion = source.version
+        }
+        return source to range!!
+    }
+
+    private fun events(source: Source, year: Int): PatroCalendar.Events? = events.getOrPut(year) {
+        runCatching { PatroCalendar.parseEvents(source.read("events/$year.json")) }.getOrNull()
+    }
+
+    /** Synchronized: every placed widget redraws on its own thread, over one cache. */
+    @Synchronized
     fun snapshot(context: Context, now: Long): Snapshot? {
-        val range = range(context)
+        val (source, range) = load(context)
+        val en = english(context)
         val todayDay = PatroCalendar.nepalEpochDay(now)
         val date = PatroCalendar.toBS(range, todayDay) ?: return null
-        val events = events(context, date.year)
+        val events = events(source, date.year)
         val event = events?.on(date)
         val weekday = PatroCalendar.weekday(todayDay)
         return Snapshot(
+            en = en,
             date = date,
-            monthName = range.namesNe[date.month - 1],
+            monthName = monthName(range, date, en),
             weekday = weekday,
             tithi = event?.tithi,
             red = weekday == 6 || PatroCalendar.isPublicHoliday(event, events, weekday),
-            next = nextHoliday(context, range, todayDay),
+            next = nextHoliday(source, range, todayDay, en),
         )
     }
 
+    private fun monthName(range: PatroCalendar.Range, date: BSDate, en: Boolean): String =
+        (if (en) range.namesEn else range.namesNe)[date.month - 1]
+
     /** The first public holiday from today on, within the festival data; null past its end. */
-    private fun nextHoliday(context: Context, range: PatroCalendar.Range, from: Long): NextHoliday? {
+    private fun nextHoliday(source: Source, range: PatroCalendar.Range, from: Long, en: Boolean): NextHoliday? {
         for (offset in 0..400) {
             val day = from + offset
             val date = PatroCalendar.toBS(range, day) ?: return null
-            val events = events(context, date.year) ?: return null
+            val events = events(source, date.year) ?: return null
             val event = events.on(date)
             if (PatroCalendar.isPublicHoliday(event, events, PatroCalendar.weekday(day))) {
-                return NextHoliday(event!!.festival!!, date, range.namesNe[date.month - 1], offset)
+                return NextHoliday(event!!.festival!!, date, monthName(range, date, en), offset)
             }
         }
         return null

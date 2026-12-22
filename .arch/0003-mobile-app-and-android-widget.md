@@ -8,9 +8,9 @@ Android. The iOS widget waits for a Mac.
 - **Not a second implementation of the calendar.** The app reads
   `@patro/core`. The widget's Kotlin is a port of only the lookup, and it is
   tested against `data/golden/days.json` like the TS.
-- **Not online-first.** The data ships inside the app and the widget. The
-  update flow of `.arch/0001` §7 (`manifest.json`, sha256, atomic swap) is
-  not built yet. Until it is, new festival data needs an app release.
+- **Not online-first.** The data ships inside the app and the widget. A
+  newer set is downloaded at most daily, and the bundled one is the fallback
+  (`.arch/0004`).
 - **Not Expo Router or EAS.** The scaffold suggests both. Three screens do
   not need a router, and builds run locally with `expo run:android`.
 
@@ -34,7 +34,7 @@ JSON.
 
 **The display font is one merged TTF.** Android loads neither woff2 nor
 `unicode-range`, so `tools/fonts/subset.sh` merges the Devanagari and Latin
-subsets into `PatroDisplay.ttf` (12 KB).
+subsets into `PatroDisplay.ttf` (9.3 KB).
 
 **The widget is native Glance, wired in by a config plugin.**
 `plugins/withPatroWidget.js` copies `targets/android-widget/` into the
@@ -60,8 +60,8 @@ alarm, which may run a few minutes late.
 
 The numeral is Eczar ExtraBold, drawn to a white bitmap and tinted through a
 day/night `ColorProvider`, so it follows dark mode like the text does. The
-widget is Nepali only for now: the reader's language setting lives in the
-app, and the widget cannot see it yet.
+widget follows the app's language, which the app keeps on the device
+(`.arch/0004`).
 
 **Permissions.** The app blocks four permissions it never uses: storage
 read and write, drawing over other apps, and vibrate.

@@ -87,8 +87,8 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   the day-page window so far; the ICS feeds start at 2082). `holidays/`: the
   official public-holiday lists.
 - `cmd/patro-gen/`: writes `data/`.
-- `data/`: generated: `range.json`, `events/<year>.json`, `golden/days.json`,
-  `ics/`.
+- `data/`: generated: `range.json`, `events/<year>.json`, `manifest.json`
+  (their sha256, for app updates), `golden/days.json`, `ics/`.
 - `tools/festivals/build.py`: builds `festivals/seed/` from Sajilo's dataset.
 - `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and
   formatting. Used by the web now, and by the Expo app in Phase 2.
@@ -96,6 +96,10 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   with the data bundled by `scripts/bundle-data.mjs`. `targets/android-widget/`
   is the Glance widget (Kotlin), wired into the generated `android/` by
   `plugins/withPatroWidget.js`. Never edit `android/`; it is regenerated.
+  `src/update.ts` fetches newer data at most daily and `src/storage.ts` keeps
+  it and the language where the widget reads them too (`.arch/0004`);
+  `modules/patro-widget` is the local Expo module that tells the widget to
+  redraw.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`

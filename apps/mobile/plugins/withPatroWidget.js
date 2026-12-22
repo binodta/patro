@@ -4,9 +4,10 @@
  * plugin is the only place the widget is wired in (.arch/0003).
  *
  * - Copies the Kotlin sources, the unit test and the widget's resources.
- * - Copies data/range.json and data/events/*.json, plus the display font, into
- *   assets/patro, so the widget reads the same generated data as every client
- *   and works with no network.
+ * - Copies data/range.json, data/events/*.json and data/manifest.json, plus the
+ *   display font, into assets/patro, so the widget reads the same generated
+ *   data as every client and works with no network. A data update the app
+ *   downloads (.arch/0004) is read from app storage instead.
  * - Adds Glance and the Compose compiler plugin at React Native's Kotlin
  *   version, the receiver, and the alarm and boot permissions it needs.
  */
@@ -58,6 +59,7 @@ const withFiles = (config) =>
       fs.rmSync(assets, { recursive: true, force: true });
       fs.mkdirSync(path.join(assets, "events"), { recursive: true });
       fs.copyFileSync(path.join(DATA, "range.json"), path.join(assets, "range.json"));
+      fs.copyFileSync(path.join(DATA, "manifest.json"), path.join(assets, "manifest.json"));
       for (const f of fs.readdirSync(path.join(DATA, "events"))) {
         fs.copyFileSync(path.join(DATA, "events", f), path.join(assets, "events", f));
       }

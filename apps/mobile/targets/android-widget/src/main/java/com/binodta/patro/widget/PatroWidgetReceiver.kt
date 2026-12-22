@@ -17,8 +17,10 @@ import kotlinx.coroutines.launch
 /**
  * Keeps the widget on the Nepal day (.arch/0001 §7): an exact alarm at each
  * Nepal midnight (18:15 UTC) redraws it, as do a clock or time-zone change
- * and a reboot. The 30-minute updatePeriodMillis in patro_widget_info.xml is
- * the safety net if an alarm is ever late. No network, ever.
+ * and a reboot, and so does the app after a language switch or a data
+ * update (ACTION_RELOAD). The 30-minute updatePeriodMillis in
+ * patro_widget_info.xml is the safety net if an alarm is ever late. No
+ * network, ever.
  */
 class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = PatroWidget()
@@ -41,6 +43,7 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
+            ACTION_RELOAD,
             -> {
                 if (!hasWidgets(context)) return
                 val pending = goAsync()
@@ -58,6 +61,9 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
 
     companion object {
         const val ACTION_MIDNIGHT = "com.binodta.patro.widget.NEPAL_MIDNIGHT"
+
+        /** Sent by the app (modules/patro-widget) after a language switch or a data update. */
+        const val ACTION_RELOAD = "com.binodta.patro.widget.RELOAD"
 
         private fun alarms(context: Context) = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 

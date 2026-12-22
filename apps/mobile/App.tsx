@@ -1,19 +1,24 @@
 /**
- * patro's app shell: the पात्रो masthead with the language switch, three
- * tabs (today, festivals, convert), and the shared state between them: the
- * live Nepal day, the day shown in the hero and the month in the grid.
+ * patro's app shell: the पात्रो masthead with the language switch (kept on
+ * the device, and followed by the widget), three tabs (today, festivals,
+ * convert), and the shared state between them: the live Nepal day, the day
+ * shown in the hero and the month in the grid. It also starts the daily
+ * data-update check (src/update.ts).
  */
 import { dictionary, toBS, type BSDate, type Locale } from "@patro/core";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View, useColorScheme } from "react-native";
+import { AppState, Pressable, StyleSheet, Text, View, useColorScheme } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { reloadWidget } from "./modules/patro-widget";
 import { range, useNepalToday } from "./src/data";
 import { ConvertScreen } from "./src/screens/ConvertScreen";
 import { FestivalsScreen } from "./src/screens/FestivalsScreen";
 import { TodayScreen } from "./src/screens/TodayScreen";
+import { saveLang, savedLang } from "./src/storage";
 import { DISPLAY, usePalette } from "./src/theme";
+import { checkForUpdate } from "./src/update";
 
 type Tab = "today" | "festivals" | "convert";
 
@@ -23,7 +28,7 @@ export default function App() {
   const scheme = useColorScheme();
   const todayAD = useNepalToday();
   const today = toBS(range, todayAD) as BSDate;
-  const [lang, setLang] = useState<Locale>("ne");
+  const [lang, setLang] = useState<Locale>(savedLang);
   const [tab, setTab] = useState<Tab>("today");
   const [selected, setSelected] = useState<BSDate>(today);
   const [shown, setShown] = useState({ year: today.year, month: today.month });
@@ -40,6 +45,20 @@ export default function App() {
     }
     setLastToday(todayAD);
   }, [todayAD]);
+
+  // New festival data, at most daily: at launch and on coming back to the app.
+  useEffect(() => {
+    checkForUpdate();
+    const sub = AppState.addEventListener("change", (state) => state === "active" && checkForUpdate());
+    return () => sub.remove();
+  }, []);
+
+  const switchLang = () => {
+    const next = lang === "ne" ? "en" : "ne";
+    setLang(next);
+    saveLang(next);
+    reloadWidget();
+  };
 
   const open = (date: BSDate) => {
     setSelected(date);
@@ -66,7 +85,7 @@ export default function App() {
             </Text>
           </Pressable>
           <Pressable
-            onPress={() => setLang(lang === "ne" ? "en" : "ne")}
+            onPress={switchLang}
             hitSlop={10}
             accessibilityRole="button"
             accessibilityLanguage={lang === "ne" ? "en" : "ne"}

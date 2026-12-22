@@ -21,6 +21,9 @@ import type { EventsFile, RangeFile } from "@patro/core";
 
 export const range: RangeFile = require("../../../../data/range.json");
 
+/** The version of this bundled set (data/manifest.json), to tell it from a downloaded one. */
+export const version: string = require("../../../../data/manifest.json").version;
+
 export const events: Record<number, EventsFile> = {
 ${years.map((y) => `  ${y}: require("../../../../data/events/${y}.json"),`).join("\n")}
 };

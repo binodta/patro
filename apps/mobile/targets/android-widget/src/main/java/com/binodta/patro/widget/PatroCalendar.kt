@@ -19,7 +19,7 @@ object PatroCalendar {
 
     data class Month(val year: Int, val month: Int, val startEpochDay: Long, val days: Int)
 
-    class Range(val months: List<Month>, val namesNe: List<String>) {
+    class Range(val months: List<Month>, val namesNe: List<String>, val namesEn: List<String>) {
         fun month(year: Int, month: Int): Month? = months.firstOrNull { it.year == year && it.month == month }
     }
 
@@ -32,6 +32,7 @@ object PatroCalendar {
     fun parseRange(json: String): Range {
         val root = JSONObject(json)
         val names = root.getJSONObject("month_names").getJSONArray("ne")
+        val namesEn = root.getJSONObject("month_names").getJSONArray("en")
         val years = root.getJSONObject("years")
         val months = mutableListOf<Month>()
         for (key in years.keys()) {
@@ -42,7 +43,7 @@ object PatroCalendar {
             }
         }
         months.sortBy { it.startEpochDay }
-        return Range(months, List(names.length()) { names.getString(it) })
+        return Range(months, List(names.length()) { names.getString(it) }, List(namesEn.length()) { namesEn.getString(it) })
     }
 
     fun parseEvents(json: String): Events {
@@ -120,4 +121,6 @@ object PatroCalendar {
     fun nepaliDigits(n: Int): String = n.toString().map { if (it in '0'..'9') DIGITS[it - '0'] else it }.joinToString("")
 
     val WEEKDAYS_NE = listOf("आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार")
+
+    val WEEKDAYS_EN = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 }

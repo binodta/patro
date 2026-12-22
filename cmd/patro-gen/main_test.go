@@ -2,11 +2,16 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"os"
 	"strings"
 	"testing"
 	"time"
 	"unicode/utf8"
+
+	"github.com/binodta/patro/festivals"
 )
 
 func TestRangeAnchors(t *testing.T) {
@@ -138,7 +143,7 @@ func TestOutputIsDeterministic(t *testing.T) {
 	if err := run(b); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"range.json", "events/2083.json", "golden/days.json", "ics/holidays.ics", "ics/festivals.ics"} {
+	for _, name := range []string{"range.json", "events/2083.json", "manifest.json", "golden/days.json", "ics/holidays.ics", "ics/festivals.ics"} {
 		x, errA := os.ReadFile(a + "/" + name)
 		y, errB := os.ReadFile(b + "/" + name)
 		if errA != nil || errB != nil {
@@ -146,6 +151,37 @@ func TestOutputIsDeterministic(t *testing.T) {
 		}
 		if !bytes.Equal(x, y) {
 			t.Errorf("%s differs between two runs", name)
+		}
+	}
+}
+
+func TestManifestMatchesTheFiles(t *testing.T) {
+	out := t.TempDir()
+	if err := run(out); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(out + "/manifest.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m manifestFile
+	if err := json.Unmarshal(raw, &m); err != nil {
+		t.Fatal(err)
+	}
+	if m.Schema != schema || len(m.Version) != 16 || m.Files[0].Path != "range.json" {
+		t.Fatalf("manifest = schema %d, version %q, first %q", m.Schema, m.Version, m.Files[0].Path)
+	}
+	if len(m.Files) != 1+len(festivals.Years()) {
+		t.Errorf("%d files, want range.json and %d events files", len(m.Files), len(festivals.Years()))
+	}
+	for _, f := range m.Files {
+		data, err := os.ReadFile(out + "/" + f.Path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sum := sha256.Sum256(data)
+		if hex.EncodeToString(sum[:]) != f.SHA256 || len(data) != f.Bytes {
+			t.Errorf("%s: manifest says %s (%d bytes), file is %x (%d bytes)", f.Path, f.SHA256, f.Bytes, sum, len(data))
 		}
 	}
 }
