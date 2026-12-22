@@ -1,0 +1,14 @@
+# Go
+/patro-gen
+*.test
+*.out
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Local env
+.env
+.env.*
+!.env.example

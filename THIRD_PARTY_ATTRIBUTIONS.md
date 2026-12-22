@@ -1,0 +1,38 @@
+# Third-party attributions
+
+Parts of this repository are derived from other people's work. This file records
+what, and under which license. Everything here is permissively licensed and
+compatible with the MIT project license.
+
+## Bikram Sambat calendar (`bsdate/`, `festivals/`)
+
+- **Algorithm and month-length table** — ported from
+  [adarshaacharya/sajilo](https://github.com/adarshaacharya/sajilo),
+  `crates/sajilo-core/src/calendar/bikram_sambat.rs` and
+  `src/numerals.rs`.
+  MIT License, Copyright (c) 2026 Adarsha Acharya.
+  Sajilo's own header records that its table was copied mechanically from
+  `BikramSambatCalendar.swift` and checked month by month against a published
+  Nepali calendar through BS 2084.
+
+- **Festival/tithi data** (`festivals/seed/`) — reduced by
+  `tools/festivals/build.py` from Sajilo's `data/calendar-events/` (same MIT
+  license and copyright). Sajilo's `THIRD_PARTY_ATTRIBUTIONS.md` records that
+  its calendar data comes from the Nepal Panchanga Nirnayak Samiti calendars.
+
+- **Calendar data provenance** — Bikram Sambat month lengths and festival dates
+  are set and published by the Nepal Panchanga Nirnayak Samiti; they are facts,
+  not copyrightable expression.
+
+### Not used, and why
+
+- `github.com/opensource-nepal/go-nepali` and
+  `github.com/sandeepdhakal/go-nepali-date` are both **GPL-3.0**; linking either
+  would relicense this project. They were read for reference only.
+- The MIT [`sonill/nepali-dates`](https://github.com/sonill/nepali-dates)
+  dataset was cross-checked and is **off by one day for BS 2081-2083** against
+  the published calendar (e.g. it gives BS 2082 Jestha 1 = 2025-05-14; the
+  published value is 2025-05-15). It is deliberately not the data source here.
+
+The engine and data were developed first in np-search (same author, MIT), which
+is discontinued; they moved here unchanged.

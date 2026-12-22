@@ -1,0 +1,139 @@
+package main
+
+import (
+	"bytes"
+	"os"
+	"strings"
+	"testing"
+	"time"
+	"unicode/utf8"
+)
+
+func TestRangeAnchors(t *testing.T) {
+	r := buildRange()
+	if r.ProvisionalFrom != 2085 {
+		t.Errorf("provisional_from = %d, want 2085", r.ProvisionalFrom)
+	}
+	if len(r.Years) != 99 {
+		t.Errorf("%d years, want 99 (BS 1992-2090)", len(r.Years))
+	}
+	cases := []struct {
+		year  string
+		month int
+		start string
+		days  int
+	}{
+		{"1992", 1, "1935-04-13", 31}, // the epoch
+		{"2083", 9, "2026-12-16", 30}, // Poush 2083: 2026-12-22 is Poush 7
+		{"2084", 1, "2027-04-14", 31},
+	}
+	for _, c := range cases {
+		got := r.Years[c.year][c.month-1]
+		if got.Month != c.month || got.StartAD != c.start || got.Days != c.days {
+			t.Errorf("BS %s month %d = %+v, want start %s, %d days", c.year, c.month, got, c.start, c.days)
+		}
+	}
+	if r.MonthNames.Ne[8] != "पुष" || r.MonthNames.En[8] != "Poush" {
+		t.Errorf("month 9 names = %q/%q", r.MonthNames.Ne[8], r.MonthNames.En[8])
+	}
+}
+
+func TestEventsPassThrough(t *testing.T) {
+	f := buildEvents(2083)
+	if got := f.Days["9-7"].Tithi; got != "त्रयोदशी" {
+		t.Errorf("BS 2083 Poush 7 tithi = %q, want त्रयोदशी", got)
+	}
+	if d := f.Days["6-3"]; !d.Holiday || !strings.Contains(d.Festival, "संविधान दिवस") {
+		t.Errorf("BS 2083 Ashwin 3 (Constitution Day) = %+v, want a holiday", d)
+	}
+}
+
+func TestGoldenCoversTheRange(t *testing.T) {
+	g := buildGolden()
+	if got := g["2026-12-22"]; got != [3]int{2083, 9, 7} {
+		t.Errorf("2026-12-22 = %v, want 2083-09-07", got)
+	}
+	if got := g["1935-04-13"]; got != [3]int{1992, 1, 1} {
+		t.Errorf("1935-04-13 = %v, want the epoch 1992-01-01", got)
+	}
+	if _, ok := g["1935-04-12"]; ok {
+		t.Error("the day before the epoch is in the golden set")
+	}
+	// 99 years of 365 or 366 days.
+	if n := len(g); n < 99*365 || n > 99*366 {
+		t.Errorf("golden has %d days", n)
+	}
+}
+
+func TestHolidaysLeaveOutSaturdays(t *testing.T) {
+	ics := string(buildICS(holidaysCalendar))
+	for _, block := range strings.Split(ics, "BEGIN:VEVENT")[1:] {
+		i := strings.Index(block, "DTSTART;VALUE=DATE:")
+		day, err := time.Parse("20060102", block[i+19:i+27])
+		if err != nil {
+			t.Fatalf("bad DTSTART in %q", block)
+		}
+		if day.Weekday() == time.Saturday {
+			t.Errorf("holiday feed has a Saturday: %s", day.Format(time.DateOnly))
+		}
+	}
+	// Ghatasthapana, BS 2082 Ashwin 6 (Monday 2025-09-22), is a weekday
+	// public holiday.
+	if !strings.Contains(ics, "UID:2082-06-06-holiday@400bc.com") {
+		t.Error("Ghatasthapana (BS 2082-06-06) is missing from the holiday feed")
+	}
+	// Janai Purnima, BS 2082 Shrawan 24, fell on Saturday 2025-08-09: it is
+	// left out here and kept in the festivals feed.
+	if strings.Contains(ics, "UID:2082-04-24-holiday@400bc.com") {
+		t.Error("a Saturday (BS 2082-04-24) is in the holiday feed")
+	}
+}
+
+func TestICSLinesAreFoldedAndValid(t *testing.T) {
+	for _, kind := range []calendarKind{holidaysCalendar, festivalsCalendar} {
+		ics := buildICS(kind)
+		if !utf8.Valid(ics) {
+			t.Fatalf("%s feed is not valid UTF-8", kind.slug)
+		}
+		for _, line := range strings.Split(string(ics), "\r\n") {
+			if len(line) > 75 {
+				t.Errorf("%s feed has a %d-octet line: %q", kind.slug, len(line), line)
+			}
+		}
+	}
+}
+
+func TestFoldRoundTrips(t *testing.T) {
+	long := "SUMMARY:" + strings.Repeat("नववर्ष आरम्भ, ", 10)
+	folded := fold(long)
+	if got := strings.ReplaceAll(strings.TrimSuffix(folded, "\r\n"), "\r\n ", ""); got != long {
+		t.Errorf("unfolding gave %q, want %q", got, long)
+	}
+}
+
+func TestEscapeText(t *testing.T) {
+	got := escapeText(`a, b; c\d`)
+	if want := `a\, b\; c\\d`; got != want {
+		t.Errorf("escapeText = %q, want %q", got, want)
+	}
+}
+
+func TestOutputIsDeterministic(t *testing.T) {
+	a, b := t.TempDir(), t.TempDir()
+	if err := run(a); err != nil {
+		t.Fatal(err)
+	}
+	if err := run(b); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"range.json", "events/2083.json", "golden/days.json", "ics/holidays.ics", "ics/festivals.ics"} {
+		x, errA := os.ReadFile(a + "/" + name)
+		y, errB := os.ReadFile(b + "/" + name)
+		if errA != nil || errB != nil {
+			t.Fatalf("read %s: %v %v", name, errA, errB)
+		}
+		if !bytes.Equal(x, y) {
+			t.Errorf("%s differs between two runs", name)
+		}
+	}
+}
