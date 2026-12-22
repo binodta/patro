@@ -37,3 +37,12 @@ test("digits and punctuation", () => {
   assert.equal(p("k'?if"), "पुरुष");
   assert.equal(p("g]kfn, ef/t"), "नेपाल, भारत");
 });
+
+test("common words of notices and forms", () => {
+  const cases: [string, string][] = [
+    ["g]kfn ;/sf/", "नेपाल सरकार"], ["k|wfgdGqL", "प्रधानमन्त्री"], ["dGqfno", "मन्त्रालय"], ["ljBfno", "विद्यालय"],
+    ["k|b]z", "प्रदेश"], [";+3Lo nf]stGq", "संघीय लोकतन्त्र"], ["/fli6«o", "राष्ट्रिय"], ["Pp6f", "एउटा"],
+    ["O{Zj/", "ईश्वर"], ["s[lif", "कृषि"], ["ljsf;", "विकास"], ["!@#$%", "१२३४५"],
+  ];
+  for (const [preeti, unicode] of cases) assert.equal(p(preeti), unicode, preeti);
+});

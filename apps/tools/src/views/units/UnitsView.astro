@@ -67,11 +67,13 @@ const faq: [string, string][] = en
       ["How many grams is one tola?", "One tola is 11.6638 grams under the Act; gold dealers round it to 11.664 g. 10 grams is about 0.857 tola."],
       ["How many kg is a dharni?", "One dharni is 2.3934 kg, which is 12 pau. A man is 40 ser, about 37.32 kg."],
       ["How many mana in a pathi, and pathi in a muri?", "8 mana make a pathi (4.546 litres), and 20 pathi make a muri (90.92 litres)."],
+      ["Is a pau 250 grams?", "In shops, a pau often means a quarter kilo (250 g). The Act's pau is a twelfth of a dharni, 199.45 g: this page uses the Act's. A muri of grain also differs by weight with the grain; this page gives its volume."],
     ]
   : [
       ["एक तोलामा कति ग्राम?", "ऐनअनुसार एक तोला ११.६६३८ ग्राम हो; सुन व्यापारीले ११.६६४ ग्राम मान्छन्। १० ग्राम करिब ०.८५७ तोला हो।"],
       ["एक धार्नीमा कति किलो?", "एक धार्नी २.३९३४ किलो, अर्थात् १२ पाउ हो। एक मन ४० सेर, करिब ३७.३२ किलो हो।"],
       ["एक पाथीमा कति माना, र मुरीमा कति पाथी?", "८ माना = १ पाथी (४.५४६ लिटर), र २० पाथी = १ मुरी (९०.९२ लिटर)।"],
+      ["पाउ भनेको २५० ग्राम हो?", "पसलमा पाउ भन्दा प्रायः पाव किलो (२५० ग्राम) बुझिन्छ। ऐनको पाउ धार्नीको बाह्रौं भाग, १९९.४५ ग्राम हो: यो पेजले ऐनको मान प्रयोग गर्छ। मुरीको तौल अन्नअनुसार फरक हुन्छ; यहाँ आयतन दिइएको छ।"],
     ];
 const value = (n: number) => digits(String(Number(n.toPrecision(6))), lang);
 ---
