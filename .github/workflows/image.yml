@@ -1,0 +1,59 @@
+# Builds the site image for the hh-ktm cluster and pushes it to
+# ghcr.io/binodta/patro-web (.arch/0005), on every push to main or by hand.
+# It does not deploy: Phase 2 adds the daily 18:16 UTC run and the rollout
+# on the node.
+#
+# Only GitHub's own actions, plain docker commands, and the run's own
+# GITHUB_TOKEN: it can publish packages of this repository only, and lapses
+# when the run ends. No personal or organization token is involved.
+name: image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/binodta/patro-web
+
+jobs:
+  image:
+    # Never from a fork or a copy of the repository.
+    if: github.repository == 'binodta/patro'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: test
+        run: npm test
+      - name: build
+        run: npm run build
+      - name: byte budget
+        run: npm run budget
+      - name: image
+        run: docker build -f deploy/Dockerfile -t "$IMAGE:$GITHUB_SHA" .
+      - name: image test
+        run: deploy/test.sh "$IMAGE:$GITHUB_SHA"
+      - name: push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")
+          echo "pushed $digest"
+          echo "Pushed \`$digest\` (commit $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+          docker logout ghcr.io

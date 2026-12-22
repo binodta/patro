@@ -1,17 +1,14 @@
-# Builds the site and deploys it to Cloudflare Pages (.arch/0001 §3a, D9):
-# on every push to main, and every day at 18:16 UTC, one minute after Nepal
-# midnight, so the pre-rendered "today" is the new Nepal day. GitHub can start
-# a scheduled run late; scripts/today.ts corrects the page in the meantime.
+# The standby origin: builds the site and deploys it to Cloudflare Pages
+# (.arch/0001 §3a, D9). The site is served from the hh-ktm cluster
+# (.arch/0005, image.yml); this runs only when started by hand, so moving
+# the patro.400bc.com record to Pages needs no rebuild.
 #
 # Needs the repository secrets CLOUDFLARE_API_TOKEN (Pages: Edit, for this
 # account only) and CLOUDFLARE_ACCOUNT_ID, and a Pages project named patro.
+# Only GitHub's own actions; Wrangler runs pinned from npm.
 name: deploy
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "16 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,8 +36,7 @@ jobs:
       - name: byte budget
         run: npm run budget
       - name: deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/web/dist --project-name=patro --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.176.2 pages deploy apps/web/dist --project-name=patro --branch=main
