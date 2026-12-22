@@ -175,6 +175,14 @@ Phase 3: tidy up.
 - `CLAUDE.md`, `README.md`, `package.json` and `.arch/0001` (the domain line,
   the Phase 1 checklist) say 400bc.com/calendar.
 
+## Rollouts without dropped requests
+
+The first rollouts answered 502 for a few seconds: the old pod stopped
+before Traefik had taken it out of its endpoints. The pod now waits 5 s in
+a `preStop` hook before nginx gets SIGQUIT (its graceful stop), within the
+30 s grace period. Checked 2026-12-22: 342 requests at about 5 a second
+across a `rollout restart`, all 200.
+
 ## External calls and failure
 
 - **The node is down** (power, ISP or disk). Cloudflare serves its edge copy
