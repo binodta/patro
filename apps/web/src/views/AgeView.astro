@@ -1,0 +1,145 @@
+---
+/**
+ * The age calculator (.arch/0006), for "nepali age calculator": a BS date of
+ * birth gives the age today in BS years, months and days. A second form
+ * counts the span between any two BS dates. Both need scripts/age.ts, so
+ * they are rendered hidden and the script shows them, as the converter does.
+ */
+import { numeral, type Locale } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import ShareLinks from "../components/ShareLinks.astro";
+import { range, today } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+import { ageMeta, pageCrumbs } from "../lib/seo";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const meta = ageMeta(lang);
+const names = lang === "en" ? range.month_names.en : range.month_names.ne;
+const fields = (prefix: string, year: number, month: number, day: number) => ({ prefix, year, month, day });
+const forms = [
+  { mode: "age", legend: t.birthDate, dates: [fields("", today.year - 25, 1, 1)] },
+  {
+    mode: "between",
+    legend: t.betweenTitle,
+    dates: [fields("from-", today.year, 1, 1), fields("to-", today.year, today.month, today.day)],
+  },
+];
+---
+
+<Base lang={lang} path="/age" title={meta.title} description={meta.description} jsonLd={[pageCrumbs(lang, t.navAge, "/age")]}>
+  <h1>{t.ageTitle}</h1>
+  <p class="intro">{t.ageIntro}</p>
+  <div class="tools" data-age hidden>
+    {
+      forms.map((f) => (
+        <form class="row" data-mode={f.mode} novalidate>
+          {f.mode === "between" && <h2>{f.legend}</h2>}
+          {f.dates.map((d, i) => (
+            <fieldset>
+              <legend>{f.mode === "age" ? f.legend : i === 0 ? t.fromDate : t.toDate}</legend>
+              <label>
+                <span class="label">{t.year}</span>
+                <input name={`${d.prefix}year`} inputmode="numeric" autocomplete="off" size="5" value={numeral(d.year, lang)} />
+              </label>
+              <label>
+                <span class="label">{t.month}</span>
+                <select name={`${d.prefix}month`}>
+                  {names.map((name, i) => (
+                    <option value={i + 1} selected={i + 1 === d.month}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span class="label">{t.day}</span>
+                <input name={`${d.prefix}day`} inputmode="numeric" autocomplete="off" size="3" value={numeral(d.day, lang)} />
+              </label>
+            </fieldset>
+          ))}
+          <output aria-live="polite" />
+        </form>
+      ))
+    }
+  </div>
+  <ShareLinks lang={lang} path="/age" text={meta.title.split(" | ")[0]} />
+</Base>
+
+<script>
+  import "../scripts/age";
+</script>
+
+<style>
+  .intro {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+  }
+  .tools {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+  .tools[hidden] {
+    display: none;
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .label {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  input,
+  select {
+    font: inherit;
+    font-size: var(--step-1);
+    color: var(--ink);
+    background: var(--paper);
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 0.2rem 0.1rem;
+    min-height: 2.75rem;
+  }
+  select {
+    padding-right: 1.25rem;
+  }
+  output {
+    display: block;
+    min-height: 3.5rem;
+    font-size: var(--step-0);
+  }
+  output :global(.answer) {
+    display: block;
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  output :global(.error) {
+    color: var(--sindoor);
+  }
+</style>

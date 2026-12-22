@@ -1,0 +1,9 @@
+---
+import HolidaysView from "../../views/HolidaysView.astro";
+import { holidayPaths } from "../../lib/paths";
+
+export const getStaticPaths = holidayPaths;
+const { year } = Astro.props;
+---
+
+<HolidaysView lang="ne" year={year} />

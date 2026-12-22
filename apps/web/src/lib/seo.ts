@@ -123,6 +123,37 @@ export function converterMeta(range: RangeFile, lang: Locale): Meta {
   };
 }
 
+/** /calendar/age: "nepali age calculator", "age calculator bs". */
+export function ageMeta(lang: Locale): Meta {
+  if (lang === "en") {
+    return {
+      title: "Nepali Age Calculator (BS): Age in Years, Months and Days | Nepali Patro",
+      description:
+        "Find an age from a Bikram Sambat date of birth, in BS years, months and days, with the AD date of birth and the days to the next birthday. Also counts the days between two dates.",
+    };
+  }
+  return {
+    title: "उमेर गणना (बि.सं.): वर्ष, महिना र दिनमा उमेर | नेपाली पात्रो",
+    description: "बि.सं. जन्म मितिबाट आजसम्मको उमेर वर्ष, महिना र दिनमा, ई.सं. जन्म मिति र अर्को जन्मदिनसम्मका दिन। दुई मितिबीचको फरक पनि।",
+  };
+}
+
+/** /calendar/2083/holidays: "public holidays 2083", "sarkari bida 2083". */
+export function holidaysMeta(year: number, count: number, adYears: string, lang: Locale): Meta {
+  const y = numeral(year, lang);
+  const n = numeral(count, lang);
+  if (lang === "en") {
+    return {
+      title: `Public Holidays in Nepal ${y} BS (${adYears}): Full List | Nepali Patro`,
+      description: `All ${n} public holidays of BS ${y} (${adYears}), with each date in BS and AD, the weekday, and who gets the day off.`,
+    };
+  }
+  return {
+    title: `सार्वजनिक बिदा ${y}: पूरा सूची (${adYears}) | नेपाली पात्रो`,
+    description: `बि.सं. ${y} (${adYears}) का सबै ${n} सार्वजनिक बिदा: बि.सं. र ई.सं. मिति, बार, र कसका लागि बिदा।`,
+  };
+}
+
 /** The title suffix for the other pages. */
 export const suffix = (lang: Locale) => ` | ${brand[lang]}`;
 
@@ -142,9 +173,13 @@ export function breadcrumbs(lang: Locale, range: RangeFile, bs: { year: number; 
   return trail(lang, crumbs);
 }
 
-/** Home › converter. */
-export const converterCrumbs = (lang: Locale): JsonLd =>
-  trail(lang, [[brand[lang], "/"], [lang === "en" ? "Date converter" : "मिति परिवर्तक", "/converter"]]);
+/** Home › a page of its own, such as the converter. */
+export const pageCrumbs = (lang: Locale, name: string, path: string): JsonLd =>
+  trail(lang, [[brand[lang], "/"], [name, path]]);
+
+/** Home › year › its holiday list. */
+export const holidayCrumbs = (lang: Locale, year: number, name: string): JsonLd =>
+  trail(lang, [[brand[lang], "/"], [numeral(year, lang), `/${year}`], [name, `/${year}/holidays`]]);
 
 function trail(lang: Locale, crumbs: [string, string][]): JsonLd {
   return {

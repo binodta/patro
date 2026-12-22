@@ -15,7 +15,7 @@ the owner.
 Phase 1 detail: The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
 built: today (with the BS↔AD converter), month, day and year pages,
-`/festivals`, `/subscribe`, the sitemap, and a 404 page that renders days
+`/festivals`, `/subscribe`, `/converter`, `/age`, `/<year>/holidays`, the sitemap, and a 404 page that renders days
 outside the pre-rendered window, all in both languages. Still to do for
 Phase 1: hosting on the hh-ktm cluster at 400bc.com/calendar behind
 Cloudflare (`.arch/0005`; `deploy/`, `.github/workflows/image.yml`; Pages
@@ -110,7 +110,8 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   copies `range.json`, the events and the ICS feeds into `public/`.
   `src/scripts/convert.ts` (the converter, on the homepage and
   `/converter`), `src/scripts/fallback.ts` (the 404 page) and
-  `src/scripts/share.ts` (the share row's copy button) are the others.
+  `src/scripts/share.ts` (the share row's copy button) and
+  `src/scripts/age.ts` (`/age`, over core's tested `age.ts`) are the others.
   `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). `scripts/after-build.mjs` moves the
   English 404 to `dist/en/404.html`, where Cloudflare Pages looks for it.
 

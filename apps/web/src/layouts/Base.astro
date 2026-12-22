@@ -3,9 +3,9 @@
  * Every page's shell: language, canonical URL and its other-language twin,
  * the one preloaded display font, header and footer.
  */
-import type { Locale } from "@patro/core";
+import { numeral, type Locale } from "@patro/core";
 import { BASE, dictionary, pagePath, prefix } from "../lib/i18n";
-import { builtDay } from "../lib/data";
+import { builtDay, eventsFor, today } from "../lib/data";
 import { SITE } from "../lib/seo";
 import "../styles/global.css";
 
@@ -93,6 +93,16 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       <slot />
     </main>
     <footer class="colophon page">
+      <nav class="tools no-print" aria-label={t.siteName}>
+        <a href={`${prefix(lang)}/converter`}>{t.navConvert}</a>
+        <a href={`${prefix(lang)}/age`}>{t.navAge}</a>
+        {
+          eventsFor(today.year) && (
+            <a href={`${prefix(lang)}/${today.year}/holidays`}>{t.navHolidays(numeral(today.year, lang))}</a>
+          )
+        }
+        <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
+      </nav>
       <p>{t.credit}</p>
     </footer>
     <script is:inline>
@@ -184,5 +194,16 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     padding-block: 3rem 2rem;
     color: var(--muted);
     font-size: var(--step--1);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .tools a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--ink);
   }
 </style>

@@ -10,7 +10,7 @@ import Converter from "../components/Converter.astro";
 import ShareLinks from "../components/ShareLinks.astro";
 import { pad2, range, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
-import { converterCrumbs, converterMeta } from "../lib/seo";
+import { converterMeta, pageCrumbs } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -24,7 +24,7 @@ const months = Array.from({ length: 12 }, (_, i) => monthInfo(range, year, i + 1
 const en = lang === "en";
 ---
 
-<Base lang={lang} path="/converter" title={meta.title} description={meta.description} jsonLd={[converterCrumbs(lang)]}>
+<Base lang={lang} path="/converter" title={meta.title} description={meta.description} jsonLd={[pageCrumbs(lang, t.navConvert, "/converter")]}>
   <h1>{t.navConvert}</h1>
   <p class="intro">
     {

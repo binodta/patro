@@ -1,0 +1,177 @@
+---
+/**
+ * A year's public holidays as one list (.arch/0006), for "public holidays
+ * 2083" and "sarkari bida 2083": from the official list where the year has
+ * one (.arch/0002), otherwise from the published calendar's holiday marks.
+ * Names are the published festival text, verbatim.
+ */
+import {
+  eventFor,
+  formatADDate,
+  holidayNote,
+  monthInfo,
+  numeral,
+  toAD,
+  weekdayName,
+  weekdayOf,
+  type Locale,
+  type MonthInfo,
+} from "@patro/core";
+import Base from "../layouts/Base.astro";
+import ShareLinks from "../components/ShareLinks.astro";
+import { DAY_PAGES, eventsFor, pad2, range } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+import { holidayCrumbs, holidaysMeta } from "../lib/seo";
+
+interface Props {
+  lang: Locale;
+  year: number;
+}
+
+const { lang, year } = Astro.props;
+const t = dictionary[lang];
+const events = eventsFor(year);
+const names = lang === "en" ? range.month_names.en : range.month_names.ne;
+
+const rows = [];
+for (let month = 1; month <= 12; month++) {
+  const info = monthInfo(range, year, month) as MonthInfo;
+  for (let day = 1; day <= info.days; day++) {
+    const bs = { year, month, day };
+    const event = eventFor(events, bs);
+    const ad = toAD(range, bs) as string;
+    const weekday = weekdayOf(ad);
+    const note = holidayNote(event, weekday, events, lang);
+    // A Saturday is a day off anyway: listed only when the list names it.
+    if (!note || (weekday === 6 && !events?.official_holidays)) continue;
+    rows.push({
+      bs,
+      ad,
+      weekday,
+      name: event.festival ?? "",
+      who: event.holiday ? t.holidayEveryone : note,
+    });
+  }
+}
+
+const first = (monthInfo(range, year, 1) as MonthInfo).startAD.slice(0, 4);
+const last = toAD(range, { year, month: 12, day: (monthInfo(range, year, 12) as MonthInfo).days })!.slice(0, 4);
+const adYears = `${numeral(Number(first), lang)}–${numeral(Number(last.slice(2)), lang)}`;
+const meta = holidaysMeta(year, rows.length, adYears, lang);
+const heading = t.navHolidays(numeral(year, lang));
+const dayHref = (m: number, d: number) =>
+  `${prefix(lang)}/${year}/${pad2(m)}` + (year >= DAY_PAGES.from && year <= DAY_PAGES.to ? `/${pad2(d)}` : "");
+---
+
+<Base
+  lang={lang}
+  path={`/${year}/holidays`}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={[holidayCrumbs(lang, year, heading)]}
+>
+  <h1>{heading}</h1>
+  <p class="intro">
+    <strong>{t.holidayCount(numeral(rows.length, lang))}.</strong>
+    {events?.official_holidays ? t.holidaysOfficial : t.holidaysFallback}
+  </p>
+  <ShareLinks lang={lang} path={`/${year}/holidays`} text={meta.title.split(" | ")[0]} />
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t.holidayDate}</th>
+        <th scope="col">{t.holidayName}</th>
+        <th scope="col">{t.holidayWho}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row">
+              <a href={dayHref(r.bs.month, r.bs.day)}>
+                {names[r.bs.month - 1]} {numeral(r.bs.day, lang)}
+              </a>
+              <span class="ad">
+                {weekdayName(r.weekday, lang)}, {formatADDate(r.ad, lang)}
+              </span>
+            </th>
+            <td>{r.name}</td>
+            <td class="who">{r.who}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="back"><a href={`${prefix(lang)}/${year}`}>{t.yearTitle(numeral(year, lang))}</a></p>
+</Base>
+
+<style>
+  .intro {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: start;
+    vertical-align: top;
+    padding: 0.7rem 1.25rem 0.7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  thead th {
+    border-top: 0;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  tbody th {
+    white-space: nowrap;
+    padding-block: 0;
+  }
+  tbody th a {
+    display: block;
+    padding-top: 0.7rem;
+    font-weight: 600;
+    color: var(--sindoor);
+  }
+  .ad {
+    display: block;
+    padding-bottom: 0.7rem;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .who {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .back {
+    margin-top: 2rem;
+  }
+  @media (max-width: 40rem) {
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule);
+      padding-block: 0.5rem;
+    }
+    th,
+    td {
+      border: 0;
+      padding: 0.1rem 0;
+    }
+    tbody th a {
+      padding-top: 0.3rem;
+    }
+    .ad {
+      padding-bottom: 0.2rem;
+    }
+  }
+</style>

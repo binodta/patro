@@ -41,6 +41,7 @@ const INITIALS = {
     </nav>
   </div>
   {provisional && <p class="provisional">{t.provisional}</p>}
+  {events && <p class="holidays"><a href={`${prefix(lang)}/${year}/holidays`}>{t.navHolidays(numeral(year, lang))}</a></p>}
   <ol class="months" role="list">
     {
       months.map((m) => (
@@ -88,6 +89,9 @@ const INITIALS = {
   }
   .provisional {
     color: var(--muted);
+  }
+  .holidays {
+    margin: 0 0 1.5rem;
   }
   .months {
     list-style: none;

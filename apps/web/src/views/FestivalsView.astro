@@ -3,8 +3,8 @@
 import { numeral, type Locale } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import Upcoming from "../components/Upcoming.astro";
-import { eventYears } from "../lib/data";
-import { dictionary } from "../lib/i18n";
+import { eventsFor, eventYears, today } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
 import { suffix } from "../lib/seo";
 
 interface Props {
@@ -19,6 +19,7 @@ const t = dictionary[lang];
   <div class="intro">
     <h1>{t.festivalsTitle}</h1>
     <p>{t.festivalsIntro}</p>
+    {eventsFor(today.year) && <p><a href={`${prefix(lang)}/${today.year}/holidays`}>{t.navHolidays(numeral(today.year, lang))}</a></p>}
   </div>
   <Upcoming lang={lang} count={Infinity} grouped />
   <p class="end">{t.festivalsEnd(numeral(eventYears.at(-1) ?? 0, lang))}</p>
