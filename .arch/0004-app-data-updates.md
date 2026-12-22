@@ -83,8 +83,9 @@ and festival names stay as published, in Nepali, as on the English site.
 - Each GET has a 10 s timeout covering the body.
 - It retries 3 times with jittered exponential backoff.
 - These are only idempotent GETs.
-- In development it uses the local dev server (`http://localhost:4321`,
-  over `adb reverse`); release builds use `https://400bc.com`.
+- In development it uses the local dev server
+  (`http://localhost:4321/calendar`, over `adb reverse`); release builds use
+  `https://400bc.com/calendar` (`.arch/0005`).
 
 ## The way back
 

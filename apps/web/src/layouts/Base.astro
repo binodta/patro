@@ -4,7 +4,7 @@
  * the one preloaded display font, header and footer.
  */
 import type { Locale } from "@patro/core";
-import { dictionary, otherLangPath, prefix } from "../lib/i18n";
+import { BASE, dictionary, pagePath, prefix } from "../lib/i18n";
 import { builtDay } from "../lib/data";
 import "../styles/global.css";
 
@@ -19,11 +19,11 @@ interface Props {
 
 const { lang, title, description, path, noindex = false } = Astro.props;
 const t = dictionary[lang];
-const site = "https://patro.400bc.com";
-const nePath = path;
-const enPath = `/en${path === "/" ? "" : path}`;
+const site = "https://400bc.com";
+const nePath = pagePath("ne", path);
+const enPath = pagePath("en", path);
 const here = lang === "en" ? enPath : nePath;
-const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/patro-display-deva.woff2";
+const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro-display-deva"}.woff2`;
 ---
 
 <!doctype html>
@@ -57,16 +57,16 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
         if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
       } catch (e) {}
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${BASE}/favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <header class="masthead page no-print">
-      <a class="wordmark" href={prefix(lang) || "/"} lang="ne">पात्रो</a>
+      <a class="wordmark" href={prefix(lang)} lang="ne">पात्रो</a>
       <nav class="site-nav" aria-label={t.siteName}>
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
         <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
-        <a href={otherLangPath(lang, here)} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
+        <a href={lang === "en" ? nePath : enPath} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
           {t.switchLang}
         </a>
         <button class="theme-switch" type="button" aria-pressed="false" aria-label={t.darkTheme} title={t.darkTheme} hidden>

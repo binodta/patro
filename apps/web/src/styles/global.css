@@ -7,13 +7,13 @@
 
 @font-face {
   font-family: "Patro Display";
-  src: url("/fonts/patro-display-deva.woff2") format("woff2");
+  src: url("/calendar/fonts/patro-display-deva.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+0900-097F;
 }
 @font-face {
   font-family: "Patro Display";
-  src: url("/fonts/patro-display-latin.woff2") format("woff2");
+  src: url("/calendar/fonts/patro-display-latin.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+0030-0039;
 }

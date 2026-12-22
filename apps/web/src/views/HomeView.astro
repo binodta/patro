@@ -1,6 +1,6 @@
 ---
 /** The homepage is today: the date, this month, and what is coming up. */
-import { formatBSDate, monthInfo, type Locale, type MonthInfo } from "@patro/core";
+import { monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import DayHero from "../components/DayHero.astro";
 import MonthBar from "../components/MonthBar.astro";
@@ -20,7 +20,7 @@ const view = dayView(today) as DayView;
 const info = monthInfo(range, today.year, today.month) as MonthInfo;
 ---
 
-<Base lang={lang} path="/" title={`${formatBSDate(range, today, lang)} | ${t.siteName}`} description={t.tagline}>
+<Base lang={lang} path="/" title={t.homeTitle(numeral(today.year, lang))} description={t.tagline}>
   <DayHero view={view} lang={lang} live />
   <MonthBar info={info} lang={lang} />
   <MonthGrid info={info} lang={lang} todayDay={today.day} />

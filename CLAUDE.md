@@ -2,7 +2,7 @@
 
 ## What this is
 
-**patro**: a fast, ad-free Nepali (Bikram Sambat) calendar at **400bc.com**, on
+**patro**: a fast, ad-free Nepali (Bikram Sambat) calendar at **400bc.com/calendar**, on
 the web, as an iOS/Android app, and as home-screen widgets. `.arch/0001-nepali-calendar.md`
 is the design of record. Read it before any architectural change, and record a
 new decision as a new `.arch/NNNN-*.md`.
@@ -17,9 +17,9 @@ Phase 1 detail: The Go engine, generator and data are done.
 built: today (with the BS↔AD converter), month, day and year pages,
 `/festivals`, `/subscribe`, the sitemap, and a 404 page that renders days
 outside the pre-rendered window, all in both languages. Still to do for
-Phase 1: the Cloudflare Pages project and secrets for
-`.github/workflows/deploy.yml` (push to main plus daily 18:16 UTC), pointing
-400bc.com at it, and Lighthouse CI (`.arch/0001` §8).
+Phase 1: hosting on the hh-ktm cluster at 400bc.com/calendar behind
+Cloudflare (`.arch/0005`; `deploy/`, `.github/workflows/image.yml`; Pages
+in `deploy.yml` is a by-hand standby), and Lighthouse CI (`.arch/0001` §8).
 
 ## Commands
 
@@ -28,7 +28,7 @@ go test ./...              # engine, festivals, generator
 go run ./cmd/patro-gen     # regenerate data/ (commit the result; CI fails on drift)
 npm install                # once
 npm test                   # packages/core against data/golden/days.json
-npm run dev                # the site at localhost:4321
+npm run dev                # the site at localhost:4321/calendar
 npm run build              # apps/web/dist: ~14k static pages in ~15 s
 npm run typecheck          # tsc + astro check
 npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b

@@ -17,20 +17,20 @@ import {
   type Locale,
   type RangeFile,
 } from "@patro/core";
-import { dictionary } from "../lib/i18n";
+import { BASE, dictionary } from "../lib/i18n";
 
-const match = /^(\/en)?\/(\d{4})\/(\d{1,2})(?:\/(\d{1,2}))?\/?$/.exec(location.pathname);
+const match = /^\/calendar(\/en)?\/(\d{4})\/(\d{1,2})(?:\/(\d{1,2}))?\/?$/.exec(location.pathname);
 if (match) void render(match);
 
 async function render([, en, y, m, d]: RegExpExecArray): Promise<void> {
   const root = document.querySelector<HTMLElement>("[data-fallback]");
   if (!root) return;
-  const range = (await fetch("/data/range.json").then((r) => r.json())) as RangeFile;
+  const range = (await fetch(`${BASE}/data/range.json`).then((r) => r.json())) as RangeFile;
   const year = Number(y);
   const month = Number(m);
   const info = monthInfo(range, year, month);
   if (!info) return;
-  const pagePrefix = en ? "/en" : "";
+  const pagePrefix = en ? `${BASE}/en` : BASE;
   const monthPath = `${pagePrefix}/${year}/${String(month).padStart(2, "0")}`;
   if (d === undefined) {
     // Every month is pre-rendered, so only an unpadded month lands here.

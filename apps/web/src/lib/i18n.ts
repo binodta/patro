@@ -1,18 +1,21 @@
 /**
- * The site's language paths: Nepali at the root, English under /en
- * (.arch/0001 §3a). The strings themselves live in @patro/core, shared with
- * the app.
+ * The site's language paths: Nepali at /calendar, English under
+ * /calendar/en (.arch/0001 §3a, .arch/0005). The strings themselves live in
+ * @patro/core, shared with the app.
  */
 import type { Locale } from "@patro/core";
 
 export { dictionary, holidayNote, type Dictionary } from "@patro/core";
 
-/** The path prefix for a language: "" for Nepali, "/en" for English. */
+/** Where the calendar sits on 400bc.com; astro.config.mjs `base` must match. */
+export const BASE = "/calendar";
+
+/** The path prefix for a language: "/calendar" for Nepali, "/calendar/en" for English. */
 export function prefix(lang: Locale): string {
-  return lang === "en" ? "/en" : "";
+  return lang === "en" ? `${BASE}/en` : BASE;
 }
 
-/** The same page in the other language. */
-export function otherLangPath(lang: Locale, path: string): string {
-  return lang === "en" ? path.replace(/^\/en/, "") || "/" : `/en${path === "/" ? "" : path}`;
+/** A page's full path in a language, from its path without any prefix ("/", "/2083/09"). */
+export function pagePath(lang: Locale, path: string): string {
+  return prefix(lang) + (path === "/" ? "" : path);
 }

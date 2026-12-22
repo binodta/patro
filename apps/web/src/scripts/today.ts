@@ -20,7 +20,7 @@ import {
   type Locale,
   type RangeFile,
 } from "@patro/core";
-import { dictionary, holidayNote } from "../lib/i18n";
+import { BASE, dictionary, holidayNote } from "../lib/i18n";
 
 const lang = (document.documentElement.lang === "en" ? "en" : "ne") as Locale;
 const t = dictionary[lang];
@@ -42,10 +42,10 @@ if (document.documentElement.dataset.builtDay !== day) {
 async function correctHero(): Promise<void> {
   const hero = document.querySelector<HTMLElement>("[data-live]");
   if (!hero) return;
-  const range = (await (await fetch("/data/range.json")).json()) as RangeFile;
+  const range = (await (await fetch(`${BASE}/data/range.json`)).json()) as RangeFile;
   const bs = toBS(range, day);
   if (!bs) return;
-  const events = await fetch(`/data/events/${bs.year}.json`)
+  const events = await fetch(`${BASE}/data/events/${bs.year}.json`)
     .then((r) => (r.ok ? (r.json() as Promise<EventsFile>) : undefined))
     .catch(() => undefined);
   const event = eventFor(events, bs);

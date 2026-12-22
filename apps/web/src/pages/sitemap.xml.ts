@@ -4,6 +4,7 @@
  * and the browser-rendered old days are left out.
  */
 import type { APIRoute } from "astro";
+import { pagePath } from "../lib/i18n";
 import { dayPaths, monthPaths, yearPaths } from "../lib/paths";
 
 export const GET: APIRoute = ({ site }) => {
@@ -15,8 +16,8 @@ export const GET: APIRoute = ({ site }) => {
     ...monthPaths().map(({ params }) => `/${params.year}/${params.month}`),
     ...dayPaths().map(({ params }) => `/${params.year}/${params.month}/${params.day}`),
   ];
-  const base = String(site).replace(/\/$/, "");
-  const urls = paths.flatMap((p) => [base + (p === "/" ? "/" : p), `${base}/en${p === "/" ? "" : p}`]);
+  const origin = String(site).replace(/\/$/, "");
+  const urls = paths.flatMap((p) => [origin + pagePath("ne", p), origin + pagePath("en", p)]);
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => `<url><loc>${u}</loc></url>`).join("\n") +

@@ -16,15 +16,15 @@ import {
   type Locale,
   type RangeFile,
 } from "@patro/core";
-import { dictionary } from "../lib/i18n";
+import { BASE, dictionary, prefix } from "../lib/i18n";
 
 const section = document.querySelector<HTMLElement>("[data-converter]");
 const lang = (document.documentElement.lang === "en" ? "en" : "ne") as Locale;
 const t = dictionary[lang];
-const pagePrefix = lang === "en" ? "/en" : "";
+const pagePrefix = prefix(lang);
 
 let rangePromise: Promise<RangeFile> | undefined;
-const loadRange = () => (rangePromise ??= fetch("/data/range.json").then((r) => r.json() as Promise<RangeFile>));
+const loadRange = () => (rangePromise ??= fetch(`${BASE}/data/range.json`).then((r) => r.json() as Promise<RangeFile>));
 
 if (section) {
   section.hidden = false;

@@ -1,16 +1,22 @@
-# 0005: Host the site at patro.400bc.com on the hh-ktm k3s cluster, behind Cloudflare
+# 0005: Host the calendar at 400bc.com/calendar on the hh-ktm k3s cluster, behind Cloudflare
 
-Status: **accepted** (2026-12-22); Phase 1 in progress. This replaces `.arch/0001` D6 (Cloudflare
-Pages) as the origin, and moves the site from the apex `400bc.com` to the
-subdomain **`patro.400bc.com`** (the owner's decision, 2026-12-22). The apex
-is left as it is. Cloudflare stays in front as the CDN.
+Status: **accepted** (2026-12-22); Phase 1 in progress. This replaces
+`.arch/0001` D6 (Cloudflare Pages) as the origin. The calendar lives at
+**`400bc.com/calendar`** (Nepali) and **`400bc.com/calendar/en`** (English),
+the owner's decision of 2026-12-22, so that 400bc.com can hold more tools
+that share one site's standing in search. A subdomain (`patro.400bc.com`)
+was planned first and dropped. Cloudflare stays in front as the CDN.
 
 ## Goal
 
-patro is served at `https://patro.400bc.com` from the owner's k3s node
-(`hh-ktm`, the `hh-ktm-cluster` repo) instead of Cloudflare Pages. It keeps
-the same paths, headers, 404 pages, speed and daily 18:16 UTC refresh. The
-app's update check moves to `https://patro.400bc.com/data/manifest.json`
+patro is served at `https://400bc.com/calendar` from the owner's k3s node
+(`hh-ktm`, the `hh-ktm-cluster` repo) instead of Cloudflare Pages. Every page
+keeps its path under that prefix (`/calendar/2083/09/07`,
+`/calendar/en/2083/09/07`), with the same headers, 404 pages, speed and
+daily 18:16 UTC refresh. `400bc.com/` redirects to `/calendar` (302, so it
+can become a page of its own), and `/patro` and `/patro/*` redirect there
+for good (301), for people who type the Nepali word. The app's update
+check moves to `https://400bc.com/calendar/data/manifest.json`
 (`.arch/0004`).
 
 ## What this is NOT
@@ -18,10 +24,12 @@ app's update check moves to `https://patro.400bc.com/data/manifest.json`
 - **Not a server.** It is nginx serving the same static `apps/web/dist`. No
   runtime code, database, or state. `.arch/0001` §2 still holds.
 - **Not a move off Cloudflare.** The DNS for 400bc.com is already on
-  Cloudflare (`ligia`/`archer.ns.cloudflare.com`). The new `patro` record is
-  proxied too. The home node is the origin, never the edge.
-- **Not a change to the apex.** Whatever `400bc.com` serves today stays. No
-  redirect from it is part of this plan.
+  Cloudflare (`ligia`/`archer.ns.cloudflare.com`), and the apex record stays
+  proxied. The home node is the origin, never the edge.
+- **Not a hub page.** `400bc.com` answered every path with a Cloudflare 530
+  (its old origin is gone), so the calendar's nginx takes the whole host for
+  now. A later tool on 400bc.com gets its own, longer Ingress path; nothing
+  here decides what it is.
 - **Not built on the node.** GitHub Actions builds, tests and checks the byte
   budget as it does now. The node only pulls a finished image.
 - **Not a change to the cluster's other apps.** It does not touch `hh-internal`, the
@@ -39,24 +47,24 @@ push to main (or 18:16 UTC daily)
             └─ ssh deploy@110.44.116.144 "sha256:3f9c…"     (forced command)
                  └─ kubectl -n hh-apps set image deploy/patro-web web=ghcr.io/binodta/patro-web@sha256:3f9c…
                       └─ rollout status (new pod ready, old pod stops: no gap)
-                           └─ Cloudflare: purge the patro.400bc.com cache
+                           └─ Cloudflare: purge the 400bc.com/calendar cache
 
-GET https://patro.400bc.com/2083/09
+GET https://400bc.com/calendar/2083/09
   Cloudflare edge ── hit → served from cache (most requests)
                  └─ miss → 110.44.116.144:443 → Traefik → patro-web:8080
-                           nginx: /2083/09 → 2083/09/index.html, Cache-Control: max-age=300
+                           nginx: /calendar/2083/09 → calendar/2083/09/index.html, Cache-Control: max-age=300
 ```
 
 ## Decisions
 
 | # | Decision | Why |
 |---|---|---|
-| H1 | **Cloudflare proxies patro.400bc.com to the node and caches HTML at the edge for a day**, purged on every deploy | The node is one home machine on one ISP and one power line. It went down for days in 2026-12 (disk). With an edge copy, an origin outage of under a day stays invisible to visitors, and readers abroad get CDN speed. `scripts/today.ts` already corrects a stale "today" in the browser |
+| H1 | **Cloudflare proxies 400bc.com to the node and caches HTML at the edge for a day**, purged on every deploy | The node is one home machine on one ISP and one power line. It went down for days in 2026-12 (disk). With an edge copy, an origin outage of under a day stays invisible to visitors, and readers abroad get CDN speed. `scripts/today.ts` already corrects a stale "today" in the browser |
 | H2 | **The image is nginx with `dist` baked in**, pinned by digest | Mirrors the cluster's rule of pinned images. The image is immutable, so a rollback is a re-pin. A gzipped `dist` is 7 MB (445 MB on disk is mostly block rounding over 14.3k files) |
 | H3 | **GHCR, public package** | The site is public anyway. With no pull secret, an expired registry token cannot take it down. That exact failure stopped `hh-apps` after the 2026-12-21 reboot |
 | H4 | **Push deploy over SSH with a forced-command key** (`restrict,command="/usr/local/bin/patro-deploy"`) | The kube API is not exposed, and the GitLab agent is gone. A forced command only accepts a `sha256:<64 hex>` argument and runs one `kubectl set image`. Actions shows the result of `rollout status` |
 | H5 | **Namespace `hh-apps`**, like the cluster's other apps, with its own Deployment, Service, Ingress and NetworkPolicy | Follows the cluster's layout (`AGENTS.md`: a NetworkPolicy per service, non-root, requests and limits) |
-| H6 | **TLS: Let's Encrypt via cert-manager, Cloudflare in Full (strict) mode** | The same issuer as every other host on the node. Needs `patro.400bc.com` in cert-manager's `hostAliases` (the NAT loopback gotcha) |
+| H6 | **TLS: Let's Encrypt via cert-manager, Cloudflare in Full (strict) mode** | The same issuer as every other host on the node. Needs `400bc.com` in cert-manager's `hostAliases` (the NAT loopback gotcha) |
 | H7 | **The manifests, Dockerfile and nginx.conf live in this repo** under `deploy/` | The cluster repo does not hold app manifests (`AGENTS.md`: apps are deployed by CI). Version the manifests with the site they serve |
 
 Rejected:
@@ -81,7 +89,7 @@ Rejected:
 | `public/_headers` | The same values per location: HTML `max-age=300`; `/_astro/` and `/fonts/` a year, immutable; `/data/` and `*.ics` an hour, with `text/calendar` for `.ics`; `nosniff` and `Referrer-Policy` on all |
 | Brotli and gzip at the edge | Cloudflare still compresses at the edge. The origin gzips on the fly for the few requests that miss the cache; no `.gz` copies are baked in, which would double the image's 14k files |
 
-Edge cache rule for the host `patro.400bc.com`: cache HTML (Cloudflare skips it by default),
+Edge cache rule for `400bc.com/calendar*`: cache HTML (Cloudflare skips it by default),
 edge TTL 1 day, and respect origin headers for the browser. `/data/*` keeps
 its one-hour TTL, so the app's daily check gets fresh data with no purge.
 
@@ -93,7 +101,7 @@ its one-hour TTL, so the app's daily check gets fresh data with no purge.
   - Resources: requests 10m CPU / 16Mi, limits 200m / 64Mi.
   - Readiness and liveness probes on `/404.html`.
 - **Service `patro-web`** on port 8080.
-- **Ingress** for `patro.400bc.com`: `ingressClassName: traefik`,
+- **Ingress** for the host `400bc.com`, path `/`: `ingressClassName: traefik`,
   `cert-manager.io/cluster-issuer: letsencrypt-prod`, and the
   `kube-system-https-redirect` middleware, as `core/minio/ingress.yaml` does.
 - **NetworkPolicy**: ingress only from the `kube-system` namespace (Traefik) on 8080, and no egress.
@@ -102,11 +110,13 @@ its one-hour TTL, so the app's daily check gets fresh data with no purge.
 ## Implementation plan
 
 Phase 1: serve from the node, deployed by hand. Ship this alone.
-0. Move the site's own URL to `https://patro.400bc.com` in:
-   - `apps/web/astro.config.mjs` (`site`, used for canonical URLs and the sitemap)
-   - `apps/web/src/layouts/Base.astro` (`site`)
-   - `apps/web/src/views/SubscribeView.astro` (the `webcal://` link and the shown URL)
-   - `apps/mobile/src/update.ts` (`BASE` for release builds)
+0. Move the site under `/calendar`: Astro `base: "/calendar"` and
+   `site: "https://400bc.com"`, with `BASE` in `apps/web/src/lib/i18n.ts`
+   for the language prefixes, the client scripts' fetches, the fallback 404
+   page, the sitemap and robots.txt; the fonts in `global.css`; the
+   subscribe links; the app's `BASE` in `apps/mobile/src/update.ts`. The
+   home page title carries both searches: "नेपाली पात्रो २०८३: … | Nepali
+   Patro" and "Nepali Calendar 2083 – Nepali Patro with Tithi & Holidays".
 
    The ICS `PRODID` and the event UIDs (`…@400bc.com`) stay. They are
    identifiers, not addresses, and changing them would duplicate events for
@@ -118,16 +128,14 @@ Phase 1: serve from the node, deployed by hand. Ship this alone.
    404), `/data/manifest.json` and `/festivals.ics`.
 3. Build and push the image to GHCR by hand. Apply the manifests in the
    cluster through `scripts/ssh-tunnel.sh -b`.
-4. In the cluster repo, add `patro.400bc.com` to
+4. In the cluster repo, add `400bc.com` to
    `core/configuration/cert-manager/values.yaml` `hostAliases`, and re-run
    `install.sh`. The certificate can only be issued after step 5's DNS
    change, since Let's Encrypt resolves the public name. Until then, test
-   the origin with `curl --resolve patro.400bc.com:443:192.168.2.200 -k`.
-5. Cloudflare DNS: add `patro` (A, proxied) → `110.44.116.144`. The apex
-   record is not touched. SSL mode is set per zone, so check that the
-   zone's current mode (Full or Full (strict)) also suits whatever the apex
-   serves. If it doesn't, use a Configuration Rule to set Full (strict) for
-   the `patro.400bc.com` host only.
+   the origin with `curl --resolve 400bc.com:443:192.168.2.200 -k`.
+5. Cloudflare DNS: point the apex `400bc.com` (A, proxied) at
+   `110.44.116.144`, replacing the record whose origin is gone. SSL mode:
+   Full (strict).
 6. The cache rule (H1).
 
 Phase 2: CI deploys.
@@ -141,9 +149,9 @@ Phase 2: CI deploys.
 2. `.github/workflows/deploy.yml` replaces the Wrangler step with:
    - `docker/build-push-action` to GHCR, with `permissions: packages: write`
    - the SSH step, with secrets `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`
-   - a Cloudflare cache purge by hostname (`patro.400bc.com`), with secret
+   - a Cloudflare cache purge by prefix (`400bc.com/calendar`), with secret
      `CLOUDFLARE_PURGE_TOKEN`: Zone, Cache Purge, the 400bc.com zone only.
-     Purging by hostname leaves the apex's cache alone
+     Purging by prefix leaves any other tool on 400bc.com cached
 
    The daily 18:16 UTC schedule stays.
 3. Lighthouse CI against the live site (still to do, from `.arch/0001` §8).
@@ -151,9 +159,9 @@ Phase 2: CI deploys.
 Phase 3: tidy up.
 - `CLAUDE.md` and `.arch/0001` D6 point here.
 - The cluster repo's `AGENTS.md` lists `patro-web` among the `hh-apps`
-  workloads, and adds patro.400bc.com to its domain list.
+  workloads, and adds 400bc.com to its domain list.
 - `CLAUDE.md`, `README.md`, `package.json` and `.arch/0001` (the domain line,
-  the Phase 1 checklist) say patro.400bc.com.
+  the Phase 1 checklist) say 400bc.com/calendar.
 
 ## External calls and failure
 
@@ -177,14 +185,15 @@ Phase 3: tidy up.
 ## Verification
 
 - [ ] The local image test (Phase 1, step 2) passes in CI before every push.
-- [ ] `curl -sI https://patro.400bc.com/2083/09` shows `cf-cache-status: HIT` on a
+- [ ] `curl -sI https://400bc.com/calendar/2083/09` shows `cf-cache-status: HIT` on a
       second request, and `max-age=300`.
 - [ ] `/2099/01/01` and `/en/2099/01/01` render the Nepali and English
       fallback pages.
 - [ ] The app on the phone (a release build) completes its update check
-      against `https://patro.400bc.com/data/manifest.json`, and
+      against `https://400bc.com/calendar/data/manifest.json`, and
       `checked.json` is written.
-- [ ] `https://400bc.com/` answers exactly as it did before the change.
+- [ ] `https://400bc.com/` redirects to `/calendar`, and `/patro/2083/09`
+      to `/calendar/2083/09`.
 - [ ] A push to main is live within 5 minutes, with no failed requests
       during the rollout (`curl` in a loop).
 - [ ] With `patro-web` scaled to 0, cached pages still load, and an
@@ -201,4 +210,6 @@ Phase 3: tidy up.
    stays in `deploy.yml` as a separate job that can be run by hand
    (`workflow_dispatch`), so switching the `patro` record to the Pages
    project is a DNS change, not a rebuild.
-4. **The apex `400bc.com` is left alone.**
+4. **The calendar moves to `400bc.com/calendar`** (replacing the
+   `patro.400bc.com` plan), Nepali at `/calendar`, English at
+   `/calendar/en`, and `400bc.com/` redirects to it.

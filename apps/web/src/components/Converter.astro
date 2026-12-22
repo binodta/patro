@@ -9,7 +9,7 @@
  */
 import { bsPath, formatADDate, formatBSDate, numeral, weekdayName, weekdayOf, type Locale } from "@patro/core";
 import { builtDay, DAY_PAGES, pad2, range, today } from "../lib/data";
-import { dictionary } from "../lib/i18n";
+import { dictionary, prefix } from "../lib/i18n";
 
 interface Props {
   lang: Locale;
@@ -21,7 +21,7 @@ const names = lang === "en" ? range.month_names.en : range.month_names.ne;
 const weekday = weekdayName(weekdayOf(builtDay), lang);
 // Days outside the pre-rendered window link to their month instead.
 const todayHref =
-  (lang === "en" ? "/en" : "") +
+  prefix(lang) +
   (today.year >= DAY_PAGES.from && today.year <= DAY_PAGES.to ? bsPath(today) : `/${today.year}/${pad2(today.month)}`);
 const lastMonth = range.years[String(range.last_year)][11];
 const lastAD = new Date(Date.parse(`${lastMonth.start_ad}T00:00:00Z`) + (lastMonth.days - 1) * 86_400_000)

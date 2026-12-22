@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the site image and checks that it answers like Cloudflare Pages did
-# (.arch/0005): status, Cache-Control and Content-Type per path.
+# (.arch/0005): status, Cache-Control and Content-Type per path, and the
+# redirects on 400bc.com.
 #   deploy/test.sh patro-web        # an image name or id
 set -euo pipefail
 
@@ -39,27 +40,40 @@ html="public, max-age=300"
 hour="public, max-age=3600"
 year="public, max-age=31536000, immutable"
 
-check /                     200 "$html" "text/html" 'lang="ne"'
-check /en                   200 "$html" "text/html" 'lang="en"'
-check /2083/09              200 "$html" "text/html"
-check /2083/09/07           200 "$html" "text/html"
-check /en/2083/09/07        200 "$html" "text/html" 'lang="en"'
-check /2083                 200 "$html" "text/html"
-check /festivals            200 "$html" "text/html"
-check /2099/01/01           404 "$html" "text/html" 'lang="ne"'
-check /en/nope              404 "$html" "text/html" 'lang="en"'
-check /data/manifest.json   200 "$hour" "application/json"
-check /data/range.json      200 "$hour" "application/json"
-check /festivals.ics        200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
-check /holidays.ics         200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
-check /fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
+check /calendar             200 "$html" "text/html" 'lang="ne"'
+check /calendar/en          200 "$html" "text/html" 'lang="en"'
+check /calendar/2083/09     200 "$html" "text/html"
+check /calendar/2083/09/07  200 "$html" "text/html"
+check /calendar/en/2083/09/07 200 "$html" "text/html" 'lang="en"'
+check /calendar/2083        200 "$html" "text/html"
+check /calendar/festivals   200 "$html" "text/html"
+check /calendar/2099/01/01  404 "$html" "text/html" 'lang="ne"'
+check /calendar/en/nope     404 "$html" "text/html" 'lang="en"'
+check /calendar/data/manifest.json 200 "$hour" "application/json"
+check /calendar/data/range.json    200 "$hour" "application/json"
+check /calendar/festivals.ics      200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
+check /calendar/holidays.ics       200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
+check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
+check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
+check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
+check /nope                 404 "$html" "text/html"
+
+# Redirects: the root to the calendar (temporary), /patro to it (permanent).
+redirect() {
+  local path=$1 status=$2 location=$3 got
+  got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:$port$path")
+  if [[ $got == "$status http://127.0.0.1:$port$location" ]]; then echo "ok   $path -> $location"; else echo "FAIL $path: $got (want $status $location)"; fail=1; fi
+}
+redirect /                  302 /calendar
+redirect /patro             301 /calendar
+redirect /patro/2083/09     301 /calendar/2083/09
 
 # No redirect to a trailing slash, and gzip from the prebuilt files.
-loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/2083/09/")
-[[ $loc == 200 || $loc == 404 ]] || { echo "FAIL /2083/09/ answered $loc"; fail=1; }
-enc=$(curl -s -H 'Accept-Encoding: gzip' -D - -o /dev/null "http://127.0.0.1:$port/" | grep -i '^content-encoding:' | tr -d '\r' || true)
-[[ ${enc,,} == "content-encoding: gzip" ]] && echo "ok   gzip" || { echo "FAIL no gzip on /"; fail=1; }
-nosniff=$(curl -s -D - -o /dev/null "http://127.0.0.1:$port/2099/01/01" | grep -ci '^x-content-type-options: nosniff' || true)
+loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/calendar/2083/09")
+[[ $loc == 200 ]] || { echo "FAIL /calendar/2083/09 answered $loc"; fail=1; }
+enc=$(curl -s -H 'Accept-Encoding: gzip' -D - -o /dev/null "http://127.0.0.1:$port/calendar" | grep -i '^content-encoding:' | tr -d '\r' || true)
+[[ ${enc,,} == "content-encoding: gzip" ]] && echo "ok   gzip" || { echo "FAIL no gzip on /calendar"; fail=1; }
+nosniff=$(curl -s -D - -o /dev/null "http://127.0.0.1:$port/calendar/2099/01/01" | grep -ci '^x-content-type-options: nosniff' || true)
 [[ $nosniff == 1 ]] && echo "ok   nosniff" || { echo "FAIL no nosniff on a 404"; fail=1; }
 
 exit $fail

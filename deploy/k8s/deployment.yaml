@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/binodta/patro-web@sha256:IMAGE_DIGEST
+          image: ghcr.io/binodta/patro-web@sha256:feb97ca5c211fd8f3548994b38aaff97fe0c3db96b867dcbc9e0f091467eeea5
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

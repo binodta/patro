@@ -1,7 +1,9 @@
-# Cloudflare proxies patro.400bc.com here in Full (strict) mode, so the
-# origin needs a real certificate: Let's Encrypt via cert-manager, like every
-# host on the node. patro.400bc.com must be in cert-manager's hostAliases
+# Cloudflare proxies 400bc.com here in Full (strict) mode, so the origin
+# needs a real certificate: Let's Encrypt via cert-manager, like every host
+# on the node. 400bc.com must be in cert-manager's hostAliases
 # (hh-ktm-cluster core/configuration/cert-manager/values.yaml).
+# The whole host goes to patro-web for now (/ redirects to /calendar); when
+# 400bc.com gets other tools, they get their own, longer paths here.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -14,10 +16,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - patro.400bc.com
+        - 400bc.com
       secretName: patro-tls-secret
   rules:
-    - host: patro.400bc.com
+    - host: 400bc.com
       http:
         paths:
           - path: /
