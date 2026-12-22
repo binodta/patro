@@ -14,7 +14,7 @@ built: today (with the BS↔AD converter), month, day and year pages,
 outside the pre-rendered window, all in both languages. Still to do for
 Phase 1: the Cloudflare Pages project and secrets for
 `.github/workflows/deploy.yml` (push to main plus daily 18:16 UTC), pointing
-400bc.com at it, Lighthouse CI, and the data check (`.arch/0001` §8).
+400bc.com at it, and Lighthouse CI (`.arch/0001` §8).
 
 ## Commands
 
@@ -49,10 +49,12 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 - **BS 2085+ is provisional** (`bsdate.Provisional`). Label it on every surface.
 - **Tithi and festival text are published data, passed through verbatim.**
   Nothing is computed from an ephemeris, and nothing is reworded.
-- **The source's `holiday` flag is set on every Saturday** as well as on public
-  holidays. So on a Saturday it cannot say whether a festival is a public
-  holiday. `holidays.ics` leaves Saturdays out, and the festivals feed keeps
-  them.
+- **Public holidays come from the government's list** in
+  `festivals/holidays/<year>.json` (`.arch/0002`), with a source for every day.
+  The seed's own `holiday` flag is set on every Saturday and was wrong on four
+  BS 2083 days, so it is only the fallback for a year with no list. When the
+  Ministry publishes a year's list, or the Cabinet adds a holiday, edit that
+  file and regenerate.
 - **No ads, analytics SDKs, personal events, accounts or server.** Each is
   out of scope by decision (`.arch/0001` §2). Ask before adding one.
 - **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
@@ -91,4 +93,6 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 ## Deadline
 
 Festival data for **BS 2084** must be live before **2027-04-14**, the day BS
-2084 starts (`.arch/0001` Phase 1b).
+2084 starts (`.arch/0001` Phase 1b), and so must its official holiday list
+(due from the Ministry around 2027-03). Eid al-Fitr 2083 (about March 2027)
+is still to be added to `festivals/holidays/2083.json` once it is declared.

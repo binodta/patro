@@ -18,24 +18,29 @@ type calendarKind struct {
 	name string // what a calendar app shows for the subscription
 	// include reports whether a day belongs in the feed. weekday is the day's
 	// AD weekday.
-	include func(d festivals.Day, weekday time.Weekday) bool
+	include func(year int, d festivals.Day, weekday time.Weekday) bool
 }
 
 var (
-	// The source flags every Saturday as a holiday, so a Saturday is left out:
-	// it is a day off regardless, and the flag cannot tell a Saturday public
-	// holiday from a Saturday festival. The day is still in the festivals feed.
+	// In a year with the official list, Holiday is exact, so every national
+	// holiday is in, Saturdays included. Without one, the source flags every
+	// Saturday as a holiday, so a Saturday is left out: it is a day off
+	// regardless, and the flag cannot tell a Saturday public holiday from a
+	// Saturday festival. The day is still in the festivals feed.
 	holidaysCalendar = calendarKind{
 		slug: "holiday",
 		name: "नेपाली सार्वजनिक बिदा · Nepal public holidays",
-		include: func(d festivals.Day, weekday time.Weekday) bool {
+		include: func(year int, d festivals.Day, weekday time.Weekday) bool {
+			if festivals.HasOfficialHolidays(year) {
+				return d.Holiday && d.Name != ""
+			}
 			return d.Holiday && weekday != time.Saturday && d.Name != ""
 		},
 	}
 	festivalsCalendar = calendarKind{
 		slug: "festival",
 		name: "नेपाली चाडपर्व · Nepali festivals",
-		include: func(d festivals.Day, _ time.Weekday) bool {
+		include: func(_ int, d festivals.Day, _ time.Weekday) bool {
 			return d.Name != ""
 		},
 	}
@@ -58,7 +63,7 @@ func buildICS(kind calendarKind) []byte {
 				d, _ := festivals.For(year, month, day)
 				bs := bsdate.Date{Year: year, Month: month, Day: day}
 				ad, ok := bsdate.ToGregorian(bs)
-				if !ok || !kind.include(d, ad.Weekday()) {
+				if !ok || !kind.include(year, d, ad.Weekday()) {
 					continue
 				}
 				writeEvent(line, kind, bs, ad, d)

@@ -36,3 +36,10 @@ compatible with the MIT project license.
 
 The engine and data were developed first in np-search (same author, MIT), which
 is discontinued; they moved here unchanged.
+
+## Public holiday lists
+
+`festivals/holidays/<year>.json` records the public holidays in the Government
+of Nepal's yearly notice (Ministry of Home Affairs, published in the Nepal
+Gazette), plus holidays the Cabinet declared later. These are public facts,
+not copied text. Each file and `festivals/holidays/README.md` give the source.

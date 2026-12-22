@@ -97,9 +97,9 @@ Carried over unchanged from np-search:
   Saturday (52 a year in BS 2082 and 2083) as well as on public holidays. So
   on a Saturday it cannot say whether a festival there is a public holiday.
   `holidays.ics` therefore leaves Saturdays out, and the festivals feed keeps
-  them. The Phase 1b importer should capture a true public-holiday flag, so
-  that a Saturday public holiday such as Constitution Day in 2083 can return
-  to the holidays feed.
+  them. **Superseded for years with an official list** (`.arch/0002`, BS 2083
+  onward): the government's list decides holidays there, Saturdays included,
+  and the seed's flag is the fallback for other years.
 
 **The deliberate change.** np-search's rule is *"never ship the table to
 JS"*. The reason behind it is that a second copy can disagree with the first.
@@ -352,9 +352,11 @@ The only runtime dependency is the static CDN.
   and secrets exist) runs the daily 18:16 UTC deploy and the deploy on
   every push. Still to come:
   Lighthouse CI enforces the §3b budget on `/` and one month page.
-- **Data check before launch:** check every public holiday in BS 2083 and
-  2084 against the published Panchanga Samiti calendar, and record the check
-  in `data/VERIFIED.md`.
+- ✅ **Data check before launch, BS 2083:** every row of the Ministry's list
+  was checked against the seed. Four days were wrong, so the list became the
+  source of holidays (`.arch/0002`). The record is in
+  `festivals/holidays/README.md`, not in `data/`, which is generator output
+  only. BS 2084 is checked the same way when its list is published.
 - Point 400bc.com at the Cloudflare Pages project, replacing whatever
   np-search served there. Add redirects for any np-search URLs that are
   worth keeping, such as `/patro` → `/`, so existing links don't break.
@@ -417,7 +419,8 @@ track, because BS 2084 starts on 2027-04-14)
 - [ ] Printing `/2083/09` gives one A4 landscape page, with holidays legible
       in black and white.
 - [ ] Every public holiday in BS 2083 and 2084 is checked against the
-      published calendar (`data/VERIFIED.md`).
+      published list (`festivals/holidays/`). BS 2083 is done; BS 2084 waits
+      for its list.
 
 ## 10. Verification plan
 

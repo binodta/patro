@@ -20,7 +20,7 @@ import {
   type Locale,
   type RangeFile,
 } from "@patro/core";
-import { dictionary } from "../lib/i18n";
+import { dictionary, holidayNote } from "../lib/i18n";
 
 const lang = (document.documentElement.lang === "en" ? "en" : "ne") as Locale;
 const t = dictionary[lang];
@@ -63,6 +63,8 @@ async function correctHero(): Promise<void> {
   set("tithi", event.tithi ?? "");
   set("ad", formatADDate(day, lang));
   set("festival", event.festival ?? "");
+  set("holiday", holidayNote(event, weekday, events, lang));
+  hero.querySelector('[data-field="holiday"]')?.classList.toggle("red", event.holiday === true);
 
   // Move the grid's today mark when today is still in the month on the page.
   const old = document.querySelector('[aria-current="date"]');

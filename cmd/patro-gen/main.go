@@ -117,27 +117,33 @@ func buildRange() rangeFile {
 // eventsFile is events/<year>.json, keyed "<month>-<day>". The strings are the
 // source's own, passed through verbatim.
 type eventsFile struct {
-	Schema int                 `json:"schema"`
-	Year   int                 `json:"year"`
-	Days   map[string]eventDay `json:"days"`
+	Schema int `json:"schema"`
+	Year   int `json:"year"`
+	// OfficialHolidays is true when holiday comes from the government's list,
+	// so it is exact on Saturdays too (.arch/0002).
+	OfficialHolidays bool                `json:"official_holidays,omitempty"`
+	Days             map[string]eventDay `json:"days"`
 }
 
 type eventDay struct {
 	Tithi    string `json:"tithi,omitempty"`
 	Festival string `json:"festival,omitempty"`
-	// Holiday is the source's red-day flag. It is set on every Saturday as well
-	// as on public holidays, so on a Saturday it does not say whether the
-	// festival is a public holiday.
+	// Holiday is a public holiday for everyone. Without an official list it is
+	// the source's red-day flag, which is set on every Saturday as well, so on
+	// a Saturday it does not say whether the festival is a public holiday.
 	Holiday bool `json:"holiday,omitempty"`
+	// HolidayScope is who a partial holiday is off for: valley, women,
+	// community, region, education or disability.
+	HolidayScope string `json:"holiday_scope,omitempty"`
 }
 
 func buildEvents(year int) eventsFile {
-	f := eventsFile{Schema: schema, Year: year, Days: map[string]eventDay{}}
+	f := eventsFile{Schema: schema, Year: year, OfficialHolidays: festivals.HasOfficialHolidays(year), Days: map[string]eventDay{}}
 	for month := 1; month <= 12; month++ {
 		days, _ := festivals.Month(year, month)
 		for day, d := range days {
 			key := strconv.Itoa(month) + "-" + strconv.Itoa(day)
-			f.Days[key] = eventDay{Tithi: d.Tithi, Festival: d.Name, Holiday: d.Holiday}
+			f.Days[key] = eventDay{Tithi: d.Tithi, Festival: d.Name, Holiday: d.Holiday, HolidayScope: d.Scope}
 		}
 	}
 	return f

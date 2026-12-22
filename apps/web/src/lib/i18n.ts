@@ -2,7 +2,7 @@
  * Every string the pages show, in both languages. Nepali is the default and
  * lives at the root; English lives under /en (.arch/0001 §3a).
  */
-import type { Locale } from "@patro/core";
+import type { CalendarDay, EventsFile, HolidayScope, Locale } from "@patro/core";
 
 export const dictionary = {
   ne: {
@@ -44,7 +44,7 @@ export const dictionary = {
     subscribeIntro:
       "एक पटक थप्नुहोस्, अनि बिदा र चाडपर्व तपाईंको फोन वा कम्प्युटरको क्यालेन्डरमा आफैँ देखिन्छन्। नयाँ वर्षका मिति आउँदा आफैँ थपिन्छन्।",
     holidaysFeed: "सार्वजनिक बिदा",
-    holidaysFeedNote: "सरकारी बिदाहरू मात्र। शनिबार पर्ने बिदा यसमा छैनन्, किनकि शनिबार त्यसै पनि बिदा हो; ती चाडपर्वको क्यालेन्डरमा छन्।",
+    holidaysFeedNote: "सबैका लागि हुने सार्वजनिक बिदा, सरकारले प्रकाशित गरेको सूचीबाट। कुनै ठाउँ वा समूहका लागि मात्र हुने बिदा चाडपर्वको क्यालेन्डरमा छन्।",
     festivalsFeed: "सबै चाडपर्व",
     festivalsFeedNote: "पात्रोमा छापिएका सबै चाडपर्व, जात्रा र दिवस।",
     addTo: "थप्नुहोस्",
@@ -59,6 +59,14 @@ export const dictionary = {
     notFoundTitle: "यो पृष्ठ भेटिएन",
     notFoundBody: "ठेगाना जाँच्नुहोस्, वा आजको पात्रो हेर्नुहोस्।",
     seeMonth: "पूरा महिना हेर्नुहोस्",
+    holidayScope: {
+      valley: "काठमाडौं उपत्यकामा मात्र बिदा",
+      women: "महिलाका लागि मात्र बिदा",
+      community: "सम्बन्धित समुदायका लागि मात्र बिदा",
+      region: "केही जिल्लामा मात्र बिदा",
+      education: "शैक्षिक संस्थामा मात्र बिदा",
+      disability: "अपाङ्गता भएका व्यक्तिका लागि मात्र बिदा",
+    } satisfies Record<HolidayScope, string>,
   },
   en: {
     siteName: "Patro",
@@ -99,7 +107,7 @@ export const dictionary = {
     subscribeIntro:
       "Add it once, and holidays and festivals show up in the calendar on your phone or computer. Each new year's dates appear on their own once they are published.",
     holidaysFeed: "Public holidays",
-    holidaysFeedNote: "Government holidays only. Holidays that fall on a Saturday are left out, since Saturday is a day off anyway; they are in the festivals calendar.",
+    holidaysFeedNote: "Days off for everyone, from the government's published list. Holidays for some places or groups only are in the festivals calendar.",
     festivalsFeed: "All festivals",
     festivalsFeedNote: "Every festival, jatra and observance the patro prints.",
     addTo: "Add",
@@ -114,10 +122,34 @@ export const dictionary = {
     notFoundTitle: "This page doesn't exist",
     notFoundBody: "Check the address, or go to today's calendar.",
     seeMonth: "See the whole month",
+    holidayScope: {
+      valley: "Holiday in Kathmandu Valley only",
+      women: "Holiday for women only",
+      community: "Holiday for the community concerned only",
+      region: "Holiday in some districts only",
+      education: "Holiday for schools and colleges only",
+      disability: "Holiday for people with disabilities only",
+    } satisfies Record<HolidayScope, string>,
   },
 } satisfies Record<Locale, unknown>;
 
 export type Dictionary = (typeof dictionary)["ne"];
+
+/**
+ * What to say about a day's holiday status, or "" when there is nothing to
+ * add. A Saturday is a day off anyway, so it is called a public holiday only
+ * when the year's list is official and can tell (.arch/0002).
+ */
+export function holidayNote(
+  event: CalendarDay,
+  weekday: number,
+  events: EventsFile | undefined,
+  lang: Locale,
+): string {
+  const t = dictionary[lang];
+  if (event.holiday && (weekday !== 6 || events?.official_holidays)) return t.holiday;
+  return event.holiday_scope ? t.holidayScope[event.holiday_scope] : "";
+}
 
 /** The path prefix for a language: "" for Nepali, "/en" for English. */
 export function prefix(lang: Locale): string {

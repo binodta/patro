@@ -29,15 +29,23 @@ export interface RangeMonth {
 export interface EventsFile {
   schema: number;
   year: number;
+  /** True when `holiday` comes from the government's list, so it is exact on
+   * Saturdays too (.arch/0002). */
+  official_holidays?: boolean;
   days: Record<string, CalendarDay>;
 }
+
+/** Who a partial public holiday is a day off for. */
+export type HolidayScope = "valley" | "women" | "community" | "region" | "education" | "disability";
 
 export interface CalendarDay {
   tithi?: string;
   festival?: string;
-  /** The source's red-day flag: set on every Saturday as well as on public
-   * holidays (.arch/0001 §3). */
+  /** A public holiday for everyone. Without an official list for the year it
+   * is the source's red-day flag, which is also set on every Saturday. */
   holiday?: boolean;
+  /** Set on a partial holiday in an official list. */
+  holiday_scope?: HolidayScope;
 }
 
 /** A Bikram Sambat date. */

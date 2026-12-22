@@ -48,7 +48,10 @@ const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.i
                 <a href={`${prefix(lang)}/${f.bs.year}/${pad2(f.bs.month)}/${pad2(f.bs.day)}`} class="what">
                   {f.event.festival}
                 </a>
-                <span class="date">{formatBSDate(range, f.bs, lang)}</span>
+                <span class="date">
+                  {formatBSDate(range, f.bs, lang)}
+                  {f.event.holiday_scope && <span class="scope">{t.holidayScope[f.event.holiday_scope]}</span>}
+                </span>
               </li>
             ))}
           </ol>
@@ -95,5 +98,8 @@ const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.i
   .date {
     color: var(--muted);
     font-size: var(--step--1);
+  }
+  .scope {
+    display: block;
   }
 </style>

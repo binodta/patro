@@ -6,6 +6,10 @@
 // THIRD_PARTY_ATTRIBUTIONS.md), reduced to the tithi, festival text and public
 // holiday flag for the years the engine carries.
 //
+// Public holidays come from the government's list for the year when there is
+// one (holidays/<year>.json, .arch/0002); the seed's own holiday flag, which is
+// set on every Saturday, is only the fallback for years without a list.
+//
 // Coverage is deliberately a window, not the whole BS range: the source only
 // publishes a festival calendar a few years ahead, and a day outside the window
 // simply has no events — a valid answer, not a failure.
@@ -16,26 +20,52 @@ import (
 	"encoding/json"
 	"fmt"
 	"strconv"
+	"strings"
 	"sync"
 )
 
 //go:embed seed/*.json
 var seedFS embed.FS
 
+//go:embed holidays/*.json
+var holidaysFS embed.FS
+
+// Scope says who a public holiday is a day off for. Only ScopeNational makes
+// a day red.
+const (
+	ScopeNational   = "national"
+	ScopeValley     = "valley"     // Kathmandu Valley only
+	ScopeWomen      = "women"      // women, or women employees
+	ScopeCommunity  = "community"  // a named community
+	ScopeRegion     = "region"     // named districts
+	ScopeEducation  = "education"  // schools and colleges
+	ScopeDisability = "disability" // people with disabilities
+)
+
 // Day is what a page printed for one BS day. Every field is optional: a day
 // with only a tithi, or only a holiday flag, is normal.
 type Day struct {
-	Tithi   string
-	Name    string // the festival/holiday text, verbatim from the source.
+	Tithi string
+	// Name is the festival text, verbatim from the source. For a holiday the
+	// source does not name, the official list's name is appended.
+	Name string
+	// Holiday reports a public holiday for everyone. In a year with an official
+	// list it is exactly the list's national days, Saturdays included; in a
+	// year without one it is the source's flag, which is also set on every
+	// Saturday.
 	Holiday bool
+	// Scope is set for a partial holiday in an official list: who the day is
+	// off for (ScopeValley, ScopeWomen, ...). Empty otherwise.
+	Scope string
 }
 
 // tables maps a BS year to its months, then a day number to its events. It is
 // loaded once from the embedded files.
 var (
-	once   sync.Once
-	tables map[int]map[int]map[int]Day
-	years  []int
+	once     sync.Once
+	tables   map[int]map[int]map[int]Day
+	years    []int
+	official map[int]bool
 )
 
 func load() {
@@ -84,6 +114,63 @@ func load() {
 		tables[year] = parsed
 		years = append(years, year)
 	}
+	official = map[int]bool{}
+	for _, year := range years {
+		applyOfficial(year)
+	}
+}
+
+// officialDay is one day of holidays/<year>.json.
+type officialDay struct {
+	Scope string `json:"scope"`
+	Name  string `json:"name"`
+}
+
+// applyOfficial replaces a year's holiday flags with its official list, if it
+// has one: national days become holidays, partial ones get their scope, and
+// every other day, Saturdays included, is not a holiday.
+func applyOfficial(year int) {
+	raw, err := holidaysFS.ReadFile("holidays/" + strconv.Itoa(year) + ".json")
+	if err != nil {
+		return
+	}
+	var list struct {
+		Days map[string]officialDay `json:"days"`
+	}
+	if err := json.Unmarshal(raw, &list); err != nil {
+		return
+	}
+	months := tables[year]
+	for _, days := range months {
+		for n, d := range days {
+			d.Holiday = false
+			days[n] = d
+		}
+	}
+	for key, o := range list.Days {
+		var m, dNum int
+		if _, err := fmt.Sscanf(key, "%d-%d", &m, &dNum); err != nil {
+			continue
+		}
+		if months[m] == nil {
+			months[m] = map[int]Day{}
+		}
+		d := months[m][dNum]
+		if o.Scope == ScopeNational {
+			d.Holiday = true
+		} else {
+			d.Scope = o.Scope
+		}
+		if o.Name != "" && !strings.Contains(d.Name, o.Name) {
+			if d.Name == "" {
+				d.Name = o.Name
+			} else {
+				d.Name = o.Name + ", " + d.Name
+			}
+		}
+		months[m][dNum] = d
+	}
+	official[year] = true
 }
 
 // Years returns the BS years with bundled data, ascending. It is for
@@ -93,6 +180,13 @@ func Years() []int {
 	out := make([]int, len(years))
 	copy(out, years)
 	return out
+}
+
+// HasOfficialHolidays reports whether a year's holidays come from the
+// government's list, so Holiday is exact on every day, Saturdays included.
+func HasOfficialHolidays(year int) bool {
+	once.Do(load)
+	return official[year]
 }
 
 // Covers reports whether a BS year has bundled festival data.
@@ -129,5 +223,5 @@ func Month(year, month int) (map[int]Day, bool) {
 
 // String is for tests and logs.
 func (d Day) String() string {
-	return fmt.Sprintf("festivals.Day{tithi=%q name=%q holiday=%v}", d.Tithi, d.Name, d.Holiday)
+	return fmt.Sprintf("festivals.Day{tithi=%q name=%q holiday=%v scope=%q}", d.Tithi, d.Name, d.Holiday, d.Scope)
 }

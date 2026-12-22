@@ -1,6 +1,9 @@
 package festivals
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestEmbeddedYears(t *testing.T) {
 	if !Covers(2082) {
@@ -65,5 +68,44 @@ func TestUncoveredMonthIsFalse(t *testing.T) {
 		if len(events) != 0 {
 			t.Errorf("month 13 returned %d events", len(events))
 		}
+	}
+}
+
+func TestOfficialListDecidesHolidays(t *testing.T) {
+	if !HasOfficialHolidays(2083) {
+		t.Fatal("BS 2083 has holidays/2083.json but no official list")
+	}
+	if HasOfficialHolidays(2082) {
+		t.Error("BS 2082 has no official list but reports one")
+	}
+	// The four days where the seed's flag disagreed with the notice, plus a
+	// Saturday national holiday and a plain Saturday.
+	cases := []struct {
+		name         string
+		month, day   int
+		holiday      bool
+		scope        string
+		nameContains string
+	}{
+		{"Prithvi Jayanti, not flagged by the seed", 9, 27, true, "", "पृथ्वी जयन्ती"},
+		{"Bakra Eid, missing from the seed", 2, 14, true, "", "बकर ईद"},
+		{"Gen-Z Martyrs' Day, declared later", 5, 23, true, "", "जेनजी सहिद दिवस"},
+		{"Women's Day is for women employees only", 11, 24, false, ScopeWomen, "महिला दिवस"},
+		{"Constitution Day on a Saturday", 6, 3, true, "", "संविधान दिवस"},
+		{"Indra Jatra is for the valley only", 6, 9, false, ScopeValley, "ईन्द्रजात्रा"},
+		{"a plain Saturday is not a public holiday", 1, 5, false, "", ""},
+	}
+	for _, c := range cases {
+		d, _ := For(2083, c.month, c.day)
+		if d.Holiday != c.holiday || d.Scope != c.scope || !strings.Contains(d.Name, c.nameContains) {
+			t.Errorf("%s: 2083/%d/%d = %v", c.name, c.month, c.day, d)
+		}
+	}
+}
+
+func TestSeedFlagIsTheFallback(t *testing.T) {
+	// BS 2082 has no official list, so the seed's flag stands: Ghatasthapana.
+	if d, _ := For(2082, 6, 6); !d.Holiday || d.Scope != "" {
+		t.Errorf("2082/6/6 = %v, want the seed's holiday flag", d)
 	}
 }

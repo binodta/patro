@@ -65,7 +65,7 @@ func TestGoldenCoversTheRange(t *testing.T) {
 	}
 }
 
-func TestHolidaysLeaveOutSaturdays(t *testing.T) {
+func TestHolidaysFeedSaturdays(t *testing.T) {
 	ics := string(buildICS(holidaysCalendar))
 	for _, block := range strings.Split(ics, "BEGIN:VEVENT")[1:] {
 		i := strings.Index(block, "DTSTART;VALUE=DATE:")
@@ -73,8 +73,9 @@ func TestHolidaysLeaveOutSaturdays(t *testing.T) {
 		if err != nil {
 			t.Fatalf("bad DTSTART in %q", block)
 		}
-		if day.Weekday() == time.Saturday {
-			t.Errorf("holiday feed has a Saturday: %s", day.Format(time.DateOnly))
+		// BS 2082 has no official list, so its Saturdays are left out.
+		if day.Weekday() == time.Saturday && strings.Contains(block, "UID:2082-") {
+			t.Errorf("holiday feed has a BS 2082 Saturday: %s", day.Format(time.DateOnly))
 		}
 	}
 	// Ghatasthapana, BS 2082 Ashwin 6 (Monday 2025-09-22), is a weekday
@@ -86,6 +87,17 @@ func TestHolidaysLeaveOutSaturdays(t *testing.T) {
 	// left out here and kept in the festivals feed.
 	if strings.Contains(ics, "UID:2082-04-24-holiday@400bc.com") {
 		t.Error("a Saturday (BS 2082-04-24) is in the holiday feed")
+	}
+	// BS 2083 has the official list: Constitution Day falls on Saturday
+	// 2026-09-19 and is in; a plain Saturday (2083-01-05) and a partial
+	// holiday (Women's Day, 2083-11-24) are not.
+	if !strings.Contains(ics, "UID:2083-06-03-holiday@400bc.com") {
+		t.Error("Constitution Day (BS 2083-06-03, a Saturday) is missing from the holiday feed")
+	}
+	for _, uid := range []string{"2083-01-05", "2083-11-24"} {
+		if strings.Contains(ics, "UID:"+uid+"-holiday@400bc.com") {
+			t.Errorf("BS %s is in the holiday feed but is not a national holiday", uid)
+		}
 	}
 }
 

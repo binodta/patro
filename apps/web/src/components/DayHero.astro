@@ -9,8 +9,8 @@
  * when a cached homepage has gone stale (scripts/today.ts).
  */
 import { formatADDate, formatBSDate, numeral, weekdayName, weekdayOf, type Locale } from "@patro/core";
-import { range, type DayView } from "../lib/data";
-import { dictionary } from "../lib/i18n";
+import { eventsFor, range, type DayView } from "../lib/data";
+import { holidayNote } from "../lib/i18n";
 
 interface Props {
   view: DayView;
@@ -20,9 +20,9 @@ interface Props {
 }
 
 const { view, lang, live = false } = Astro.props;
-const t = dictionary[lang];
 const weekday = weekdayOf(view.ad);
 const red = view.event.holiday === true || weekday === 6;
+const note = holidayNote(view.event, weekday, eventsFor(view.bs.year), lang);
 const monthName = (lang === "en" ? range.month_names.en : range.month_names.ne)[view.bs.month - 1];
 const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lang)}`;
 ---
@@ -47,9 +47,9 @@ const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lan
         <dd data-field="ad"><time datetime={view.ad}>{formatADDate(view.ad, lang)}</time></dd>
       </div>
     </dl>
-    <p class="festival" data-field="festival">
-      {view.event.holiday && weekday !== 6 && <strong class="red">{t.holiday}: </strong>}
-      {view.event.festival}
+    <p class="festival">
+      <strong class:list={["note", { red: view.event.holiday }]} data-field="holiday">{note}</strong>
+      <span data-field="festival">{view.event.festival}</span>
     </p>
   </div>
 </section>
@@ -109,8 +109,15 @@ const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lan
     max-width: 36rem;
     font-size: var(--step-1);
   }
-  .festival:empty {
+  .note {
+    display: block;
+    font-size: var(--step-0);
+  }
+  .note:empty {
     display: none;
+  }
+  .note:not(.red) {
+    color: var(--muted);
   }
   @media (max-width: 40rem) {
     .hero {
