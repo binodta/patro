@@ -1,7 +1,7 @@
-# patro.400bc.com on the hh-ktm cluster (.arch/0005). Static files only:
+# 400bc.com/calendar on the hh-ktm cluster (.arch/0005). Static files only:
 # no state, no egress, no service account token.
 # The image is pinned by digest; a deploy changes only that line
-# (kubectl set image deployment/patro-web web=ghcr.io/binodta/patro-web@sha256:77e3b5e1f0221c3e88fdeb2679e344276f0d316b47a4580df720c96d68cfc098…).
+# (kubectl set image deployment/patro-web web=ghcr.io/binodta/patro-web@sha256:53538039ab6de56c2dcc3bb3faa3c86b0e3b49bcf57539032699c08ffae90c2a…).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,6 +26,8 @@ spec:
         app: patro-web
     spec:
       automountServiceAccountToken: false
+      # The preStop pause plus nginx's own graceful stop (SIGQUIT) must fit.
+      terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -34,8 +36,15 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/binodta/patro-web@sha256:77e3b5e1f0221c3e88fdeb2679e344276f0d316b47a4580df720c96d68cfc098
+          image: ghcr.io/binodta/patro-web@sha256:53538039ab6de56c2dcc3bb3faa3c86b0e3b49bcf57539032699c08ffae90c2a
           imagePullPolicy: IfNotPresent
+          # On a rollout the old pod keeps serving for 5 s after it is told to
+          # stop, while Traefik takes it out of its endpoints. Without the pause
+          # a few requests reached a pod that had already stopped: 502.
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           ports:
             - containerPort: 8080
               name: http
