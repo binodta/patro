@@ -2,4 +2,5 @@
 *
 !apps/web/dist
 !apps/web/root
+!apps/land/dist
 !deploy/nginx.conf

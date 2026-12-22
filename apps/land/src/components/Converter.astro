@@ -1,0 +1,160 @@
+---
+/**
+ * The converter: every unit at once. Typing in any box rewrites the others
+ * (scripts/land.ts). The first view is rendered with `sqft` already filled
+ * in, so it reads correctly before, and without, the script.
+ */
+import { amount, decimalsFor, digits, plain } from "../lib/format.ts";
+import { dictionary, unitNames, type Locale } from "../lib/i18n.ts";
+import { fromSqft, sqftToHill, sqftToTerai, type Unit } from "../lib/units.ts";
+
+interface Props {
+  lang: Locale;
+  /** The area shown first, in square feet. */
+  sqft: number;
+}
+
+const { lang, sqft } = Astro.props;
+const t = dictionary[lang];
+const u = unitNames[lang];
+const hill = sqftToHill(sqft);
+const terai = sqftToTerai(sqft);
+const value = (n: number) => digits(plain(n, decimalsFor(n)), lang);
+const groups: { id: string; legend: string; fields: { unit: Unit; value: number }[] }[] = [
+  {
+    id: "hill",
+    legend: t.hill,
+    fields: [
+      { unit: "ropani", value: hill.ropani },
+      { unit: "aana", value: hill.aana },
+      { unit: "paisa", value: hill.paisa },
+      { unit: "daam", value: hill.daam },
+    ],
+  },
+  {
+    id: "terai",
+    legend: t.terai,
+    fields: [
+      { unit: "bigha", value: terai.bigha },
+      { unit: "kattha", value: terai.kattha },
+      { unit: "dhur", value: terai.dhur },
+    ],
+  },
+  {
+    id: "metric",
+    legend: `${u.sqft} / ${u.sqm}`,
+    fields: [
+      { unit: "sqft", value: sqft },
+      { unit: "sqm", value: fromSqft(sqft, "sqm") },
+    ],
+  },
+];
+---
+
+<form class="converter" data-land data-lang={lang} data-invalid={t.invalid} novalidate>
+  {
+    groups.map((g) => (
+      <fieldset data-group={g.id} class={g.id}>
+        <legend>{g.legend}</legend>
+        <div class="fields">
+          {g.fields.map((f) => (
+            <label>
+              <span class="label">{u[f.unit]}</span>
+              <input
+                name={f.unit}
+                data-unit={f.unit}
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                value={value(f.value)}
+              />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))
+  }
+  <p class="also" aria-live="polite">
+    {t.alsoIs}
+    <span data-out="acre">{amount(fromSqft(sqft, "acre"), lang)}</span>
+    {u.acre},
+    <span data-out="hectare">{amount(fromSqft(sqft, "hectare"), lang)}</span>
+    {u.hectare}
+  </p>
+  <p class="error" data-error hidden></p>
+</form>
+
+<script>
+  import "../scripts/land.ts";
+</script>
+
+<style>
+  .converter {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  fieldset {
+    margin: 0;
+    padding: 1rem 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  legend {
+    padding: 0 0.35rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: 0.75rem;
+  }
+  .metric .fields {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-bottom: 2px solid var(--ink);
+    border-radius: 6px 6px 0 0;
+  }
+  input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--accent);
+    box-shadow: 0 2px 0 var(--accent);
+  }
+  input[aria-invalid="true"] {
+    border-bottom-color: #d0201a;
+  }
+  .also {
+    margin: 0;
+    color: var(--muted);
+  }
+  .also span {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .error {
+    margin: -0.75rem 0 0;
+    color: #d0201a;
+  }
+</style>

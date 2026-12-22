@@ -1,0 +1,114 @@
+---
+/** /land: the converter, the units at a glance, the common conversions. */
+import Base from "../layouts/Base.astro";
+import Converter from "../components/Converter.astro";
+import PairLinks from "../components/PairLinks.astro";
+import { amount } from "../lib/format.ts";
+import { dictionary, unitNames, type Locale } from "../lib/i18n.ts";
+import { crumbs, homeMeta, webApp } from "../lib/seo.ts";
+import { fromSqft, toSqft, type Unit } from "../lib/units.ts";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const u = unitNames[lang];
+const meta = homeMeta(lang);
+const en = lang === "en";
+const rows: Unit[] = ["ropani", "aana", "paisa", "daam", "bigha", "kattha", "dhur"];
+const n = (x: number) => amount(x, lang);
+const faq = en
+  ? [
+      ["How many square feet is one ropani?", `One ropani is 5,476 square feet (74 ft by 74 ft), or about 508.74 square metres. It is 16 aana, 64 paisa or 256 daam.`],
+      ["How many kattha are in a bigha?", "A bigha is 20 kattha, and a kattha is 20 dhur. One bigha is 72,900 square feet, about 6,772.63 square metres."],
+      ["How many ropani is one bigha?", "One bigha is about 13.31 ropani: 13 ropani and 5 aana. One ropani is about 1.5 kattha."],
+    ]
+  : [
+      ["एक रोपनीमा कति वर्ग फिट हुन्छ?", "एक रोपनी ५,४७६ वर्ग फिट (७४ फिट × ७४ फिट), अर्थात् करिब ५०८.७४ वर्ग मिटर हो। यो १६ आना, ६४ पैसा वा २५६ दाम हो।"],
+      ["एक बिघामा कति कट्ठा हुन्छ?", "एक बिघा २० कट्ठा, र एक कट्ठा २० धुर हो। एक बिघा ७२,९०० वर्ग फिट, अर्थात् करिब ६,७७२.६३ वर्ग मिटर हो।"],
+      ["एक बिघा कति रोपनी हुन्छ?", "एक बिघा करिब १३.३१ रोपनी, अर्थात् १३ रोपनी ५ आना हो। एक रोपनी करिब १.५ कट्ठा हो।"],
+    ];
+---
+
+<Base lang={lang} path="/" title={meta.title} description={meta.description} jsonLd={[webApp(lang), crumbs(lang)]}>
+  <h1>{t.name}</h1>
+  <p class="intro">{t.intro}</p>
+  <Converter lang={lang} sqft={5476} />
+
+  <section aria-labelledby="glance-title">
+    <h2 id="glance-title">{t.atAGlance}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t.unit}</th>
+          <th scope="col">{u.sqft}</th>
+          <th scope="col">{u.sqm}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((unit) => (
+            <tr>
+              <th scope="row">
+                {en ? "1" : "१"} {u[unit]}
+              </th>
+              <td>{n(toSqft(1, unit))}</td>
+              <td>{n(fromSqft(toSqft(1, unit), "sqm"))}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="note">
+      {
+        en
+          ? "1 ropani = 16 aana = 64 paisa = 256 daam. 1 bigha = 20 kattha = 400 dhur."
+          : "१ रोपनी = १६ आना = ६४ पैसा = २५६ दाम। १ बिघा = २० कट्ठा = ४०० धुर।"
+      }
+    </p>
+  </section>
+
+  <PairLinks lang={lang} />
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">{t.questions}</h2>
+    <dl>
+      {
+        faq.map(([q, a]) => (
+          <>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+  .note {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-weight: 600;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+  dd {
+    margin: 0.3rem 0 0.8rem;
+  }
+</style>

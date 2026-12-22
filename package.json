@@ -6,15 +6,17 @@
   "workspaces": [
     "packages/core",
     "apps/web",
+    "apps/land",
     "apps/mobile"
   ],
   "scripts": {
     "dev": "npm run dev --workspace @patro/web",
-    "build": "npm run build --workspace @patro/web",
+    "build": "npm run build --workspace @patro/web && npm run build --workspace @patro/land",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "budget": "npm run budget --workspace @patro/web",
-    "mobile": "npm run start --workspace @patro/mobile"
+    "budget": "npm run budget --workspace @patro/web && npm run budget --workspace @patro/land",
+    "mobile": "npm run start --workspace @patro/mobile",
+    "dev:land": "npm run dev --workspace @patro/land"
   },
   "engines": {
     "node": ">=20.9"

@@ -1,0 +1,110 @@
+# 0008: Land area converter at 400bc.com/land
+
+Status: accepted, 2026-12-22.
+
+## Goal
+
+Anyone buying, selling or reading a lalpurja in Nepal can turn an area in
+one system into every other at once: ropani-aana-paisa-daam (the hills
+and the Valley), bigha-kattha-dhur (the Terai), square feet and square
+metres, with acres and hectares beside them. It is the second tool on
+400bc.com, after the calendar, and it follows the calendar's rules: no
+ads, no analytics, no account, no server, pages that load in a few KB.
+
+## What it is NOT
+
+- Not a valuation or price tool: no rates per ana, no market data.
+- Not a survey tool: it does not measure plots, draw maps or compute an
+  area from sides. Area in, area out.
+- Not the official record. The lalpurja's figure is; the footer says so.
+- Not a source of units beyond the two land systems and four metric or
+  imperial ones. Local variants (a "Kathmandu" vs "Terai" aana, a dhur of
+  another size) are not offered: the Survey Department's definitions are
+  the only ones used.
+- Not a separate repo or image. It is a workspace of this repo and is
+  copied into the same nginx image as the calendar (see "Where it lives").
+
+## Examples
+
+| Input | Output |
+|---|---|
+| 1 ropani | 0 bigha 1 kattha 10.05 dhur; 5,476 sq ft; 508.737 m² |
+| 1 bigha | 13 ropani 5 aana 0 paisa 0.04 daam; 72,900 sq ft; 6,772.63 m² |
+| 10 kattha | 6-10-2-0.02 (ropani-aana-paisa-daam); 36,450 sq ft |
+| 2 ropani 5 aana 1 paisa 3 daam | the same back, after a round trip through sq ft |
+| `५४७६` typed in sq ft (Nepali digits) | 1-0-0-0 |
+| `12a` | "Type a number." and nothing else changes |
+
+`/land/ropani-to-square-feet` opens on "1 ropani = 5,476 square feet" with
+a table from 1 to 100 ropani.
+
+## The units
+
+Every unit is an exact number of square feet: a ropani is 74 ft × 74 ft
+(5,476) and splits 16 aana, 64 paisa, 256 daam; a bigha is 270 ft × 270 ft
+(72,900) and splits 20 kattha, 400 dhur. Metric figures come from the
+international foot (0.3048 m), so 1 ropani is 508.737 m². Sites that give
+508.72 rounded the foot. Checked against Wikipedia's "Nepalese customary
+units of measurement" and two Nepali banks' and portals' converters.
+
+All arithmetic is in `apps/land/src/lib/units.ts`, tested in
+`units.test.ts`. A split into ropani-aana-paisa-daam is counted in
+hundredths of a daam, so 3.999 daam rounds to the next paisa, never to
+"4.00 daam".
+
+## Design
+
+- `apps/land`: Astro, `base: "/land"`, static, like `apps/web`. Nepali at
+  `/land`, English at `/land/en`, with hreflang between them.
+- Pages: the converter, and one page per searched pair (`lib/pairs.ts`:
+  ropani to square feet, bigha to kattha and ten more) with the answer in
+  the first line, the same converter, and a table. Both languages. A
+  sitemap at `/land/sitemap.xml`.
+- The converter is a form of text inputs (`inputmode="decimal"`), filled
+  at build time for the page's own amount, so it reads correctly with no
+  script. `scripts/land.ts` (1.1 KB gzipped) rewrites the other groups on
+  each keystroke. Inside a group the boxes add up (2 ropani 5 aana); when
+  typing moves to another group, that group's other boxes are reset to 0
+  first, so "1 bigha" is not "1 bigha plus last time's 3 kattha".
+- Numbers: Nepali digits on Nepali pages, lakh grouping (1,07,639.1), no
+  `Intl` (as the calendar's rule says, browsers differ).
+- Look: the calendar's paper and ink, a green accent of its own, system
+  fonts only (0 bytes of web font). Its own share image (`public/og-*.png`).
+- Budget: the calendar's (`.arch/0001` §3b). `npm run budget` checks four
+  land pages too; each is about 4.5 KB gzipped for its first view.
+
+## Where it lives (and what changed in 0007)
+
+`.arch/0007` planned to move the home page into an image of its own when a
+second tool shipped. The owner chose instead to keep this tool in the
+patro repo and image: one build, one image, one deploy. So:
+
+- `deploy/Dockerfile` copies `apps/land/dist` to `/land` beside
+  `/calendar`, and all of `apps/web/root/` (the home page and now
+  `robots.txt`) to the root.
+- `deploy/nginx.conf` serves `/land` with its own 404 page, and
+  `/robots.txt` from the root. `home.mjs` writes that `robots.txt` with
+  both sitemaps.
+- The Ingress already sends all of 400bc.com to this image; nothing
+  changes in the cluster.
+
+Splitting the image becomes worth it when a tool needs another stack, or
+another release rhythm than the calendar's daily rebuild.
+
+## Phases
+
+1. (this) The converter, twelve pair pages in two languages, the sitemap,
+   home-page link, image and checks.
+2. Later, if searches ask for it: more pairs (dhur to aana, sq m to
+   ropani), and an "area from sides" helper for a rectangle.
+
+## Verification
+
+- `npm test`: units (defining sizes, metric, both splits, rounding carry,
+  parsing) and formatting (lakh grouping).
+- `npm run typecheck`, `npm run build`, `npm run budget`.
+- `deploy/test.sh`: `/land` and `/land/en` in their languages, a pair page
+  in each digit script, the 404, the sitemap, and `robots.txt` naming both
+  sitemaps.
+- In a browser at 360 px: no sideways scroll, no tap target under 24 px,
+  and typing in each group gives the figures in "Examples".

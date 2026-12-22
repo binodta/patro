@@ -27,7 +27,7 @@ holidays, festivals, calendar subscriptions), in Nepali and English.
 | `GET /` | 200, the home page, `Cache-Control: public, max-age=300` |
 | `GET /index.html` | 404: one address for the page |
 | `GET /patro/2083/09` | 301 to `/calendar/2083/09`, as before |
-| `GET /robots.txt` | still the calendar's: allows all, names its sitemap |
+| `GET /robots.txt` | allows all, names every tool's sitemap (since `.arch/0008`) |
 
 ## Design
 
@@ -40,6 +40,10 @@ holidays, festivals, calendar subscriptions), in Nepali and English.
   English share image.
 
 ## When the second tool ships (the path back)
+
+Superseded by `.arch/0008`: the land converter, the second tool, joined
+this repo and image instead, and `home.mjs` now writes `robots.txt` too.
+What follows was the plan before that.
 
 The home page moves out of this repo into its own small image (or the
 first other tool's), with its own Ingress path `=/`. `robots.txt` moves

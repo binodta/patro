@@ -1,5 +1,6 @@
-// Writes root/index.html: 400bc.com's own home page (.arch/0007), a plain
-// list of the tools on the domain. The image serves it at "/". It names this
+// Writes root/index.html, 400bc.com's own home page (.arch/0007), a plain
+// list of the tools on the domain, and root/robots.txt, which names every
+// tool's sitemap. The image serves it at "/". It names this
 // BS year's holiday list, so it is written on every build, which runs daily.
 // No script, one stylesheet inline, the calendar's wordmark font.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -37,7 +38,7 @@ const html = `<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>400bc.com – Nepali Patro and everyday tools for Nepal</title>
-  <meta name="description" content="Free tools for everyday life in Nepal, with no ads and no sign-up: Nepali Patro, the Bikram Sambat calendar with tithi, festivals and public holidays, a BS to AD date converter and an age calculator." />
+  <meta name="description" content="Free tools for everyday life in Nepal, with no ads and no sign-up: Nepali Patro, the Bikram Sambat calendar with tithi, festivals and public holidays, a land area converter (ropani, aana, bigha, kattha), a BS to AD date converter and an age calculator." />
   <link rel="canonical" href="https://400bc.com/" />
   <meta name="color-scheme" content="light dark" />
   <meta property="og:type" content="website" />
@@ -91,6 +92,10 @@ const html = `<!DOCTYPE html>
     .patro p { margin: 0.35rem 0 0; color: var(--muted); }
     .open { display: inline-block; margin-top: 1rem; padding: 0.55rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; }
     .patro:hover .open, .patro:focus-visible .open { background: var(--sindoor); }
+    .tool { display: grid; gap: 0.15rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+    .tool strong { font-size: 1.15rem; color: #0f6b5c; text-decoration: underline; text-underline-offset: 0.2em; }
+    @media (prefers-color-scheme: dark) { .tool strong { color: #5fd4bd; } }
+    .tool .note { font-size: 0.875rem; color: var(--muted); }
     h2 { margin: 2.5rem 0 0.5rem; font-size: 1rem; color: var(--muted); font-weight: 400; }
     ul { margin: 0; padding: 0; list-style: none; }
     li {
@@ -121,6 +126,12 @@ const html = `<!DOCTYPE html>
       <span class="open">पात्रो हेर्नुहोस्</span>
     </a>
 
+    <a class="tool" href="/land" lang="ne">
+      <strong>जग्गा नाप परिवर्तक <span lang="en">· Land area converter</span></strong>
+      <span class="note">रोपनी–आना–पैसा–दाम, बिघा–कट्ठा–धुर, वर्ग फिट र मिटर</span>
+      <span class="note" lang="en">Ropani, aana, bigha, kattha, square feet and metres</span>
+    </a>
+
     <h2>पात्रोमा अरू <span lang="en">· Also in the calendar</span></h2>
     <ul role="list">${tools.map(row).join("")}
     </ul>
@@ -135,3 +146,7 @@ const html = `<!DOCTYPE html>
 
 mkdirSync(out, { recursive: true });
 writeFileSync(`${out}index.html`, html);
+writeFileSync(
+  `${out}robots.txt`,
+  ["User-agent: *", "Allow: /", "", "Sitemap: https://400bc.com/calendar/sitemap.xml", "Sitemap: https://400bc.com/land/sitemap.xml", ""].join("\n"),
+);

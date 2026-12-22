@@ -56,6 +56,14 @@ check /calendar/holidays.ics       200 "$hour" "text/calendar; charset=utf-8" "B
 check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
 check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
+check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/land/sitemap.xml"
+check /land                 200 "$html" "text/html" 'lang="ne"'
+check /land/en              200 "$html" "text/html" 'lang="en"'
+check /land/ropani-to-square-feet 200 "$html" "text/html" "५,४७६"
+check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
+check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
+check /land/nope            404 "$html" "text/html" "404"
+check /land/sitemap.xml     200 "$html" "text/xml" "https://400bc.com/land/en/ropani-to-square-feet"
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
 check /index.html           404 "$html" "text/html"
