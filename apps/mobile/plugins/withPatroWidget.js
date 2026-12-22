@@ -3,7 +3,8 @@
  * project Expo generates at prebuild. android/ is never edited by hand: this
  * plugin is the only place the widget is wired in (.arch/0003).
  *
- * - Copies the Kotlin sources, the unit test and the widget's resources.
+ * - Copies the Kotlin sources, the unit test and the widget's resources, and
+ *   appends its R8 keep rules (targets/android-widget/proguard-rules.pro).
  * - Copies data/range.json, data/events/*.json and data/manifest.json, plus the
  *   display font, into assets/patro, so the widget reads the same generated
  *   data as every client and works with no network. A data update the app
@@ -64,6 +65,9 @@ const withFiles = (config) =>
         fs.copyFileSync(path.join(DATA, "events", f), path.join(assets, "events", f));
       }
       fs.copyFileSync(path.join(MOBILE, "assets/fonts/PatroDisplay.ttf"), path.join(assets, "PatroDisplay.ttf"));
+      const rules = path.join(config.modRequest.platformProjectRoot, "app/proguard-rules.pro");
+      const ours = fs.readFileSync(path.join(WIDGET, "../proguard-rules.pro"), "utf8");
+      if (!fs.readFileSync(rules, "utf8").includes(ours)) fs.appendFileSync(rules, `\n${ours}`);
       return config;
     },
   ]);
