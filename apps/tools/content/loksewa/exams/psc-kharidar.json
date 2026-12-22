@@ -1,0 +1,269 @@
+{
+  "slug": "psc-kharidar",
+  "commission": "psc",
+  "service": {
+    "ne": "न्याय, परराष्ट्र, प्रशासन, लेखापरीक्षण र संसद सेवा (संयुक्त)",
+    "en": "Justice, Foreign Affairs, Administration, Audit and Parliament services (joint)"
+  },
+  "level": {
+    "ne": "राजपत्र अनङ्कित द्वितीय श्रेणी",
+    "en": "Non-gazetted second class"
+  },
+  "post": {
+    "ne": "खरिदार वा सो सरह",
+    "en": "Kharidar or equivalent"
+  },
+  "syllabus": {
+    "pscCourse": 668,
+    "pdf": "https://psc.gov.np/site_uploads/course/2024072511005966a2306b5a7ca.pdf",
+    "sha256": "c9de995ea3ffcea8f36f9c30627d33c8dc1ce8e2e21d89919ea58ca5064ddb56",
+    "from": {
+      "ne": "आ.व. २०८१/८२ को विज्ञापनदेखि",
+      "en": "From FY 2081/82 advertisements"
+    },
+    "checkedOn": "2026-12-23"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: प्रारम्भिक परीक्षा",
+      "en": "Stage I: preliminary examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "सामान्य ज्ञान तथा आधारभूत कार्यालय सीप परीक्षण",
+          "en": "General knowledge and basic office skills",
+          "full": 100,
+          "pass": 45,
+          "minutes": 45,
+          "questions": 50,
+          "marks": 2,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1, table 1",
+            "pass": "p. 2, note 11",
+            "negative": "p. 2, note 6",
+            "sections": "pp. 3–4"
+          },
+          "sections": [
+            {
+              "unit": "1",
+              "ne": "सौर्यमण्डल र भूगोल",
+              "en": "Solar system and geography",
+              "pick": 6,
+              "topics": [
+                "geo/solar",
+                "geo/world",
+                "geo/nepal"
+              ]
+            },
+            {
+              "unit": "2",
+              "ne": "इतिहास",
+              "en": "History",
+              "pick": 6,
+              "topics": [
+                "history/world",
+                "history/nepal"
+              ]
+            },
+            {
+              "unit": "3",
+              "ne": "नेपालको सामाजिक, आर्थिक अवस्था र शासनपद्धति",
+              "en": "Nepal's society, economy and system of government",
+              "pick": 6,
+              "topics": [
+                "society/nepal",
+                "economy/nepal",
+                "governance/constitution"
+              ]
+            },
+            {
+              "unit": "4",
+              "ne": "विज्ञान प्रविधि, जनस्वास्थ्य र वातावरण",
+              "en": "Science and technology, public health and environment",
+              "pick": 6,
+              "topics": [
+                "science",
+                "health/public",
+                "environment"
+              ]
+            },
+            {
+              "unit": "5",
+              "ne": "अन्तर्राष्ट्रिय सम्बन्ध र समसामयिक गतिविधिहरू",
+              "en": "International relations and current affairs",
+              "pick": 6,
+              "topics": [
+                "world/organisations",
+                "current"
+              ]
+            },
+            {
+              "unit": "B1",
+              "ne": "रुजु गर्ने",
+              "en": "Verification",
+              "pick": 2,
+              "topics": [
+                "skills/verification"
+              ]
+            },
+            {
+              "unit": "B2",
+              "ne": "खाली स्थान वा क्रम पूरा गर्ने",
+              "en": "Completion",
+              "pick": 2,
+              "topics": [
+                "skills/completion"
+              ]
+            },
+            {
+              "unit": "B3",
+              "ne": "वर्गीकरण गर्ने",
+              "en": "Classification",
+              "pick": 2,
+              "topics": [
+                "skills/classification"
+              ]
+            },
+            {
+              "unit": "B4",
+              "ne": "सम्बन्ध परीक्षण",
+              "en": "Analogy",
+              "pick": 2,
+              "topics": [
+                "skills/analogy"
+              ]
+            },
+            {
+              "unit": "B5",
+              "ne": "फाइलिङ अभिरुचि परीक्षण",
+              "en": "Filing aptitude",
+              "pick": 2,
+              "topics": [
+                "skills/filing"
+              ]
+            },
+            {
+              "unit": "B6",
+              "ne": "निर्देशन अनुसरण गर्ने",
+              "en": "Following instructions",
+              "pick": 2,
+              "topics": [
+                "skills/instructions"
+              ]
+            },
+            {
+              "unit": "B7",
+              "ne": "संख्यात्मक चातुर्यता परीक्षण",
+              "en": "Numerical reasoning",
+              "pick": 2,
+              "topics": [
+                "skills/numerical"
+              ]
+            },
+            {
+              "unit": "B8",
+              "ne": "कोडिङ र भिडान परीक्षण",
+              "en": "Coding and matching",
+              "pick": 2,
+              "topics": [
+                "skills/coding"
+              ]
+            },
+            {
+              "unit": "B9",
+              "ne": "विश्लेषणात्मक तार्किकता परीक्षण",
+              "en": "Analytical reasoning",
+              "pick": 2,
+              "topics": [
+                "skills/analytical"
+              ]
+            },
+            {
+              "unit": "B10",
+              "ne": "दिशा र दुरी ज्ञान परीक्षण",
+              "en": "Direction and distance",
+              "pick": 2,
+              "topics": [
+                "skills/direction"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण: मूल परीक्षा",
+      "en": "Stage II: main examination",
+      "papers": [
+        {
+          "type": "written",
+          "ne": "कार्यालय व्यवस्थापन",
+          "en": "Office management",
+          "full": 100,
+          "pass": 40,
+          "minutes": 150,
+          "parts": [
+            {
+              "questions": 12,
+              "marks": 5
+            },
+            {
+              "questions": 4,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1, table 2"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "कार्य ज्ञान सम्बन्धी",
+          "en": "Job knowledge",
+          "full": 100,
+          "pass": 40,
+          "minutes": 150,
+          "parts": [
+            {
+              "questions": 8,
+              "marks": 5
+            },
+            {
+              "questions": 6,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1, table 2"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "अन्तिम चरण",
+      "en": "Final stage",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "कम्प्युटर सीप परीक्षण",
+          "en": "Computer skill test",
+          "full": 10,
+          "minutes": 15,
+          "cite": {
+            "scheme": "p. 1, table 3"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1, table 3"
+          }
+        }
+      ]
+    }
+  ]
+}

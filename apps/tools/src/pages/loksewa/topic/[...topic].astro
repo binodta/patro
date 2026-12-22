@@ -1,0 +1,10 @@
+---
+import TopicView from "../../../views/loksewa/TopicView.astro";
+import { topics } from "../../../lib/loksewa/content.ts";
+
+export function getStaticPaths() {
+  return topics.map((t) => ({ params: { topic: t.id }, props: t }));
+}
+---
+
+<TopicView lang="ne" {...Astro.props} />

@@ -11,7 +11,7 @@ const KB = 1024;
 const pages = [
   "index.html", "land/index.html", "land/en/ropani-to-square-feet/index.html", "preeti/index.html", "unicode/en/index.html",
   "words/index.html", "gold/index.html", "forex/en/index.html", "fuel/index.html", "tax/index.html", "emi/en/index.html",
-  "units/index.html", "photo/index.html", "pdf/index.html", "compress/en/index.html", "pdf-form/index.html", "remit/index.html", "time/en/index.html", "nepali-date-words/index.html", "fuel-cost/index.html", "share/index.html", "gpa/en/index.html", "nea/index.html", "ipo/en/index.html", "cgpa/index.html", "vehicle-tax/index.html", "bus-fare/index.html", "license/index.html", "license/en/ak/index.html",
+  "units/index.html", "photo/index.html", "pdf/index.html", "compress/en/index.html", "pdf-form/index.html", "remit/index.html", "time/en/index.html", "nepali-date-words/index.html", "fuel-cost/index.html", "share/index.html", "gpa/en/index.html", "nea/index.html", "ipo/en/index.html", "cgpa/index.html", "vehicle-tax/index.html", "bus-fare/index.html", "license/index.html", "license/en/ak/index.html", "loksewa/index.html", "loksewa/psc-kharidar/index.html", "loksewa/en/koshi-staff-nurse/index.html",
 ];
 const gz = (s) => gzipSync(s).length;
 const local = (url) => url.replace(/^\//, "");

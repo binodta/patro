@@ -1,0 +1,85 @@
+---
+/** /loksewa/topic/<topic>: every question of one topic, with its answer. */
+import Base from "../../layouts/Base.astro";
+import { digits } from "../../lib/format.ts";
+import { langOf, pathOf } from "../../lib/loksewa/banks.ts";
+import type { LoksewaQuestion } from "../../lib/loksewa/check.ts";
+import { exams } from "../../lib/loksewa/content.ts";
+import type { Localized } from "../../lib/quiz/quiz.ts";
+import { SITE, href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  id: string;
+  name: Localized;
+  questions: LoksewaQuestion[];
+}
+const { lang, id, name, questions } = Astro.props;
+const tool = toolBySlug("loksewa");
+const d = (x: number | string) => digits(String(x), lang);
+const t = lang === "en"
+  ? {
+      title: `${name.en}: Loksewa Questions and Answers | 400bc.com`,
+      description: `${questions.length} Loksewa questions on ${name.en}, each with its answer, the reason and the source.`,
+      intro: `${questions.length} questions, each with its answer. Open one for the reason and the source.`,
+      answer: "Answer",
+      exams: "Exams that ask this",
+    }
+  : {
+      title: `${name.ne}: लोक सेवाका प्रश्न र उत्तर | 400bc.com`,
+      description: `${name.ne} बाट लोक सेवाका ${d(questions.length)} प्रश्न, हरेकको उत्तर, कारण र स्रोतसहित।`,
+      intro: `${d(questions.length)} प्रश्न, उत्तरसहित। कारण र स्रोत हेर्न प्रश्न खोल्नुहोस्।`,
+      answer: "उत्तर",
+      exams: "यो सोधिने परीक्षा",
+    };
+const path = `/topic/${id}`;
+const asking = exams.filter((e) => e.stages.some((s) => s.papers.some((p) => p.type === "objective" && p.sections.some((x) => x.topics.includes(id)))));
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    ["400bc.com", `${SITE}/`],
+    [tool[lang], SITE + href("loksewa", lang)],
+    [name[lang], SITE + href("loksewa", lang, path)],
+  ].map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })),
+};
+---
+
+<Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
+  <h1>{name[lang]}</h1>
+  <p class="intro">{t.intro}</p>
+  <ol>
+    {questions.map((q) => {
+      const l = langOf(q, lang);
+      return (
+        <li lang={l}>
+          <a href={href("loksewa", l, pathOf(q))}>{q.q[l]}</a>
+          <p class="note">{t.answer}: {q.options[q.answer][l]}</p>
+        </li>
+      );
+    })}
+  </ol>
+  <h2>{t.exams}</h2>
+  <p class="more">{asking.map((e) => <a href={href("loksewa", lang, `/${e.slug}`)}>{e.post[lang]}, {e.level[lang]}</a>)}</p>
+</Base>
+
+<style>
+  ol {
+    margin: 1.5rem 0 0;
+    padding-inline-start: 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  li a {
+    display: block;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+  li p {
+    margin: 0;
+  }
+  .more a {
+    display: block;
+  }
+</style>

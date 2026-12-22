@@ -1,0 +1,600 @@
+---
+/**
+ * The quiz itself, for any bank of the engine in src/lib/quiz (.arch/0008,
+ * .arch/0010): a question at a time, the answer with its reason, the timer,
+ * the result, the list to look at again, and sharing. The page around it
+ * draws the menu: an element with [data-menu], whose [data-start] buttons
+ * name a mode (mock, quick, daily, subject, mistakes), and radios named
+ * "bank" if there is more than one.
+ */
+import type { Locale } from "../lib/site.ts";
+
+export interface QuizConfig {
+  /** Where a bank is, with {id} for its id. */
+  url: string;
+  /** The bank, where the menu has no choice of banks. */
+  bank?: string;
+  /** The folder of the questions' pictures. */
+  images?: string;
+  imageAlt?: string;
+  /** What the lists of mistakes are kept under on the phone. */
+  store: string;
+  sections: string[];
+  /** Shown when there are no mistakes yet. */
+  none: string;
+  /** With {score}. */
+  shareText: string;
+}
+interface Props {
+  lang: Locale;
+  config: QuizConfig;
+}
+const { lang, config } = Astro.props;
+const t = lang === "en"
+  ? {
+      question: "Question",
+      back: "Back",
+      next: "Next",
+      finish: "Finish",
+      sure: "Finish the test?",
+      right: "Correct",
+      wrong: "Wrong. The answer is",
+      left: "left",
+      passed: "Pass",
+      failed: "Not yet a pass",
+      marks: "Marks",
+      correct: "Correct answers",
+      yours: "Your answer",
+      bySubject: "By subject",
+      toReview: "Answers to look at again",
+      again: "Another test",
+      menu: "Choose another",
+      share: "Share",
+      loading: "Loading the questions…",
+      failedLoad: "The questions did not load. Check the connection and try again.",
+      wrongs: "Wrong answers",
+      source: "Source",
+      page: "This question's page",
+    }
+  : {
+      question: "प्रश्न",
+      back: "पछाडि",
+      next: "अर्को",
+      finish: "सक्नुहोस्",
+      sure: "परीक्षा सक्ने?",
+      right: "सही",
+      wrong: "गलत। सही उत्तर",
+      left: "बाँकी",
+      passed: "उत्तीर्ण",
+      failed: "अझै उत्तीर्ण भएन",
+      marks: "अङ्क",
+      correct: "सही उत्तर",
+      yours: "तपाईंको उत्तर",
+      bySubject: "विषयअनुसार",
+      toReview: "फेरि हेर्नुपर्ने उत्तर",
+      again: "अर्को परीक्षा",
+      menu: "अर्को रोज्नुहोस्",
+      share: "सेयर",
+      loading: "प्रश्न आउँदै छन्…",
+      failedLoad: "प्रश्न आएनन्। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।",
+      wrongs: "गलत उत्तर",
+      source: "स्रोत",
+      page: "यो प्रश्नको पृष्ठ",
+    };
+---
+
+<p class="note" data-status aria-live="polite" hidden></p>
+
+<section class="quiz" data-quiz hidden>
+  <div class="bar">
+    <span data-progress></span>
+    <span class="timer" data-timer hidden></span>
+  </div>
+  <div class="sign" data-sign hidden><img data-image alt="" /></div>
+  <p class="q" id="quiz-q" data-q tabindex="-1"></p>
+  <ol class="options" aria-labelledby="quiz-q" data-options></ol>
+  <p class="feedback" data-feedback tabindex="-1" hidden></p>
+  <div class="nav">
+    <button class="button quiet" type="button" data-back>{t.back}</button>
+    <button class="button quiet" type="button" data-finish>{t.finish}</button>
+    <button class="button" type="button" data-next>{t.next}</button>
+  </div>
+</section>
+
+<section data-result hidden>
+  <div class="result">
+    <p class="big" data-verdict tabindex="-1"></p>
+    <dl class="rows totals" data-totals></dl>
+    <h2 class="by">{t.bySubject}</h2>
+    <dl class="rows" data-sections></dl>
+  </div>
+  <div class="modes">
+    <button class="button" type="button" data-again>{t.again}</button>
+    <button class="button quiet" type="button" data-share>{t.share}</button>
+    <button class="button quiet" type="button" data-menu-again>{t.menu}</button>
+  </div>
+  <h2 data-review-title>{t.toReview}</h2>
+  <ol class="review" data-review></ol>
+</section>
+<script type="application/json" id="quiz-text" set:html={JSON.stringify({ ...t, ...config, lang }).replace(/</g, "\\u003c")} />
+
+<style>
+  .modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .quiz,
+  [data-result] {
+    margin-top: 1.5rem;
+  }
+  .totals {
+    margin-top: 0.75rem;
+  }
+  .by {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .timer {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  /* The sign's room is kept while its picture loads, so nothing moves. */
+  .sign {
+    height: 120px;
+    margin-top: 1rem;
+  }
+  .sign img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 120px;
+    object-fit: contain;
+    object-position: left;
+    margin-top: 1rem;
+  }
+  .q {
+    margin: 1rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .options {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .options :global(button) {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.9rem;
+    font: inherit;
+    text-align: start;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .options :global(b) {
+    flex-shrink: 0;
+    width: 1.5rem;
+    color: var(--muted);
+  }
+  .options :global([aria-pressed="true"]) {
+    border: 2px solid var(--ink);
+    padding: calc(0.65rem - 1px) calc(0.9rem - 1px);
+  }
+  .options :global(.is-right) {
+    border: 2px solid var(--accent);
+    padding: calc(0.65rem - 1px) calc(0.9rem - 1px);
+  }
+  .options :global(.is-right b) {
+    color: var(--accent);
+  }
+  .options :global(.is-wrong) {
+    border: 2px dashed #d0201a;
+    padding: calc(0.65rem - 1px) calc(0.9rem - 1px);
+  }
+  .feedback {
+    margin: 1rem 0 0;
+    line-height: 1.5;
+  }
+  .feedback :global(strong.ok) {
+    color: var(--accent);
+  }
+  .feedback :global(strong.no) {
+    color: #d0201a;
+  }
+  .q:focus,
+  .feedback:focus {
+    outline: none;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .review {
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .review :global(p) {
+    margin: 0.25rem 0 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .options :global(.is-wrong) {
+      border-color: #ff5a4e;
+    }
+    .feedback :global(strong.no) {
+      color: #ff5a4e;
+    }
+  }
+</style>
+<script>
+  import { nepalDay } from "@patro/core";
+  import { digits } from "../lib/format.ts";
+  import { daily, drill, paper, review, score, type Bank, type Question } from "../lib/quiz/quiz.ts";
+
+  type Mode = "mock" | "quick" | "daily" | "subject" | "mistakes";
+  const T = JSON.parse(document.getElementById("quiz-text")!.textContent!) as Record<string, string> & { lang: "en" | "ne"; sections: string[]; bank?: string };
+  const d = (x: number | string) => digits(String(x), T.lang);
+  const $ = <E extends HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
+  const menu = $("[data-menu]");
+  const status = $("[data-status]");
+  const quiz = $("[data-quiz]");
+  const result = $("[data-result]");
+  const options = $<HTMLOListElement>("[data-options]");
+  const feedback = $("[data-feedback]");
+  const back = $<HTMLButtonElement>("[data-back]");
+  const next = $<HTMLButtonElement>("[data-next]");
+  const timer = $("[data-timer]");
+  const image = $<HTMLImageElement>("[data-image]");
+  const finishBtn = $<HTMLButtonElement>("[data-finish]");
+  let armed = false;
+  // The questions of this paper the reader has been shown.
+  let seen = new Set<number>();
+
+  const banks = new Map<string, Promise<Bank>>();
+  const load = (id: string) => {
+    if (!banks.has(id))
+      banks.set(id, fetch(T.url.replace("{id}", id)).then((r) => (r.ok ? (r.json() as Promise<Bank>) : Promise.reject(new Error(String(r.status))))));
+    const p = banks.get(id)!;
+    p.catch(() => banks.delete(id));
+    return p;
+  };
+
+  // The questions to look at again, kept on this phone (localStorage), per bank.
+  const key = (id: string) => `${T.store}:${id}:review`;
+  const saved = (id: string): string[] => {
+    try {
+      const list: unknown = JSON.parse(localStorage.getItem(key(id)) ?? "[]");
+      return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  };
+  const save = (id: string, list: string[]) => {
+    try {
+      localStorage.setItem(key(id), JSON.stringify(list));
+    } catch {
+      // A private window may refuse storage; the test still works.
+    }
+  };
+  const bankId = () => T.bank ?? document.querySelector<HTMLInputElement>('input[name="bank"]:checked')!.value;
+  const count = () => {
+    const n = saved(bankId()).length;
+    $("[data-count]").textContent = n ? ` (${d(n)})` : "";
+  };
+  count();
+  document.querySelectorAll('input[name="bank"]').forEach((r) => r.addEventListener("change", count));
+
+  let bank: Bank;
+  let mode: Mode;
+  let questions: Question[] = [];
+  let answers: (number | null)[] = [];
+  let at = 0;
+  let ends = 0;
+  let tick = 0;
+  let last: { mode: Mode; section: number } = { mode: "mock", section: 0 };
+
+  const instant = () => mode !== "mock";
+  const show = (part: "menu" | "quiz" | "result") => {
+    menu.hidden = part !== "menu";
+    quiz.hidden = part !== "quiz";
+    result.hidden = part !== "result";
+  };
+
+  /** Starts a paper; `ids` are the questions a shared link names. */
+  async function start(m: Mode, section: number, ids?: string[]) {
+    last = { mode: m, section };
+    status.hidden = false;
+    status.textContent = T.loading;
+    try {
+      bank = await load(bankId());
+    } catch {
+      status.textContent = T.failedLoad;
+      return;
+    }
+    const seed = (Math.random() * 2 ** 32) >>> 0;
+    mode = m;
+    questions =
+      ids ? ids.flatMap((id) => bank.questions.find((q) => q.id === id) ?? [])
+      : m === "mock" ? paper(bank, seed)
+      : m === "quick" ? paper(bank, seed, 20)
+      : m === "daily" ? daily(bank, nepalDay(Date.now()))
+      : m === "subject" ? drill(bank, seed, { section })
+      : drill(bank, seed, { ids: saved(bank.id) });
+    if (!questions.length) {
+      show("menu");
+      status.textContent = T.none;
+      return;
+    }
+    status.hidden = true;
+    answers = questions.map(() => null);
+    seen = new Set();
+    at = 0;
+    clearInterval(tick);
+    timer.hidden = m !== "mock";
+    if (m === "mock") {
+      ends = Date.now() + bank.exam.minutes * 60_000;
+      tick = window.setInterval(clock, 1000);
+      clock();
+    }
+    show("quiz");
+    quiz.scrollIntoView({ block: "start" });
+    render("question");
+  }
+
+  function clock() {
+    const s = Math.max(0, Math.round((ends - Date.now()) / 1000));
+    timer.textContent = `${d(Math.floor(s / 60))}:${d(String(s % 60).padStart(2, "0"))} ${T.left}`;
+    if (s === 0) finish();
+  }
+
+  // A sign shows once its own picture has loaded, never the last question's;
+  // its room is kept meanwhile.
+  const sign = $("[data-sign]");
+  image.addEventListener("load", () => (image.style.visibility = ""));
+
+  /** Where a question's answer is written, and its own page, if it has them. */
+  function links(q: Question) {
+    const out: HTMLElement[] = [];
+    const link = (text: string, url: string) => {
+      const p = document.createElement("p");
+      p.className = "note";
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = text;
+      p.append(a);
+      out.push(p);
+    };
+    if (q.source) link(`${T.source}: ${q.source.text}`, q.source.url);
+    if (q.page) link(T.page, q.page);
+    return out;
+  }
+
+  /** Draws the current question; `focus` moves the keyboard to the question
+   * (a new one) or to what the answer changed. */
+  function render(focus?: "question" | "answer") {
+    const q = questions[at];
+    const chosen = answers[at];
+    seen.add(at);
+    const answered = chosen !== null && instant();
+    $("[data-progress]").textContent = `${T.question} ${d(at + 1)}/${d(questions.length)}`;
+    const src = q.image ? T.images + q.image : "";
+    sign.hidden = !src;
+    if (src && image.getAttribute("src") !== src) {
+      image.style.visibility = "hidden";
+      image.alt = T.imageAlt;
+      image.src = src;
+    }
+    $("[data-q]").textContent = q.q;
+    // A question not written in the page's language is read out in its own.
+    quiz.lang = q.lang ?? T.lang;
+    options.replaceChildren(
+      ...q.options.map((text, i) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.option = String(i);
+        btn.setAttribute("aria-pressed", String(chosen === i));
+        const letter = document.createElement("b");
+        letter.textContent = "ABCD"[i];
+        const span = document.createElement("span");
+        span.textContent = text;
+        btn.append(letter, span);
+        if (answered) {
+          btn.disabled = true;
+          if (i === q.answer) btn.classList.add("is-right");
+          else if (i === chosen) btn.classList.add("is-wrong");
+        }
+        li.append(btn);
+        return li;
+      }),
+    );
+    feedback.hidden = !answered;
+    feedback.replaceChildren();
+    if (answered) {
+      const verdict = document.createElement("strong");
+      const ok = chosen === q.answer;
+      verdict.className = ok ? "ok" : "no";
+      verdict.textContent = ok ? T.right : `${T.wrong} ${"ABCD"[q.answer]}: ${q.options[q.answer]}.`;
+      feedback.append(verdict);
+      if (q.why) feedback.append(" ", q.why[T.lang]);
+      feedback.append(...links(q));
+    }
+    back.disabled = at === 0;
+    const end = at === questions.length - 1;
+    next.textContent = end ? T.finish : T.next;
+    finishBtn.hidden = end;
+    finishBtn.textContent = T.finish;
+    armed = false;
+    next.disabled = instant() && chosen === null;
+    if (focus === "question") $("[data-q]").focus();
+    else if (focus === "answer") (answered ? feedback : options.querySelector<HTMLElement>('[aria-pressed="true"]'))?.focus();
+  }
+
+  options.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-option]");
+    if (!btn || btn.disabled) return;
+    answers[at] = Number(btn.dataset.option);
+    render("answer");
+  });
+  back.addEventListener("click", () => {
+    at = Math.max(0, at - 1);
+    render("question");
+  });
+  next.addEventListener("click", () => {
+    if (at === questions.length - 1 && mode === "mock" && answers.includes(null) && !armed) {
+      armed = true;
+      next.textContent = T.sure;
+      return;
+    }
+    if (at === questions.length - 1) finish();
+    else {
+      at++;
+      render("question");
+    }
+  });
+  // Up and down move between the options, as in a list of choices.
+  options.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const all = [...options.querySelectorAll<HTMLButtonElement>("button")];
+    const i = all.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    e.preventDefault();
+    all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length].focus();
+  });
+  // Ending a mock test early takes a second tap: one stray tap must not end it.
+  finishBtn.addEventListener("click", () => {
+    if (mode === "mock" && !armed) {
+      armed = true;
+      finishBtn.textContent = T.sure;
+      return;
+    }
+    finish();
+  });
+
+  /**
+   * Ends the paper, at its end or when stopped. A mock test is scored whole,
+   * as the exam is; practice is scored on what was answered. Either way the
+   * answers update the list of mistakes.
+   */
+  function finish() {
+    clearInterval(tick);
+    // In a mock test, as in the exam, a question left blank counts as wrong:
+    // one the reader saw goes on the list of mistakes, one never reached does not.
+    save(bank.id, review(saved(bank.id), questions, mode === "mock" ? answers.map((a, i) => a ?? (seen.has(i) ? -1 : null)) : answers));
+    count();
+    const whole = answers.every((a) => a !== null);
+    if (instant()) {
+      const done = answers.map((a, i) => (a === null ? -1 : i)).filter((i) => i >= 0);
+      if (!done.length) {
+        show("menu");
+        menu.scrollIntoView({ block: "start" });
+        return;
+      }
+      questions = done.map((i) => questions[i]);
+      answers = done.map((i) => answers[i]);
+    }
+    const s = score(bank, questions, answers);
+    // Pass or not only means something for a whole paper drawn as the exam's.
+    const graded = mode === "mock" || (mode === "daily" && whole);
+    $("[data-verdict]").textContent = graded ? (s.passed ? T.passed : T.failed) : `${T.correct}: ${d(s.correct)}/${d(s.total)}`;
+    const row = (label: string, value: string, total = false) => {
+      const div = document.createElement("div");
+      if (total) div.className = "total";
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = value;
+      div.append(dt, dd);
+      return div;
+    };
+    $("[data-totals]").replaceChildren(...(graded ? [row(T.correct, `${d(s.correct)}/${d(s.total)}`), ...(bank.exam.negative ? [row(T.wrongs, `${d(s.wrong)} (−${d(Math.round(s.wrong * bank.exam.negative * bank.exam.marks * 100) / 100)})`)] : []), row(T.marks, `${d(s.marks)}/${d(s.max)}`, true)] : []));
+    $("[data-sections]").replaceChildren(...s.bySection.map((x) => row(T.sections[x.section], `${d(x.correct)}/${d(x.total)}`)));
+    const missed = questions.map((q, i) => ({ q, a: answers[i] })).filter((x) => x.a !== x.q.answer);
+    $("[data-review-title]").hidden = !missed.length;
+    $("[data-review]").replaceChildren(
+      ...missed.map(({ q, a }) => {
+        const li = document.createElement("li");
+        const p1 = document.createElement("p");
+        p1.textContent = q.q;
+        const p2 = document.createElement("p");
+        const right = document.createElement("strong");
+        right.textContent = `${"ABCD"[q.answer]}. ${q.options[q.answer]}`;
+        p2.append(right);
+        li.append(p1, p2);
+        if (a !== null) {
+          const p = document.createElement("p");
+          p.className = "note";
+          p.textContent = `${T.yours}: ${"ABCD"[a]}. ${q.options[a]}`;
+          li.append(p);
+        }
+        if (q.why) {
+          const p3 = document.createElement("p");
+          p3.className = "note";
+          p3.textContent = q.why[T.lang];
+          li.append(p3);
+        }
+        li.append(...links(q));
+        return li;
+      }),
+    );
+    $<HTMLButtonElement>("[data-share]").hidden = !(mode === "daily" && graded);
+    $("[data-share]").dataset.score = `${s.correct}/${s.total}`;
+    $("[data-share]").dataset.set = `${bank.id}:${questions.map((q) => q.id).join(",")}`;
+    show("result");
+    result.scrollIntoView({ block: "start" });
+    $("[data-verdict]").focus();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-start]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const form = document.querySelector<HTMLFormElement>("[data-subject]");
+      start(btn.dataset.start as Mode, Number(btn.dataset.section ?? form?.section.value ?? 0));
+    }),
+  );
+  $("[data-again]").addEventListener("click", () => start(last.mode, last.section));
+  $("[data-menu-again]").addEventListener("click", () => {
+    show("menu");
+    menu.scrollIntoView({ block: "start" });
+  });
+  // The phone's own share sheet (WhatsApp, Viber, Facebook...), or WhatsApp
+  // where a browser has none: opened within the click, so it is not blocked.
+  $("[data-share]").addEventListener("click", (e) => {
+    const text = T.shareText.replace("{score}", d((e.currentTarget as HTMLElement).dataset.score!));
+    // The link names its questions, so it opens this set on any day.
+    const url = `${location.href.split("#")[0]}#set=${(e.currentTarget as HTMLElement).dataset.set}`;
+    if (navigator.share) navigator.share({ text, url }).catch(() => {});
+    else window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");
+  });
+
+  /** A shared link (#set=<bank>:<ids>) opens the set it names. */
+  function shared() {
+    const m = /^#set=([\w-]+):([\w,-]+)$/.exec(decodeURIComponent(location.hash));
+    if (!m) return;
+    const radio = document.querySelector<HTMLInputElement>(`input[name="bank"][value="${m[1]}"]`);
+    if (radio) radio.checked = true;
+    if (bankId() !== m[1]) return;
+    count();
+    start("daily", 0, [...new Set(m[2].split(","))].slice(0, 100));
+  }
+  shared();
+  addEventListener("hashchange", shared);
+</script>

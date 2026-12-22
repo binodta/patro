@@ -100,3 +100,39 @@ test("the review list: wrong answers go on, right ones come off", () => {
   list = review(list, [z], [null]);
   assert.deepEqual(list, [y.id, z.id]);
 });
+
+test("negative marking: a wrong answer loses its share, a blank nothing", () => {
+  const psc: Bank = { ...ak, exam: { ...ak.exam, marks: 2, pass: 45, negative: 0.2 }, sections: ak.sections.map((s) => ({ ...s, pick: s.pick * 2 })) };
+  const p = paper(psc, 3); // 50 questions, 2 marks each
+  const mark = (right: number, wrong: number) => score(psc, p, p.map((q, i) => (i < right ? q.answer : i < right + wrong ? (q.answer + 1) % 4 : null)));
+  assert.deepEqual([mark(25, 0).marks, mark(25, 0).wrong, mark(25, 25).marks], [50, 0, 40]);
+  assert.equal(mark(10, 3).marks, 18.8);
+  assert.equal(mark(0, 50).marks, -20);
+  // 25 right and 12 wrong is 45.2, a pass; one more wrong is 44.8.
+  assert.deepEqual([mark(25, 12).marks, mark(25, 12).passed, mark(25, 13).marks, mark(25, 13).passed], [45.2, true, 44.8, false]);
+});
+
+test("the day's set: steady when a question changes, and every section gets its turn", () => {
+  // Kharidar's shape: 5 sections of 6 questions and 10 of 2.
+  const sections = [...Array(15)].map((_, i) => ({ en: `s${i}`, ne: `s${i}`, pool: 9, pick: i < 5 ? 6 : 2 }));
+  const questions = sections.flatMap((_, section) =>
+    [...Array(9)].map((_, k) => ({ id: String(section * 9 + k + 1), n: section * 9 + k + 1, section, q: "?", options: ["a", "b", "c", "d"], answer: 0 })));
+  const bank: Bank = { ...ak, id: "k", sections, questions };
+  const used = new Set<number>();
+  for (let i = 1; i <= 28; i++) {
+    const day = `2027-02-${String(i).padStart(2, "0")}`;
+    const set = daily(bank, day);
+    assert.equal(new Set(set.map((q) => q.id)).size, 10);
+    set.forEach((q) => used.add(q.section));
+    // Correcting a question's text or answer leaves the set as it was.
+    const fixed = { ...bank, questions: questions.map((q) => (q.id === set[0].id ? { ...q, q: "corrected", answer: 1 } : q)) };
+    assert.deepEqual(daily(fixed, day).map((q) => q.id), set.map((q) => q.id));
+  }
+  assert.equal(used.size, 15);
+});
+
+test("a section with no questions leaves its share to the others", () => {
+  const s = (pool: number, pick: number) => ({ en: "", ne: "", pool, pick });
+  assert.deepEqual(quota([s(0, 6), s(50, 6), s(5, 2), s(5, 2)], 10), [0, 6, 2, 2]);
+  assert.deepEqual(quota([s(0, 6), s(0, 2)], 10), [0, 0]);
+});

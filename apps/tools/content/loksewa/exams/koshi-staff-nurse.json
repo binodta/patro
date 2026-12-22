@@ -1,0 +1,253 @@
+{
+  "slug": "koshi-staff-nurse",
+  "commission": "koshi",
+  "service": {
+    "ne": "प्रदेश निजामती र स्थानीय सरकारी सेवा, स्वास्थ्य सेवा, जनरल नर्सिङ उपसमूह",
+    "en": "Provincial and local government service, health, General Nursing"
+  },
+  "level": {
+    "ne": "सहायकस्तर पाँचौं तह",
+    "en": "Assistant fifth level"
+  },
+  "post": {
+    "ne": "स्टाफ नर्स",
+    "en": "Staff nurse"
+  },
+  "syllabus": {
+    "page": "https://psc.koshi.gov.np/category/fifth-level/",
+    "pdf": "https://giwmscdnone.gov.np/media/pdf_upload/10.%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF_%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE_%E0%A4%9C%E0%A4%A8%E0%A4%B0%E0%A4%B2_%E0%A4%A8%E0%A4%B0%E0%A5%8D%E0%A4%B8%E0%A4%BF%E0%A4%99_%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9_%E0%A4%AA%E0%A4%BE%E0%A4%81%E0%A4%9A%E0%A5%8C%E0%A4%82_%E0%A4%A4%E0%A4%B9_%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%BE%E0%A4%AB_%E0%A4%A8%E0%A4%B0%E0%A5%8D%E0%A4%B8_%E0%A4%AA%E0%A4%A6%E0%A4%95%E0%A5%8B_%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE_ux1euky.pdf",
+    "sha256": "12aa4e90901b7a11ed62befa853bb0c1ed523b49a3a7a8156d1ee33573074898",
+    "from": {
+      "ne": "आ.व. २०८३/८४ को विज्ञापनदेखि",
+      "en": "From FY 2083/84 advertisements"
+    },
+    "checkedOn": "2026-12-23"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: लिखित परीक्षा",
+      "en": "Stage I: written examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "प्रथम पत्र: सेवासँग सम्बन्धित कार्य-ज्ञान",
+          "en": "Paper I: job-based knowledge",
+          "full": 100,
+          "pass": 40,
+          "minutes": 45,
+          "questions": 50,
+          "marks": 2,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1",
+            "pass": "p. 1",
+            "negative": "p. 1, note 5",
+            "sections": "p. 4"
+          },
+          "sections": [
+            {
+              "unit": "A1",
+              "ne": "Basic and Applied Science",
+              "en": "Basic and Applied Science",
+              "pick": 4,
+              "topics": [
+                "nursing/science"
+              ]
+            },
+            {
+              "unit": "A2",
+              "ne": "Fundamentals of Nursing",
+              "en": "Fundamentals of Nursing",
+              "pick": 4,
+              "topics": [
+                "nursing/fundamentals"
+              ]
+            },
+            {
+              "unit": "A3",
+              "ne": "Medical/Surgical Nursing",
+              "en": "Medical/Surgical Nursing",
+              "pick": 7,
+              "topics": [
+                "nursing/medical-surgical"
+              ]
+            },
+            {
+              "unit": "A4",
+              "ne": "Community Health Nursing",
+              "en": "Community Health Nursing",
+              "pick": 5,
+              "topics": [
+                "nursing/community"
+              ]
+            },
+            {
+              "unit": "B5",
+              "ne": "Midwifery",
+              "en": "Midwifery",
+              "pick": 6,
+              "topics": [
+                "nursing/midwifery"
+              ]
+            },
+            {
+              "unit": "B6",
+              "ne": "Nursing Care of Gynecological Problems",
+              "en": "Nursing Care of Gynecological Problems",
+              "pick": 3,
+              "topics": [
+                "nursing/gynaecology"
+              ]
+            },
+            {
+              "unit": "B7",
+              "ne": "Child Health Nursing",
+              "en": "Child Health Nursing",
+              "pick": 4,
+              "topics": [
+                "nursing/child"
+              ]
+            },
+            {
+              "unit": "B8",
+              "ne": "Mental Health Nursing",
+              "en": "Mental Health Nursing",
+              "pick": 3,
+              "topics": [
+                "nursing/mental"
+              ]
+            },
+            {
+              "unit": "B9",
+              "ne": "Leadership and Management",
+              "en": "Leadership and Management",
+              "pick": 4,
+              "topics": [
+                "nursing/leadership"
+              ]
+            },
+            {
+              "unit": "C1",
+              "ne": "नेपालको संविधान (भाग १–५ र १३–२२, अनुसूची ५–९)",
+              "en": "Constitution of Nepal (Parts 1–5 and 13–22, Schedules 5–9)",
+              "pick": 2,
+              "topics": [
+                "governance/constitution"
+              ],
+              "parts": [
+                [
+                  1,
+                  5
+                ],
+                [
+                  13,
+                  22
+                ]
+              ]
+            },
+            {
+              "unit": "C2-3",
+              "ne": "प्रदेश निजामती सेवा ऐन, २०७९ र नियमावली, २०८१",
+              "en": "Provincial Civil Service Act, 2079 and Rules, 2081",
+              "pick": 1,
+              "topics": [
+                "law/koshi/civil-service"
+              ]
+            },
+            {
+              "unit": "C4",
+              "ne": "स्थानीय सरकारी सेवा (गठन तथा सञ्चालन) ऐन, २०८०",
+              "en": "Local Government Service Act, 2080",
+              "pick": 1,
+              "topics": [
+                "law/koshi/local-service"
+              ]
+            },
+            {
+              "unit": "C5-6",
+              "ne": "प्रदेश सुशासन ऐन, २०७६ र नियमावली, २०७७",
+              "en": "Provincial Good Governance Act, 2076 and Rules, 2077",
+              "pick": 2,
+              "topics": [
+                "law/koshi/good-governance"
+              ]
+            },
+            {
+              "unit": "C7-8",
+              "ne": "प्रदेश लोक सेवा आयोग ऐन, २०७६ र नियमावली, २०८१",
+              "en": "Provincial Public Service Commission Act, 2076 and Rules, 2081",
+              "pick": 2,
+              "topics": [
+                "law/koshi/psc"
+              ]
+            },
+            {
+              "unit": "C9",
+              "ne": "प्रदेश आर्थिक कार्यविधि तथा वित्तीय उत्तरदायित्व ऐन, २०७८ (परिच्छेद १ र ६)",
+              "en": "Provincial Financial Procedures Act, 2078 (Chapters 1 and 6)",
+              "pick": 1,
+              "topics": [
+                "law/koshi/finance"
+              ]
+            },
+            {
+              "unit": "C10",
+              "ne": "कोशी प्रदेशको योजनाबद्ध विकास तथा चालु आवधिक योजना",
+              "en": "Koshi's planned development and current periodic plan",
+              "pick": 1,
+              "topics": [
+                "economy/koshi"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "written",
+          "ne": "द्वितीय पत्र: सेवासँग सम्बन्धित कार्य-ज्ञान",
+          "en": "Paper II: job-based knowledge",
+          "full": 100,
+          "pass": 40,
+          "minutes": 150,
+          "parts": [
+            {
+              "questions": 4,
+              "marks": 10
+            },
+            {
+              "questions": 12,
+              "marks": 5
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण",
+      "en": "Stage II",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "कम्प्युटर सिप परीक्षण",
+          "en": "Computer skill test",
+          "full": 10,
+          "minutes": 20,
+          "cite": {
+            "scheme": "p. 1"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1"
+          }
+        }
+      ]
+    }
+  ]
+}

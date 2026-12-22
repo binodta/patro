@@ -1,0 +1,11 @@
+---
+import ExamView from "../../../views/loksewa/ExamView.astro";
+import { exams } from "../../../lib/loksewa/content.ts";
+
+export function getStaticPaths() {
+  return exams.map((exam) => ({ params: { exam: exam.slug }, props: { exam } }));
+}
+const { exam } = Astro.props;
+---
+
+<ExamView lang="en" exam={exam} />

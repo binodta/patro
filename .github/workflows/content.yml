@@ -1,0 +1,33 @@
+# Checks a pull request that changes Loksewa's questions (.arch/0010, D8):
+# every rule, every quote against the constitution, and that no published
+# question was removed. image.yml publishes only questions merged from a pull
+# request whose `content` job passed.
+name: content
+
+on:
+  pull_request:
+    paths:
+      - "apps/tools/content/loksewa/**"
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.base_ref }}
+          path: before
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: the rules, and nothing removed
+        run: node apps/tools/scripts/check-loksewa.mjs before
+      - name: every quote is in its article
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python3 tools/loksewa/source.py

@@ -13,17 +13,20 @@ interface Props {
   /** The tool this page belongs to; none for the 404 page. */
   tool?: Tool;
   path?: string;
+  /** The languages this page is written in; both unless given. */
+  langs?: Locale[];
   title: string;
   description: string;
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
 }
 
-const { lang, tool, path = "/", title, description, jsonLd = [], noindex = false } = Astro.props;
+const { lang, tool, path = "/", langs = ["ne", "en"], title, description, jsonLd = [], noindex = false } = Astro.props;
 const c = common[lang];
 const other: Locale = lang === "en" ? "ne" : "en";
 const nePath = tool ? href(tool.slug, "ne", path) : "/";
 const enPath = tool ? href(tool.slug, "en", path) : "/";
+const both = langs.length === 2;
 const canonical = SITE + (lang === "en" ? enPath : nePath);
 const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
 ---
@@ -38,9 +41,9 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
-    {!noindex && <link rel="alternate" hreflang="ne" href={SITE + nePath} />}
-    {!noindex && <link rel="alternate" hreflang="en" href={SITE + enPath} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE + nePath} />}
+    {!noindex && both && <link rel="alternate" hreflang="ne" href={SITE + nePath} />}
+    {!noindex && both && <link rel="alternate" hreflang="en" href={SITE + enPath} />}
+    {!noindex && both && <link rel="alternate" hreflang="x-default" href={SITE + nePath} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="400bc.com" />
     <meta property="og:title" content={title} />
@@ -58,7 +61,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
       <a class="domain" href="/">{c.home}</a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
       {
-        tool && (
+        tool && both && (
           <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
             {c.switchLang}
           </a>

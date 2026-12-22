@@ -1,0 +1,174 @@
+{
+  "current": {
+    "ne": "समसामयिक गतिविधि",
+    "en": "Current affairs"
+  },
+  "economy/koshi": {
+    "ne": "कोशी प्रदेशको योजना र विकास",
+    "en": "Koshi's plans and development"
+  },
+  "economy/nepal": {
+    "ne": "नेपालको अर्थतन्त्र",
+    "en": "Nepal's economy"
+  },
+  "environment": {
+    "ne": "वातावरण र जनसंख्या",
+    "en": "Environment and population"
+  },
+  "geo/nepal": {
+    "ne": "नेपालको भूगोल",
+    "en": "Geography of Nepal"
+  },
+  "geo/solar": {
+    "ne": "सौर्यमण्डल र पृथ्वी",
+    "en": "The solar system and the Earth"
+  },
+  "geo/world": {
+    "ne": "विश्वको भूगोल",
+    "en": "World geography"
+  },
+  "governance/constitution": {
+    "ne": "नेपालको संविधान",
+    "en": "Constitution of Nepal"
+  },
+  "health/public": {
+    "ne": "जनस्वास्थ्य र पोषण",
+    "en": "Public health and nutrition"
+  },
+  "history/nepal": {
+    "ne": "नेपालको इतिहास",
+    "en": "History of Nepal"
+  },
+  "history/world": {
+    "ne": "विश्वको इतिहास",
+    "en": "World history"
+  },
+  "law/federal": {
+    "ne": "सङ्घीय ऐन र नियम",
+    "en": "Federal Acts and rules"
+  },
+  "law/koshi/civil-service": {
+    "ne": "कोशी: प्रदेश निजामती सेवा",
+    "en": "Koshi: civil service law"
+  },
+  "law/koshi/finance": {
+    "ne": "कोशी: आर्थिक कार्यविधि",
+    "en": "Koshi: financial procedures"
+  },
+  "law/koshi/good-governance": {
+    "ne": "कोशी: सुशासन",
+    "en": "Koshi: good governance law"
+  },
+  "law/koshi/local-service": {
+    "ne": "कोशी: स्थानीय सरकारी सेवा",
+    "en": "Koshi: local government service law"
+  },
+  "law/koshi/psc": {
+    "ne": "कोशी: प्रदेश लोक सेवा आयोग",
+    "en": "Koshi: Public Service Commission law"
+  },
+  "law/madhesh": {
+    "ne": "मधेश प्रदेशका ऐन र नियम",
+    "en": "Madhesh's Acts and rules"
+  },
+  "management/office": {
+    "ne": "कार्यालय व्यवस्थापन",
+    "en": "Office management"
+  },
+  "management/public": {
+    "ne": "सार्वजनिक व्यवस्थापन",
+    "en": "Public management"
+  },
+  "nursing/child": {
+    "ne": "बाल स्वास्थ्य नर्सिङ",
+    "en": "Child health nursing"
+  },
+  "nursing/community": {
+    "ne": "सामुदायिक स्वास्थ्य नर्सिङ",
+    "en": "Community health nursing"
+  },
+  "nursing/fundamentals": {
+    "ne": "नर्सिङका आधारभूत कुरा",
+    "en": "Fundamentals of nursing"
+  },
+  "nursing/geriatric": {
+    "ne": "ज्येष्ठ नागरिकको नर्सिङ",
+    "en": "Geriatric nursing"
+  },
+  "nursing/gynaecology": {
+    "ne": "स्त्रीरोग नर्सिङ",
+    "en": "Gynaecological nursing"
+  },
+  "nursing/leadership": {
+    "ne": "नर्सिङ नेतृत्व र व्यवस्थापन",
+    "en": "Nursing leadership and management"
+  },
+  "nursing/medical-surgical": {
+    "ne": "मेडिकल सर्जिकल नर्सिङ",
+    "en": "Medical and surgical nursing"
+  },
+  "nursing/mental": {
+    "ne": "मानसिक स्वास्थ्य नर्सिङ",
+    "en": "Mental health nursing"
+  },
+  "nursing/midwifery": {
+    "ne": "मिडवाइफरी",
+    "en": "Midwifery"
+  },
+  "nursing/science": {
+    "ne": "नर्सिङका लागि विज्ञान",
+    "en": "Applied science for nursing"
+  },
+  "science": {
+    "ne": "विज्ञान र प्रविधि",
+    "en": "Science and technology"
+  },
+  "society/nepal": {
+    "ne": "नेपालको समाज र संस्कृति",
+    "en": "Nepal's society and culture"
+  },
+  "world/organisations": {
+    "ne": "अन्तर्राष्ट्रिय सङ्घसंस्था",
+    "en": "International organisations"
+  },
+  "skills/analogy": {
+    "ne": "सम्बन्ध परीक्षण",
+    "en": "Analogy"
+  },
+  "skills/analytical": {
+    "ne": "विश्लेषणात्मक तार्किकता",
+    "en": "Analytical reasoning"
+  },
+  "skills/classification": {
+    "ne": "वर्गीकरण",
+    "en": "Classification"
+  },
+  "skills/coding": {
+    "ne": "कोडिङ र भिडान",
+    "en": "Coding and matching"
+  },
+  "skills/completion": {
+    "ne": "खाली स्थान र क्रम",
+    "en": "Completion and series"
+  },
+  "skills/direction": {
+    "ne": "दिशा र दुरी",
+    "en": "Direction and distance"
+  },
+  "skills/filing": {
+    "ne": "फाइलिङ",
+    "en": "Filing"
+  },
+  "skills/instructions": {
+    "ne": "निर्देशन अनुसरण",
+    "en": "Following instructions"
+  },
+  "skills/numerical": {
+    "ne": "संख्यात्मक चातुर्य",
+    "en": "Numerical reasoning"
+  },
+  "skills/verification": {
+    "ne": "रुजु गर्ने",
+    "en": "Verification"
+  }
+}

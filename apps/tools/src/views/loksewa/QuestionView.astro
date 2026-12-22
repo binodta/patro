@@ -1,0 +1,159 @@
+---
+/**
+ * /loksewa/q/<n>-<slug>: one question. The answer is in the page, folded so
+ * a reader can try first; it needs no script. A retired question keeps its
+ * page, which says why.
+ */
+import Base from "../../layouts/Base.astro";
+import { digits } from "../../lib/format.ts";
+import { cite, pathOf } from "../../lib/loksewa/banks.ts";
+import type { LoksewaQuestion } from "../../lib/loksewa/check.ts";
+import { current, topicName } from "../../lib/loksewa/content.ts";
+import { SITE, href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  question: LoksewaQuestion;
+}
+const { lang, question: q } = Astro.props;
+const tool = toolBySlug("loksewa");
+const text = q.q[lang]!;
+const right = q.options[q.answer][lang]!;
+const topic = topicName(q.topic)[lang];
+const expired = !q.retired && !current.includes(q);
+const t = lang === "en"
+  ? {
+      description: `Loksewa question on ${topic}, with the answer, the reason and the source.`,
+      show: "Show the answer",
+      answer: "Answer",
+      why: "Why",
+      source: "Source",
+      more: "More on this topic",
+      next: "Next question",
+      share: "Share",
+      retired: "This question is no longer used",
+      expired: "This answer was true when it was written, and has not been checked since. The question is no longer asked.",
+    }
+  : {
+      description: `${topic} बाट लोक सेवाको प्रश्न, उत्तर, कारण र स्रोतसहित।`,
+      show: "उत्तर हेर्नुहोस्",
+      answer: "उत्तर",
+      why: "किन",
+      source: "स्रोत",
+      more: "यही विषयका अरू प्रश्न",
+      next: "अर्को प्रश्न",
+      share: "सेयर",
+      retired: "यो प्रश्न अब प्रयोगमा छैन",
+      expired: "यो उत्तर लेखिँदा सही थियो, त्यसपछि जाँचिएको छैन। यो प्रश्न अब सोधिँदैन।",
+    };
+const path = pathOf(q);
+const url = SITE + href("loksewa", lang, path);
+const source = cite(q, lang);
+const peers = current.filter((x) => x.topic === q.topic && (x.lang === "both" || x.lang === lang));
+const next = peers.find((x) => x.n > q.n) ?? peers.find((x) => x.n !== q.n);
+const message = encodeURIComponent(`${text} ${url}`);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    name: text,
+    url,
+    inLanguage: lang,
+    about: { "@type": "Thing", name: topic },
+    hasPart: [{ "@type": "Question", eduQuestionType: "Flashcard", text, acceptedAnswer: { "@type": "Answer", text: `${right}. ${q.why[lang]}` } }],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["400bc.com", `${SITE}/`],
+      [tool[lang], SITE + href("loksewa", lang)],
+      [topic, SITE + href("loksewa", lang, `/topic/${q.topic}`)],
+      [text, url],
+    ].map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })),
+  },
+];
+---
+
+<Base lang={lang} tool={tool} path={path} langs={q.lang === "both" ? undefined : [q.lang]} title={`${text} | 400bc.com`} description={t.description} jsonLd={jsonLd} noindex={Boolean(q.retired)}>
+  <h1>{text}</h1>
+  {q.retired && <p class="error">{t.retired}: {q.retired[lang]}</p>}
+  {expired && <p class="error">{t.expired}</p>}
+  <ol class="opts" type="A">
+    {q.options.map((o) => <li>{o[lang]}</li>)}
+  </ol>
+  <details>
+    <summary>{t.show}</summary>
+    <p class="big">{"ABCD"[q.answer]}. {right}</p>
+    <h2>{t.why}</h2>
+    <p>{q.why[lang]}</p>
+    {source && (
+      <Fragment>
+        <h2>{t.source}</h2>
+        <p><a href={source.url} rel="noopener">{source.text}</a></p>
+        {q.source!.quote && <blockquote lang="en">{q.source!.quote}</blockquote>}
+      </Fragment>
+    )}
+  </details>
+  <p class="more">
+    {next && <a href={href("loksewa", lang, pathOf(next))}>{t.next}: {next.q[lang]}</a>}
+    <a href={href("loksewa", lang, peers.length ? `/topic/${q.topic}` : "/")}>{t.more}: {topic}</a>
+  </p>
+  <p class="share">
+    <span class="muted">{t.share}</span>
+    <a href={`https://wa.me/?text=${message}`} rel="noopener">WhatsApp</a>
+    <a href={`viber://forward?text=${message}`}>Viber</a>
+    <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} rel="noopener">Facebook</a>
+  </p>
+</Base>
+
+<style>
+  h1 {
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    line-height: 1.4;
+  }
+  h2 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: 1rem;
+  }
+  .opts {
+    margin: 1.25rem 0;
+    padding-inline-start: 2rem;
+    display: grid;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+  }
+  details {
+    padding: 0.25rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  summary {
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  blockquote {
+    margin: 0.5rem 0 1rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--rule);
+    color: var(--muted);
+  }
+  .more a {
+    display: block;
+  }
+  details a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .share > * {
+    padding-block: 0.5rem;
+  }
+</style>

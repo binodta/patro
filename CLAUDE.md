@@ -43,6 +43,9 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
 python3 tools/fares/build.py <find-rental-rates.html> <notice.txt> <date> <url>  # refresh /bus-fare from a new DoTM notice
 python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /license's banks from DoTM's question collections
+node apps/tools/scripts/check-loksewa.mjs && python3 tools/loksewa/source.py  # check /loksewa's questions, and their quotes against the constitution
+python3 tools/loksewa/syllabi.py                       # monthly: has a commission changed a syllabus /loksewa follows?
+python3 -m unittest discover tools/loksewa             # the Loksewa tools' own tests
 ```
 
 ## Rules that are load-bearing
@@ -71,7 +74,14 @@ python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /
   Ministry publishes a year's list, or the Cabinet adds a holiday, edit that
   file and regenerate.
 - **No ads, analytics SDKs, personal events, accounts or server.** Each is
-  out of scope by decision (`.arch/0001` §2). Ask before adding one.
+  out of scope by decision (`.arch/0001` §2). Ask before adding one. The one
+  exception is the planned service for readers' Loksewa reports
+  (`.arch/0010`, Phase 2).
+- **Loksewa questions reach the site only through a pull request the owner
+  merges** (`.arch/0010`, D9, D10). Claude never merges one. `image.yml`
+  leaves out questions pushed any other way. A published question is
+  corrected or retired, never removed, and its slug never changes. An exam's
+  figures come from its commission's syllabus, each with its page and note.
 - **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
   any conflict with design. That is why the web is Astro, not Next.js: a bare
   Next 16 page ships about 137 KB of gzipped JS. Today the homepage's first
@@ -114,7 +124,9 @@ python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /
   Astro, built into the same image; tools listed in `src/lib/tools.ts`.
   Price tools read nginx's cached `/api/*` proxies. `/license` practises DoTM's
   written test over `public/license/*.json` (`tools/license/`), through
-  the shared quiz engine `src/lib/quiz/quiz.ts`. `/pdf-form` is the only
+  the shared quiz engine `src/lib/quiz/quiz.ts` and its player
+  `src/components/Quiz.astro`. `/loksewa` uses both, over
+  `content/loksewa/` (exams, topics, questions; `.arch/0010`). `/pdf-form` is the only
   page with libraries (pdf.js, pdf-lib), loaded when a PDF is opened.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when

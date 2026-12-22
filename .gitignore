@@ -27,3 +27,6 @@ apps/tools/.astro/
 # Copied from data/ by apps/web/scripts/copy-data.mjs
 apps/web/public/data/
 apps/web/public/*.ics
+
+# Python
+__pycache__/

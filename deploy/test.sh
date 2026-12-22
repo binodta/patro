@@ -65,7 +65,7 @@ check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
 check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
 check /land/nope            404 "$html" "text/html" "404"
 # Every tool answers in both languages (.arch/0008).
-for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license; do
+for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license loksewa; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
   check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
 done
@@ -78,6 +78,10 @@ check /license/b            200 "$html" "text/html" 'lang="ne"'
 check /license/ak.json      200 "$html" "application/json" '"questions"'
 sign=$(ls apps/tools/dist/license/signs 2>/dev/null | head -1 || true)
 [[ -n $sign ]] && check "/license/signs/$sign" 200 "$year" "image/png"
+check /loksewa/en/psc-kharidar 200 "$html" "text/html" "p. 2, note 11"
+check /loksewa/psc-kharidar 200 "$html" "text/html" "द्रष्टव्य ११"
+check /loksewa/en/koshi-staff-nurse 200 "$html" "text/html" "Mental Health Nursing"
+check /loksewa/psc-kharidar.ne.json 200 "$html" "application/json" '"negative":0.2'
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
 check /index.html           404 "$html" "text/html"

@@ -1,0 +1,209 @@
+{
+  "slug": "madhesh-staff-nurse",
+  "commission": "madhesh",
+  "service": {
+    "ne": "प्रदेश निजामती र स्थानीय स्वास्थ्य सेवा, जनरल नर्सिङ समूह",
+    "en": "Provincial and local health service, General Nursing"
+  },
+  "level": {
+    "ne": "सहायक पाँचौं तह",
+    "en": "Assistant fifth level"
+  },
+  "post": {
+    "ne": "स्टाफ नर्स",
+    "en": "Staff nurse"
+  },
+  "syllabus": {
+    "page": "https://ppsc.madhesh.gov.np/content/108/",
+    "pdf": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A5%A7%E0%A5%AB.%20%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%BE%E0%A4%AB%20%E0%A4%A8%E0%A4%B0%E0%A5%8D%E0%A4%B8%20web%20New%20to%20upload_3mwctyd.pdf",
+    "sha256": "0e90d0c9acf68c9ba292df1fcd1cfcfd88c324f25864c519df4e458c16115001",
+    "from": {
+      "ne": "२०८२/०८/२२ देखि",
+      "en": "From 2082/08/22"
+    },
+    "checkedOn": "2026-12-23"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: लिखित परीक्षा",
+      "en": "Stage I: written examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "प्रथम पत्र: सामान्य ज्ञान, सार्वजनिक व्यवस्थापन र सेवा सम्बन्धित कार्य-ज्ञान",
+          "en": "Paper I: general awareness, public management and job knowledge",
+          "full": 100,
+          "pass": 40,
+          "minutes": 45,
+          "questions": 50,
+          "marks": 2,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1",
+            "pass": "p. 1",
+            "negative": "p. 1, note 5",
+            "sections": "p. 7"
+          },
+          "sections": [
+            {
+              "unit": "A",
+              "ne": "सामान्य ज्ञान",
+              "en": "General awareness",
+              "pick": 10,
+              "topics": [
+                "governance/constitution",
+                "geo/nepal",
+                "history/nepal",
+                "society/nepal",
+                "economy/nepal",
+                "environment",
+                "science",
+                "health/public",
+                "world/organisations",
+                "current"
+              ]
+            },
+            {
+              "unit": "B",
+              "ne": "सार्वजनिक व्यवस्थापन",
+              "en": "Public management",
+              "pick": 10,
+              "topics": [
+                "management/office",
+                "management/public",
+                "law/madhesh",
+                "law/federal"
+              ]
+            },
+            {
+              "unit": "1",
+              "ne": "Fundamentals of Nursing",
+              "en": "Fundamentals of Nursing",
+              "pick": 4,
+              "topics": [
+                "nursing/fundamentals"
+              ]
+            },
+            {
+              "unit": "2",
+              "ne": "Applied Science",
+              "en": "Applied Science",
+              "pick": 3,
+              "topics": [
+                "nursing/science"
+              ]
+            },
+            {
+              "unit": "3",
+              "ne": "Medical/Surgical Nursing",
+              "en": "Medical/Surgical Nursing",
+              "pick": 6,
+              "topics": [
+                "nursing/medical-surgical"
+              ]
+            },
+            {
+              "unit": "4",
+              "ne": "Community Health Nursing",
+              "en": "Community Health Nursing",
+              "pick": 3,
+              "topics": [
+                "nursing/community"
+              ]
+            },
+            {
+              "unit": "5",
+              "ne": "Midwifery",
+              "en": "Midwifery",
+              "pick": 4,
+              "topics": [
+                "nursing/midwifery"
+              ]
+            },
+            {
+              "unit": "6",
+              "ne": "Nursing Care of Gynaecological Problems",
+              "en": "Nursing Care of Gynaecological Problems",
+              "pick": 2,
+              "topics": [
+                "nursing/gynaecology"
+              ]
+            },
+            {
+              "unit": "7",
+              "ne": "Pediatric Nursing",
+              "en": "Pediatric Nursing",
+              "pick": 2,
+              "topics": [
+                "nursing/child"
+              ]
+            },
+            {
+              "unit": "8",
+              "ne": "Behavioural Science and Mental Health Nursing",
+              "en": "Behavioural Science and Mental Health Nursing",
+              "pick": 2,
+              "topics": [
+                "nursing/mental"
+              ]
+            },
+            {
+              "unit": "9",
+              "ne": "Leadership and Management in Nursing Planning",
+              "en": "Leadership and Management in Nursing Planning",
+              "pick": 2,
+              "topics": [
+                "nursing/leadership"
+              ]
+            },
+            {
+              "unit": "10",
+              "ne": "Geriatric Nursing",
+              "en": "Geriatric Nursing",
+              "pick": 2,
+              "topics": [
+                "nursing/geriatric"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "written",
+          "ne": "द्वितीय पत्र: सेवा सम्बन्धित कार्य-ज्ञान",
+          "en": "Paper II: job knowledge",
+          "full": 100,
+          "pass": 40,
+          "minutes": 135,
+          "parts": [
+            {
+              "questions": 12,
+              "marks": 5
+            },
+            {
+              "questions": 4,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण",
+      "en": "Stage II",
+      "papers": [
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1"
+          }
+        }
+      ]
+    }
+  ]
+}

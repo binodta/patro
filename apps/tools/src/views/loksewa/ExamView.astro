@@ -1,0 +1,237 @@
+---
+/**
+ * /loksewa/<exam>: one exam as its syllabus sets it, with practice on the
+ * units that have questions. The mock is the exam's own paper, so it opens
+ * only when every section has enough (.arch/0010, D4).
+ */
+import Base from "../../layouts/Base.astro";
+import Quiz, { type QuizConfig } from "../../components/Quiz.astro";
+import { digits } from "../../lib/format.ts";
+import { bankOf, mockReady, objective } from "../../lib/loksewa/banks.ts";
+import { commissions, type Exam, type Paper } from "../../lib/loksewa/check.ts";
+import { current, topics } from "../../lib/loksewa/content.ts";
+import { SITE, href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  exam: Exam;
+}
+const { lang, exam } = Astro.props;
+const tool = toolBySlug("loksewa");
+const en = lang === "en";
+const d = (x: number | string) => digits(String(x), lang);
+const paper = objective(exam);
+const bank = bankOf(exam, current, lang);
+const total = bank.questions.length;
+const mock = mockReady(bank);
+const commission = commissions[exam.commission][lang];
+const name = `${exam.post[lang]}, ${exam.level[lang]}`;
+const lost = Math.round(paper.marks * paper.negative * 100) / 100;
+/** A place in the syllabus, "p. 2, note 11", in the page's language. */
+const where = (cite: string) => (en ? cite : d(cite.replace(/pp?\./, "पृ.").replace("note", "द्रष्टव्य").replace("table", "तालिका")));
+const average = (options: number) => Math.round((paper.marks - lost * (options - 1)) * 100 / options) / 100;
+const t = en
+  ? {
+      title: `${exam.post.en} Loksewa Exam: Syllabus, Marks, Negative Marking, Practice | 400bc.com`,
+      description: `${exam.post.en}, ${commission}: ${paper.questions} questions of ${paper.marks} marks in ${paper.minutes} minutes, pass mark ${paper.pass}, with practice by syllabus unit and a reason for every answer.`,
+      practice: "Practise",
+      mock: `Mock test: ${paper.questions} questions, ${paper.minutes} minutes`,
+      quick: "Quick practice: 20 questions",
+      daily: "Today's 10",
+      mistakes: "My mistakes",
+      soon: "Questions for this exam are being written and checked. Its scheme and units are below.",
+      noMock: "The full mock test opens once every unit has enough questions to make up the real paper.",
+      scheme: "The multiple-choice paper",
+      units: "What it covers",
+      unit: "Unit",
+      count: "In the exam",
+      here: "Here",
+      start: "Practise",
+      marks: "Questions and marks",
+      marksValue: `${paper.questions} × ${paper.marks} = ${paper.full}`,
+      time: "Time",
+      minutes: (m: number) => `${m} minutes`,
+      pass: "Pass mark",
+      wrong: "A wrong answer loses",
+      wrongValue: `${lost} marks (${Math.round(paper.negative * 100)}% of the question)`,
+      blank: "A blank answer",
+      blankValue: "0",
+      cite: "Syllabus",
+      guess: `The arithmetic of guessing: with four options, a blind guess gains ${average(4)} marks on average, and with one option ruled out ${average(3)}. A blank always gives 0. That is an average over many questions; on any one, a wrong guess still loses ${lost}.`,
+      law: "Laws and policies count as they stood three months before the exam.",
+      all: "The whole exam",
+      kinds: { objective: "Multiple choice", written: "Written answers", practical: "Practical test", interview: "Interview" },
+      full: (p: Paper) => `${p.full} marks${"pass" in p ? `, pass mark ${p.pass}` : ""}${p.minutes ? `, ${p.minutes} minutes` : ""}`,
+      parts: (p: { questions: number; marks: number }[]) => p.map((x) => `${x.questions} × ${x.marks}`).join(" + "),
+      syllabus: "The commission's syllabus (PDF)",
+      from: "In force",
+      none: "No mistakes saved yet. Wrong answers in any test are kept here, on this phone, until you get them right.",
+      shareText: `I got {score} in today's ${exam.post.en} quiz on 400bc.com`,
+      topics: "Read the questions and answers",
+    }
+  : {
+      title: `${exam.post.ne} लोक सेवा परीक्षा: पाठ्यक्रम, अङ्क, गलत उत्तरको कट्टी, अभ्यास | 400bc.com`,
+      description: `${exam.post.ne}, ${commission}: ${d(paper.minutes)} मिनेटमा ${d(paper.marks)} अङ्कका ${d(paper.questions)} प्रश्न, उत्तीर्णाङ्क ${d(paper.pass)}। पाठ्यक्रमका एकाइअनुसार अभ्यास, हरेक उत्तर कारणसहित।`,
+      practice: "अभ्यास",
+      mock: `नमुना परीक्षा: ${d(paper.questions)} प्रश्न, ${d(paper.minutes)} मिनेट`,
+      quick: "छोटो अभ्यास: २० प्रश्न",
+      daily: "आजका १०",
+      mistakes: "मेरा गल्ती",
+      soon: "यो परीक्षाका प्रश्न बनाउने र जाँच्ने काम हुँदै छ। परीक्षा योजना र एकाइ तल छन्।",
+      noMock: "हरेक एकाइमा असली पत्र बनाउन पुग्ने प्रश्न भएपछि पूरा नमुना परीक्षा खुल्छ।",
+      scheme: "वस्तुगत पत्र",
+      units: "के के सोधिन्छ",
+      unit: "एकाइ",
+      count: "परीक्षामा",
+      here: "यहाँ",
+      start: "अभ्यास",
+      marks: "प्रश्न र अङ्क",
+      marksValue: `${d(paper.questions)} × ${d(paper.marks)} = ${d(paper.full)}`,
+      time: "समय",
+      minutes: (m: number) => `${d(m)} मिनेट`,
+      pass: "उत्तीर्णाङ्क",
+      wrong: "गलत उत्तरमा काटिने",
+      wrongValue: `${d(lost)} अङ्क (प्रश्नको अङ्कको ${d(Math.round(paper.negative * 100))}%)`,
+      blank: "उत्तर नदिएमा",
+      blankValue: "०",
+      cite: "पाठ्यक्रम",
+      guess: `अनुमानको हिसाब: चार विकल्पमा आँखा चिम्लेर अनुमान गर्दा औसतमा ${d(average(4))} अङ्क पाइन्छ, एउटा विकल्प गलत भनी छुट्याउन सके ${d(average(3))}। उत्तर नदिए सधैँ ०। यो धेरै प्रश्नको औसत हो; एउटै प्रश्नमा भने गलत अनुमानले ${d(lost)} अङ्क काटिन्छ।`,
+      law: "ऐन, नियम र नीति परीक्षाको मितिभन्दा तीन महिनाअगाडि कायम रहेकै मानिन्छन्।",
+      all: "पूरा परीक्षा",
+      kinds: { objective: "वस्तुगत", written: "विषयगत (लेख्ने)", practical: "प्रयोगात्मक", interview: "अन्तर्वार्ता" },
+      full: (p: Paper) => `${d(p.full)} अङ्क${"pass" in p ? `, उत्तीर्णाङ्क ${d(p.pass)}` : ""}${p.minutes ? `, ${d(p.minutes)} मिनेट` : ""}`,
+      parts: (p: { questions: number; marks: number }[]) => p.map((x) => `${d(x.questions)} × ${d(x.marks)}`).join(" + "),
+      syllabus: "आयोगको पाठ्यक्रम (PDF)",
+      from: "लागू",
+      none: "अहिलेसम्म कुनै गल्ती छैन। कुनै पनि परीक्षामा गलत भएका उत्तर सही नहुन्जेल यही फोनमा यहाँ राखिन्छन्।",
+      shareText: `400bc.com मा आजको ${exam.post.ne} क्विजमा मेरो {score}`,
+      topics: "प्रश्न र उत्तर पढ्नुहोस्",
+    };
+const path = `/${exam.slug}`;
+const mine = topics.filter((x) => paper.sections.some((s) => s.topics.includes(x.id)));
+const config: QuizConfig = {
+  url: `/loksewa/{id}.${lang}.json`,
+  bank: exam.slug,
+  store: "loksewa",
+  sections: paper.sections.map((s) => s[lang]),
+  none: t.none,
+  shareText: t.shareText,
+};
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    ["400bc.com", `${SITE}/`],
+    [tool[lang], SITE + href("loksewa", lang)],
+    [name, SITE + href("loksewa", lang, path)],
+  ].map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })),
+};
+---
+
+<Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
+  <h1>{name}</h1>
+  <p class="intro">{commission}{en ? ". " : "। "}{exam.service[lang]}{en ? "." : "।"}</p>
+
+  {total === 0 && <p>{t.soon}</p>}
+
+  <div data-menu>
+    {total > 0 && (
+      <div class="modes">
+        {mock && <button class="button" type="button" data-start="mock">{t.mock}</button>}
+        <button class:list={["button", { quiet: mock }]} type="button" data-start="daily">{t.daily}</button>
+        {total >= 20 && <button class="button quiet" type="button" data-start="quick">{t.quick}</button>}
+        <button class="button quiet" type="button" data-start="mistakes">{t.mistakes}<span data-count></span></button>
+      </div>
+    )}
+    {total > 0 && !mock && <p class="note">{t.noMock}</p>}
+
+    <h2>{t.scheme}</h2>
+    <p>{paper[lang]}</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">{t.marks}</th><td>{t.marksValue}</td><td class="note">{t.cite}: {where(paper.cite.scheme!)}</td></tr>
+        <tr><th scope="row">{t.time}</th><td>{t.minutes(paper.minutes)}</td><td class="note">{t.cite}: {where(paper.cite.scheme!)}</td></tr>
+        <tr><th scope="row">{t.pass}</th><td>{d(paper.pass)}</td><td class="note">{t.cite}: {where(paper.cite.pass!)}</td></tr>
+        <tr><th scope="row">{t.wrong}</th><td>{t.wrongValue}</td><td class="note">{t.cite}: {where(paper.cite.negative!)}</td></tr>
+        <tr><th scope="row">{t.blank}</th><td>{t.blankValue}</td><td class="note">{t.cite}: {where(paper.cite.negative!)}</td></tr>
+      </tbody>
+    </table>
+    <p class="note">{t.guess}</p>
+    <p class="note">{t.law}</p>
+
+    <h2>{t.units}</h2>
+    <table>
+      <thead><tr><th scope="col">{t.unit}</th><th scope="col">{t.count}</th><th scope="col">{t.here}</th></tr></thead>
+      <tbody>
+        {bank.sections.map((s, i) => (
+          <tr>
+            <th scope="row">{s[lang]}</th>
+            <td>{d(s.pick)}</td>
+            <td>{s.pool > 0 ? <button class="link" type="button" data-start="subject" data-section={i} aria-label={`${t.start}: ${s[lang]}`}>{t.start} ({d(s.pool)})</button> : d(0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">{t.cite}: {where(paper.cite.sections!)}</p>
+    {mine.length > 0 && (
+      <Fragment>
+        <h2>{t.topics}</h2>
+        <p class="more">{mine.map((x) => <a href={href("loksewa", lang, `/topic/${x.id}`)}>{x.name[lang]} ({d(x.questions.length)})</a>)}</p>
+      </Fragment>
+    )}
+
+    <h2>{t.all}</h2>
+    {exam.stages.map((s) => (
+      <section>
+        <h3>{s[lang]}</h3>
+        <ul>
+          {s.papers.map((p) => (
+            <li>{p[lang]}: {t.kinds[p.type]}{p.type === "written" && ` (${t.parts(p.parts)})`}, {t.full(p)}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="more"><a href={exam.syllabus.pdf} rel="noopener">{t.syllabus}</a></p>
+    <p class="note">{t.from}: {exam.syllabus.from[lang]}</p>
+  </div>
+
+  {total > 0 && <Quiz lang={lang} config={config} />}
+</Base>
+
+<style>
+  .modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .more a {
+    display: block;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  h3 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: 1rem;
+  }
+  ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+  .link {
+    min-height: 2.75rem;
+    margin-block: -0.6rem;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+</style>

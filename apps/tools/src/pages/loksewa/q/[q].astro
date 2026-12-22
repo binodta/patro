@@ -1,0 +1,12 @@
+---
+import QuestionView from "../../../views/loksewa/QuestionView.astro";
+import { pathOf } from "../../../lib/loksewa/banks.ts";
+import { questions } from "../../../lib/loksewa/content.ts";
+
+export function getStaticPaths() {
+  return questions.filter((q) => q.lang === "both" || q.lang === "ne").map((question) => ({ params: { q: pathOf(question).slice(3) }, props: { question } }));
+}
+const { question } = Astro.props;
+---
+
+<QuestionView lang="ne" question={question} />

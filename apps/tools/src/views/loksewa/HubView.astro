@@ -1,0 +1,100 @@
+---
+/** /loksewa: the exams, by the commission that sets them, and the topics (.arch/0010). */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { objective } from "../../lib/loksewa/banks.ts";
+import { commissions } from "../../lib/loksewa/check.ts";
+import { exams, topics } from "../../lib/loksewa/content.ts";
+import { toolLd } from "../../lib/seo.ts";
+import { href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("loksewa");
+const en = lang === "en";
+const d = (x: number | string) => digits(String(x), lang);
+const t = en
+  ? {
+      title: "Loksewa Practice: Questions by Exam and Syllabus, Mock Test | 400bc.com",
+      description: "Practise for Nepal's Public Service Commission exams, federal and provincial, by the exam's own syllabus: marks, time, negative marking, and a reason and source for every answer.",
+      h1: "Loksewa practice",
+      intro: "Choose the exam you are sitting. Its marks, time, pass mark and negative marking are taken from the commission's own syllabus, and every answer comes with its reason and where it is written.",
+      topics: "Questions by topic",
+      paper: (q: number, m: number, p: number) => `${q} questions, ${m} minutes, ${p} of 100 marks passes`,
+      faqTitle: "Questions",
+    }
+  : {
+      title: "लोक सेवा तयारी: परीक्षा र पाठ्यक्रमअनुसार प्रश्न, नमुना परीक्षा | 400bc.com",
+      description: "सङ्घीय र प्रदेश लोक सेवा आयोगका परीक्षाको अभ्यास, आयोगकै पाठ्यक्रमअनुसार: अङ्क, समय, गलत उत्तरको कट्टी, र हरेक उत्तरको कारण र स्रोत।",
+      h1: "लोक सेवा तयारी",
+      intro: "आफूले दिने परीक्षा छान्नुहोस्। अङ्क, समय, उत्तीर्णाङ्क र गलत उत्तरको कट्टी आयोगकै पाठ्यक्रमबाट लिइएका हुन्, र हरेक उत्तरसँग कारण र त्यो कहाँ लेखिएको छ भन्ने दिइएको छ।",
+      topics: "विषयअनुसार प्रश्न",
+      paper: (q: number, m: number, p: number) => `${d(q)} प्रश्न, ${d(m)} मिनेट, १०० मा ${d(p)} अङ्क ल्याए उत्तीर्ण`,
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Is there negative marking in Loksewa exams?", "Yes, in every multiple-choice paper listed here. A wrong answer loses 20% of that question's marks, so 0.4 on a question of 2 marks. A question left blank neither gains nor loses marks."],
+      ["Are these the commission's own questions?", "No. The exam's rules come from the commission's syllabus, but the questions are written for this site from the constitution and other official sources, and each names its source."],
+      ["Do provincial exams follow the same rules?", "Not always. Each province has its own Public Service Commission and its own syllabi. The pass mark, for example, is 45 in the federal Kharidar preliminary paper and 40 in the staff nurse papers of Madhesh and Koshi."],
+      ["Is my progress saved?", "Your mistakes are kept on this phone, in this browser, until you answer them right. Nothing is sent anywhere, and there is no account."],
+    ]
+  : [
+      ["लोक सेवा परीक्षामा गलत उत्तरको अङ्क काटिन्छ?", "काटिन्छ, यहाँ राखिएका सबै वस्तुगत पत्रमा। गलत उत्तर दिए त्यो प्रश्नको २० प्रतिशत अङ्क काटिन्छ, अर्थात् २ अङ्कको प्रश्नमा ०.४ अङ्क। उत्तर नदिए अङ्क पाइँदैन, काटिँदा पनि काटिँदैन।"],
+      ["यी आयोगकै प्रश्न हुन्?", "होइनन्। परीक्षाका नियम आयोगको पाठ्यक्रमबाट लिइएका हुन्, तर प्रश्न संविधान र अरू आधिकारिक स्रोतबाट यही साइटका लागि बनाइएका हुन्, र हरेकमा स्रोत खुलाइएको छ।"],
+      ["प्रदेशका परीक्षाको नियम पनि उही हो?", "सधैँ होइन। हरेक प्रदेशको आफ्नै लोक सेवा आयोग र पाठ्यक्रम हुन्छ। जस्तै, सङ्घीय खरिदारको प्रारम्भिक परीक्षाको उत्तीर्णाङ्क ४५ हो भने मधेश र कोशीको स्टाफ नर्सको ४०।"],
+      ["मेरो प्रगति बच्छ?", "गलत भएका उत्तर सही नहुन्जेल यही फोनको यही ब्राउजरमा राखिन्छन्। कतै पठाइँदैन, खाता पनि चाहिँदैन।"],
+    ];
+const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((e) => e.commission === id) })).filter((g) => g.exams.length);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{commissions[g.id][lang]}</h2>
+      <ul class="list">
+        {g.exams.map((e) => {
+          const p = objective(e);
+          return (
+            <li>
+              <a href={href("loksewa", lang, `/${e.slug}`)}>{e.post[lang]}, {e.level[lang]}</a>
+              <span class="note">{t.paper(p.questions, p.minutes, p.pass)}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+  {topics.length > 0 && (
+    <section>
+      <h2>{t.topics}</h2>
+      <ul class="list">
+        {topics.map((x) => <li><a href={href("loksewa", lang, `/topic/${x.id}`)}>{x.name[lang]} ({d(x.questions.length)})</a></li>)}
+      </ul>
+    </section>
+  )}
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list li {
+    border-top: 1px solid var(--rule);
+    padding-block: 0.4rem;
+  }
+  .list a {
+    display: block;
+    padding-block: 0.35rem;
+    font-weight: 600;
+  }
+</style>

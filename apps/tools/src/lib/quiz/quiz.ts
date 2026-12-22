@@ -36,13 +36,20 @@ export interface Question {
   image?: string;
   /** Why this answer, where the source alone does not settle it. */
   why?: Localized;
+  /** Where the answer is written. */
+  source?: { text: string; url: string };
+  /** The question's own page. */
+  page?: string;
+  /** Its language, where that is not the page's. */
+  lang?: "en" | "ne";
 }
 
 export interface Bank {
   id: string;
   title: Localized;
   source: { publisher: string; year: string; page: string; pdf: string };
-  exam: { minutes: number; marks: number; pass: number };
+  /** `negative`: the share of a question's marks a wrong answer loses (0.2 in PSC's papers). */
+  exam: { minutes: number; marks: number; pass: number; negative?: number };
   sections: Section[];
   questions: Question[];
 }
@@ -84,9 +91,10 @@ export function shuffle<T>(items: readonly T[], rand: () => number): T[] {
  * share of a full exam paper, by largest remainder, never more than its pool.
  */
 export function quota(sections: readonly Section[], size: number): number[] {
-  const total = sections.reduce((s, x) => s + x.pick, 0);
+  // A section with no questions yet leaves its share to the others.
+  const total = sections.reduce((s, x) => s + (x.pool ? x.pick : 0), 0);
   const n = Math.min(size, sections.reduce((s, x) => s + x.pool, 0));
-  const exact = sections.map((x) => (n * x.pick) / total);
+  const exact = sections.map((x) => (x.pool ? (n * x.pick) / total : 0));
   const counts = exact.map((e, i) => Math.min(Math.floor(e), sections[i].pool));
   const order = exact.map((_, i) => i).sort((a, b) => exact[b] - Math.floor(exact[b]) - (exact[a] - Math.floor(exact[a])) || a - b);
   for (let left = n - counts.reduce((s, c) => s + c, 0); left > 0; ) {
@@ -110,8 +118,28 @@ export function paper(bank: Bank, seed: number, size = bank.sections.reduce((s, 
   return bank.sections.flatMap((_, i) => shuffle(bank.questions.filter((q) => q.section === i), rand).slice(0, counts[i]));
 }
 
-/** The day's set: the same questions for everyone on that day (a "YYYY-MM-DD" key). */
-export const daily = (bank: Bank, day: string, size = 10) => paper(bank, seedOf(`${bank.id}:${day}`), size);
+/**
+ * The day's set: the same questions for everyone on that day (a
+ * "YYYY-MM-DD" key). Sections and questions are ranked by the day and their
+ * own name, so a bank with more sections than questions gives each section
+ * its turn, and a corrected question does not move the others.
+ */
+export function daily(bank: Bank, day: string, size = 10): Question[] {
+  const rank = (what: string) => random(seedOf(`${bank.id}:${day}:${what}`))();
+  const order = bank.sections.map((s, i) => ({ s, i, r: rank(`section ${i}`) })).sort((a, b) => a.r - b.r);
+  const counts = quota(order.map((x) => x.s), size);
+  return order
+    .map((x, k) => ({ i: x.i, count: counts[k] }))
+    .sort((a, b) => a.i - b.i)
+    .flatMap(({ i, count }) =>
+      bank.questions
+        .filter((q) => q.section === i)
+        .map((q) => ({ q, r: rank(q.id) }))
+        .sort((a, b) => a.r - b.r)
+        .slice(0, count)
+        .map((x) => x.q),
+    );
+}
 
 /** One section's questions, or the questions with these ids, shuffled. */
 export function drill(bank: Bank, seed: number, pick: { section?: number; ids?: readonly string[] }): Question[] {
@@ -122,6 +150,8 @@ export function drill(bank: Bank, seed: number, pick: { section?: number; ids?: 
 
 export interface Score {
   correct: number;
+  /** Answered wrongly; a blank is neither right nor wrong. */
+  wrong: number;
   total: number;
   marks: number;
   /** Marks out of the paper's total, in the exam's proportion. */
@@ -131,7 +161,8 @@ export interface Score {
 }
 
 /**
- * The score of a paper: each correct answer earns the exam's marks; the
+ * The score of a paper: each correct answer earns the exam's marks, and a
+ * wrong one loses the exam's negative share, if it has one; the
  * paper passes at the exam's pass mark, scaled to its size (60 of 100
  * marks is 60% of any paper).
  */
@@ -146,8 +177,10 @@ export function score(bank: Bank, questions: readonly Question[], answers: reado
     }))
     .filter((x) => x.total > 0);
   const max = questions.length * bank.exam.marks;
-  const marks = correct * bank.exam.marks;
-  return { correct, total: questions.length, marks, max, passed: marks * full >= bank.exam.pass * max, bySection };
+  const wrong = questions.filter((q, i) => answers[i] !== null && answers[i] !== q.answer).length;
+  // To the hundredth, so 0.4 taken off many times leaves no float dust.
+  const marks = Math.round((correct - wrong * (bank.exam.negative ?? 0)) * bank.exam.marks * 100) / 100;
+  return { correct, wrong, total: questions.length, marks, max, passed: marks * full >= bank.exam.pass * max, bySection };
 }
 
 /**

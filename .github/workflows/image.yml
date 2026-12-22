@@ -33,6 +33,12 @@ env:
 
 jobs:
   image:
+    permissions:
+      contents: read
+      packages: write
+      # For the step that finds the last reviewed questions.
+      pull-requests: read
+      checks: read
     # Never from a fork or a copy of the repository.
     if: github.repository == 'binodta/patro'
     runs-on: ubuntu-latest
@@ -41,11 +47,17 @@ jobs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: only reviewed Loksewa questions (.arch/0010, D10)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/loksewa/reviewed.py
       - name: test
         run: npm test
       - name: build
@@ -90,7 +102,7 @@ jobs:
             -o UserKnownHostsFile=deploy/known_hosts -o StrictHostKeyChecking=yes \
             bomzzn@110.44.116.144 "$DIGEST"
           echo "Deployed \`$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
-      - name: purge the Cloudflare cache for /calendar
+      - name: purge the Cloudflare cache for /calendar and /loksewa
         env:
           TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
           ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
@@ -101,7 +113,7 @@ jobs:
           fi
           curl -sf -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
             -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-            --data '{"prefixes":["400bc.com/calendar"]}' -o /dev/null \
+            --data '{"prefixes":["400bc.com/calendar","400bc.com/loksewa"]}' -o /dev/null \
             || echo "::warning::the cache purge failed; pages refresh when their edge TTL ends"
       - name: live check
         run: |
