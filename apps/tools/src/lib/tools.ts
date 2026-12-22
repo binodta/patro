@@ -26,6 +26,15 @@ export const tools: Tool[] = [
   { slug: "pdf", ne: "फोटोबाट PDF", en: "Image to PDF", neNote: "स्क्यानलाई ५०० KB भन्दा सानो PDF मा", enNote: "Scans into one PDF under 500 KB" },
   { slug: "compress", ne: "फोटो सानो बनाउनुहोस्", en: "Image compressor", neNote: "KB घटाउनुहोस्, १०८०p मा", enNote: "Fewer KB, at 1080p" },
   { slug: "pdf-form", ne: "PDF फारम भर्नुहोस्", en: "PDF form filler", neNote: "फारम भर्नुहोस्, सही र मिति थप्नुहोस्", enNote: "Fill forms, add a signature and a date" },
+  { slug: "remit", ne: "रेमिट्यान्स क्याल्कुलेटर", en: "Remittance calculator", neNote: "कतार, युएई, मलेसिया, कोरियाबाट पठाउँदा", enNote: "From Qatar, UAE, Malaysia, Korea and more" },
+  { slug: "vat", ne: "भ्याट गणना", en: "VAT calculator", neNote: "१३% भ्याट जोड्नुहोस् वा घटाउनुहोस्", enNote: "Add or remove 13% VAT" },
+  { slug: "fd", ne: "मुद्दती निक्षेपको ब्याज", en: "Fixed deposit interest", neNote: "कर कट्टीपछिको ब्याज र जम्मा रकम", enNote: "Interest after tax, and the maturity amount" },
+  { slug: "fuel-cost", ne: "यात्राको इन्धन खर्च", en: "Trip fuel cost", neNote: "दूरी र माइलेजबाट आजको भाउमा", enNote: "From distance and mileage, at today's price" },
+  { slug: "bmi", ne: "बीएमआई", en: "BMI calculator", neNote: "किलो र फिट-इन्चमा", enNote: "In kg, and feet and inches" },
+  { slug: "time", ne: "नेपाल र विदेशको समय", en: "Nepal time abroad", neNote: "खाडी, मलेसिया, कोरिया, जापान, अस्ट्रेलिया, अमेरिका", enNote: "Gulf, Malaysia, Korea, Japan, Australia, US" },
+  { slug: "nepali-numbers", ne: "नेपाली अङ्क", en: "Nepali numbers", neNote: "१२३ ↔ 123", enNote: "१२३ ↔ 123" },
+  { slug: "romanize", ne: "नेपालीबाट रोमन", en: "Nepali to Roman", neNote: "नाम अंग्रेजी अक्षरमा", enNote: "Names in English letters" },
+  { slug: "nepali-date-words", ne: "मिति अक्षरमा", en: "Date in words", neNote: "वि.सं. मिति शब्दमा", enNote: "A BS date written in words" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;

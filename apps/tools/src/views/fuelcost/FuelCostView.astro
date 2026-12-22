@@ -1,0 +1,138 @@
+---
+/** /fuel-cost: a trip's fuel and its cost, at Nepal Oil Corporation's price today. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { adDate, digits, rupees } from "../../lib/format.ts";
+import type { FuelGroup } from "../../lib/prices/prices.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { href } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  data: FuelGroup[] | null;
+}
+const { lang, data } = Astro.props;
+const tool = toolBySlug("fuel-cost");
+const en = lang === "en";
+const groups = data ?? [];
+const first = groups[0];
+const petrol = first?.prices.petrol;
+const t = en
+  ? {
+      title: "Fuel Cost Calculator Nepal: Petrol and Diesel for a Trip | 400bc.com",
+      description: "How much petrol or diesel a trip in Nepal takes and what it costs at Nepal Oil Corporation's price today, from the distance and your vehicle's mileage.",
+      h1: "Trip fuel cost",
+      intro: "At Nepal Oil Corporation's retail price. Mileage changes with load, road and driving: use your own vehicle's.",
+      km: "Distance (km)",
+      mileage: "Mileage (km per litre)",
+      fuel: "Fuel",
+      petrol: "Petrol",
+      diesel: "Diesel",
+      group: "Where you fill up",
+      back: "There and back",
+      litres: "Fuel",
+      cost: "Cost",
+      price: "Price",
+      date: "Price from",
+      stale: "Today's prices could not be fetched: these are the last ones read.",
+      prices: "All fuel prices",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "इन्धन खर्च क्याल्कुलेटर: यात्रामा पेट्रोल र डिजेल खर्च | 400bc.com",
+      description: "दूरी र सवारीको माइलेजबाट यात्रामा कति पेट्रोल वा डिजेल लाग्छ र नेपाल आयल निगमको आजको मूल्यमा कति खर्च हुन्छ।",
+      h1: "यात्राको इन्धन खर्च",
+      intro: "नेपाल आयल निगमको खुद्रा मूल्यमा। भार, बाटो र चलाउने तरिकाले माइलेज फरक पर्छ: आफ्नो सवारीको माइलेज राख्नुहोस्।",
+      km: "दूरी (किमि)",
+      mileage: "माइलेज (किमि प्रति लिटर)",
+      fuel: "इन्धन",
+      petrol: "पेट्रोल",
+      diesel: "डिजेल",
+      group: "इन्धन भर्ने ठाउँ",
+      back: "जाने र फर्कने",
+      litres: "इन्धन",
+      cost: "खर्च",
+      price: "मूल्य",
+      date: "मूल्य लागू मिति",
+      stale: "आजको मूल्य ल्याउन सकिएन: यी पछिल्लो पटक पढिएका मूल्य हुन्।",
+      prices: "सबै इन्धनको मूल्य",
+      faqTitle: "प्रश्नहरू",
+    };
+const groupName = (g: FuelGroup) => `${g.places.slice(0, 3).map((p) => p[lang]).join(", ")}${g.places.length > 3 ? "…" : ""}`;
+const faq: [string, string][] = en
+  ? [
+      ["How much petrol does a 200 km trip take?", petrol ? `At 40 km a litre, 5 litres: Rs ${rupees(5 * petrol, "en")} at today's Kathmandu price of Rs ${petrol} a litre.` : "Divide the distance by your mileage: at 40 km a litre, 5 litres."],
+      ["Why do prices differ between places?", "Nepal Oil Corporation sets prices by depot group, from what it costs to bring fuel there."],
+    ]
+  : [
+      ["२०० किमि यात्रामा कति पेट्रोल लाग्छ?", petrol ? `४० किमि प्रति लिटरमा ५ लिटर: काठमाडौंको आजको मूल्य रु. ${digits(String(petrol), "ne")} प्रति लिटरमा रु. ${rupees(5 * petrol, "ne")}।` : "दूरीलाई माइलेजले भाग गर्नुहोस्: ४० किमि प्रति लिटरमा ५ लिटर।"],
+      ["ठाउँअनुसार मूल्य किन फरक हुन्छ?", "नेपाल आयल निगमले डिपोको समूहअनुसार, इन्धन ल्याउन लाग्ने खर्च हेरेर मूल्य तोक्छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <p class="error" data-stale hidden>{t.stale}</p>
+  <form class="form" data-fuel-cost data-lang={lang} onsubmit="return false">
+    <label class="field">{t.km}<input name="km" inputmode="decimal" autocomplete="off" value={digits("200", lang)} /></label>
+    <label class="field">{t.mileage}<input name="kmpl" inputmode="decimal" autocomplete="off" value={digits("40", lang)} /></label>
+    <label class="field">{t.fuel}<select name="fuel"><option value="petrol" selected>{t.petrol}</option><option value="diesel">{t.diesel}</option></select></label>
+    <label class="field">{t.group}<select name="group">{groups.map((g) => <option value={g.id}>{groupName(g)}</option>)}</select></label>
+    <label class="check wide"><input type="checkbox" name="back" /> {t.back}</label>
+  </form>
+  <div class="result" aria-live="polite">
+    <dl class="rows">
+      <div><dt>{t.litres}</dt><dd><span data-out="litres">{digits("5.0", lang)}</span> L</dd></div>
+      <div><dt>{t.price}</dt><dd>Rs <span data-out="price">{petrol ? digits(petrol.toFixed(2), lang) : "—"}</span>/L</dd></div>
+      <div class="total"><dt>{t.cost}</dt><dd>Rs <span data-out="cost">{petrol ? rupees(5 * petrol, lang) : "—"}</span></dd></div>
+    </dl>
+    <p class="note" data-date-label hidden={!first}>{t.date} <span data-date>{first ? adDate(first.date, lang) : ""}</span></p>
+  </div>
+  <p class="more"><a href={href("fuel", lang)}>{t.prices}</a></p>
+  <script type="application/json" data-fuel-json set:html={JSON.stringify(data)} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { adDate, digits, rupees } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { parseFuel, type FuelGroup } from "../../lib/prices/prices.ts";
+  import { live } from "../../scripts/live.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-fuel-cost]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    let groups = (JSON.parse(document.querySelector("[data-fuel-json]")?.textContent ?? "null") ?? []) as FuelGroup[];
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
+    const out = (n: string) => document.querySelector(`[data-out="${n}"]`) as HTMLElement;
+    const show = () => {
+      const g = groups.find((x) => String(x.id) === field("group").value) ?? groups[0];
+      const km = parseAmount(field("km").value) * (field("back").checked ? 2 : 1);
+      const kmpl = parseAmount(field("kmpl").value);
+      if (!g || !(km >= 0) || !(kmpl > 0)) return;
+      const price = g.prices[field("fuel").value as "petrol" | "diesel"];
+      const litres = km / kmpl;
+      out("litres").textContent = digits(litres.toFixed(1), lang);
+      out("price").textContent = digits(price.toFixed(2), lang);
+      out("cost").textContent = rupees(litres * price, lang);
+    };
+    form.addEventListener("input", show);
+    void live("/api/fuel", parseFuel, (fresh) => {
+      groups = fresh;
+      const select = field("group");
+      if (select.options.length === 0) for (const g of fresh) select.add(new Option(g.places.slice(0, 3).map((p) => p[lang]).join(", "), String(g.id)));
+      (document.querySelector("[data-date]") as HTMLElement).textContent = adDate(fresh[0].date, lang);
+      (document.querySelector("[data-date-label]") as HTMLElement).hidden = false;
+      show();
+    });
+  }
+</script>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+/** /romanize: Nepali (Devanagari) names and text in plain Roman letters. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { romanize } from "../../lib/text/romanize.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("romanize");
+const en = lang === "en";
+const sample = "राम बहादुर श्रेष्ठ";
+const t = en
+  ? {
+      title: "Nepali to English Letters: Write a Nepali Name in Roman | 400bc.com",
+      description: "Turn a Nepali name or text written in Devanagari into plain English (Roman) letters, as passports and forms write names: राम बहादुर → Ram Bahadur.",
+      h1: "Nepali to Roman letters",
+      intro: "Type or paste Nepali. Names have more than one accepted spelling: check the result against your citizenship or passport.",
+      input: "Nepali",
+      output: "Roman letters",
+      caps: "Capital letter for each word",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "नेपालीबाट अंग्रेजी अक्षर: नेपाली नाम रोमनमा | 400bc.com",
+      description: "देवनागरीमा लेखेको नेपाली नाम वा पाठलाई पासपोर्ट र फारममा लेखिनेजस्तै अंग्रेजी (रोमन) अक्षरमा: राम बहादुर → Ram Bahadur।",
+      h1: "नेपालीबाट रोमन अक्षर",
+      intro: "नेपाली लेख्नुहोस् वा टाँस्नुहोस्। नामको हिज्जे एकभन्दा बढी हुन सक्छ: नागरिकता वा पासपोर्टसँग मिलाउनुहोस्।",
+      input: "नेपाली",
+      output: "रोमन अक्षर",
+      caps: "हरेक शब्दको पहिलो अक्षर ठूलो",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [["Why does the spelling differ from my document?", "Nepali names have no single official spelling in English: श्रेष्ठ is written Shrestha, व may be b, v or w. Use the spelling on your citizenship certificate or passport."]]
+  : [["मेरो कागजातको हिज्जेसँग किन फरक पर्छ?", "नेपाली नामको अंग्रेजी हिज्जे एउटै तोकिएको छैन: श्रेष्ठ Shrestha लेखिन्छ, व कहिले b, v वा w। नागरिकता वा पासपोर्टको हिज्जे प्रयोग गर्नुहोस्।"]];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <div class="pair" data-romanize>
+    <label class="field">{t.input}<textarea name="ne" rows="4">{sample}</textarea></label>
+    <label class="field">{t.output}<textarea name="out" rows="4" readonly>{romanize(sample)}</textarea></label>
+    <label class="check"><input type="checkbox" name="caps" checked /> {t.caps}</label>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { romanize } from "../../lib/text/romanize.ts";
+
+  const box = document.querySelector("[data-romanize]");
+  if (box) {
+    const input = box.querySelector("[name=ne]") as HTMLTextAreaElement;
+    const out = box.querySelector("[name=out]") as HTMLTextAreaElement;
+    const caps = box.querySelector("[name=caps]") as HTMLInputElement;
+    const run = () => (out.value = romanize(input.value, caps.checked));
+    input.addEventListener("input", run);
+    caps.addEventListener("change", run);
+  }
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-bottom: 1.5rem;
+  }
+  textarea {
+    font: inherit;
+    font-size: 1.1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+</style>

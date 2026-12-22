@@ -1,0 +1,138 @@
+---
+/**
+ * /remit: money sent home in a foreign currency, in rupees at Nepal Rastra
+ * Bank's buying rate, and the other way round. Rates from the build, then
+ * from /api/forex.
+ */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { adDate, digits, money } from "../../lib/format.ts";
+import type { ForexDay } from "../../lib/prices/prices.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { href } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  data: ForexDay | null;
+}
+const { lang, data } = Astro.props;
+const tool = toolBySlug("remit");
+const en = lang === "en";
+/** Where most remittances come from, first. */
+const ORDER = ["QAR", "AED", "SAR", "MYR", "KRW", "KWD", "BHD", "OMR", "JPY", "USD", "AUD", "GBP", "EUR", "CAD", "SGD", "HKD"];
+const NAMES: Record<string, [string, string]> = {
+  QAR: ["कतारी रियाल", "Qatari riyal"], AED: ["युएई दिराम", "UAE dirham"], SAR: ["साउदी रियाल", "Saudi riyal"], MYR: ["मलेसियन रिंगिट", "Malaysian ringgit"],
+  KRW: ["कोरियन वन", "Korean won"], KWD: ["कुवेती दिनार", "Kuwaiti dinar"], BHD: ["बहराइनी दिनार", "Bahraini dinar"], OMR: ["ओमानी रियाल", "Omani rial"],
+  JPY: ["जापानी येन", "Japanese yen"], USD: ["अमेरिकी डलर", "US dollar"], AUD: ["अस्ट्रेलियन डलर", "Australian dollar"], GBP: ["बेलायती पाउन्ड", "Pound sterling"],
+  EUR: ["युरो", "Euro"], CAD: ["क्यानेडियन डलर", "Canadian dollar"], SGD: ["सिंगापुर डलर", "Singapore dollar"], HKD: ["हङकङ डलर", "Hong Kong dollar"],
+};
+const names = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [k, v[en ? 1 : 0]]));
+const list = ORDER.map((iso) => data?.currencies.find((c) => c.iso3 === iso)).filter((c) => c !== undefined);
+const qar = list.find((c) => c.iso3 === "QAR");
+const t = en
+  ? {
+      title: "Remittance Calculator: Qatar, UAE, Saudi, Malaysia, Korea to Nepal | 400bc.com",
+      description: "How many rupees money sent home brings, at Nepal Rastra Bank's buying rate today: Qatari riyal, UAE dirham, Saudi riyal, Malaysian ringgit, Korean won and more.",
+      h1: "Remittance calculator",
+      intro: "At Nepal Rastra Bank's buying rate. Remittance companies and banks set their own rates and fees, usually a little lower: check theirs before you send.",
+      currency: "Currency",
+      send: "Amount sent",
+      receive: "Rupees received",
+      sendMode: "I send this much",
+      receiveMode: "Family should get this many rupees",
+      rate: "Rate",
+      date: "Rates of",
+      stale: "Today's rates could not be fetched: these are the last ones read.",
+      forex: "Every currency, buying and selling",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "रेमिट्यान्स क्याल्कुलेटर: कतार, युएई, साउदी, मलेसिया, कोरियाबाट नेपाल | 400bc.com",
+      description: "विदेशबाट पठाएको पैसाले नेपालमा कति रुपैयाँ हुन्छ, नेपाल राष्ट्र बैंकको आजको खरिद दरमा: कतारी रियाल, युएई दिराम, साउदी रियाल, मलेसियन रिंगिट, कोरियन वन र अरू।",
+      h1: "रेमिट्यान्स क्याल्कुलेटर",
+      intro: "नेपाल राष्ट्र बैंकको खरिद दरमा। रेमिट्यान्स कम्पनी र बैंकले आफ्नै दर र शुल्क लिन्छन्, प्रायः अलि कम: पठाउनुअघि उनीहरूको दर हेर्नुहोस्।",
+      currency: "मुद्रा",
+      send: "पठाउने रकम",
+      receive: "पाउने रुपैयाँ",
+      sendMode: "म यति पठाउँछु",
+      receiveMode: "परिवारले यति रुपैयाँ पाउनुपर्छ",
+      rate: "दर",
+      date: "दर मिति",
+      stale: "आजको दर ल्याउन सकिएन: यी पछिल्लो पटक पढिएका दर हुन्।",
+      forex: "सबै मुद्राको खरिद र बिक्री दर",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How many rupees is 1,000 Qatari riyal?", qar ? `At Nepal Rastra Bank's buying rate on ${adDate(data!.date, "en")}, about Rs ${money((1000 * qar.buy) / qar.unit, "en")}. Remittance companies' rates are usually a little lower.` : "Multiply by Nepal Rastra Bank's buying rate for the riyal; remittance companies' rates are usually a little lower."],
+      ["Why is the rate I get lower?", "Banks and remittance companies set their own rates near Nepal Rastra Bank's, and may charge a fee. The bank's rate is the reference."],
+    ]
+  : [
+      ["१,००० कतारी रियाल बराबर कति रुपैयाँ?", qar ? `${adDate(data!.date, "ne")} को नेपाल राष्ट्र बैंकको खरिद दरमा करिब रु. ${money((1000 * qar.buy) / qar.unit, "ne")}। रेमिट्यान्स कम्पनीको दर प्रायः अलि कम हुन्छ।` : "नेपाल राष्ट्र बैंकको रियालको खरिद दरले गुणा गर्नुहोस्; रेमिट्यान्स कम्पनीको दर प्रायः अलि कम हुन्छ।"],
+      ["मैले पाउने दर किन कम हुन्छ?", "बैंक र रेमिट्यान्स कम्पनीले राष्ट्र बैंकको दरको नजिक आफ्नै दर तोक्छन्, र शुल्क पनि लिन सक्छन्। राष्ट्र बैंकको दर आधार दर हो।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <p class="error" data-stale hidden>{t.stale}</p>
+  <form class="form" data-remit data-lang={lang} data-names={JSON.stringify(names)} onsubmit="return false">
+    <label class="field">{t.currency}<select name="currency">{list.map((c) => <option value={c.iso3} selected={c.iso3 === "QAR"}>{c.iso3} · {names[c.iso3]}</option>)}</select></label>
+    <label class="field">{t.send}<input name="amount" inputmode="decimal" autocomplete="off" value={digits("1000", lang)} /></label>
+    <fieldset class="field choice">
+      <label class="check"><input type="radio" name="mode" value="send" checked /> {t.sendMode}</label>
+      <label class="check"><input type="radio" name="mode" value="receive" /> {t.receiveMode}</label>
+    </fieldset>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="note" data-out="label">{t.receive}</p>
+    <p class="big" data-out="value">{qar ? `Rs ${money((1000 * qar.buy) / qar.unit, lang)}` : "—"}</p>
+    <p class="note"><span data-out="rate">{qar ? `${t.rate}: ${digits(String(qar.unit), lang)} QAR = Rs ${money(qar.buy, lang)}` : ""}</span><br /><span data-date-label hidden={!data}>{t.date} <span data-date>{data ? adDate(data.date, lang) : ""}</span></span></p>
+  </div>
+  <p class="more"><a href={href("forex", lang)}>{t.forex}</a></p>
+  <script type="application/json" data-forex-json set:html={JSON.stringify(data)} />
+  <script type="application/json" data-remit-words set:html={JSON.stringify({ send: t.send, receive: t.receive, rate: t.rate })} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { adDate, digits, money } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { parseForex, type ForexDay } from "../../lib/prices/prices.ts";
+  import { live } from "../../scripts/live.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-remit]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const names = JSON.parse(form.dataset.names ?? "{}") as Record<string, string>;
+    const words = JSON.parse(document.querySelector("[data-remit-words]")?.textContent ?? "{}");
+    let day = JSON.parse(document.querySelector("[data-forex-json]")?.textContent ?? "null") as ForexDay | null;
+    const select = form.elements.namedItem("currency") as HTMLSelectElement;
+    const out = (n: string) => document.querySelector(`[data-out="${n}"]`) as HTMLElement;
+    const show = () => {
+      const c = day?.currencies.find((x) => x.iso3 === select.value);
+      const amount = parseAmount((form.elements.namedItem("amount") as HTMLInputElement).value);
+      const receive = (form.elements.namedItem("mode") as RadioNodeList).value === "receive";
+      out("label").textContent = receive ? words.send : words.receive;
+      if (!c || !Number.isFinite(amount)) {
+        out("value").textContent = "—";
+        return;
+      }
+      out("value").textContent = receive ? `${money((amount * c.unit) / c.buy, lang)} ${c.iso3}` : `Rs ${money((amount * c.buy) / c.unit, lang)}`;
+      out("rate").textContent = `${words.rate}: ${digits(String(c.unit), lang)} ${c.iso3} = Rs ${money(c.buy, lang)}`;
+    };
+    form.addEventListener("input", show);
+    void live("/api/forex", parseForex, (fresh) => {
+      day = fresh;
+      if (select.options.length === 0) {
+        for (const iso of Object.keys(names)) if (fresh.currencies.some((c) => c.iso3 === iso)) select.add(new Option(`${iso} · ${names[iso]}`, iso));
+      }
+      (document.querySelector("[data-date]") as HTMLElement).textContent = adDate(fresh.date, lang);
+      (document.querySelector("[data-date-label]") as HTMLElement).hidden = false;
+      show();
+    });
+  }
+</script>

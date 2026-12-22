@@ -1,0 +1,120 @@
+---
+/** /bmi: body mass index from kg and cm or feet and inches, with the WHO's bands. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { band, bmi, normalRange } from "../../lib/daily/bmi.ts";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("bmi");
+const en = lang === "en";
+const first = bmi(65, 167.6);
+const bands = en
+  ? { under: "Underweight", normal: "Healthy weight", over: "Overweight", obese: "Obese" }
+  : { under: "कम तौल", normal: "स्वस्थ तौल", over: "बढी तौल", obese: "मोटोपन" };
+const t = en
+  ? {
+      title: "BMI Calculator in kg and Feet: Body Mass Index | 400bc.com",
+      description: "Work out your body mass index (BMI) from your weight in kg and your height in feet and inches or cm, with the WHO's healthy range for your height.",
+      h1: "BMI calculator",
+      intro: "For adults. BMI is a rough guide: it does not see muscle, age or where weight sits.",
+      weight: "Weight (kg)",
+      feet: "Height: feet",
+      inches: "inches",
+      cm: "or cm",
+      result: "Your BMI",
+      range: "Healthy weight for this height",
+      invalid: "Type a weight and a height.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "बीएमआई क्याल्कुलेटर: किलो र फिट-इन्चमा | 400bc.com",
+      description: "तौल (किलो) र उचाइ (फिट-इन्च वा सेन्टिमिटर) बाट बीएमआई निकाल्नुहोस्, र त्यो उचाइमा विश्व स्वास्थ्य संगठनले स्वस्थ मान्ने तौल हेर्नुहोस्।",
+      h1: "बीएमआई",
+      intro: "वयस्कका लागि। बीएमआई मोटामोटी सूचक मात्र हो: यसले मांसपेशी, उमेर वा तौल कहाँ छ हेर्दैन।",
+      weight: "तौल (किलो)",
+      feet: "उचाइ: फिट",
+      inches: "इन्च",
+      cm: "वा सेन्टिमिटर",
+      result: "तपाईंको बीएमआई",
+      range: "यो उचाइमा स्वस्थ तौल",
+      invalid: "तौल र उचाइ लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const [lo, hi] = normalRange(167.6);
+const faq: [string, string][] = en
+  ? [
+      ["How is BMI calculated?", "Weight in kg divided by the square of height in metres. 65 kg at 5 feet 6 inches (167.6 cm) is 65 ÷ 1.676² = 23.1."],
+      ["What BMI is healthy?", "The World Health Organization's healthy band for adults is 18.5 to 24.9. 25 to 29.9 is overweight, 30 and over obese. For South Asians, doctors often treat 23 and over as a reason to check health more closely."],
+    ]
+  : [
+      ["बीएमआई कसरी निकालिन्छ?", "किलोमा तौललाई मिटरमा उचाइको वर्गले भाग गर्ने। ५ फिट ६ इन्च (१६७.६ से.मि.) मा ६५ किलो: ६५ ÷ १.६७६² = २३.१।"],
+      ["कति बीएमआई स्वस्थ हो?", "विश्व स्वास्थ्य संगठनअनुसार वयस्कका लागि १८.५ देखि २४.९। २५ देखि २९.९ बढी तौल, ३० वा माथि मोटोपन। दक्षिण एसियालीमा २३ वा माथि भए स्वास्थ्य जाँच गराउन चिकित्सकहरू सल्लाह दिन्छन्।"],
+    ];
+const one = (n: number) => digits(n.toFixed(1), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-bmi data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.weight}<input name="kg" inputmode="decimal" autocomplete="off" value={digits("65", lang)} /></label>
+    <label class="field">{t.feet}<input name="feet" inputmode="numeric" autocomplete="off" value={digits("5", lang)} /></label>
+    <label class="field">{t.inches}<input name="inches" inputmode="decimal" autocomplete="off" value={digits("6", lang)} /></label>
+    <label class="field">{t.cm}<input name="cm" inputmode="decimal" autocomplete="off" /></label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite" data-bands={JSON.stringify(bands)}>
+    <p class="note">{t.result}</p>
+    <p class="big"><span data-out="bmi">{one(first)}</span> <small data-out="band">{bands[band(first)]}</small></p>
+    <p class="note">{t.range}: <span data-out="range">{one(lo)}–{one(hi)}</span> kg</p>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { band, bmi, feetToCm, normalRange } from "../../lib/daily/bmi.ts";
+  import { digits } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-bmi]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const bands = JSON.parse((document.querySelector("[data-bands]") as HTMLElement).dataset.bands ?? "{}");
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const read = (n: string) => parseAmount((form.elements.namedItem(n) as HTMLInputElement).value);
+    const out = (n: string) => document.querySelector(`[data-out="${n}"]`) as HTMLElement;
+    const one = (n: number) => digits(n.toFixed(1), lang);
+    form.addEventListener("input", (e) => {
+      // Typing cm clears feet and inches, and the other way round.
+      const name = (e.target as HTMLInputElement).name;
+      if (name === "cm") for (const n of ["feet", "inches"]) (form.elements.namedItem(n) as HTMLInputElement).value = "";
+      if (name === "feet" || name === "inches") (form.elements.namedItem("cm") as HTMLInputElement).value = "";
+      const kg = read("kg");
+      const cm = read("cm") > 0 ? read("cm") : feetToCm(read("feet") || 0, read("inches") || 0);
+      const bad = !(kg > 0 && kg < 500 && cm > 50 && cm < 260);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      const value = bmi(kg, cm);
+      const [lo, hi] = normalRange(cm);
+      out("bmi").textContent = one(value);
+      out("band").textContent = bands[band(value)];
+      out("range").textContent = `${one(lo)}–${one(hi)}`;
+    });
+  }
+</script>
+
+<style>
+  .big small {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>

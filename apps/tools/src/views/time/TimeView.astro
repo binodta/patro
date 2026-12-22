@@ -1,0 +1,132 @@
+---
+/**
+ * /time: the time now in Nepal and where Nepalis work and study. The page
+ * is built once a day, so the clocks are drawn by its script; the table of
+ * differences is right at build time and kept right by the script.
+ */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { difference, offsetAt, PLACES } from "../../lib/daily/time.ts";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("time");
+const en = lang === "en";
+const now = Date.now();
+const t = en
+  ? {
+      title: "Nepal Time Now vs Qatar, Dubai, Malaysia, Korea, Japan, Australia, USA | 400bc.com",
+      description: "The time now in Nepal (UTC+5:45) and in Qatar, Saudi Arabia, UAE, Malaysia, South Korea, Japan, Australia, the UK and the US, and how far ahead or behind Nepal each is.",
+      h1: "Nepal time abroad",
+      intro: "Nepal is UTC+5:45 all year. Australia, the UK and the US move their clocks in summer: the table follows.",
+      nepal: "Nepal",
+      place: "Place",
+      time: "Time now",
+      diff: "From Nepal",
+      today: "",
+      tomorrow: "tomorrow",
+      yesterday: "yesterday",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "नेपालको समय र कतार, दुबई, मलेसिया, कोरिया, जापान, अस्ट्रेलिया, अमेरिका | 400bc.com",
+      description: "नेपाल (UTC+५:४५) र कतार, साउदी अरब, युएई, मलेसिया, दक्षिण कोरिया, जापान, अस्ट्रेलिया, बेलायत र अमेरिकामा अहिले कति बज्यो, र नेपालभन्दा कति अगाडि वा पछाडि।",
+      h1: "नेपाल र विदेशको समय",
+      intro: "नेपाल वर्षभरि UTC+५:४५ मा रहन्छ। अस्ट्रेलिया, बेलायत र अमेरिकाले गर्मीमा घडी सार्छन्: तालिकाले त्यो मिलाउँछ।",
+      nepal: "नेपाल",
+      place: "ठाउँ",
+      time: "अहिले",
+      diff: "नेपालभन्दा",
+      today: "",
+      tomorrow: "भोलि",
+      yesterday: "हिजो",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["What is the time difference between Nepal and Qatar?", "Qatar is 2 hours 45 minutes behind Nepal: 12:00 in Nepal is 09:15 in Qatar."],
+      ["How far ahead is Korea from Nepal?", "South Korea and Japan are 3 hours 15 minutes ahead of Nepal: 12:00 in Nepal is 15:15 in Seoul."],
+    ]
+  : [
+      ["नेपाल र कतारको समय कति फरक छ?", "कतार नेपालभन्दा २ घण्टा ४५ मिनेट पछाडि छ: नेपालमा १२ बज्दा कतारमा ९:१५ हुन्छ।"],
+      ["कोरिया नेपालभन्दा कति अगाडि छ?", "दक्षिण कोरिया र जापान नेपालभन्दा ३ घण्टा १५ मिनेट अगाडि छन्: नेपालमा १२ बज्दा सोलमा १५:१५ हुन्छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <div class="result" data-time data-lang={lang} data-words={JSON.stringify({ tomorrow: t.tomorrow, yesterday: t.yesterday })}>
+    <p class="note">{t.nepal}</p>
+    <p class="big" data-nepal>&nbsp;</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">{t.place}</th><th scope="col">{t.time}</th><th scope="col">{t.diff}</th></tr></thead>
+    <tbody>
+      {
+        PLACES.map((p) => (
+          <tr data-place={p.id}>
+            <th scope="row">{p[lang]}</th>
+            <td data-clock>&nbsp;</td>
+            <td data-diff>{digits(difference(offsetAt(p, now)), lang)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { clockAt, difference, NEPAL_OFFSET, offsetAt, PLACES } from "../../lib/daily/time.ts";
+  import { digits } from "../../lib/format.ts";
+
+  const box = document.querySelector<HTMLElement>("[data-time]");
+  if (box) {
+    const lang = box.dataset.lang === "en" ? "en" : "ne";
+    const words = JSON.parse(box.dataset.words ?? "{}");
+    const hm = (h: number, m: number) => digits(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`, lang);
+    const tick = () => {
+      const now = Date.now();
+      const n = clockAt(now, NEPAL_OFFSET);
+      (box.querySelector("[data-nepal]") as HTMLElement).textContent = hm(n.h, n.m);
+      for (const p of PLACES) {
+        const row = document.querySelector(`[data-place="${p.id}"]`) as HTMLElement;
+        const off = offsetAt(p, now);
+        const c = clockAt(now, off);
+        const day = c.dayShift > 0 ? ` ${words.tomorrow}` : c.dayShift < 0 ? ` ${words.yesterday}` : "";
+        (row.querySelector("[data-clock]") as HTMLElement).textContent = hm(c.h, c.m) + day;
+        (row.querySelector("[data-diff]") as HTMLElement).textContent = digits(difference(off), lang);
+      }
+    };
+    tick();
+    setInterval(tick, 15_000);
+  }
+</script>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+  }
+  th,
+  td {
+    text-align: start;
+    padding: 0.55rem 0.5rem 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  td[data-diff] {
+    color: var(--muted);
+  }
+</style>

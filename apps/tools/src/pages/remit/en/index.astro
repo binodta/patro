@@ -1,0 +1,7 @@
+---
+import RemitView from "../../../views/remit/RemitView.astro";
+import { fetchAtBuild, parseForex } from "../../../lib/prices/prices.ts";
+const data = await fetchAtBuild("forex", parseForex);
+---
+
+<RemitView lang="en" data={data} />

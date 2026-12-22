@@ -227,6 +227,46 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
     opacity: 0.45;
     cursor: default;
   }
+  /* A result as label and value rows; .total is the sum under a rule. */
+  .rows {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .rows dt {
+    color: var(--muted);
+  }
+  .rows dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: end;
+  }
+  .rows .total {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.5rem;
+    font-size: 1.25rem;
+  }
+  .rows .total dt {
+    color: inherit;
+  }
+  /* A link on its own line, to another tool: a full-size tap target. */
+  .more a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  fieldset.choice {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
   .result {
     margin-top: 1.5rem;
     padding: 1.1rem 1.25rem;

@@ -1,0 +1,98 @@
+---
+/** /vat: 13% VAT added to a price, or taken out of one. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { money } from "../../lib/format.ts";
+import { vat } from "../../lib/money/money.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("vat");
+const en = lang === "en";
+const first = vat(1000, false);
+const t = en
+  ? {
+      title: "VAT Calculator Nepal: Add or Remove 13% VAT | 400bc.com",
+      description: "Add 13% VAT to a price, or take it out of a price that includes VAT, as Nepal's bills show it: the amount before VAT, the VAT and the total.",
+      h1: "VAT calculator",
+      intro: "Nepal's VAT is 13%. Type a price, and say whether it already includes VAT.",
+      amount: "Amount (Rs)",
+      add: "Before VAT: add 13%",
+      remove: "Includes VAT: take it out",
+      net: "Before VAT",
+      vat: "VAT (13%)",
+      gross: "With VAT",
+      invalid: "Type an amount.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "भ्याट क्याल्कुलेटर: १३% भ्याट जोड्ने वा घटाउने | 400bc.com",
+      description: "मूल्यमा १३% भ्याट जोड्नुहोस्, वा भ्याटसहितको मूल्यबाट भ्याट छुट्याउनुहोस्, बिलमा जस्तै: भ्याटअघिको रकम, भ्याट र जम्मा।",
+      h1: "भ्याट गणना",
+      intro: "नेपालमा भ्याट १३% छ। रकम लेख्नुहोस्, र त्यसमा भ्याट जोडिएको छ कि छैन छान्नुहोस्।",
+      amount: "रकम (रु.)",
+      add: "भ्याटबिना: १३% जोड्नुहोस्",
+      remove: "भ्याटसहित: छुट्याउनुहोस्",
+      net: "भ्याटअघि",
+      vat: "भ्याट (१३%)",
+      gross: "भ्याटसहित",
+      invalid: "रकम लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How do I take VAT out of a price?", "Divide by 1.13: Rs 1,130 including VAT is Rs 1,000 before VAT and Rs 130 VAT."],
+      ["What is the VAT rate in Nepal?", "13%, set by the Value Added Tax Act, 2052. Some goods and services are exempt or zero-rated."],
+    ]
+  : [
+      ["भ्याटसहितको मूल्यबाट भ्याट कसरी छुट्याउने?", "१.१३ ले भाग गर्नुहोस्: भ्याटसहित रु. १,१३० मा भ्याटअघि रु. १,००० र भ्याट रु. १३० हुन्छ।"],
+      ["नेपालमा भ्याट कति प्रतिशत छ?", "१३%, मूल्य अभिवृद्धि कर ऐन, २०५२ अनुसार। केही वस्तु र सेवामा छुट वा शून्य दर लाग्छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-vat data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.amount}<input name="amount" inputmode="decimal" autocomplete="off" value={en ? "1000" : "१०००"} /></label>
+    <fieldset class="field choice">
+      <label class="check"><input type="radio" name="mode" value="add" checked /> {t.add}</label>
+      <label class="check"><input type="radio" name="mode" value="remove" /> {t.remove}</label>
+    </fieldset>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows">
+      <div><dt>{t.net}</dt><dd>Rs <span data-out="net">{money(first.net, lang)}</span></dd></div>
+      <div><dt>{t.vat}</dt><dd>Rs <span data-out="vat">{money(first.vat, lang)}</span></dd></div>
+      <div class="total"><dt>{t.gross}</dt><dd>Rs <span data-out="gross">{money(first.gross, lang)}</span></dd></div>
+    </dl>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { money } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { vat } from "../../lib/money/money.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-vat]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    form.addEventListener("input", () => {
+      const amount = parseAmount((form.elements.namedItem("amount") as HTMLInputElement).value);
+      const bad = !(amount >= 0);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      const r = vat(amount, (form.elements.namedItem("mode") as RadioNodeList).value === "remove");
+      for (const k of ["net", "vat", "gross"] as const) (document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = money(r[k], lang);
+    });
+  }
+</script>

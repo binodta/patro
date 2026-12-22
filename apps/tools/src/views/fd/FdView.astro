@@ -1,0 +1,123 @@
+---
+/** /fd: a fixed deposit's interest, the 6% tax on it, and what it pays at the end. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits, rupees } from "../../lib/format.ts";
+import { fixedDeposit } from "../../lib/money/money.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("fd");
+const en = lang === "en";
+const first = fixedDeposit({ principal: 100_000, annualRate: 8, months: 12, payout: 4, reinvest: false });
+const t = en
+  ? {
+      title: "Fixed Deposit Calculator Nepal: FD Interest After 6% Tax | 400bc.com",
+      description: "Work out a fixed deposit's interest in Nepal: the interest, the 6% tax banks deduct for individuals, and the amount at maturity, paid out or reinvested.",
+      h1: "Fixed deposit interest",
+      intro: "Banks deduct 6% tax from an individual's interest. Rates differ by bank and term: use the one your bank quotes.",
+      principal: "Deposit (Rs)",
+      rate: "Interest a year (%)",
+      months: "Months",
+      payout: "Interest paid",
+      quarterly: "Every quarter",
+      monthly: "Every month",
+      yearly: "Every year",
+      reinvest: "Add the interest to the deposit (reinvest)",
+      interest: "Interest",
+      tax: "Tax (6%)",
+      net: "Interest after tax",
+      maturity: "At the end",
+      invalid: "Type a deposit, a rate and the months.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "मुद्दती निक्षेप क्याल्कुलेटर: ६% कर कट्टीपछिको ब्याज | 400bc.com",
+      description: "मुद्दती निक्षेप (FD) को ब्याज, व्यक्तिको ब्याजमा बैंकले काट्ने ६% कर, र अवधि सकिँदा पाउने रकम, ब्याज झिकेर वा थपेर।",
+      h1: "मुद्दती निक्षेपको ब्याज",
+      intro: "व्यक्तिको ब्याजमा बैंकले ६% कर काट्छ। दर बैंक र अवधिअनुसार फरक हुन्छ: आफ्नो बैंकले भनेको दर राख्नुहोस्।",
+      principal: "निक्षेप (रु.)",
+      rate: "वार्षिक ब्याज (%)",
+      months: "महिना",
+      payout: "ब्याज भुक्तानी",
+      quarterly: "हरेक त्रैमास",
+      monthly: "हरेक महिना",
+      yearly: "हरेक वर्ष",
+      reinvest: "ब्याज निक्षेपमै थप्नुहोस्",
+      interest: "ब्याज",
+      tax: "कर (६%)",
+      net: "कर कट्टीपछिको ब्याज",
+      maturity: "अवधि सकिँदा",
+      invalid: "निक्षेप, ब्याज र महिना लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How much tax is deducted from FD interest in Nepal?", "6% of the interest, for an individual: the bank withholds it as final tax (Income Tax Act, 2058). Rs 8,000 of interest pays Rs 7,520."],
+      ["What does reinvesting change?", "Interest added to the deposit earns interest too, so the amount at the end is a little larger than with interest paid out."],
+    ]
+  : [
+      ["नेपालमा FD को ब्याजमा कति कर काटिन्छ?", "व्यक्तिको लागि ब्याजको ६%: बैंकले अन्तिम करका रूपमा काट्छ (आयकर ऐन, २०५८)। रु. ८,००० ब्याजमा रु. ७,५२० पाइन्छ।"],
+      ["ब्याज निक्षेपमै थप्दा के फरक पर्छ?", "थपिएको ब्याजमा पनि ब्याज लाग्छ, त्यसैले अन्त्यमा ब्याज झिक्दाभन्दा अलि बढी रकम हुन्छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-fd data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.principal}<input name="principal" inputmode="decimal" autocomplete="off" value={digits("100000", lang)} /></label>
+    <label class="field">{t.rate}<input name="rate" inputmode="decimal" autocomplete="off" value={digits("8", lang)} /></label>
+    <label class="field">{t.months}<input name="months" inputmode="numeric" autocomplete="off" value={digits("12", lang)} /></label>
+    <label class="field">
+      {t.payout}
+      <select name="payout"><option value="4" selected>{t.quarterly}</option><option value="12">{t.monthly}</option><option value="1">{t.yearly}</option></select>
+    </label>
+    <label class="check wide"><input type="checkbox" name="reinvest" /> {t.reinvest}</label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows">
+      <div><dt>{t.interest}</dt><dd>Rs <span data-out="interest">{rupees(first.interest, lang)}</span></dd></div>
+      <div><dt>{t.tax}</dt><dd>Rs <span data-out="tax">{rupees(first.tax, lang)}</span></dd></div>
+      <div><dt>{t.net}</dt><dd>Rs <span data-out="net">{rupees(first.net, lang)}</span></dd></div>
+      <div class="total"><dt>{t.maturity}</dt><dd>Rs <span data-out="maturity">{rupees(first.maturity, lang)}</span></dd></div>
+    </dl>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { rupees } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { fixedDeposit, type Payout } from "../../lib/money/money.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-fd]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    form.addEventListener("input", () => {
+      const principal = parseAmount(field("principal").value);
+      const annualRate = parseAmount(field("rate").value);
+      const months = Math.round(parseAmount(field("months").value));
+      const bad = !(principal > 0) || !(annualRate >= 0) || annualRate > 100 || !(months > 0) || months > 600;
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      const r = fixedDeposit({ principal, annualRate, months, payout: Number(field("payout").value) as Payout, reinvest: field("reinvest").checked });
+      for (const k of ["interest", "tax", "net", "maturity"] as const) (document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = rupees(r[k], lang);
+    });
+  }
+</script>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+  }
+</style>

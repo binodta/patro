@@ -1,0 +1,114 @@
+---
+/** /nepali-date-words: a BS date written out in words, with its weekday. */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { dateInWords } from "../../lib/text/datewords.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("nepali-date-words");
+const en = lang === "en";
+// Month names from the calendar's data, as every patro surface uses them.
+const range = JSON.parse(readFileSync(join(process.cwd(), "../../data/range.json"), "utf8")) as { month_names: Record<Locale, string[]> };
+const months = range.month_names[lang];
+const t = en
+  ? {
+      title: "Nepali Date in Words: BS Date Written Out | 400bc.com",
+      description: "Write a Bikram Sambat (BS) date in words, in Nepali or English, with its weekday: for certificates, applications and letters.",
+      h1: "Date in words",
+      intro: "Choose a BS date. The weekday comes from the Nepali calendar.",
+      year: "Year (BS)",
+      month: "Month",
+      day: "Day",
+      invalid: "This date is not in the calendar.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "मिति अक्षरमा: वि.सं. मिति शब्दमा लेख्नुहोस् | 400bc.com",
+      description: "विक्रम संवत् (वि.सं.) को मिति नेपाली वा अंग्रेजी शब्दमा, बारसहित: प्रमाणपत्र, निवेदन र चिठीका लागि।",
+      h1: "मिति अक्षरमा",
+      intro: "वि.सं. मिति छान्नुहोस्। बार नेपाली पात्रोबाट आउँछ।",
+      year: "साल (वि.सं.)",
+      month: "महिना",
+      day: "गते",
+      invalid: "यो मिति पात्रोमा छैन।",
+      faqTitle: "प्रश्नहरू",
+    };
+const sample = dateInWords({ year: 2083, month: 9, day: 7, monthName: months[8] }, lang);
+const faq: [string, string][] = en
+  ? [["How is a BS date written in words?", `For example, 7 Poush 2083 is “${dateInWords({ year: 2083, month: 9, day: 7, monthName: months[8] }, "en")}”.`]]
+  : [["वि.सं. मिति शब्दमा कसरी लेखिन्छ?", `उदाहरणका लागि २०८३ पुष ७ लाई “${sample}” लेखिन्छ।`]];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-datewords data-lang={lang} data-invalid={t.invalid} data-months={JSON.stringify(months)} onsubmit="return false">
+    <label class="field">{t.year}<input name="year" inputmode="numeric" autocomplete="off" value={digits("2083", lang)} /></label>
+    <label class="field">{t.month}<select name="month">{months.map((m, i) => <option value={i + 1} selected={i === 8}>{m}</option>)}</select></label>
+    <label class="field">{t.day}<input name="day" inputmode="numeric" autocomplete="off" value={digits("7", lang)} /></label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <p class="words" id="date-words" data-out>{sample}</p>
+    <button class="button quiet" type="button" data-copy="date-words" hidden>{en ? "Copy" : "कपी गर्नुहोस्"}</button>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { convertBSInput, todayBS, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
+  import { digits } from "../../lib/format.ts";
+  import { dateInWords } from "../../lib/text/datewords.ts";
+  import "../../scripts/copy.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-datewords]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const months = JSON.parse(form.dataset.months ?? "[]") as string[];
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const out = document.querySelector("[data-out]") as HTMLElement;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    let range: RangeFile | null = null;
+    const show = () => {
+      if (!range) return;
+      const r = convertBSInput(range, field("year").value, Number(field("month").value), field("day").value);
+      error.hidden = r.ok;
+      error.textContent = r.ok ? "" : (form.dataset.invalid ?? "");
+      if (!r.ok) return;
+      out.textContent = dateInWords({ ...r.bs, monthName: months[r.bs.month - 1], weekday: weekdayName(weekdayOf(r.ad), lang) }, lang);
+    };
+    form.addEventListener("input", show);
+    fetch("/calendar/data/range.json")
+      .then((res) => res.json())
+      .then((data: RangeFile) => {
+        range = data;
+        // Start at today in Nepal.
+        const today = todayBS(data);
+        if (today) {
+          field("year").value = digits(String(today.year), lang);
+          field("month").value = String(today.month);
+          field("day").value = digits(String(today.day), lang);
+        }
+        show();
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .words {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 0.75rem;
+  }
+</style>

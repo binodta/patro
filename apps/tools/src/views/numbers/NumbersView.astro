@@ -1,0 +1,94 @@
+---
+/** /nepali-numbers: digits between Devanagari (१२३) and Latin (123), both ways. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { href } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("nepali-numbers");
+const en = lang === "en";
+const t = en
+  ? {
+      title: "Nepali Numbers: Convert १२३ to 123 and Back | 400bc.com",
+      description: "Change the digits in any text between Nepali (Devanagari) numbers ०१२३४५६७८९ and English numbers 0123456789, both ways, with the rest of the text kept.",
+      h1: "Nepali numbers",
+      intro: "Paste text: its digits change, the rest stays. Copy the side you need.",
+      nepali: "Nepali digits",
+      latin: "English digits",
+      table: "The digits",
+      words: "Amount in words",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "नेपाली अङ्क: १२३ लाई 123 र 123 लाई १२३ | 400bc.com",
+      description: "कुनै पनि पाठका अङ्क नेपाली (देवनागरी) ०१२३४५६७८९ र अंग्रेजी 0123456789 बीच बदल्नुहोस्, दुवैतिर, बाँकी पाठ उस्तै राखेर।",
+      h1: "नेपाली अङ्क",
+      intro: "पाठ टाँस्नुहोस्: अङ्क मात्र बदलिन्छ। चाहिने भाग कपी गर्नुहोस्।",
+      nepali: "नेपाली अङ्क",
+      latin: "अंग्रेजी अङ्क",
+      table: "अङ्कहरू",
+      words: "अङ्कलाई अक्षरमा",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [["How are Nepali numbers written?", "० १ २ ३ ४ ५ ६ ७ ८ ९ are 0 to 9. They are written in the same order: २०८३ is 2083, १,२५,००० is 1,25,000."]]
+  : [["नेपाली अङ्क कसरी लेखिन्छ?", "० १ २ ३ ४ ५ ६ ७ ८ ९ भनेका 0 देखि 9 हुन्। क्रम उस्तै हुन्छ: २०८३ भनेको 2083, १,२५,००० भनेको 1,25,000।"]];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <div class="pair" data-numbers>
+    <label class="field">{t.nepali}<textarea name="ne" rows="4">२०८३ पुष ७, रु. १,२५,०००</textarea></label>
+    <label class="field">{t.latin}<textarea name="en" rows="4">2083 पुष 7, रु. 1,25,000</textarea></label>
+  </div>
+  <h2>{t.table}</h2>
+  <table class="digits">
+    <tr>{[..."०१२३४५६७८९"].map((d) => <td>{d}</td>)}</tr>
+    <tr>{[..."0123456789"].map((d) => <td>{d}</td>)}</tr>
+  </table>
+  <p class="more"><a href={href("words", lang)}>{t.words}</a></p>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  const box = document.querySelector("[data-numbers]");
+  if (box) {
+    const ne = box.querySelector("[name=ne]") as HTMLTextAreaElement;
+    const en = box.querySelector("[name=en]") as HTMLTextAreaElement;
+    ne.addEventListener("input", () => (en.value = ne.value.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966))));
+    en.addEventListener("input", () => (ne.value = en.value.replace(/[0-9]/g, (d) => "०१२३४५६७८९"[Number(d)])));
+  }
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-bottom: 1.5rem;
+  }
+  textarea {
+    font: inherit;
+    font-size: 1.1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .digits {
+    border-collapse: collapse;
+    font-size: 1.4rem;
+    width: 100%;
+    max-width: 30rem;
+  }
+  .digits td {
+    text-align: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>
