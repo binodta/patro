@@ -15,6 +15,7 @@ const pages = [
   { path: "2083/09/index.html", js: 50 * KB },
   { path: "2083/09/07/index.html", js: 50 * KB },
   { path: "festivals/index.html", js: 50 * KB },
+  { path: "converter/index.html", js: 30 * KB },
   { path: "2083/index.html", js: 50 * KB },
 ];
 const TOTAL = 150 * KB;

@@ -1,0 +1,104 @@
+---
+/**
+ * The converter on a page of its own (.arch/0006), for "bs to ad" and
+ * "nepali date converter": the form the homepage has, then a table of this
+ * year's month starts, which reads without the script.
+ */
+import { formatADDate, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import Converter from "../components/Converter.astro";
+import ShareLinks from "../components/ShareLinks.astro";
+import { pad2, range, today } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+import { converterCrumbs, converterMeta } from "../lib/seo";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const meta = converterMeta(range, lang);
+const year = today.year;
+const months = Array.from({ length: 12 }, (_, i) => monthInfo(range, year, i + 1) as MonthInfo);
+const en = lang === "en";
+---
+
+<Base lang={lang} path="/converter" title={meta.title} description={meta.description} jsonLd={[converterCrumbs(lang)]}>
+  <h1>{t.navConvert}</h1>
+  <p class="intro">
+    {
+      en
+        ? "Bikram Sambat (BS) is about 56 years and 8 months ahead of the Gregorian calendar (AD). Its months do not line up with AD months, and their lengths change every year, so a date is converted with that year's published table."
+        : "बिक्रम सम्वत् (बि.सं.) ईस्वी सम्वत् (ई.सं.) भन्दा करिब ५६ वर्ष ८ महिना अगाडि छ। यसका महिना ई.सं.का महिनासँग मिल्दैनन्, र तिनको लम्बाइ हरेक वर्ष फरक हुन्छ, त्यसैले मिति त्यस वर्षको प्रकाशित तालिकाबाट बदलिन्छ।"
+    }
+  </p>
+  <Converter lang={lang} />
+  <ShareLinks lang={lang} path="/converter" text={meta.title.split(" | ")[0]} />
+  <section class="starts" aria-labelledby="starts-title">
+    <h2 id="starts-title">
+      {en ? `BS ${numeral(year, lang)}: the first day of each month` : `बि.सं. ${numeral(year, lang)}: हरेक महिनाको पहिलो दिन`}
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t.month}</th>
+          <th scope="col">{en ? "1st, in AD" : "१ गते, ई.सं.मा"}</th>
+          <th scope="col">{en ? "Days" : "दिन"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          months.map((m) => (
+            <tr>
+              <th scope="row">
+                <a href={`${prefix(lang)}/${year}/${pad2(m.month)}`}>{en ? m.nameEn : m.nameNe}</a>
+              </th>
+              <td>{formatADDate(m.startAD, lang)}</td>
+              <td>{numeral(m.days, lang)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</Base>
+
+<script>
+  import "../scripts/convert";
+</script>
+
+<style>
+  .intro {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+  }
+  .starts {
+    margin-top: 3rem;
+  }
+  table {
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    text-align: start;
+    padding: 0.55rem 1.5rem 0.55rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  thead th {
+    border-top: 0;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  tbody th {
+    font-weight: 600;
+    padding-block: 0;
+  }
+  tbody th a {
+    display: block;
+    padding-block: 0.55rem;
+  }
+</style>

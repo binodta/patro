@@ -108,8 +108,10 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`
   copies `range.json`, the events and the ICS feeds into `public/`.
-  `src/scripts/convert.ts` (the converter) and `src/scripts/fallback.ts` (the
-  404 page) are the other two scripts. `scripts/after-build.mjs` moves the
+  `src/scripts/convert.ts` (the converter, on the homepage and
+  `/converter`), `src/scripts/fallback.ts` (the 404 page) and
+  `src/scripts/share.ts` (the share row's copy button) are the others.
+  `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). `scripts/after-build.mjs` moves the
   English 404 to `dist/en/404.html`, where Cloudflare Pages looks for it.
 
 ## Deadline

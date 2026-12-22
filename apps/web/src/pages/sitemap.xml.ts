@@ -10,6 +10,7 @@ import { dayPaths, monthPaths, yearPaths } from "../lib/paths";
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     "/",
+    "/converter",
     "/festivals",
     "/subscribe",
     ...yearPaths().map(({ params }) => `/${params.year}`),

@@ -11,6 +11,7 @@ import { dayView, range, today, type DayView } from "../lib/data";
 import { dictionary } from "../lib/i18n";
 import { homeFaq, homeMeta, webApp } from "../lib/seo";
 import HomeFaq from "../components/HomeFaq.astro";
+import ShareLinks from "../components/ShareLinks.astro";
 
 interface Props {
   lang: Locale;
@@ -26,6 +27,7 @@ const faq = homeFaq(range, today, view.ad, view.event.tithi, lang);
 
 <Base lang={lang} path="/" title={meta.title} description={meta.description} jsonLd={[webApp(lang)]}>
   <DayHero view={view} lang={lang} live />
+  <ShareLinks lang={lang} path="/" text={t.tagline} />
   <MonthBar info={info} lang={lang} />
   <MonthGrid info={info} lang={lang} todayDay={today.day} />
   <Converter lang={lang} />

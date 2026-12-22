@@ -75,6 +75,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     <header class="masthead page no-print">
       <a class="wordmark" href={prefix(lang)} lang="ne">पात्रो</a>
       <nav class="site-nav" aria-label={t.siteName}>
+        <a href={`${prefix(lang)}/converter`}>{t.navConvert}</a>
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
         <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
         <a href={lang === "en" ? nePath : enPath} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>

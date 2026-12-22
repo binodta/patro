@@ -107,6 +107,22 @@ export function yearMeta(year: number, lang: Locale): Meta {
   };
 }
 
+/** /calendar/converter: "nepali date converter", "bs to ad", "miti converter". */
+export function converterMeta(range: RangeFile, lang: Locale): Meta {
+  const first = numeral(range.first_year, lang);
+  const last = numeral(range.last_year, lang);
+  if (lang === "en") {
+    return {
+      title: "Nepali Date Converter: BS to AD and AD to BS | Nepali Patro",
+      description: `Convert a Nepali date (Bikram Sambat) to an English date (AD), or back, for BS ${first} to ${last}. Every answer opens that day with its tithi and festivals.`,
+    };
+  }
+  return {
+    title: "मिति परिवर्तक: बि.सं. बाट ई.सं. र ई.सं. बाट बि.सं. | नेपाली पात्रो",
+    description: `नेपाली मिति (बि.सं.) लाई अंग्रेजी मिति (ई.सं.) मा, वा उल्टो, बदल्नुहोस्: बि.सं. ${first} देखि ${last} सम्म। हरेक उत्तरले त्यो दिनको तिथि र चाडपर्व देखाउँछ।`,
+  };
+}
+
 /** The title suffix for the other pages. */
 export const suffix = (lang: Locale) => ` | ${brand[lang]}`;
 
@@ -123,6 +139,14 @@ export function breadcrumbs(lang: Locale, range: RangeFile, bs: { year: number; 
       crumbs.push([formatBSDate(range, day, lang), `/${bs.year}/${pad2(bs.month)}/${pad2(bs.day)}`]);
     }
   }
+  return trail(lang, crumbs);
+}
+
+/** Home › converter. */
+export const converterCrumbs = (lang: Locale): JsonLd =>
+  trail(lang, [[brand[lang], "/"], [lang === "en" ? "Date converter" : "मिति परिवर्तक", "/converter"]]);
+
+function trail(lang: Locale, crumbs: [string, string][]): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
