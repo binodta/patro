@@ -114,7 +114,8 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   `/converter`), `src/scripts/fallback.ts` (the 404 page) and
   `src/scripts/share.ts` (the share row's copy button) and
   `src/scripts/age.ts` (`/age`, over core's tested `age.ts`) are the others.
-  `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). `scripts/after-build.mjs` moves the
+  `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). `scripts/home.mjs` writes `root/index.html`, 400bc.com's own home page,
+  which the image serves at `/` (`.arch/0007`). `scripts/after-build.mjs` moves the
   English 404 to `dist/en/404.html`, where Cloudflare Pages looks for it.
 
 ## Deadline

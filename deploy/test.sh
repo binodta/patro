@@ -57,14 +57,15 @@ check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
 check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
 check /nope                 404 "$html" "text/html"
+check /                     200 "$html" "text/html" "Nepali Patro"
+check /index.html           404 "$html" "text/html"
 
-# Redirects: the root to the calendar (temporary), /patro to it (permanent).
+# Redirects: /patro to the calendar (permanent).
 redirect() {
   local path=$1 status=$2 location=$3 got
   got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:$port$path")
   if [[ $got == "$status http://127.0.0.1:$port$location" ]]; then echo "ok   $path -> $location"; else echo "FAIL $path: $got (want $status $location)"; fail=1; fi
 }
-redirect /                  302 /calendar
 redirect /patro             301 /calendar
 redirect /patro/2083/09     301 /calendar/2083/09
 

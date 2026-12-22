@@ -6,7 +6,7 @@
   "scripts": {
     "data": "node scripts/copy-data.mjs",
     "dev": "npm run data && astro dev",
-    "build": "npm run data && astro build && node scripts/after-build.mjs",
+    "build": "npm run data && astro build && node scripts/after-build.mjs && node scripts/home.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
     "budget": "node scripts/budget.mjs"

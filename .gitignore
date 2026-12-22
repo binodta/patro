@@ -20,6 +20,7 @@ node_modules/
 
 # Astro
 apps/web/dist/
+apps/web/root/
 apps/web/.astro/
 # Copied from data/ by apps/web/scripts/copy-data.mjs
 apps/web/public/data/

@@ -1,4 +1,5 @@
 # deploy/Dockerfile needs only the built site and the nginx config.
 *
 !apps/web/dist
+!apps/web/root
 !deploy/nginx.conf

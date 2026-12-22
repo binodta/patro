@@ -13,8 +13,8 @@ patro is served at `https://400bc.com/calendar` from the owner's k3s node
 (`hh-ktm`, the `hh-ktm-cluster` repo) instead of Cloudflare Pages. Every page
 keeps its path under that prefix (`/calendar/2083/09/07`,
 `/calendar/en/2083/09/07`), with the same headers, 404 pages, speed and
-daily 18:16 UTC refresh. `400bc.com/` redirects to `/calendar` (302, so it
-can become a page of its own), and `/patro` and `/patro/*` redirect there
+daily 18:16 UTC refresh. `400bc.com/` redirected to `/calendar` (302, so it
+could become a page of its own; it now has, `.arch/0007`), and `/patro` and `/patro/*` redirect there
 for good (301), for people who type the Nepali word. The app's update
 check moves to `https://400bc.com/calendar/data/manifest.json`
 (`.arch/0004`).

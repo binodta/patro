@@ -1,0 +1,54 @@
+# 0007: 400bc.com's own home page, served by the calendar's image for now
+
+Status: **accepted** (2026-12-22), built and deployed. Supersedes the root
+redirect in `.arch/0005`.
+
+## Goal
+
+`https://400bc.com/` shows what the domain offers instead of redirecting:
+the calendar first, then its tools (converter, age calculator, this year's
+holidays, festivals, calendar subscriptions), in Nepali and English.
+
+## What this is NOT
+
+- **Not a separate service yet.** There is one product on the domain, so
+  a second image and Ingress path for one static page would cost more
+  than it gives. The page is written by `apps/web/scripts/home.mjs` and
+  baked into the calendar's image, served by its nginx at `=/` only.
+- **Not a list of tools that do not exist.** Land, gold and words are
+  listed when they ship, not before.
+- **No script, no analytics.** About 2 KB gzipped, its stylesheet inline,
+  the calendar's wordmark font from `/calendar/fonts/`.
+
+## Examples
+
+| Request | Answer |
+|---|---|
+| `GET /` | 200, the home page, `Cache-Control: public, max-age=300` |
+| `GET /index.html` | 404: one address for the page |
+| `GET /patro/2083/09` | 301 to `/calendar/2083/09`, as before |
+| `GET /robots.txt` | still the calendar's: allows all, names its sitemap |
+
+## Design
+
+- Built on every `npm run build` (`home.mjs`, after Astro), because it names
+  the current BS year's holiday list, from `data/range.json` and the Nepal
+  day. `apps/web/root/` is ignored by git, like `dist/`.
+- `deploy/Dockerfile` copies `root/index.html` to the nginx root, and
+  `deploy/nginx.conf` serves it at `location = /`.
+- Canonical `https://400bc.com/`, a `WebSite` JSON-LD, and the calendar's
+  English share image.
+
+## When the second tool ships (the path back)
+
+The home page moves out of this repo into its own small image (or the
+first other tool's), with its own Ingress path `=/`. `robots.txt` moves
+with it and lists every tool's sitemap. This image then answers only
+`/calendar`, `/patro` and `/healthz`.
+
+## Verification
+
+- [x] `deploy/test.sh`: `/` is 200 with "Nepali Patro", `/index.html` 404;
+      23 checks pass.
+- [x] Screenshots at 412 px (light and dark) and 1280 px: no overflow.
+- [x] Live: `https://400bc.com/` returns the page.
