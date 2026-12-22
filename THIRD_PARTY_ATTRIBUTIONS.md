@@ -43,3 +43,11 @@ is discontinued; they moved here unchanged.
 of Nepal's yearly notice (Ministry of Home Affairs, published in the Nepal
 Gazette), plus holidays the Cabinet declared later. These are public facts,
 not copied text. Each file and `festivals/holidays/README.md` give the source.
+
+## Display font
+
+The hero numeral and the पात्रो wordmark use a subset of **Eczar ExtraBold**,
+Copyright 2014 The Eczar Project Authors (https://github.com/rosettatype/eczar),
+under the SIL Open Font License 1.1. `tools/fonts/subset.sh` builds the subsets
+from `@fontsource/eczar`. The license ships beside the font files as
+`apps/web/public/fonts/OFL-eczar.txt` and `apps/mobile/assets/fonts/OFL-eczar.txt`.

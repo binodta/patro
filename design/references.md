@@ -34,7 +34,8 @@ quiet.
 | rule | `#e3e2dc` | `#2c2d45` | grid lines |
 | sindoor | `#d0201a` | `#ff5a4e` | red days only (holidays, Saturdays), and the wordmark |
 
-- **Display:** Rozha One (OFL), subset to numerals and पात्रो, 5.4 + 3.4 KB.
+- **Display:** Eczar ExtraBold (OFL), subset to numerals and पात्रो, 3.5 + 2.2 KB.
+  It replaced Rozha One, whose Devanagari digits ०-९ are drawn as Latin 0-9.
 - **Text:** the reader's system Devanagari font.
 - **Scale:** 1.25 ratio from 1rem.
 - **Motion:** one moment. Cross-document view transitions morph the numeral

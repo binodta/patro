@@ -131,7 +131,7 @@ class PatroWidget : GlanceAppWidget() {
     }
 }
 
-/** The hero numeral in Rozha One, drawn white so Glance can tint it for light and dark. */
+/** The hero numeral in Eczar ExtraBold, drawn white so Glance can tint it for light and dark. */
 private object Numeral {
     private var typeface: Typeface? = null
 

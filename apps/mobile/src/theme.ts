@@ -15,5 +15,5 @@ export function usePalette(): Palette {
   return useColorScheme() === "dark" ? palettes.dark : palettes.light;
 }
 
-/** Rozha One, subset to numerals and पात्रो (tools/fonts/subset.sh). */
+/** Eczar ExtraBold, subset to numerals and पात्रो (tools/fonts/subset.sh). */
 export const DISPLAY = "PatroDisplay";

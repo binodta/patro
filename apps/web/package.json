@@ -12,12 +12,12 @@
     "budget": "node scripts/budget.mjs"
   },
   "dependencies": {
-    "@fontsource/rozha-one": "^5.3.1",
     "@patro/core": "*",
     "astro": "~7.3.8"
   },
   "devDependencies": {
     "@astrojs/check": "*",
+    "@fontsource/eczar": "^5.3.1",
     "typescript": "^5.7.3"
   }
 }

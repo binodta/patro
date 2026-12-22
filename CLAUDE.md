@@ -33,7 +33,7 @@ npm run mobile             # the Expo app's dev server (press w for a browser pr
 npm run android --workspace @patro/mobile   # build, install and run on a USB phone (ANDROID_HOME=~/Android/Sdk)
 (cd apps/mobile && npx expo prebuild -p android && cd android && ./gradlew :app:testDebugUnitTest)  # widget lookup vs golden
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
-tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the display font subsets
+tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 ```
 
 ## Rules that are load-bearing
@@ -70,9 +70,10 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
   (4.4 KB) only when the form is first used. `npm run budget` fails CI over
   budget.
 - **Fonts:** body text uses the reader's system Devanagari font (0 bytes).
-  Rozha One is used only for the hero numeral and the पात्रो wordmark, and is
-  subset to those glyphs (`tools/fonts/subset.sh`). Using it for any other
-  text needs a new subset.
+  Eczar ExtraBold is used only for the hero numeral and the पात्रो wordmark,
+  and is subset to those glyphs (`tools/fonts/subset.sh`). Using it for any
+  other text needs a new subset. A display face must draw ०-९ as Devanagari
+  digits: Rozha One, used before, draws them as Latin 0-9.
 - **Astro is pinned to ~7.3.8:** 7.4+ requires Node ≥ 22.23.4.
 - **Never format dates with `Intl`.** Browsers ship different ICU data:
   Chromium has no Nepali month names, so `Intl` prints "April" in the browser

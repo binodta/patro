@@ -58,7 +58,7 @@ alarm, which may run a few minutes late.
 - **Small:** the month and year, the day numeral, the weekday and the tithi.
 - **Wide:** the next public holiday as well, with its countdown.
 
-The numeral is Rozha One, drawn to a white bitmap and tinted through a
+The numeral is Eczar ExtraBold, drawn to a white bitmap and tinted through a
 day/night `ColorProvider`, so it follows dark mode like the text does. The
 widget is Nepali only for now: the reader's language setting lives in the
 app, and the widget cannot see it yet.
