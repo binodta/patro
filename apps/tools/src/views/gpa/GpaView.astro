@@ -1,0 +1,152 @@
+---
+/** /gpa: NEB grades from marks, a credit-weighted GPA, and a GPA's band of marks. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { GRADES } from "../../lib/edu/gpa.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("gpa");
+const en = lang === "en";
+const ROWS = 8;
+const t = en
+  ? {
+      title: "GPA Calculator Nepal: SEE and NEB Grades, Percentage to GPA | 400bc.com",
+      description: "Work out your SEE or NEB (class 11, 12) GPA from each subject's marks and credit hours, with NEB's grade table: A+ 4.0 to D 1.6, and NG below 35%.",
+      h1: "GPA calculator",
+      intro: "Type each subject's marks in percent and its credit hours, as your marksheet shows them. Leave the rest empty.",
+      subject: "Subject",
+      percent: "Marks %",
+      credit: "Credit hours",
+      grade: "Grade",
+      result: "GPA",
+      ng: "NG: a subject below 35% has no grade point, so there is no GPA.",
+      empty: "Type marks to see the GPA.",
+      tableTitle: "NEB's grades",
+      marks: "Marks",
+      point: "Grade point",
+      below: "Below 35",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "जीपीए क्याल्कुलेटर: एसईई र एनईबी ग्रेड, प्रतिशतबाट जीपीए | 400bc.com",
+      description: "प्रत्येक विषयको प्राप्ताङ्क र क्रेडिट आवरबाट एसईई वा एनईबी (कक्षा ११, १२) को जीपीए निकाल्नुहोस्, एनईबीको ग्रेड तालिकाअनुसार: A+ ४.० देखि D १.६, र ३५% भन्दा कम NG।",
+      h1: "जीपीए गणना",
+      intro: "मार्कसिटमा जस्तै प्रत्येक विषयको प्रतिशत र क्रेडिट आवर लेख्नुहोस्। बाँकी खाली छोड्नुहोस्।",
+      subject: "विषय",
+      percent: "प्रतिशत",
+      credit: "क्रेडिट आवर",
+      grade: "ग्रेड",
+      result: "जीपीए",
+      ng: "NG: ३५% भन्दा कम आएको विषयको ग्रेड पोइन्ट हुँदैन, त्यसैले जीपीए निस्कँदैन।",
+      empty: "जीपीए हेर्न अङ्क लेख्नुहोस्।",
+      tableTitle: "एनईबीको ग्रेड",
+      marks: "प्रतिशत",
+      point: "ग्रेड पोइन्ट",
+      below: "३५ भन्दा कम",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How is the GPA worked out?", "Each subject's grade point is multiplied by its credit hours; the sum is divided by all the credit hours. A+ over 4 hours and B over 1 hour: (4.0 × 4 + 2.8 × 1) ÷ 5 = 3.76."],
+      ["Theory and practical have separate grades: what do I type?", "Type them as two rows, each with its own marks and credit hours, as the marksheet lists them."],
+      ["How do I turn a GPA into a percentage?", "NEB gives no formula. A GPA only says which band it falls in: 3.76 is an A, which is 80% to 90%. Multiplying by 25 is a rough guess, not an official figure."],
+    ]
+  : [
+      ["जीपीए कसरी निकालिन्छ?", "प्रत्येक विषयको ग्रेड पोइन्टलाई क्रेडिट आवरले गुणन गरी जोडिन्छ, र जम्मा क्रेडिट आवरले भाग गरिन्छ। ४ आवरको A+ र १ आवरको B: (४.० × ४ + २.८ × १) ÷ ५ = ३.७६।"],
+      ["थ्योरी र प्राक्टिकलको ग्रेड छुट्टै छ: के लेख्ने?", "मार्कसिटमा जस्तै दुई पङ्क्तिमा, आ-आफ्नो प्रतिशत र क्रेडिट आवरसहित लेख्नुहोस्।"],
+      ["जीपीएलाई प्रतिशतमा कसरी बदल्ने?", "एनईबीले कुनै सूत्र दिएको छैन। जीपीएले कुन तहमा पर्छ मात्र बताउँछ: ३.७६ A हो, अर्थात् ८०% देखि ९०%। २५ ले गुणन गर्नु अनुमान मात्र हो, आधिकारिक होइन।"],
+    ];
+const n = (x: number | string) => digits(String(x), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form data-gpa data-lang={lang} data-ng={t.ng} data-empty={t.empty} onsubmit="return false">
+    <table class="subjects">
+      <thead><tr><th>{t.subject}</th><th>{t.percent}</th><th>{t.credit}</th><th>{t.grade}</th></tr></thead>
+      <tbody>
+        {Array.from({ length: ROWS }, (_, i) => (
+          <tr>
+            <td>{n(i + 1)}</td>
+            <td><input name="percent" inputmode="decimal" autocomplete="off" aria-label={`${t.subject} ${i + 1}: ${t.percent}`} /></td>
+            <td><input name="credit" inputmode="decimal" autocomplete="off" value={n(4)} aria-label={`${t.subject} ${i + 1}: ${t.credit}`} /></td>
+            <td data-grade></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </form>
+  <div class="result" aria-live="polite">
+    <dl class="rows">
+      <div class="total"><dt>{t.result}</dt><dd data-gpa-out>–</dd></div>
+    </dl>
+    <p class="note" data-gpa-note>{t.empty}</p>
+  </div>
+  <h2>{t.tableTitle}</h2>
+  <table>
+    <thead><tr><th>{t.marks}</th><th>{t.grade}</th><th>{t.point}</th></tr></thead>
+    <tbody>
+      {GRADES.map(([from, grade, point], i) => (
+        <tr><td>{n(from)}–{n(i === 0 ? 100 : GRADES[i - 1][0])}</td><td>{grade}</td><td>{n(point.toFixed(1))}</td></tr>
+      ))}
+      <tr><td>{t.below}</td><td>NG</td><td>–</td></tr>
+    </tbody>
+  </table>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .subjects input {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    padding: 0.4rem 0.5rem;
+  }
+  .subjects td {
+    vertical-align: middle;
+  }
+  .subjects td:first-child {
+    width: 2rem;
+  }
+  .note {
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { digits } from "../../lib/format.ts";
+  import { bandOf, gpa, gradeOf, type Subject } from "../../lib/edu/gpa.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-gpa]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const out = document.querySelector("[data-gpa-out]") as HTMLElement;
+    const note = document.querySelector("[data-gpa-note]") as HTMLElement;
+    form.addEventListener("input", () => {
+      const subjects: Subject[] = [];
+      for (const row of form.querySelectorAll("tbody tr")) {
+        const [p, c] = row.querySelectorAll("input");
+        const cell = row.querySelector("[data-grade]") as HTMLElement;
+        const percent = parseAmount(p.value), credit = parseAmount(c.value);
+        const ok = p.value.trim() !== "" && percent >= 0 && percent <= 100 && credit > 0;
+        cell.textContent = ok ? gradeOf(percent).grade : "";
+        if (ok) subjects.push({ percent, credit });
+      }
+      const g = subjects.length ? gpa(subjects) : null;
+      const band = g === null ? null : bandOf(g);
+      out.textContent = g === null ? "–" : digits(g.toFixed(2), lang);
+      note.textContent = !subjects.length ? (form.dataset.empty ?? "")
+        : g === null ? (form.dataset.ng ?? "")
+        : band ? digits(`${band.grade}: ${band.from}–${band.to}%`, lang) : "";
+    });
+  }
+</script>

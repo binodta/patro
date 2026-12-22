@@ -1,0 +1,148 @@
+---
+/** /share: NEPSE buy and sell costs, profit and capital gains tax. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { money } from "../../lib/format.ts";
+import { buy, sell } from "../../lib/share/share.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("share");
+const en = lang === "en";
+const b = buy(100, 500);
+const s = sell(100, 700, b.total, false);
+const t = en
+  ? {
+      title: "NEPSE Share Calculator: Commission, SEBON Fee, DP Charge and Capital Gains Tax | 400bc.com",
+      description: "What buying and selling shares on NEPSE costs: broker commission by SEBON's slabs, the 0.015% SEBON fee, the Rs 25 DP charge, and capital gains tax at 5% or 3.75%.",
+      h1: "Share calculator",
+      intro: "Type how many shares, and the price you bought and sold at. Rates: SEBON's commission slabs, and capital gains tax for a resident person from 22 September 2026.",
+      units: "Shares",
+      buyPrice: "Bought at (Rs)",
+      sellPrice: "Sold at (Rs)",
+      short: "Held 365 days or less (5%)",
+      long: "Held more than 365 days (3.75%)",
+      buying: "Buying",
+      selling: "Selling",
+      amount: "Shares' value",
+      commission: "Broker commission",
+      sebon: "SEBON fee (0.015%)",
+      dp: "DP charge",
+      paid: "Paid in all",
+      received: "Received",
+      profit: "Profit before tax",
+      tax: "Capital gains tax",
+      net: "Profit after tax",
+      invalid: "Type the shares and both prices.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "सेयर क्याल्कुलेटर: ब्रोकर कमिसन, सेबोन शुल्क, डिपी शुल्क र पुँजीगत लाभ कर | 400bc.com",
+      description: "नेप्सेमा सेयर किन्दा र बेच्दा लाग्ने खर्च: सेबोनको दरअनुसार ब्रोकर कमिसन, ०.०१५% सेबोन शुल्क, रु. २५ डिपी शुल्क, र ५% वा ३.७५% पुँजीगत लाभ कर।",
+      h1: "सेयर गणना",
+      intro: "कित्ता, किनेको र बेचेको भाउ लेख्नुहोस्। दर: सेबोनको कमिसन दर, र २०८३ भदौ ३१ देखिको बासिन्दा व्यक्तिको पुँजीगत लाभ कर।",
+      units: "कित्ता",
+      buyPrice: "किनेको भाउ (रु.)",
+      sellPrice: "बेचेको भाउ (रु.)",
+      short: "३६५ दिन वा कम राखेको (५%)",
+      long: "३६५ दिनभन्दा बढी राखेको (३.७५%)",
+      buying: "किन्दा",
+      selling: "बेच्दा",
+      amount: "सेयरको मूल्य",
+      commission: "ब्रोकर कमिसन",
+      sebon: "सेबोन शुल्क (०.०१५%)",
+      dp: "डिपी शुल्क",
+      paid: "जम्मा तिरेको",
+      received: "पाउने रकम",
+      profit: "करअघिको नाफा",
+      tax: "पुँजीगत लाभ कर",
+      net: "करपछिको नाफा",
+      invalid: "कित्ता र दुवै भाउ लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["What is the broker commission on NEPSE?", "SEBON's slabs from Jestha 1, 2081: 0.36% up to Rs 50,000; 0.33% up to Rs 5 lakh; 0.31% up to Rs 20 lakh; 0.27% up to Rs 1 crore; 0.24% above. The whole trade is charged at the rate of the slab its value falls in."],
+      ["What is the capital gains tax on shares?", "For a resident person, from 22 September 2026: 5% on shares held 365 days or less, and 3.75% on shares held longer. Institutions pay a different rate. The broker deducts it when you sell."],
+      ["What are the SEBON fee and DP charge?", "The SEBON fee is 0.015% of the trade's value. The DP charge is Rs 25 for each company's shares in a trade; this page counts it on both the buy and the sale."],
+    ]
+  : [
+      ["नेप्सेमा ब्रोकर कमिसन कति लाग्छ?", "२०८१ जेठ १ देखिको सेबोनको दर: रु. ५०,००० सम्म ०.३६%; रु. ५ लाखसम्म ०.३३%; रु. २० लाखसम्म ०.३१%; रु. १ करोडसम्म ०.२७%; त्यसभन्दा माथि ०.२४%। पूरै कारोबारमा त्यसको मूल्य पर्ने तहको दर लाग्छ।"],
+      ["सेयरमा पुँजीगत लाभ कर कति लाग्छ?", "बासिन्दा व्यक्तिलाई २०८३ भदौ ३१ देखि: ३६५ दिन वा कम राखेको सेयरमा ५%, र त्यसभन्दा बढी राखेकोमा ३.७५%। संस्थालाई फरक दर लाग्छ। बेच्दा ब्रोकरले काट्छ।"],
+      ["सेबोन शुल्क र डिपी शुल्क के हो?", "सेबोन शुल्क कारोबार मूल्यको ०.०१५% हो। डिपी शुल्क एउटा कारोबारमा प्रत्येक कम्पनीको सेयरका लागि रु. २५ हो; यो पेजले किन्दा र बेच्दा दुवैमा जोड्छ।"],
+    ];
+const sign = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(n), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-share data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.units}<input name="units" inputmode="numeric" autocomplete="off" value={en ? "100" : "१००"} /></label>
+    <label class="field">{t.buyPrice}<input name="buy" inputmode="decimal" autocomplete="off" value={en ? "500" : "५००"} /></label>
+    <label class="field">{t.sellPrice}<input name="sell" inputmode="decimal" autocomplete="off" value={en ? "700" : "७००"} /></label>
+    <fieldset class="field choice">
+      <label class="check"><input type="radio" name="held" value="short" checked /> {t.short}</label>
+      <label class="check"><input type="radio" name="held" value="long" /> {t.long}</label>
+    </fieldset>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <h2>{t.buying}</h2>
+    <dl class="rows">
+      <div><dt>{t.amount}</dt><dd>Rs <span data-out="b.amount">{money(b.amount, lang)}</span></dd></div>
+      <div><dt>{t.commission}</dt><dd>Rs <span data-out="b.commission">{money(b.commission, lang)}</span></dd></div>
+      <div><dt>{t.sebon}</dt><dd>Rs <span data-out="b.sebon">{money(b.sebon, lang)}</span></dd></div>
+      <div><dt>{t.dp}</dt><dd>Rs <span data-out="b.dp">{money(b.dp, lang)}</span></dd></div>
+      <div class="total"><dt>{t.paid}</dt><dd>Rs <span data-out="b.total">{money(b.total, lang)}</span></dd></div>
+    </dl>
+    <h2>{t.selling}</h2>
+    <dl class="rows">
+      <div><dt>{t.amount}</dt><dd>Rs <span data-out="s.amount">{money(s.amount, lang)}</span></dd></div>
+      <div><dt>{t.commission}</dt><dd>Rs <span data-out="s.commission">{money(s.commission, lang)}</span></dd></div>
+      <div><dt>{t.sebon}</dt><dd>Rs <span data-out="s.sebon">{money(s.sebon, lang)}</span></dd></div>
+      <div><dt>{t.dp}</dt><dd>Rs <span data-out="s.dp">{money(s.dp, lang)}</span></dd></div>
+      <div><dt>{t.received}</dt><dd>Rs <span data-out="s.total">{money(s.total, lang)}</span></dd></div>
+      <div><dt>{t.profit}</dt><dd>Rs <span data-out="s.profit">{sign(s.profit)}</span></dd></div>
+      <div><dt>{t.tax}</dt><dd>Rs <span data-out="s.tax">{money(s.tax, lang)}</span></dd></div>
+      <div class="total"><dt>{t.net}</dt><dd>Rs <span data-out="net">{sign(s.profit - s.tax)}</span></dd></div>
+    </dl>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { money } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { buy, sell } from "../../lib/share/share.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-share]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const value = (name: string) => parseAmount((form.elements.namedItem(name) as HTMLInputElement).value);
+    const sign = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(n), lang);
+    const put = (k: string, text: string) => ((document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = text);
+    form.addEventListener("input", () => {
+      const units = value("units"), bought = value("buy"), sold = value("sell");
+      const bad = !(units > 0 && bought > 0 && sold > 0);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      const b = buy(units, bought);
+      const s = sell(units, sold, b.total, (form.elements.namedItem("held") as RadioNodeList).value === "long");
+      for (const k of ["amount", "commission", "sebon", "dp", "total"] as const) {
+        put("b." + k, money(b[k], lang));
+        put("s." + k, money(s[k], lang));
+      }
+      put("s.profit", sign(s.profit));
+      put("s.tax", money(s.tax, lang));
+      put("net", sign(s.profit - s.tax));
+    });
+  }
+</script>
