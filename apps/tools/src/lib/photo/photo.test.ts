@@ -16,3 +16,12 @@ test("the best quality under the limit", async () => {
   assert.equal(await bestQuality(encode, 2_000_000), 0.95);
   assert.equal(await bestQuality(encode, 100_000), null);
 });
+
+test("1080p keeps the shape: the shorter side 1080, the longer at most 1920", async () => {
+  const { fitSize } = await import("./photo.ts");
+  assert.deepEqual(fitSize(2480, 3508, 1080, 1920), [1080, 1528]); // an A4 scan at 300 dpi
+  assert.deepEqual(fitSize(4000, 3000, 1080, 1920), [1440, 1080]);
+  assert.deepEqual(fitSize(4000, 1000, 1080, 1920), [1920, 480]); // a long strip: the cap wins
+  assert.deepEqual(fitSize(800, 600, 1080, 1920), [800, 600]); // never larger
+  assert.deepEqual(fitSize(800, 600, Infinity, Infinity), [800, 600]);
+});

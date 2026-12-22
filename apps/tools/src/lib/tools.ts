@@ -23,6 +23,9 @@ export const tools: Tool[] = [
   { slug: "emi", ne: "ऋणको किस्ता (EMI)", en: "Loan EMI", neNote: "मासिक किस्ता र कुल ब्याज", enNote: "Monthly instalment and total interest" },
   { slug: "units", ne: "तोला, धार्नी, पाथी", en: "Tola, dharni, pathi", neNote: "पुराना नापतौल ग्राम र लिटरमा", enNote: "Old weights and measures in grams and litres" },
   { slug: "photo", ne: "फोटो रिसाइज", en: "Photo resizer", neNote: "लोक सेवा र अनलाइन फारमका लागि", enNote: "For Lok Sewa and online forms" },
+  { slug: "pdf", ne: "फोटोबाट PDF", en: "Image to PDF", neNote: "स्क्यानलाई ५०० KB भन्दा सानो PDF मा", enNote: "Scans into one PDF under 500 KB" },
+  { slug: "compress", ne: "फोटो सानो बनाउनुहोस्", en: "Image compressor", neNote: "KB घटाउनुहोस्, १०८०p मा", enNote: "Fewer KB, at 1080p" },
+  { slug: "pdf-form", ne: "PDF फारम भर्नुहोस्", en: "PDF form filler", neNote: "फारम भर्नुहोस्, सही र मिति थप्नुहोस्", enNote: "Fill forms, add a signature and a date" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;

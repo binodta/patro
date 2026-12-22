@@ -1,0 +1,138 @@
+---
+/** /compress: images made smaller (KB and pixels), in their own shape, in the browser. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("compress");
+const en = lang === "en";
+const t = en
+  ? {
+      title: "Image Compressor: Reduce Photo Size in KB, at 1080p | 400bc.com",
+      description: "Make photos and scans smaller for forms and messages: under 100, 200 or 500 KB, resized to 1080p, in their own shape. Several at once, as JPEGs or one ZIP. Runs in your browser: nothing is uploaded.",
+      h1: "Image compressor",
+      intro: "Choose one or more images and the largest size each may be. They keep their shape and stay on your device.",
+      files: "Images",
+      limit: "Largest file",
+      size: "Size",
+      s1080: "1080p (the default)",
+      s720: "720p",
+      sOriginal: "Original size",
+      gray: "Black and white",
+      make: "Compress",
+      zip: "Download all (ZIP)",
+      noScript: "This tool runs in your browser and needs JavaScript.",
+      privacy: "Your images never leave your device: they are compressed by this page.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "फोटो सानो बनाउनुहोस्: KB घटाउने, १०८०p मा | 400bc.com",
+      description: "फारम र सन्देशका लागि फोटो र स्क्यान सानो बनाउनुहोस्: १००, २०० वा ५०० KB भन्दा सानो, १०८०p मा, आफ्नै आकारमा। एकैपटक धेरै, JPEG वा एउटै ZIP मा। ब्राउजरमै चल्छ: केही अपलोड हुँदैन।",
+      h1: "फोटो सानो बनाउनुहोस्",
+      intro: "एक वा धेरै फोटो छान्नुहोस्, र हरेक कति ठूलो हुन सक्छ। फोटोको आकार उस्तै रहन्छ, र फोटो तपाईंकै उपकरणमा रहन्छ।",
+      files: "फोटो",
+      limit: "बढीमा फाइल",
+      size: "नाप",
+      s1080: "१०८०p (सामान्य)",
+      s720: "७२०p",
+      sOriginal: "मूल नाप",
+      gray: "कालो-सेतो",
+      make: "सानो बनाउनुहोस्",
+      zip: "सबै डाउनलोड (ZIP)",
+      noScript: "यो औजार ब्राउजरमा चल्छ र यसलाई JavaScript चाहिन्छ।",
+      privacy: "तपाईंका फोटो उपकरणबाट कतै जाँदैनन्: यही पेजले सानो बनाउँछ।",
+      faqTitle: "प्रश्नहरू",
+    };
+const words = en
+  ? { working: "Compressing…", download: "Download", tooBig: "cannot get under the limit", unreadable: "could not be read as an image", from: "from" }
+  : { working: "सानो बनाउँदै…", download: "डाउनलोड", tooBig: "सीमाभित्र अटाउन सकिएन", unreadable: "फोटोका रूपमा पढ्न सकिएन", from: "पहिले" };
+const limits = [50, 100, 200, 300, 500, 1000];
+const faq: [string, string][] = en
+  ? [
+      ["How do I reduce a photo to under 100 KB?", "Choose the photo, set the largest file to 100 KB and press Compress. The page lowers the JPEG quality first, and the pixels only if it must."],
+      ["What does 1080p mean here?", "The shorter side of the image becomes 1,080 pixels (the longer at most 1,920), in its own shape. Smaller images are not enlarged."],
+    ]
+  : [
+      ["फोटोलाई १०० KB भन्दा सानो कसरी बनाउने?", "फोटो छान्नुहोस्, बढीमा फाइल १०० KB राख्नुहोस् र सानो बनाउनुहोस् थिच्नुहोस्। पेजले पहिले JPEG गुणस्तर घटाउँछ, नभए मात्र पिक्सेल।"],
+      ["यहाँ १०८०p भनेको के हो?", "फोटोको छोटो भाग १,०८० पिक्सेल हुन्छ (लामो बढीमा १,९२०), आफ्नै आकारमा। सानो फोटो ठूलो बनाइँदैन।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <noscript><p class="error">{t.noScript}</p></noscript>
+  <form class="form" data-compress data-lang={lang} onsubmit="return false" hidden>
+    <label class="field wide">{t.files}<input type="file" name="files" accept="image/*" multiple /></label>
+    <label class="field">
+      {t.limit}
+      <select name="limit">{limits.map((k) => <option value={k} selected={k === 200}>{digits(k >= 1000 ? `${k / 1000} MB` : `${k} KB`, lang)}</option>)}</select>
+    </label>
+    <label class="field">
+      {t.size}
+      <select name="size">
+        <option value="1080" selected>{t.s1080}</option>
+        <option value="720">{t.s720}</option>
+        <option value="original">{t.sOriginal}</option>
+      </select>
+    </label>
+    <label class="check wide"><input type="checkbox" name="gray" /> {t.gray}</label>
+    <p class="wide"><button class="button" type="button" data-make disabled>{t.make}</button></p>
+  </form>
+  <div class="result" data-result hidden aria-live="polite">
+    <ul class="files" data-list></ul>
+    <a class="button" data-zip download="images.zip" hidden>{t.zip}</a>
+  </div>
+  <p class="note">{t.privacy}</p>
+  <script type="application/json" data-words set:html={JSON.stringify(words)} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "./compress.ts";
+</script>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .wide input[type="file"] {
+    font-size: 1rem;
+    border-bottom-width: 1px;
+  }
+  .files {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .files :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .files :global(.name) {
+    flex: 1;
+    min-width: 8rem;
+    overflow-wrap: anywhere;
+  }
+  .files :global(.size) {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .files :global(a) {
+    color: var(--accent);
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+</style>

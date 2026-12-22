@@ -1,0 +1,209 @@
+---
+/** /pdf: photos or scans into one PDF under a size limit, in the browser. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("pdf");
+const en = lang === "en";
+const t = en
+  ? {
+      title: "Image to PDF Under 500 KB: Photos and Scans to One PDF | 400bc.com",
+      description: "Turn photos and scans into one PDF under 500 KB (or 200 KB, 300 KB, 1 MB) for online forms in Nepal: citizenship, certificates, marksheets. Runs in your browser: nothing is uploaded.",
+      h1: "Image to PDF",
+      intro: "Choose photos or scans: each becomes a page. The PDF is made under the size you choose, on your device.",
+      files: "Photos or scans",
+      limit: "Largest PDF",
+      size: "Page image size",
+      s1080: "1080p (sharp, the default)",
+      s720: "720p (smaller)",
+      sOriginal: "Original size",
+      paper: "Paper",
+      a4: "A4",
+      imagePaper: "Each image's own size",
+      gray: "Black and white (smaller, for text)",
+      make: "Make PDF",
+      working: "Making the PDF…",
+      download: "Download PDF",
+      pages: (n: number) => `${n} ${n === 1 ? "page" : "pages"}`,
+      reduced: (w: number) => `Reduced to ${w} px wide to fit: check that the text is still readable.`,
+      tooBig: "These pages cannot fit in that size. Choose a larger limit, fewer pages, or black and white.",
+      unreadable: (name: string) => `${name} could not be read as an image.`,
+      up: "Move up",
+      down: "Move down",
+      turn: "Turn",
+      remove: "Remove",
+      empty: "No pages yet.",
+      noScript: "This tool runs in your browser and needs JavaScript.",
+      privacy: "Your files never leave your device: the PDF is made by this page.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "फोटोबाट PDF, ५०० KB भन्दा सानो: फोटो र स्क्यान एउटै PDF मा | 400bc.com",
+      description: "नागरिकता, प्रमाणपत्र, मार्कसिट जस्ता कागजातका फोटो र स्क्यानलाई अनलाइन फारमका लागि ५०० KB (वा २००, ३०० KB, १ MB) भन्दा सानो एउटै PDF बनाउनुहोस्। ब्राउजरमै चल्छ: केही अपलोड हुँदैन।",
+      h1: "फोटोबाट PDF",
+      intro: "फोटो वा स्क्यान छान्नुहोस्: हरेक एक पेज बन्छ। PDF तपाईंले छानेको नापभित्र, तपाईंकै उपकरणमा बन्छ।",
+      files: "फोटो वा स्क्यान",
+      limit: "PDF बढीमा",
+      size: "पेजको फोटोको नाप",
+      s1080: "१०८०p (स्पष्ट, सामान्य)",
+      s720: "७२०p (सानो)",
+      sOriginal: "मूल नाप",
+      paper: "कागज",
+      a4: "A4",
+      imagePaper: "हरेक फोटोकै नाप",
+      gray: "कालो-सेतो (सानो, अक्षरका लागि)",
+      make: "PDF बनाउनुहोस्",
+      working: "PDF बन्दैछ…",
+      download: "PDF डाउनलोड गर्नुहोस्",
+      pages: (n: number) => `${n} पेज`,
+      reduced: (w: number) => `नापमा अटाउन चौडाइ ${w} पिक्सेल बनाइयो: अक्षर पढ्न मिल्छ कि हेर्नुहोस्।`,
+      tooBig: "यी पेज त्यो नापमा अटाउँदैनन्। ठूलो सीमा, कम पेज वा कालो-सेतो छान्नुहोस्।",
+      unreadable: (name: string) => `${name} फोटोका रूपमा पढ्न सकिएन।`,
+      up: "माथि सार्नुहोस्",
+      down: "तल सार्नुहोस्",
+      turn: "घुमाउनुहोस्",
+      remove: "हटाउनुहोस्",
+      empty: "अहिलेसम्म कुनै पेज छैन।",
+      noScript: "यो औजार ब्राउजरमा चल्छ र यसलाई JavaScript चाहिन्छ।",
+      privacy: "तपाईंका फाइल उपकरणबाट कतै जाँदैनन्: PDF यही पेजले बनाउँछ।",
+      faqTitle: "प्रश्नहरू",
+    };
+// The script needs the strings that take a number or a name as patterns.
+const words = {
+  pages: [t.pages(1), t.pages(2)],
+  reduced: t.reduced(1234),
+  unreadable: t.unreadable("{}"),
+  tooBig: t.tooBig,
+  working: t.working,
+  up: t.up,
+  down: t.down,
+  turn: t.turn,
+  remove: t.remove,
+};
+const limits = [200, 300, 500, 1000];
+const faq: [string, string][] = en
+  ? [
+      ["How do I make a PDF under 500 KB for a form?", "Choose the photos or scans, keep 500 KB as the largest PDF, and press Make PDF. The page lowers the JPEG quality first, and the image size only if it must, until the PDF fits."],
+      ["Are my documents uploaded?", "No. The images are read and the PDF is written by this page in your browser. Nothing is sent to 400bc.com or anywhere else."],
+    ]
+  : [
+      ["फारमका लागि ५०० KB भन्दा सानो PDF कसरी बनाउने?", "फोटो वा स्क्यान छान्नुहोस्, PDF बढीमा ५०० KB राख्नुहोस्, र PDF बनाउनुहोस् थिच्नुहोस्। पेजले पहिले JPEG गुणस्तर घटाउँछ, नभए मात्र फोटोको नाप, PDF नअटाउन्जेल।"],
+      ["मेरा कागजात अपलोड हुन्छन्?", "हुँदैनन्। फोटो पढ्ने र PDF लेख्ने काम यही पेजले तपाईंको ब्राउजरमा गर्छ। 400bc.com वा अरू कतै केही पठाइँदैन।"],
+    ];
+const fmt = (s: string) => digits(s, lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <noscript><p class="error">{t.noScript}</p></noscript>
+  <form class="form" data-pdf data-lang={lang} onsubmit="return false" hidden>
+    <label class="field wide">{t.files}<input type="file" name="files" accept="image/*" multiple /></label>
+    <ol class="pages" data-list aria-label={t.files}></ol>
+    <p class="note wide" data-empty>{t.empty}</p>
+    <label class="field">
+      {t.limit}
+      <select name="limit">{limits.map((k) => <option value={k} selected={k === 500}>{fmt(k >= 1000 ? `${k / 1000} MB` : `${k} KB`)}</option>)}</select>
+    </label>
+    <label class="field">
+      {t.size}
+      <select name="size">
+        <option value="1080" selected>{t.s1080}</option>
+        <option value="720">{t.s720}</option>
+        <option value="original">{t.sOriginal}</option>
+      </select>
+    </label>
+    <label class="field">
+      {t.paper}
+      <select name="paper">
+        <option value="a4" selected>{t.a4}</option>
+        <option value="image">{t.imagePaper}</option>
+      </select>
+    </label>
+    <label class="check wide"><input type="checkbox" name="gray" /> {t.gray}</label>
+    <p class="wide"><button class="button" type="button" data-make disabled>{t.make}</button></p>
+  </form>
+  <div class="result" data-result hidden aria-live="polite">
+    <p class="error" data-error hidden></p>
+    <p class="big" data-info></p>
+    <p class="note" data-reduced hidden></p>
+    <a class="button" data-download download="document.pdf" hidden>{t.download}</a>
+  </div>
+  <p class="note">{t.privacy}</p>
+  <script type="application/json" data-words set:html={JSON.stringify(words)} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "./pdf.ts";
+</script>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .wide input[type="file"] {
+    font-size: 1rem;
+    border-bottom-width: 1px;
+  }
+  .pages {
+    grid-column: 1 / -1;
+    min-width: 0;
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pages:empty {
+    display: none;
+  }
+  .pages :global(li) {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+  .pages :global(img) {
+    width: 3.25rem;
+    height: 3.25rem;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .pages :global(.name) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+  .pages :global(button) {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pages :global(button:disabled) {
+    opacity: 0.35;
+  }
+</style>

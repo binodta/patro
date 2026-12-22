@@ -51,3 +51,16 @@ Copyright 2014 The Eczar Project Authors (https://github.com/rosettatype/eczar),
 under the SIL Open Font License 1.1. `tools/fonts/subset.sh` builds the subsets
 from `@fontsource/eczar`. The license ships beside the font files as
 `apps/web/public/fonts/OFL-eczar.txt` and `apps/mobile/assets/fonts/OFL-eczar.txt`.
+
+## PDF libraries (400bc.com/pdf-form)
+
+The PDF form filler bundles **pdf.js** (`pdfjs-dist`), Copyright Mozilla and
+the pdf.js contributors, under the Apache License 2.0
+(https://github.com/mozilla/pdf.js), and **pdf-lib**, Copyright 2019 Andrew
+Dillon, under the MIT License (https://github.com/Hopding/pdf-lib). Both are
+loaded only on that page, when a PDF is opened.
+
+## Preeti keyboard layout
+
+`apps/tools/src/lib/unicode/preeti.ts` is our own converter. Only the Preeti
+font's key layout, a fact of the font, was checked against public charts.

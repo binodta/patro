@@ -1,0 +1,256 @@
+---
+/** /pdf-form: fill a PDF's own fields, and add text, ticks, a date and a signature anywhere, in the browser. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("pdf-form");
+const en = lang === "en";
+const t = en
+  ? {
+      title: "Fill PDF Forms Online: Type, Tick, Date and Sign, in Nepali Too | 400bc.com",
+      description: "Fill in a PDF form on your phone or computer: type into its fields, or tap anywhere to add text, a tick, today's date or your signature, in English or Nepali. Runs in your browser: the PDF is never uploaded.",
+      h1: "PDF form filler",
+      intro: "Open a PDF. Type into its own boxes, or choose what to add and tap the page where it goes.",
+      file: "PDF file",
+      loading: "Opening the PDF…",
+      noScript: "This tool runs in your browser and needs JavaScript.",
+      privacy: "Your PDF never leaves your device: it is opened and saved by this page.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "PDF फारम अनलाइन भर्नुहोस्: लेख्नुहोस्, टिक, मिति र सही, नेपालीमा पनि | 400bc.com",
+      description: "फोन वा कम्प्युटरमै PDF फारम भर्नुहोस्: यसका कोठामा लेख्नुहोस्, वा जहाँ पनि थिचेर अक्षर, टिक, आजको मिति वा आफ्नो सही थप्नुहोस्, नेपाली वा अंग्रेजीमा। ब्राउजरमै चल्छ: PDF कतै अपलोड हुँदैन।",
+      h1: "PDF फारम भर्नुहोस्",
+      intro: "PDF खोल्नुहोस्। यसकै कोठामा लेख्नुहोस्, वा के थप्ने छानेर पेजमा जहाँ राख्ने त्यहाँ थिच्नुहोस्।",
+      file: "PDF फाइल",
+      loading: "PDF खुल्दैछ…",
+      noScript: "यो औजार ब्राउजरमा चल्छ र यसलाई JavaScript चाहिन्छ।",
+      privacy: "तपाईंको PDF उपकरणबाट कतै जाँदैन: यही पेजले खोल्छ र सेभ गर्छ।",
+      faqTitle: "प्रश्नहरू",
+    };
+const words = en
+  ? {
+      loading: t.loading,
+      text: "Text",
+      tick: "Tick",
+      date: "Date",
+      sign: "Signature",
+      add: "Add",
+      tap: "Tap the page to add it.",
+      smaller: "Smaller",
+      larger: "Larger",
+      remove: "Remove",
+      move: "Move",
+      typeHere: "Type here",
+      save: "Download PDF",
+      saving: "Saving…",
+      fields: (n: number) => `${n} ${n === 1 ? "box" : "boxes"} to fill in this PDF.`,
+      noFields: "This PDF has no boxes of its own: add text where it is needed.",
+      locked: "This PDF is protected, so it cannot be changed here.",
+      unreadable: "This file could not be opened as a PDF.",
+      failed: "The PDF could not be saved.",
+      page: "Page",
+    }
+  : {
+      loading: t.loading,
+      text: "अक्षर",
+      tick: "टिक",
+      date: "मिति",
+      sign: "सही",
+      add: "थप्नुहोस्",
+      tap: "थप्न पेजमा थिच्नुहोस्।",
+      smaller: "सानो",
+      larger: "ठूलो",
+      remove: "हटाउनुहोस्",
+      move: "सार्नुहोस्",
+      typeHere: "यहाँ लेख्नुहोस्",
+      save: "PDF डाउनलोड गर्नुहोस्",
+      saving: "सेभ हुँदैछ…",
+      fields: (n: number) => `यो PDF मा भर्ने ${n} कोठा छन्।`,
+      noFields: "यो PDF मा आफ्नै कोठा छैनन्: चाहिने ठाउँमा अक्षर थप्नुहोस्।",
+      locked: "यो PDF सुरक्षित गरिएको छ, त्यसैले यहाँ बदल्न सकिँदैन।",
+      unreadable: "यो फाइल PDF का रूपमा खोल्न सकिएन।",
+      failed: "PDF सेभ गर्न सकिएन।",
+      page: "पेज",
+    };
+const script = { ...words, fields: [words.fields(1), words.fields(2)] };
+const faq: [string, string][] = en
+  ? [
+      ["Can I fill a PDF form in Nepali?", "Yes. Type Nepali (Unicode) into any box or added text. Text the PDF's own fonts cannot write is drawn by your browser and placed on the page as it looks on screen."],
+      ["How do I sign a PDF on my phone?", "Take a photo of your signature on white paper, choose Signature, pick the photo and tap the page. The white paper around the ink is removed."],
+      ["Is my PDF uploaded?", "No. The PDF is opened, filled and saved by this page in your browser. Nothing is sent to 400bc.com or anywhere else."],
+    ]
+  : [
+      ["PDF फारम नेपालीमा भर्न मिल्छ?", "मिल्छ। कुनै पनि कोठा वा थपेको अक्षरमा नेपाली (युनिकोड) लेख्नुहोस्। PDF का आफ्नै फन्टले लेख्न नसक्ने अक्षर तपाईंको ब्राउजरले कोरेर स्क्रिनमा देखिएजस्तै पेजमा राख्छ।"],
+      ["फोनमै PDF मा सही कसरी गर्ने?", "सेतो कागजमा गरेको सहीको फोटो खिच्नुहोस्, सही छान्नुहोस्, फोटो छानेर पेजमा थिच्नुहोस्। मसी वरपरको सेतो कागज हटाइन्छ।"],
+      ["मेरो PDF अपलोड हुन्छ?", "हुँदैन। PDF यही पेजले तपाईंको ब्राउजरमा खोल्छ, भर्छ र सेभ गर्छ। 400bc.com वा अरू कतै केही पठाइँदैन।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <noscript><p class="error">{t.noScript}</p></noscript>
+  <form class="form" data-pdf-form data-lang={lang} onsubmit="return false" hidden>
+    <label class="field wide">{t.file}<input type="file" name="file" accept="application/pdf,.pdf" /></label>
+  </form>
+  <p class="note" data-status aria-live="polite"></p>
+  <div data-editor></div>
+  <p class="note">{t.privacy}</p>
+  <script type="application/json" data-words set:html={JSON.stringify(script)} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "./pdfform.ts";
+</script>
+
+<style>
+  .wide {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .wide input[type="file"] {
+    font-size: 1rem;
+    border-bottom-width: 1px;
+  }
+  [data-status]:empty {
+    display: none;
+  }
+  [data-editor] :global(.tools) {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 0;
+    background: var(--paper);
+  }
+  [data-editor] :global(.tools button),
+  [data-editor] :global(.tools label.pick) {
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+  [data-editor] :global(.tools [aria-pressed="true"]) {
+    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  [data-editor] :global(.tools .save) {
+    margin-inline-start: auto;
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  [data-editor] :global(.pick input) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  [data-editor] :global(.sheet) {
+    position: relative;
+    margin: 0 0 1rem;
+    border: 1px solid var(--rule);
+    background: #fff;
+    touch-action: manipulation;
+  }
+  [data-editor] :global(.sheet canvas) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  [data-editor] :global(.sheet .num) {
+    position: absolute;
+    top: 100%;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  [data-editor] :global(.field-box),
+  [data-editor] :global(.item) {
+    position: absolute;
+    box-sizing: border-box;
+  }
+  [data-editor] :global(.field-box) {
+    margin: 0;
+    padding: 0 0.15em;
+    font-family: system-ui, sans-serif;
+    font-size: calc(var(--pt, 10) * var(--k) * 1px);
+    color: #000;
+    background: rgb(200 220 255 / 0.45);
+    border: 0;
+    border-bottom: 1px solid rgb(30 90 200 / 0.6);
+    border-radius: 0;
+  }
+  [data-editor] :global(textarea.field-box) {
+    resize: none;
+  }
+  [data-editor] :global(input.field-box[type="checkbox"]),
+  [data-editor] :global(input.field-box[type="radio"]) {
+    accent-color: #1e5ac8;
+  }
+  [data-editor] :global(.item) {
+    display: flex;
+    align-items: center;
+    outline: 1px dashed rgb(30 90 200 / 0.7);
+    cursor: move;
+    touch-action: none;
+  }
+  [data-editor] :global(.item input) {
+    min-width: 2ch;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, sans-serif;
+    font-size: calc(var(--pt) * var(--k) * 1px);
+    line-height: 1.25;
+    color: #000;
+    background: transparent;
+    border: 0;
+    cursor: text;
+  }
+  [data-editor] :global(.item img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  [data-editor] :global(.item .bar) {
+    position: absolute;
+    bottom: 100%;
+    inset-inline-start: 0;
+    display: none;
+    gap: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  [data-editor] :global(.item:focus-within .bar),
+  [data-editor] :global(.item.active .bar) {
+    display: flex;
+  }
+  [data-editor] :global(.item .bar button) {
+    width: 2.25rem;
+    height: 2.25rem;
+    font: inherit;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+</style>

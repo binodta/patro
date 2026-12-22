@@ -40,6 +40,7 @@ npm run android --workspace @patro/mobile   # build, install and run on a USB ph
 (cd apps/mobile && npx expo prebuild -p android --clean && cd android && ./gradlew assembleRelease)  # standalone APK (debug-signed)
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
+CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
 ```
 
 ## Rules that are load-bearing
@@ -109,7 +110,8 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   redraw.
 - `apps/tools/`: 400bc.com's root: the home page and every tool (`.arch/0008`),
   Astro, built into the same image; tools listed in `src/lib/tools.ts`.
-  Price tools read nginx's cached `/api/*` proxies.
+  Price tools read nginx's cached `/api/*` proxies. `/pdf-form` is the only
+  page with libraries (pdf.js, pdf-lib), loaded when a PDF is opened.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`

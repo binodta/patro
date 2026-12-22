@@ -65,10 +65,12 @@ check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
 check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
 check /land/nope            404 "$html" "text/html" "404"
 # Every tool answers in both languages (.arch/0008).
-for tool in preeti unicode words gold forex fuel tax emi units photo; do
+for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
   check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
 done
+worker=$(ls apps/tools/dist/_astro 2>/dev/null | grep -m1 '^pdf.worker.*\.mjs$' || true)
+[[ -n $worker ]] && check "/_astro/$worker" 200 "$year" "text/javascript"
 check /words/en             200 "$html" "text/html" "one lakh twenty-five thousand"
 check /preeti               200 "$html" "text/html" "नेपाल सुन्दर देश हो"
 check /nope                 404 "$html" "text/html"

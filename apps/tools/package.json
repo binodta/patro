@@ -13,7 +13,9 @@
     "budget": "node scripts/budget.mjs"
   },
   "dependencies": {
-    "astro": "~7.3.8"
+    "astro": "~7.3.8",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
     "@astrojs/check": "*",

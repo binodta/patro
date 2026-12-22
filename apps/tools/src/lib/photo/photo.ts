@@ -50,3 +50,21 @@ export async function bestQuality(encode: (q: number) => Promise<number>, maxByt
   }
   return lo;
 }
+
+/** Output sizes for documents: the shorter side, and a cap on the longer. */
+export const SIZES = {
+  "1080": { short: 1080, long: 1920 },
+  "720": { short: 720, long: 1280 },
+  original: { short: Infinity, long: Infinity },
+} as const;
+export type SizeName = keyof typeof SIZES;
+
+/**
+ * The pixel size to save an image at: its own shape, the shorter side at
+ * most `short` and the longer at most `long` (1080p: 1080 and 1920), never
+ * larger than it was.
+ */
+export function fitSize(w: number, h: number, short: number, long: number): [number, number] {
+  const scale = Math.min(1, short / Math.min(w, h), long / Math.max(w, h));
+  return [Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))];
+}

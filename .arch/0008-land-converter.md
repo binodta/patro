@@ -128,3 +128,25 @@ emi, units, photo. Each tool's logic is in `src/lib/<tool>/` with tests.
   `/api/fuel` (NOC), an hour fresh, served stale up to 30 days. Gold and
   fuel send no CORS header; proxying also keeps readers' requests on
   400bc.com. The pod's network policy now allows DNS and HTTPS out.
+
+## Third pass: documents (2026-12-22)
+
+- `/pdf` (images to one PDF under a size limit) and `/compress` (images
+  under a KB limit) run in the browser only. Each image is saved at
+  "1080p" by default: the shorter side 1,080 px, the longer at most
+  1,920, never enlarged (`lib/photo/photo.ts` `fitSize`). JPEG quality is
+  lowered first, then the pixels in steps, until the file fits. The PDF
+  (`lib/pdf/pdf.ts`) and ZIP (`lib/pdf/zip.ts`) writers are our own, a
+  few dozen lines each, tested and opened with poppler.
+- `/pdf-form` fills a PDF's own fields and places text, ticks, dates and
+  a signature (its white paper removed) anywhere. It is the site's one
+  page with libraries, chosen by the owner over a fields-only version:
+  pdf.js (Apache-2.0) to draw pages and find fields, pdf-lib (MIT) to
+  write. About 690 KB gzipped, fetched only when a PDF is opened; the page
+  itself is under 6 KB. pdf-lib's fonts cannot write Devanagari or shape
+  it, so such text is drawn by the browser and stamped as an image; a
+  form with such a field is flattened first, so its boxes cannot cover
+  the text. nginx serves pdf.js's worker (`.mjs`) as JavaScript.
+- Share images for every tool come from `scripts/og.mjs`.
+- `deploy/resolver.sh` passes nginx only IPv4 DNS servers: a link-local
+  IPv6 one (`fe80::1%eth0`) stopped nginx from starting.
