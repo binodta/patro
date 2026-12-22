@@ -27,7 +27,7 @@ npm run dev                # the site at localhost:4321
 npm run build              # apps/web/dist: ~14k static pages in ~15 s
 npm run typecheck          # tsc + astro check
 npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b
-python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/
+python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the display font subsets
 ```
 
@@ -77,7 +77,9 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 ## Layout
 
 - `bsdate/`: the pure BS↔AD engine (stdlib only).
-- `festivals/` + `seed/`: the bundled tithi/festival/holiday data (BS 2082–2083).
+- `festivals/` + `seed/`: the bundled tithi/festival/holiday data (BS 2075–2083,
+  the day-page window so far; the ICS feeds start at 2082). `holidays/`: the
+  official public-holiday lists.
 - `cmd/patro-gen/`: writes `data/`.
 - `data/`: generated: `range.json`, `events/<year>.json`, `golden/days.json`,
   `ics/`.

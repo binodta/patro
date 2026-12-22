@@ -363,6 +363,12 @@ The only runtime dependency is the static CDN.
   np-search served there. Add redirects for any np-search URLs that are
   worth keeping, such as `/patro` → `/`, so existing links don't break.
 
+**Festival data back to BS 2075** (done 2026-12-22): Sajilo carries BS
+2066–2083. The day-page window (2075–2090) now has tithi and festivals for
+2075–2083. The importer checks every day against the engine: each day must
+appear once, and the AD day must match. All nine years pass. The ICS feeds
+still start at 2082.
+
 **Phase 1b: festival data for BS 2084, due before 2027-04-01** (a separate
 track, because BS 2084 starts on 2027-04-14)
 - Check upstream Sajilo for 2084. Otherwise write an importer from the

@@ -5,6 +5,12 @@ Sajilo ships one JSON per (BS year, month) in `data/calendar-events/<year>/<mont
 each carrying a `days` array with, per day: the BS day number (`n`), the tithi
 (`t`), the festival/holiday text (`f`), and a public-holiday flag (`h`).
 
+Every row is checked against patro's own engine, through data/range.json
+(regenerate it first): each month must list every day exactly once, and each
+row's AD day of month (`e`) must match the engine's conversion. A month that
+needs six rows wraps its last days into the first cells of Sajilo's 35-cell
+grid, so a leading "३०" is this month's day 30, not last month's.
+
 We keep only what the calendar needs — the tithi, the festival
 text and the holiday flag — for the years that matter rather than all 18 bundled
 years. The output is one file per year under `festivals/seed/`,
@@ -13,6 +19,7 @@ the directory the Go package embeds, keyed by month then day.
 Usage:
     python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]
 """
+import datetime
 import json
 import os
 import sys
@@ -27,6 +34,13 @@ def to_ascii_digits(s):
     return s.translate(TRANS)
 
 
+def engine_months(year):
+    """{month: (first AD day, day count)} for a BS year, from data/range.json."""
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "range.json")
+    months = json.load(open(path))["years"][str(year)]
+    return {m["m"]: (datetime.date.fromisoformat(m["start_ad"]), m["days"]) for m in months}
+
+
 def read_year(src, year):
     """Return {month: {day: {tithi, festival, holiday}}} for one BS year.
 
@@ -34,12 +48,15 @@ def read_year(src, year):
     `data/calendar-events/<year>/<month>.json`.
     """
     out = {}
+    engine = engine_months(year)
     for month in range(1, 13):
         path = os.path.join(src, "data", "calendar-events", str(year), f"{month}.json")
         if not os.path.exists(path):
             continue
         payload = json.load(open(path))
+        start, length = engine[month]
         days = {}
+        seen = set()
         for row in payload.get("days", []):
             # Skip the trailing days of the previous month the source opens
             # with; only days that parse as a BS day number belong here.
@@ -47,8 +64,13 @@ def read_year(src, year):
             if not raw.isdigit():
                 continue
             day = int(raw)
-            if not (1 <= day <= 32):
-                continue
+            if not (1 <= day <= length) or day in seen:
+                sys.exit(f"BS {year}/{month}: day {day} is outside the month or listed twice")
+            seen.add(day)
+            ad = start + datetime.timedelta(days=day - 1)
+            ad_day = to_ascii_digits(str(row.get("e", "")).strip())
+            if not ad_day.isdigit() or int(ad_day) != ad.day:
+                sys.exit(f"BS {year}/{month}/{day}: source says AD day {row.get('e')!r}, engine says {ad}")
             tithi = (row.get("t") or "").strip()
             festival = (row.get("f") or "").strip()
             holiday = bool(row.get("h"))
@@ -62,6 +84,8 @@ def read_year(src, year):
             if holiday:
                 entry["holiday"] = True
             days[str(day)] = entry
+        if len(seen) != length:
+            sys.exit(f"BS {year}/{month}: source lists {len(seen)} days, engine has {length}")
         if days:
             out[str(month)] = days
     return out

@@ -12,6 +12,11 @@ import (
 	"github.com/binodta/patro/festivals"
 )
 
+// icsFirstYear is the first BS year the feeds carry. The festival data goes
+// back to BS 2075 for the day pages, but a subscription is for days ahead, and
+// seven past years would only make every subscriber's calendar slower.
+const icsFirstYear = 2082
+
 // calendarKind says which days a feed carries.
 type calendarKind struct {
 	slug string // part of every UID, so the two feeds never share one
@@ -58,6 +63,9 @@ func buildICS(kind calendarKind) []byte {
 	line("X-WR-CALNAME:" + escapeText(kind.name))
 	line("X-WR-TIMEZONE:Asia/Kathmandu")
 	for _, year := range festivals.Years() {
+		if year < icsFirstYear {
+			continue
+		}
 		for month := 1; month <= 12; month++ {
 			for day := 1; day <= bsdate.DaysInMonth(year, month); day++ {
 				d, _ := festivals.For(year, month, day)
