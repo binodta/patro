@@ -1,0 +1,37 @@
+---
+/** A shareable day: both calendars, tithi and festival, inside its month. */
+import { formatADDate, formatBSDate, monthInfo, type Locale, type MonthInfo } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import DayHero from "../components/DayHero.astro";
+import MonthBar from "../components/MonthBar.astro";
+import MonthGrid from "../components/MonthGrid.astro";
+import { dayView, pad2, range, today, type DayView } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+  year: number;
+  month: number;
+  day: number;
+}
+
+const { lang, year, month, day } = Astro.props;
+const t = dictionary[lang];
+const view = dayView({ year, month, day }) as DayView;
+const info = monthInfo(range, year, month) as MonthInfo;
+const isThisMonth = year === today.year && month === today.month;
+const bsText = formatBSDate(range, view.bs, lang);
+const adText = formatADDate(view.ad, lang);
+const extra = [view.event.tithi, view.event.festival].filter(Boolean).join(", ");
+---
+
+<Base
+  lang={lang}
+  path={`/${year}/${pad2(month)}/${pad2(day)}`}
+  title={`${bsText} (${adText}) | ${t.siteName}`}
+  description={extra ? `${bsText} = ${adText}. ${extra}` : `${bsText} = ${adText}`}
+>
+  <DayHero view={view} lang={lang} />
+  <MonthBar info={info} lang={lang} />
+  <MonthGrid info={info} lang={lang} todayDay={isThisMonth ? today.day : undefined} selectedDay={day} />
+</Base>

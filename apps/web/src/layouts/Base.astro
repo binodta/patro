@@ -1,0 +1,90 @@
+---
+/**
+ * Every page's shell: language, canonical URL and its other-language twin,
+ * the one preloaded display font, header and footer.
+ */
+import type { Locale } from "@patro/core";
+import { dictionary, otherLangPath, prefix } from "../lib/i18n";
+import { builtDay } from "../lib/data";
+import "../styles/global.css";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** This page's path without the language prefix, e.g. "/2083/09". */
+  path: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, path, noindex = false } = Astro.props;
+const t = dictionary[lang];
+const site = "https://400bc.com";
+const nePath = path;
+const enPath = `/en${path === "/" ? "" : path}`;
+const here = lang === "en" ? enPath : nePath;
+const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/patro-display-deva.woff2";
+---
+
+<!doctype html>
+<html lang={lang} data-built-day={builtDay}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={site + here} />
+    <link rel="alternate" hreflang="ne" href={site + nePath} />
+    <link rel="alternate" hreflang="en" href={site + enPath} />
+    <link rel="alternate" hreflang="x-default" href={site + nePath} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + here} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16172a" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="masthead page no-print">
+      <a class="wordmark" href={prefix(lang) || "/"} aria-label={t.siteName}>पात्रो</a>
+      <nav aria-label={lang === "en" ? "Language" : "भाषा"}>
+        <a href={otherLangPath(lang, here)} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
+          {t.switchLang}
+        </a>
+      </nav>
+    </header>
+    <main class="page">
+      <slot />
+    </main>
+    <footer class="colophon page">
+      <p>{t.credit}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+    flex: 0;
+  }
+  .wordmark {
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 1;
+    text-decoration: none;
+    color: var(--sindoor);
+    view-transition-name: wordmark;
+  }
+  .colophon {
+    flex: 0;
+    padding-block: 3rem 2rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

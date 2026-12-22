@@ -246,7 +246,7 @@ the browser, so it is correct even when served from a cache built yesterday.
 |---|---|---|---|
 | D1 | **The Go module `github.com/binodta/patro`** (go.mod at the repo root) holds `bsdate`, `festivals` and `cmd/patro-gen`. np-search's `patro` month builder was **not** ported: under D2 a client lays out a grid from `start_ad` and `days`, so nothing needs a server-side grid. Port it if that changes | One table and one dataset for every surface (§2), importable by any future product | Medium |
 | D2 | Clients read generated lookup data (§3) | Offline and midnight-correct, with no second table | Low |
-| D3 | **Web: a static Next.js export**, pre-rendered as in §3a, with `hreflang` ne/en | SEO: one URL per month. Works with JS off, like np-search's `/patro`. The owner already knows the stack | Low |
+| D3 | **Web: Astro, static output**, pre-rendered as in §3a, with `hreflang` ne/en. It ships no JS by default; the only script is the today-correction (§3a) | SEO: one URL per page, and it works with JS off. **Next.js was rejected on 2026-12-22 by measurement:** a bare Next 16.5 static page with one heading ships about 137 KB of gzipped JS (not counting the `noModule` polyfill), more than 4× the §3b budget, before any of our code. The owner chose Astro | Low |
 | D4 | **App: Expo (React Native) + TypeScript**, sharing `packages/core` with the web | One language for the logic across web and app. Expo is where native widget targets attach | High |
 | D5 | **Widgets are native: SwiftUI WidgetKit on iOS, Jetpack Glance on Android.** They read the same `range.json` and events files that the app copies into an App Group (iOS) or app storage (Android) | Neither platform runs JS in a widget, so native is the only option. Each widget stays a small view over the lookup, with no logic of its own | Low |
 | D6 | **Static hosting on Cloudflare Pages**, with data files in the same deploy | No server (§2). A CDN covers any realistic load | Low |
@@ -271,7 +271,7 @@ patro/                         (one repo, a mixed Go + JS monorepo)
 ├─ data/                       GENERATED, committed, drift-checked in CI
 │   range.json  events/<y>.json  ics/{holidays,festivals}.ics  golden/days.json
 ├─ packages/core/              TS: types, DayStore (lookup), numerals, formatting
-├─ apps/web/                   Next.js static export
+├─ apps/web/                   Astro, static output
 ├─ apps/mobile/                Expo app
 │   └─ targets/ios-widget/     SwiftUI WidgetKit   android-widget/ (Glance)
 └─ .arch/                      decision records (this file)
@@ -328,7 +328,11 @@ The only runtime dependency is the static CDN.
   and `golden/days.json` (every day from 1992 to 2090: AD date → BS date).
 - ✅ `.github/workflows/ci.yml` runs `go test`, regenerates the data and fails
   on any diff in `data/`. The TS golden test joins it with `packages/core`.
-- `packages/core/` holds `DayStore`, `today(nowInstant)` with the +05:45
+- ✅ `packages/core/` holds the lookup (`toBS`, `toAD`, `todayBS`,
+  `monthInfo`, `eventFor`), with tests against `golden/days.json` on every day.
+  The original sketch named the lookup `DayStore`. Built as plain functions over
+  the parsed files instead, because there is no state to hold. Original line:
+  `packages/core/` holds `DayStore`, `today(nowInstant)` with the +05:45
   projection, and the numeral helpers, mirroring np-search's
   `format.ts:formatBSDate`.
 - **Design first:** pick 3–5 Awwwards references and set the type scale,

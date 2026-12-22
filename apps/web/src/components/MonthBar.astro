@@ -1,0 +1,88 @@
+---
+/**
+ * The month's title and its previous/next links. Plain links, so month
+ * navigation works with JavaScript off and every month has a URL.
+ */
+import { monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import { pad2, range, today } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+
+interface Props {
+  info: MonthInfo;
+  lang: Locale;
+  /** h1 on the month page, h2 under the homepage's hero. */
+  level?: "h1" | "h2";
+  print?: boolean;
+}
+
+const { info, lang, level = "h2", print = false } = Astro.props;
+const t = dictionary[lang];
+const Heading = level;
+
+function neighbour(delta: number) {
+  const index = info.year * 12 + (info.month - 1) + delta;
+  const year = Math.floor(index / 12);
+  const month = (index % 12) + 1;
+  return monthInfo(range, year, month) ? `${prefix(lang)}/${year}/${pad2(month)}` : null;
+}
+const prev = neighbour(-1);
+const next = neighbour(1);
+const isThisMonth = info.year === today.year && info.month === today.month;
+const name = lang === "en" ? info.nameEn : info.nameNe;
+---
+
+<div class="bar">
+  <Heading class="title">
+    <a href={`${prefix(lang)}/${info.year}/${pad2(info.month)}`}>{name} {numeral(info.year, lang)}</a>
+  </Heading>
+  <nav class="nav no-print" aria-label={name}>
+    {prev && <a href={prev} rel="prev" aria-label={t.prevMonth}>←</a>}
+    {!isThisMonth && <a href={`${prefix(lang)}/${today.year}/${pad2(today.month)}`}>{t.thisMonth}</a>}
+    {next && <a href={next} rel="next" aria-label={t.nextMonth}>→</a>}
+    {print && <button type="button" onclick="print()">{t.print}</button>}
+  </nav>
+</div>
+{info.provisional && <p class="provisional">{t.provisional}</p>}
+
+<style>
+  .bar {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .title {
+    font-size: var(--step-2);
+    view-transition-name: month-title;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .nav {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    font-size: var(--step-1);
+    white-space: nowrap;
+  }
+  .nav a[rel] {
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+  }
+  button {
+    font: inherit;
+    font-size: var(--step-0);
+    color: inherit;
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.2rem 0.9rem;
+    cursor: pointer;
+  }
+  .provisional {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+</style>

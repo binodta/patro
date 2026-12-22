@@ -34,3 +34,21 @@ jobs:
             exit 1
           }
           test -z "$(git status --porcelain -- data)"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: typecheck
+        run: npm run typecheck
+      - name: build
+        run: npm run build
+      - name: test
+        # packages/core is checked against data/golden/days.json, every day
+        # in the range, so a client lookup that disagrees with the engine fails.
+        run: npm test

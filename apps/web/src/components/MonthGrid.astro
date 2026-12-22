@@ -1,0 +1,200 @@
+---
+/**
+ * A BS month on one board, laid out from the month's AD start date and length
+ * in range.json. The browser is handed the finished grid, never a table.
+ *
+ * Saturdays and holidays are red, as on a printed patro, and each red day
+ * also says why in words for screen readers. A day with a festival carries its
+ * text in the cell (clamped) and in full on its own page.
+ */
+import { numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
+import { DAY_PAGES, dayView, pad2 } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+
+interface Props {
+  info: MonthInfo;
+  lang: Locale;
+  /** Today's day number when today is in this month. */
+  todayDay?: number;
+  /** The shown day, on a day page. */
+  selectedDay?: number;
+}
+
+const { info, lang, todayDay, selectedDay } = Astro.props;
+const t = dictionary[lang];
+const SHORT = {
+  ne: ["आइत", "सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+}[lang];
+
+const hasDayPages = info.year >= DAY_PAGES.from && info.year <= DAY_PAGES.to;
+const days = Array.from({ length: info.days }, (_, i) => {
+  const day = i + 1;
+  const view = dayView({ year: info.year, month: info.month, day })!;
+  const weekday = (info.firstWeekday + i) % 7;
+  const adDay = Number(view.ad.slice(8, 10));
+  return { day, view, weekday, adDay, red: view.event.holiday === true || weekday === 6 };
+});
+// The AD month name is shown on day 1 and wherever the AD month turns over.
+const adMonthStarts = new Set(days.filter((d) => d.day === 1 || d.adDay === 1).map((d) => d.day));
+// Blank cells before day 1 and after the last day, so the board is a full
+// rectangle of paper rather than gaps showing the rule colour.
+const leading = info.firstWeekday;
+const trailing = (7 - ((leading + info.days) % 7)) % 7;
+const adMonth = (ad: string) =>
+  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ne-NP", { timeZone: "UTC", month: "short" }).format(
+    new Date(`${ad}T00:00:00Z`),
+  );
+---
+
+<section class="board" aria-label={`${lang === "en" ? info.nameEn : info.nameNe} ${numeral(info.year, lang)}`}>
+  <ol class="grid" role="list">
+    {SHORT.map((name, i) => (
+      <li class:list={["head", { red: i === 6 }]} aria-hidden="true">{name}</li>
+    ))}
+    {Array.from({ length: leading }, () => <li class="blank" aria-hidden="true" />)}
+    {days.map((d) => {
+      const label = `${numeral(d.day, lang)}, ${weekdayName(d.weekday, lang)}${d.red ? `, ${t.redDay}` : ""}`;
+      const href = `${prefix(lang)}/${info.year}/${pad2(info.month)}/${pad2(d.day)}`;
+      const body = (
+        <>
+          <span class="bs" aria-hidden="true">{numeral(d.day, lang)}</span>
+          <span class="ad" aria-hidden="true">
+            {adMonthStarts.has(d.day) && <span class="ad-month">{adMonth(d.view.ad)} </span>}
+            {numeral(d.adDay, lang)}
+          </span>
+          {d.view.event.tithi && <span class="tithi">{d.view.event.tithi}</span>}
+          {d.view.event.festival && <span class="fest">{d.view.event.festival}</span>}
+          <span class="visually-hidden">{label}</span>
+        </>
+      );
+      return (
+        <li
+          class:list={["cell", { red: d.red, today: d.day === todayDay, selected: d.day === selectedDay }]}
+          aria-current={d.day === todayDay ? "date" : undefined}
+        >
+          {hasDayPages ? <a href={href}>{body}</a> : <div>{body}</div>}
+        </li>
+      );
+    })}
+    {Array.from({ length: trailing }, () => <li class="blank" aria-hidden="true" />)}
+  </ol>
+</section>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .head {
+    background: var(--paper);
+    padding: 0.4rem 0.5rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .head.red {
+    color: var(--sindoor);
+  }
+  .blank {
+    background: var(--paper);
+  }
+  .cell {
+    background: var(--paper);
+    min-height: clamp(4rem, 11vw, 7.5rem);
+  }
+  .cell > a,
+  .cell > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    padding: 0.35rem 0.5rem 0.45rem;
+    text-decoration: none;
+  }
+  .cell > a:hover .bs {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .bs {
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .red .bs,
+  .red .fest {
+    color: var(--sindoor);
+  }
+  .ad {
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-align: right;
+  }
+  .ad-month {
+    font-weight: 600;
+  }
+  .tithi,
+  .fest {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    color: var(--muted);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .tithi {
+    align-self: end;
+    -webkit-line-clamp: 1;
+  }
+  .today {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .selected {
+    background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  }
+  @media (max-width: 40rem) {
+    /* On a phone the AD day sits under the BS day, and only text that fits
+       stays: the festival is on the day's own page and in the list below. */
+    .cell > a,
+    .cell > div {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      align-content: start;
+      padding: 0.3rem 0.35rem;
+    }
+    .bs {
+      font-size: var(--step-1);
+    }
+    .ad {
+      text-align: left;
+      font-size: 0.65rem;
+    }
+    .ad-month,
+    .tithi,
+    .fest {
+      display: none;
+    }
+  }
+  @media print {
+    .grid {
+      border-color: #000;
+      background: #000;
+    }
+    .red .bs {
+      /* Black-and-white safe: a red day is marked by weight and a frame. */
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+    }
+    .tithi,
+    .fest {
+      display: -webkit-box;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+import DayView from "../../../views/DayView.astro";
+import { dayPaths } from "../../../lib/paths";
+
+export const getStaticPaths = dayPaths;
+const { year, month, day } = Astro.props;
+---
+
+<DayView lang="ne" year={year} month={month} day={day} />

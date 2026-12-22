@@ -7,15 +7,25 @@ the web, as an iOS/Android app, and as home-screen widgets. `.arch/0001-nepali-c
 is the design of record. Read it before any architectural change, and record a
 new decision as a new `.arch/NNNN-*.md`.
 
-Status: Phase 1 in progress. The Go engine, the generator and the generated data
-are in place. The web app (`packages/core`, `apps/web`) is next.
+Status: Phase 1 in progress. The Go engine, generator and data are done.
+`packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
+started: the homepage (today), month pages and day pages are built in both
+languages. Still to do for Phase 1: the converter, `/festivals`, `/subscribe`,
+the year page, the sitemap, the no-JS fallback page for old days, the daily
+rebuild workflow, Lighthouse CI, and the data check (`.arch/0001` §8).
 
 ## Commands
 
 ```sh
 go test ./...              # engine, festivals, generator
 go run ./cmd/patro-gen     # regenerate data/ (commit the result; CI fails on drift)
+npm install                # once
+npm test                   # packages/core against data/golden/days.json
+npm run dev                # the site at localhost:4321
+npm run build              # apps/web/dist: ~14k static pages in ~15 s
+npm run typecheck          # tsc + astro check
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/
+tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the display font subsets
 ```
 
 ## Rules that are load-bearing
@@ -43,8 +53,15 @@ python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh fe
   them.
 - **No ads, analytics SDKs, personal events, accounts or server.** Each is
   out of scope by decision (`.arch/0001` §2). Ask before adding one.
-- **Performance is the product:** the budget in `.arch/0001` §3b is enforced in
-  CI once the web exists. Speed wins any conflict with design.
+- **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
+  any conflict with design. That is why the web is Astro, not Next.js: a bare
+  Next 16 page ships about 137 KB of gzipped JS. Today the homepage is about
+  12 KB in all (HTML 3.4, CSS 1.6, JS 1.9, font 5.4).
+- **Fonts:** body text uses the reader's system Devanagari font (0 bytes).
+  Rozha One is used only for the hero numeral and the पात्रो wordmark, and is
+  subset to those glyphs (`tools/fonts/subset.sh`). Using it for any other
+  text needs a new subset.
+- **Astro is pinned to ~7.3.8:** 7.4+ requires Node ≥ 22.23.4.
 
 ## Layout
 
@@ -54,6 +71,12 @@ python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh fe
 - `data/`: generated: `range.json`, `events/<year>.json`, `golden/days.json`,
   `ics/`.
 - `tools/festivals/build.py`: builds `festivals/seed/` from Sajilo's dataset.
+- `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and
+  formatting. Used by the web now, and by the Expo app in Phase 2.
+- `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
+  `src/scripts/today.ts` is the only browser script (countdowns, plus rewriting
+  the hero when a cached page is from another day); `scripts/copy-data.mjs`
+  copies `range.json`, the events and the ICS feeds into `public/`.
 
 ## Deadline
 

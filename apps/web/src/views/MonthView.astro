@@ -1,0 +1,43 @@
+---
+/** One BS month: the grid, printable for an office wall. */
+import { monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import MonthBar from "../components/MonthBar.astro";
+import MonthGrid from "../components/MonthGrid.astro";
+import { pad2, range, today } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+  year: number;
+  month: number;
+}
+
+const { lang, year, month } = Astro.props;
+const t = dictionary[lang];
+const info = monthInfo(range, year, month) as MonthInfo;
+const name = lang === "en" ? info.nameEn : info.nameNe;
+const isThisMonth = year === today.year && month === today.month;
+---
+
+<Base
+  lang={lang}
+  path={`/${year}/${pad2(month)}`}
+  title={`${name} ${numeral(year, lang)} | ${t.siteName}`}
+  description={`${name} ${numeral(year, lang)}: ${t.tagline}`}
+>
+  <div class="month-page">
+    <MonthBar info={info} lang={lang} level="h1" print />
+    <MonthGrid info={info} lang={lang} todayDay={isThisMonth ? today.day : undefined} />
+  </div>
+</Base>
+
+<style>
+  .month-page {
+    padding-top: 1rem;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+</style>

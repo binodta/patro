@@ -1,0 +1,9 @@
+---
+import MonthView from "../../../views/MonthView.astro";
+import { monthPaths } from "../../../lib/paths";
+
+export const getStaticPaths = monthPaths;
+const { year, month } = Astro.props;
+---
+
+<MonthView lang="ne" year={year} month={month} />

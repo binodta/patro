@@ -1,0 +1,78 @@
+/**
+ * Keeps a cached homepage honest (.arch/0001 §3a).
+ *
+ * The page is rebuilt every day just after Nepal midnight, but a reader can
+ * hold yesterday's copy. Countdowns are always recomputed from the reader's
+ * Nepal day. When the page itself is from another day, the hero is rewritten
+ * from public/data, the same generated files every client reads, and the
+ * month grid's today mark moves if today is still in the shown month.
+ */
+import {
+  daysBetween,
+  eventFor,
+  formatADDate,
+  nepalDay,
+  numeral,
+  toBS,
+  weekdayName,
+  weekdayOf,
+  type EventsFile,
+  type Locale,
+  type RangeFile,
+} from "@patro/core";
+import { dictionary } from "../lib/i18n";
+
+const lang = (document.documentElement.lang === "en" ? "en" : "ne") as Locale;
+const t = dictionary[lang];
+const day = nepalDay(Date.now());
+
+for (const el of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
+  const n = daysBetween(day, el.dataset.countdown as string);
+  if (n < 0) {
+    el.closest("li")?.remove();
+    continue;
+  }
+  el.textContent = n === 0 ? t.today : n === 1 ? t.tomorrow : t.inDays(numeral(n, lang));
+}
+
+if (document.documentElement.dataset.builtDay !== day) {
+  void correctHero();
+}
+
+async function correctHero(): Promise<void> {
+  const hero = document.querySelector<HTMLElement>("[data-live]");
+  if (!hero) return;
+  const range = (await (await fetch("/data/range.json")).json()) as RangeFile;
+  const bs = toBS(range, day);
+  if (!bs) return;
+  const events = await fetch(`/data/events/${bs.year}.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<EventsFile>) : undefined))
+    .catch(() => undefined);
+  const event = eventFor(events, bs);
+  const weekday = weekdayOf(day);
+  const set = (field: string, text: string) => {
+    const el = hero.querySelector<HTMLElement>(`[data-field="${field}"]`);
+    if (el) el.textContent = text;
+  };
+  const names = lang === "en" ? range.month_names.en : range.month_names.ne;
+  set("day", numeral(bs.day, lang));
+  hero.querySelector('[data-field="day"]')?.classList.toggle("red", event.holiday === true || weekday === 6);
+  set("month", `${names[bs.month - 1]} ${numeral(bs.year, lang)}`);
+  set("weekday", weekdayName(weekday, lang));
+  set("label", `${names[bs.month - 1]} ${numeral(bs.day, lang)}, ${numeral(bs.year, lang)}, ${weekdayName(weekday, lang)}`);
+  set("tithi", event.tithi ?? "");
+  set("ad", formatADDate(day, lang));
+  set("festival", event.festival ?? "");
+
+  // Move the grid's today mark when today is still in the month on the page.
+  const old = document.querySelector('[aria-current="date"]');
+  const cells = old?.parentElement?.querySelectorAll(".cell");
+  const builtBS = toBS(range, document.documentElement.dataset.builtDay ?? "");
+  if (old && cells && builtBS && builtBS.year === bs.year && builtBS.month === bs.month) {
+    old.removeAttribute("aria-current");
+    old.classList.remove("today");
+    const cell = cells[bs.day - 1];
+    cell?.setAttribute("aria-current", "date");
+    cell?.classList.add("today");
+  }
+}

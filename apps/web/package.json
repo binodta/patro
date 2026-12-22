@@ -1,0 +1,22 @@
+{
+  "name": "@patro/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/copy-data.mjs",
+    "dev": "npm run data && astro dev",
+    "build": "npm run data && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@fontsource/rozha-one": "^5.3.1",
+    "@patro/core": "*",
+    "astro": "~7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "*",
+    "typescript": "^5.7.3"
+  }
+}

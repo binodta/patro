@@ -1,0 +1,19 @@
+{
+  "name": "patro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A fast, ad-free Nepali (Bikram Sambat) calendar for 400bc.com.",
+  "workspaces": [
+    "packages/core",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @patro/web",
+    "build": "npm run build --workspace @patro/web",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

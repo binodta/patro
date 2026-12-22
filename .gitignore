@@ -12,3 +12,15 @@
 .env
 .env.*
 !.env.example
+
+# Node
+node_modules/
+.test/
+*.tsbuildinfo
+
+# Astro
+apps/web/dist/
+apps/web/.astro/
+# Copied from data/ by apps/web/scripts/copy-data.mjs
+apps/web/public/data/
+apps/web/public/*.ics

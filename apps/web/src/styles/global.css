@@ -1,0 +1,148 @@
+/*
+ * Ink on paper, red for the days off: the printed patro's own convention.
+ * One display face (Rozha One, subset to numerals and the wordmark) and the
+ * reader's system Devanagari face for everything else, so text costs no font
+ * download at all (.arch/0001 §3b, §3c).
+ */
+
+@font-face {
+  font-family: "Patro Display";
+  src: url("/fonts/patro-display-deva.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+@font-face {
+  font-family: "Patro Display";
+  src: url("/fonts/patro-display-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+:root {
+  --paper: #fafaf8;
+  --ink: #22223b;
+  --muted: #6b6a7a;
+  --rule: #e3e2dc;
+  --sindoor: #d0201a;
+  --focus: #2f5bd3;
+
+  --display: "Patro Display", "Noto Serif Devanagari", serif;
+  --text: system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+
+  /* A modular scale on 1.25, from the body size. */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16172a;
+    --ink: #edebe4;
+    --muted: #a3a1b3;
+    --rule: #2c2d45;
+    --sindoor: #ff5a4e;
+    --focus: #8fb0ff;
+  }
+}
+
+/* Changing month morphs the shared elements instead of flashing a new page,
+   with no JavaScript. Browsers without support simply navigate. */
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  flex: 1;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+h2 {
+  font-size: var(--step-1);
+}
+
+.red {
+  color: var(--sindoor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --muted: #333;
+    --sindoor: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

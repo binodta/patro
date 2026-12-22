@@ -1,0 +1,123 @@
+---
+/**
+ * One day, set the way a wall patro sets it: the day numeral is the image,
+ * with the month, weekday, tithi and AD date beneath it. On a red day
+ * (holiday or Saturday) the numeral is sindoor, and the reason is also said
+ * in words so colour is never the only cue.
+ *
+ * The data-field attributes are where the today-correction script writes
+ * when a cached homepage has gone stale (scripts/today.ts).
+ */
+import { formatADDate, formatBSDate, numeral, weekdayName, weekdayOf, type Locale } from "@patro/core";
+import { range, type DayView } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  view: DayView;
+  lang: Locale;
+  /** The homepage's hero is "today" and may be corrected by the script. */
+  live?: boolean;
+}
+
+const { view, lang, live = false } = Astro.props;
+const t = dictionary[lang];
+const weekday = weekdayOf(view.ad);
+const red = view.event.holiday === true || weekday === 6;
+const monthName = (lang === "en" ? range.month_names.en : range.month_names.ne)[view.bs.month - 1];
+const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lang)}`;
+---
+
+<section class="hero" data-live={live ? "" : undefined}>
+  <h1 class="numeral-line">
+    <span class:list={["numeral", { red }]} data-field="day" aria-hidden="true">{numeral(view.bs.day, lang)}</span>
+    <span class="visually-hidden" data-field="label">{label}</span>
+  </h1>
+  <div class="details">
+    <p class="month" aria-hidden="true">
+      <span data-field="month">{monthName} {numeral(view.bs.year, lang)}</span>
+      <span class="weekday" data-field="weekday">{weekdayName(weekday, lang)}</span>
+    </p>
+    <dl class="facts">
+      <div>
+        <dt class="visually-hidden">{lang === "en" ? "Tithi" : "तिथि"}</dt>
+        <dd data-field="tithi">{view.event.tithi ?? ""}</dd>
+      </div>
+      <div>
+        <dt class="visually-hidden">{lang === "en" ? "Gregorian date" : "अंग्रेजी मिति"}</dt>
+        <dd data-field="ad"><time datetime={view.ad}>{formatADDate(view.ad, lang)}</time></dd>
+      </div>
+    </dl>
+    <p class="festival" data-field="festival">
+      {view.event.holiday && weekday !== 6 && <strong class="red">{t.holiday}: </strong>}
+      {view.event.festival}
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(1rem, 4vw, 3.5rem);
+    padding-block: clamp(1rem, 5vh, 3.5rem) clamp(2rem, 7vh, 4.5rem);
+  }
+  .numeral-line {
+    margin: 0;
+    line-height: 0.78;
+  }
+  .numeral {
+    font-family: var(--display);
+    font-weight: 400;
+    /* The numeral is the page's image: most of a phone's width, and a poster
+       on a desk. */
+    font-size: clamp(11rem, 52vw, 26rem);
+    letter-spacing: -0.02em;
+    view-transition-name: day-numeral;
+  }
+  .details {
+    padding-bottom: 0.6rem;
+  }
+  .month {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .weekday {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: var(--step-2);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    margin: 1.25rem 0 0;
+    font-size: var(--step-1);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .facts dd:empty {
+    display: none;
+  }
+  .festival {
+    margin: 0.75rem 0 0;
+    max-width: 36rem;
+    font-size: var(--step-1);
+  }
+  .festival:empty {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .details {
+      padding-top: 1.25rem;
+    }
+  }
+</style>
