@@ -10,7 +10,7 @@ new decision as a new `.arch/NNNN-*.md`.
 Status: Phase 1 in progress. The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
 started: the homepage (today), month pages and day pages are built in both
-languages. Still to do for Phase 1: the converter, `/festivals`, `/subscribe`,
+languages, with the BS↔AD converter on the homepage. Still to do for Phase 1: `/festivals`, `/subscribe`,
 the year page, the sitemap, the no-JS fallback page for old days, the daily
 rebuild workflow, Lighthouse CI, and the data check (`.arch/0001` §8).
 
@@ -56,12 +56,17 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 - **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
   any conflict with design. That is why the web is Astro, not Next.js: a bare
   Next 16 page ships about 137 KB of gzipped JS. Today the homepage is about
-  12 KB in all (HTML 3.4, CSS 1.6, JS 1.9, font 5.4).
+  14 KB in all (HTML 4.3, CSS ~1.8, JS 3.3, font 5.4), and the converter
+  fetches range.json (4.4 KB) only when the form is first used.
 - **Fonts:** body text uses the reader's system Devanagari font (0 bytes).
   Rozha One is used only for the hero numeral and the पात्रो wordmark, and is
   subset to those glyphs (`tools/fonts/subset.sh`). Using it for any other
   text needs a new subset.
 - **Astro is pinned to ~7.3.8:** 7.4+ requires Node ≥ 22.23.4.
+- **Never format dates with `Intl`.** Browsers ship different ICU data:
+  Chromium has no Nepali month names, so `Intl` prints "April" in the browser
+  and "अप्रिल" at build time. `@patro/core` holds its own AD month and weekday
+  names.
 
 ## Layout
 

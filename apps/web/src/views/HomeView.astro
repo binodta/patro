@@ -6,6 +6,7 @@ import DayHero from "../components/DayHero.astro";
 import MonthBar from "../components/MonthBar.astro";
 import MonthGrid from "../components/MonthGrid.astro";
 import Upcoming from "../components/Upcoming.astro";
+import Converter from "../components/Converter.astro";
 import { dayView, range, today, type DayView } from "../lib/data";
 import { dictionary } from "../lib/i18n";
 
@@ -23,9 +24,11 @@ const info = monthInfo(range, today.year, today.month) as MonthInfo;
   <DayHero view={view} lang={lang} live />
   <MonthBar info={info} lang={lang} />
   <MonthGrid info={info} lang={lang} todayDay={today.day} />
+  <Converter lang={lang} />
   <Upcoming lang={lang} />
 </Base>
 
 <script>
   import "../scripts/today";
+  import "../scripts/convert";
 </script>

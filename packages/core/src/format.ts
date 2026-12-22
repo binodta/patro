@@ -52,15 +52,22 @@ export function weekdayOf(adDay: string): number {
   return new Date(`${adDay}T00:00:00Z`).getUTCDay();
 }
 
-/** An AD day as "22 December 2026", or in Nepali as ICU writes it ("२०२६ डिसेम्बर २२"). */
+// AD month names are kept here rather than taken from Intl: browsers ship
+// different ICU data, and Chromium's has no Nepali month names, so Intl would
+// print "April" on one machine and "अप्रिल" on another.
+const AD_MONTHS: Record<Locale, string[]> = {
+  ne: ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+
+/** An AD month's name, 1-12; `short` gives "Dec" in English (Nepali names are already short). */
+export function adMonthName(month: number, lang: Locale, short = false): string {
+  const name = AD_MONTHS[lang][month - 1];
+  return short && lang === "en" ? name.slice(0, 3) : name;
+}
+
+/** An AD day (`YYYY-MM-DD`) as "22 December 2026" or "२२ डिसेम्बर २०२६". */
 export function formatADDate(adDay: string, lang: Locale): string {
-  const text = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ne-NP", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(`${adDay}T00:00:00Z`));
-  // Some ICU builds hand back Latin digits for ne-NP; the swap makes the
-  // output the same either way.
-  return lang === "en" ? text : toDevanagariDigits(text);
+  const [year, month, day] = adDay.split("-").map(Number);
+  return `${numeral(day, lang)} ${adMonthName(month, lang)} ${numeral(year, lang)}`;
 }

@@ -7,7 +7,7 @@
  * also says why in words for screen readers. A day with a festival carries its
  * text in the cell (clamped) and in full on its own page.
  */
-import { numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
+import { adMonthName, numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
 import { DAY_PAGES, dayView, pad2 } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 
@@ -41,10 +41,7 @@ const adMonthStarts = new Set(days.filter((d) => d.day === 1 || d.adDay === 1).m
 // rectangle of paper rather than gaps showing the rule colour.
 const leading = info.firstWeekday;
 const trailing = (7 - ((leading + info.days) % 7)) % 7;
-const adMonth = (ad: string) =>
-  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ne-NP", { timeZone: "UTC", month: "short" }).format(
-    new Date(`${ad}T00:00:00Z`),
-  );
+const adMonth = (ad: string) => adMonthName(Number(ad.slice(5, 7)), lang, true);
 ---
 
 <section class="board" aria-label={`${lang === "en" ? info.nameEn : info.nameNe} ${numeral(info.year, lang)}`}>

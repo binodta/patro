@@ -1,0 +1,144 @@
+---
+/**
+ * BS ↔ AD on the homepage itself. The answer appears as the reader types and
+ * links to that day's page, which shows both calendars in full.
+ *
+ * Converting needs the script (scripts/convert.ts), so the section is rendered
+ * hidden and the script reveals it: with JavaScript off there is no form that
+ * cannot work. range.json is fetched only once the reader touches the form.
+ */
+import { bsPath, formatADDate, formatBSDate, numeral, weekdayName, weekdayOf, type Locale } from "@patro/core";
+import { builtDay, DAY_PAGES, pad2, range, today } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const names = lang === "en" ? range.month_names.en : range.month_names.ne;
+const weekday = weekdayName(weekdayOf(builtDay), lang);
+// Days outside the pre-rendered window link to their month instead.
+const todayHref =
+  (lang === "en" ? "/en" : "") +
+  (today.year >= DAY_PAGES.from && today.year <= DAY_PAGES.to ? bsPath(today) : `/${today.year}/${pad2(today.month)}`);
+const lastMonth = range.years[String(range.last_year)][11];
+const lastAD = new Date(Date.parse(`${lastMonth.start_ad}T00:00:00Z`) + (lastMonth.days - 1) * 86_400_000)
+  .toISOString()
+  .slice(0, 10);
+---
+
+<section
+  class="converter no-print"
+  data-converter
+  data-day-from={DAY_PAGES.from}
+  data-day-to={DAY_PAGES.to}
+  hidden
+  aria-labelledby="convert-title"
+>
+  <h2 id="convert-title">{t.convertTitle}</h2>
+  <div class="rows">
+    <form class="row" data-mode="bs" novalidate>
+      <fieldset>
+        <legend>{t.bsToAd}</legend>
+        <label>
+          <span class="label">{t.year}</span>
+          <input name="year" inputmode="numeric" autocomplete="off" size="5" value={numeral(today.year, lang)} />
+        </label>
+        <label>
+          <span class="label">{t.month}</span>
+          <select name="month">
+            {names.map((name, i) => <option value={i + 1} selected={i + 1 === today.month}>{name}</option>)}
+          </select>
+        </label>
+        <label>
+          <span class="label">{t.day}</span>
+          <input name="day" inputmode="numeric" autocomplete="off" size="3" value={numeral(today.day, lang)} />
+        </label>
+      </fieldset>
+      <output aria-live="polite">
+        <span class="answer">{formatADDate(builtDay, lang)}, {weekday}</span><br /><a href={todayHref}>{t.openDay}</a>
+      </output>
+    </form>
+    <form class="row" data-mode="ad" novalidate>
+      <fieldset>
+        <legend>{t.adToBs}</legend>
+        <label>
+          <span class="label">{t.adDate}</span>
+          <input name="ad" type="date" value={builtDay} min={range.years[String(range.first_year)][0].start_ad} max={lastAD} />
+        </label>
+      </fieldset>
+      <output aria-live="polite">
+        <span class="answer">{formatBSDate(range, today, lang)}, {weekday}</span><br /><a href={todayHref}>{t.openDay}</a>
+      </output>
+    </form>
+  </div>
+</section>
+
+<style>
+  .converter {
+    margin-top: 3rem;
+  }
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    margin-top: 1rem;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .label {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  input,
+  select {
+    font: inherit;
+    font-size: var(--step-1);
+    color: var(--ink);
+    background: var(--paper);
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 0.2rem 0.1rem;
+    min-height: 2.75rem;
+  }
+  select {
+    padding-right: 1.25rem;
+  }
+  output {
+    display: block;
+    min-height: 3.5rem;
+    margin-top: 0.9rem;
+    font-size: var(--step-1);
+  }
+  output :global(.answer) {
+    font-weight: 600;
+  }
+  output :global(.error) {
+    color: var(--sindoor);
+  }
+  output :global(a) {
+    display: inline-block;
+    margin-top: 0.2rem;
+    font-size: var(--step-0);
+  }
+</style>

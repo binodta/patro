@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import type { RangeFile } from "./calendar";
 import {
+  adMonthName,
   bsPath,
   formatADDate,
   formatBSDate,
@@ -40,8 +41,8 @@ test("weekdays and AD dates read in either language", () => {
   assert.equal(weekdayName(2, "ne"), "मङ्गलबार");
   assert.equal(weekdayName(2, "en"), "Tuesday");
   assert.equal(formatADDate("2026-12-22", "en"), "22 December 2026");
-  const ne = formatADDate("2026-12-22", "ne");
-  assert.match(ne, /२२/);
-  assert.match(ne, /२०२६/);
-  assert.doesNotMatch(ne, /[0-9]/);
+  assert.equal(formatADDate("2026-12-22", "ne"), "२२ डिसेम्बर २०२६");
+  assert.equal(formatADDate("2027-04-04", "en"), "4 April 2027");
+  assert.equal(adMonthName(12, "en", true), "Dec");
+  assert.equal(adMonthName(12, "ne", true), "डिसेम्बर");
 });
