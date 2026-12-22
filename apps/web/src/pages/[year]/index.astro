@@ -1,0 +1,9 @@
+---
+import YearView from "../../views/YearView.astro";
+import { yearPaths } from "../../lib/paths";
+
+export const getStaticPaths = yearPaths;
+const { year } = Astro.props;
+---
+
+<YearView lang="ne" year={year} />

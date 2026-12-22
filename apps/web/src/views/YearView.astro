@@ -1,0 +1,122 @@
+---
+/** A BS year at a glance: twelve small months, red days marked, each linking to its month. */
+import { eventFor, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import { eventsFor, pad2, range, today } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+  year: number;
+}
+
+const { lang, year } = Astro.props;
+const t = dictionary[lang];
+const events = eventsFor(year);
+const months = Array.from({ length: 12 }, (_, i) => monthInfo(range, year, i + 1) as MonthInfo);
+const provisional = months[0].provisional;
+const yearLink = (y: number) => (range.years[String(y)] ? `${prefix(lang)}/${y}` : null);
+const prev = yearLink(year - 1);
+const next = yearLink(year + 1);
+// One-letter weekday heads for the small grids; the month pages spell them out.
+const INITIALS = {
+  ne: ["आ", "सो", "मं", "बु", "बि", "शु", "श"],
+  en: ["S", "M", "T", "W", "T", "F", "S"],
+}[lang];
+---
+
+<Base
+  lang={lang}
+  path={`/${year}`}
+  title={`${t.yearTitle(numeral(year, lang))} | ${t.siteName}`}
+  description={`${t.yearTitle(numeral(year, lang))}: ${t.tagline}`}
+>
+  <div class="bar">
+    <h1>{t.yearTitle(numeral(year, lang))}</h1>
+    <nav class="no-print" aria-label={t.yearTitle(numeral(year, lang))}>
+      {prev && <a href={prev} rel="prev" aria-label={t.prevYear}>←</a>}
+      {next && <a href={next} rel="next" aria-label={t.nextYear}>→</a>}
+    </nav>
+  </div>
+  {provisional && <p class="provisional">{t.provisional}</p>}
+  <ol class="months" role="list">
+    {
+      months.map((m) => (
+        <li>
+          <h2>
+            <a href={`${prefix(lang)}/${year}/${pad2(m.month)}`}>{lang === "en" ? m.nameEn : m.nameNe}</a>
+          </h2>
+          <ol class="mini" role="list" aria-hidden="true">
+            {INITIALS.map((name, i) => (
+              <li class:list={["head", { red: i === 6 }]}>{name}</li>
+            ))}
+            {Array.from({ length: m.firstWeekday }, () => <li />)}
+            {Array.from({ length: m.days }, (_, i) => {
+              const day = i + 1;
+              const weekday = (m.firstWeekday + i) % 7;
+              const red = eventFor(events, { year, month: m.month, day }).holiday === true || weekday === 6;
+              const isToday = today.year === year && today.month === m.month && today.day === day;
+              return <li class:list={{ red, today: isToday }}>{numeral(day, lang)}</li>;
+            })}
+          </ol>
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  .bar nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: var(--step-1);
+  }
+  .bar nav a {
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+  }
+  .provisional {
+    color: var(--muted);
+  }
+  .months {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 3rem);
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  .mini {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.15rem;
+    font-size: var(--step--1);
+    text-align: center;
+  }
+  .mini .head {
+    color: var(--muted);
+  }
+  .mini .red {
+    color: var(--sindoor);
+  }
+  .mini .today {
+    outline: 2px solid var(--ink);
+    outline-offset: -1px;
+    font-weight: 600;
+  }
+</style>

@@ -34,10 +34,16 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={site + here} />
-    <link rel="alternate" hreflang="ne" href={site + nePath} />
-    <link rel="alternate" hreflang="en" href={site + enPath} />
-    <link rel="alternate" hreflang="x-default" href={site + nePath} />
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={site + here} />
+          <link rel="alternate" hreflang="ne" href={site + nePath} />
+          <link rel="alternate" hreflang="en" href={site + enPath} />
+          <link rel="alternate" hreflang="x-default" href={site + nePath} />
+        </>
+      )
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={site + here} />
@@ -50,7 +56,9 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
   <body>
     <header class="masthead page no-print">
       <a class="wordmark" href={prefix(lang) || "/"} aria-label={t.siteName}>पात्रो</a>
-      <nav aria-label={lang === "en" ? "Language" : "भाषा"}>
+      <nav class="site-nav" aria-label={t.siteName}>
+        <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
+        <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
         <a href={otherLangPath(lang, here)} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
           {t.switchLang}
         </a>
@@ -70,6 +78,7 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    gap: 1rem;
     padding-block: 1.25rem;
     flex: 0;
   }
@@ -80,6 +89,12 @@ const fontFile = lang === "en" ? "/fonts/patro-display-latin.woff2" : "/fonts/pa
     text-decoration: none;
     color: var(--sindoor);
     view-transition-name: wordmark;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem 1.25rem;
   }
   .colophon {
     flex: 0;

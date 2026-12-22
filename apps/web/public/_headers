@@ -1,0 +1,26 @@
+# Cloudflare Pages response headers (.arch/0001 §3a).
+# HTML changes every day at the 18:16 UTC rebuild, so it is cached briefly;
+# hashed assets and fonts never change under the same name. Pages joins two
+# rules' values for the same header, so the narrower rules detach it first.
+
+/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/*.ics
+  ! Cache-Control
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600

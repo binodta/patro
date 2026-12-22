@@ -15,6 +15,14 @@ export function monthPaths() {
   return out;
 }
 
+export function yearPaths() {
+  const out = [];
+  for (let year = range.first_year; year <= range.last_year; year++) {
+    out.push({ params: { year: String(year) }, props: { year } });
+  }
+  return out;
+}
+
 export function dayPaths() {
   const out = [];
   for (let year = DAY_PAGES.from; year <= DAY_PAGES.to; year++) {

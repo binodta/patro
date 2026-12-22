@@ -335,14 +335,19 @@ The only runtime dependency is the static CDN.
   `packages/core/` holds `DayStore`, `today(nowInstant)` with the +05:45
   projection, and the numeral helpers, mirroring np-search's
   `format.ts:formatBSDate`.
-- **Design first:** pick 3–5 Awwwards references and set the type scale,
-  grid, colour and motion tokens (§3c).
-- `apps/web/` has the brief's four pieces (§1a): the **today homepage** with
+- ✅ **Design first:** pick 3–5 Awwwards references and set the type scale,
+  grid, colour and motion tokens (§3c). Recorded in `design/references.md`.
+- ✅ `apps/web/` has the brief's four pieces (§1a): the **today homepage** with
   the converter inline, the **month view** (a port of `PatroBoard.tsx`, with
   AD dates added to the cells) and its **print stylesheet**, and the
   **festival list with countdowns**. Also the shareable **day pages**, the
   year page, `/subscribe` (ICS), the sitemap, `hreflang`, and Open Graph
-  tags.
+  tags. Built as follows:
+  - Old days use the site's `404.html` (and `en/404.html`), whose script
+    renders the day from `range.json`. Pages serves the nearest 404 page for
+    a missing path. The same script sends `/2082/9` to `/2082/09`, which
+    replaces a redirect rule.
+  - `public/_headers` sets `max-age=300` on HTML and a year on hashed assets.
 - `.github/workflows/rebuild.yml` runs the daily 18:16 UTC deploy, and
   Lighthouse CI enforces the §3b budget on `/` and one month page.
 - **Data check before launch:** check every public holiday in BS 2083 and

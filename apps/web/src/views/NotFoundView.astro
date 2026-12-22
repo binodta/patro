@@ -1,0 +1,52 @@
+---
+/**
+ * The site's one 404 page (.arch/0001 §3a). Day pages are pre-rendered only
+ * for BS 2075-2090, so a link to an older or later day lands here, and
+ * scripts/fallback.ts renders that day from range.json in the browser.
+ * It also sends /2082/9 and /2082/9/7 to their padded URLs. Any other path,
+ * and every path with JS off, gets the plain not-found text.
+ */
+import type { Locale } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import { DAY_PAGES } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+---
+
+<Base lang={lang} path="/404" title={`${t.notFoundTitle} | ${t.siteName}`} description={t.notFoundBody} noindex>
+  <div class="fallback" data-fallback data-day-from={DAY_PAGES.from} data-day-to={DAY_PAGES.to}>
+    <h1 data-field="title">{t.notFoundTitle}</h1>
+    <p data-field="body">{t.notFoundBody}</p>
+    <dl hidden data-field="details">
+      <div><dt class="visually-hidden">AD</dt><dd data-field="ad"></dd></div>
+    </dl>
+    <p><a data-field="link" href={prefix(lang) || "/"}>{t.backToToday}</a></p>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/fallback";
+</script>
+
+<style>
+  .fallback {
+    padding-top: 2rem;
+    max-width: 40rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  dl {
+    margin: 1rem 0 0;
+    font-size: var(--step-1);
+  }
+  dd {
+    margin: 0.2rem 0 0;
+  }
+</style>

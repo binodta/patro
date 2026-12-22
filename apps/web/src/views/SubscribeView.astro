@@ -1,0 +1,108 @@
+---
+/**
+ * The ICS feeds, with the one-tap webcal:// link and the plain https link to
+ * paste. The feeds are static files from data/ics, regenerated with the data,
+ * and their event UIDs are stable, so a subscriber never sees duplicates.
+ */
+import type { Locale } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const feeds = [
+  { file: "holidays.ics", name: t.holidaysFeed, note: t.holidaysFeedNote },
+  { file: "festivals.ics", name: t.festivalsFeed, note: t.festivalsFeedNote },
+];
+---
+
+<Base lang={lang} path="/subscribe" title={`${t.subscribeTitle} | ${t.siteName}`} description={t.subscribeIntro}>
+  <div class="intro">
+    <h1>{t.subscribeTitle}</h1>
+    <p>{t.subscribeIntro}</p>
+  </div>
+  <ul class="feeds" role="list">
+    {
+      feeds.map((f) => (
+        <li>
+          <h2>{f.name}</h2>
+          <p class="note">{f.note}</p>
+          <p class="actions">
+            <a class="add" href={`webcal://400bc.com/${f.file}`}>{t.addTo}</a>
+            <span class="url">
+              <span class="visually-hidden">{t.copyLink}: </span>
+              <code>https://400bc.com/{f.file}</code>
+            </span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">{t.howTo}</h2>
+    <ul>
+      <li>{t.howGoogle}</li>
+      <li>{t.howApple}</li>
+      <li>{t.howOutlook}</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-top: 1.5rem;
+    max-width: 40rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  .feeds {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2.5rem clamp(1.5rem, 5vw, 4rem);
+  }
+  .note {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 1rem 0 0;
+  }
+  .add {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  code {
+    font-family: inherit;
+    font-size: var(--step--1);
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+  .how {
+    margin-top: 3.5rem;
+    max-width: 44rem;
+  }
+  .how ul {
+    padding-left: 1.2rem;
+  }
+  .how li + li {
+    margin-top: 0.6rem;
+  }
+</style>

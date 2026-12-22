@@ -10,31 +10,50 @@ import { dictionary, prefix } from "../lib/i18n";
 
 interface Props {
   lang: Locale;
+  /** How many to list; the festivals page lists every one it has. */
+  count?: number;
+  /** On the festivals page: group the list under each BS month. */
+  grouped?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, count = 8, grouped = false } = Astro.props;
 const t = dictionary[lang];
-const items = upcomingFestivals(builtDay, 8);
+const items = upcomingFestivals(builtDay, count);
+// Items are in date order, so a new group starts wherever the month changes.
+const groups: (typeof items)[] = [];
+for (const f of items) {
+  const last = groups.at(-1);
+  if (grouped && last && last[0].bs.month === f.bs.month && last[0].bs.year === f.bs.year) last.push(f);
+  else if (!grouped && last) last.push(f);
+  else groups.push([f]);
+}
+const monthTitle = (f: (typeof items)[number]) =>
+  `${(lang === "en" ? range.month_names.en : range.month_names.ne)[f.bs.month - 1]} ${numeral(f.bs.year, lang)}`;
 const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.inDays(numeral(n, lang)));
 ---
 
 {
   items.length > 0 && (
-    <section class="upcoming" aria-labelledby="upcoming-title">
-      <h2 id="upcoming-title">{t.upcoming}</h2>
-      <ol role="list">
-        {items.map((f) => (
-          <li class:list={{ red: f.event.holiday }}>
-            <span class="when" data-countdown={f.ad}>
-              {countdown(f.inDays)}
-            </span>
-            <a href={`${prefix(lang)}/${f.bs.year}/${pad2(f.bs.month)}/${pad2(f.bs.day)}`} class="what">
-              {f.event.festival}
-            </a>
-            <span class="date">{formatBSDate(range, f.bs, lang)}</span>
-          </li>
-        ))}
-      </ol>
+    <section class="upcoming" aria-labelledby={grouped ? undefined : "upcoming-title"}>
+      {!grouped && <h2 id="upcoming-title">{t.upcoming}</h2>}
+      {groups.map((list) => (
+        <>
+          {grouped && <h2 class="group">{monthTitle(list[0])}</h2>}
+          <ol role="list">
+            {list.map((f) => (
+              <li class:list={{ red: f.event.holiday }}>
+                <span class="when" data-countdown={f.ad}>
+                  {countdown(f.inDays)}
+                </span>
+                <a href={`${prefix(lang)}/${f.bs.year}/${pad2(f.bs.month)}/${pad2(f.bs.day)}`} class="what">
+                  {f.event.festival}
+                </a>
+                <span class="date">{formatBSDate(range, f.bs, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
     </section>
   )
 }
@@ -42,6 +61,9 @@ const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.i
 <style>
   .upcoming {
     margin-top: 3rem;
+  }
+  .group {
+    margin-top: 2.5rem;
   }
   ol {
     list-style: none;

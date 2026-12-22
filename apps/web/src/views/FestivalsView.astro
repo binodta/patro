@@ -1,0 +1,42 @@
+---
+/** Every festival from today to the end of the festival data, by month. */
+import { numeral, type Locale } from "@patro/core";
+import Base from "../layouts/Base.astro";
+import Upcoming from "../components/Upcoming.astro";
+import { eventYears } from "../lib/data";
+import { dictionary } from "../lib/i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionary[lang];
+---
+
+<Base lang={lang} path="/festivals" title={`${t.festivalsTitle} | ${t.siteName}`} description={t.festivalsIntro}>
+  <div class="intro">
+    <h1>{t.festivalsTitle}</h1>
+    <p>{t.festivalsIntro}</p>
+  </div>
+  <Upcoming lang={lang} count={Infinity} grouped />
+  <p class="end">{t.festivalsEnd(numeral(eventYears.at(-1) ?? 0, lang))}</p>
+</Base>
+
+<script>
+  import "../scripts/today";
+</script>
+
+<style>
+  .intro {
+    padding-top: 1.5rem;
+    max-width: 40rem;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  .end {
+    margin-top: 2.5rem;
+    color: var(--muted);
+  }
+</style>

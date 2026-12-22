@@ -9,10 +9,11 @@ new decision as a new `.arch/NNNN-*.md`.
 
 Status: Phase 1 in progress. The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
-started: the homepage (today), month pages and day pages are built in both
-languages, with the BS↔AD converter on the homepage. Still to do for Phase 1: `/festivals`, `/subscribe`,
-the year page, the sitemap, the no-JS fallback page for old days, the daily
-rebuild workflow, Lighthouse CI, and the data check (`.arch/0001` §8).
+built: today (with the BS↔AD converter), month, day and year pages,
+`/festivals`, `/subscribe`, the sitemap, and a 404 page that renders days
+outside the pre-rendered window, all in both languages. Still to do for
+Phase 1: the daily rebuild and deploy workflow, Lighthouse CI, pointing
+400bc.com at Cloudflare Pages, and the data check (`.arch/0001` §8).
 
 ## Commands
 
@@ -79,9 +80,12 @@ tools/fonts/subset.sh node_modules/@fontsource/rozha-one/files     # rebuild the
 - `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and
   formatting. Used by the web now, and by the Expo app in Phase 2.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
-  `src/scripts/today.ts` is the only browser script (countdowns, plus rewriting
-  the hero when a cached page is from another day); `scripts/copy-data.mjs`
+  `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
+  a cached page is from another day; `scripts/copy-data.mjs`
   copies `range.json`, the events and the ICS feeds into `public/`.
+  `src/scripts/convert.ts` (the converter) and `src/scripts/fallback.ts` (the
+  404 page) are the other two scripts. `scripts/after-build.mjs` moves the
+  English 404 to `dist/en/404.html`, where Cloudflare Pages looks for it.
 
 ## Deadline
 
