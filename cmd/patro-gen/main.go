@@ -9,6 +9,7 @@
 //
 //	range.json          every BS month 1992-2090: its AD start date and length
 //	events/<year>.json  tithi, festival text and holiday flag, per covered year
+//	festivals.json      each major festival's days, per covered year (web pages)
 //	manifest.json       the two above with their sha256, for app updates
 //	golden/days.json    every AD day in the range and its BS date, for tests
 //	ics/holidays.ics    public holidays, for calendar subscriptions
@@ -51,6 +52,9 @@ func run(out string) error {
 		if err := m.writeData(out, "events/"+strconv.Itoa(year)+".json", buildEvents(year)); err != nil {
 			return err
 		}
+	}
+	if err := writeJSON(filepath.Join(out, "festivals.json"), buildFestivals()); err != nil {
+		return err
 	}
 	m.seal()
 	if err := writeJSON(filepath.Join(out, "manifest.json"), m); err != nil {
@@ -150,6 +154,53 @@ func buildEvents(year int) eventsFile {
 			key := strconv.Itoa(month) + "-" + strconv.Itoa(day)
 			f.Days[key] = eventDay{Tithi: d.Tithi, Festival: d.Name, Holiday: d.Holiday, HolidayScope: d.Scope}
 		}
+	}
+	return f
+}
+
+// festivalsFile is festivals.json: the major festivals (festivals.Majors)
+// and, per covered year, each part's [month, day], or null where that year's
+// text does not name it. Only the web reads it, at build time.
+type festivalsFile struct {
+	Schema    int             `json:"schema"`
+	Festivals []festivalEntry `json:"festivals"`
+}
+
+type festivalEntry struct {
+	Slug  string             `json:"slug"`
+	En    string             `json:"en"`
+	Ne    string             `json:"ne"`
+	Main  int                `json:"main"`
+	Parts []festivalPart     `json:"parts"`
+	Years map[string][][]int `json:"years"`
+}
+
+type festivalPart struct {
+	En string `json:"en"`
+	Ne string `json:"ne"`
+}
+
+func buildFestivals() festivalsFile {
+	f := festivalsFile{Schema: schema}
+	for _, major := range festivals.Majors {
+		e := festivalEntry{Slug: major.Slug, En: major.En, Ne: major.Ne, Main: major.Main, Years: map[string][][]int{}}
+		for _, p := range major.Parts {
+			e.Parts = append(e.Parts, festivalPart{En: p.En, Ne: p.Ne})
+		}
+		for _, year := range festivals.Years() {
+			dates := major.Dates(year)
+			if !dates[major.Main].OK {
+				continue
+			}
+			days := make([][]int, len(dates))
+			for i, d := range dates {
+				if d.OK {
+					days[i] = []int{d.Month, d.Day}
+				}
+			}
+			e.Years[strconv.Itoa(year)] = days
+		}
+		f.Festivals = append(f.Festivals, e)
 	}
 	return f
 }

@@ -5,7 +5,7 @@
  */
 import type { APIRoute } from "astro";
 import { pagePath } from "../lib/i18n";
-import { dayPaths, holidayPaths, monthPaths, yearPaths } from "../lib/paths";
+import { dayPaths, festivalPaths, holidayPaths, monthPaths, yearPaths } from "../lib/paths";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
     "/converter",
     "/age",
     "/festivals",
+    ...festivalPaths().map(({ params }) => `/festivals/${params.slug}`),
     "/subscribe",
     ...yearPaths().map(({ params }) => `/${params.year}`),
     ...holidayPaths().map(({ params }) => `/${params.year}/holidays`),

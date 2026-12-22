@@ -154,6 +154,34 @@ export function holidaysMeta(year: number, count: number, adYears: string, lang:
   };
 }
 
+/** /calendar/festivals/dashain: "dashain 2083 date", "dashain kahile". */
+export function festivalMeta(
+  name: string,
+  part: string,
+  year: number,
+  bsText: string,
+  adText: string,
+  weekday: string,
+  lang: Locale,
+): Meta {
+  const y = numeral(year, lang);
+  const adYear = adText.slice(-4);
+  if (lang === "en") {
+    return {
+      title: `${name} ${y} (${adYear}) Date: ${bsText}, ${adText} | Nepali Patro`,
+      description: `${name} ${y} BS: ${part} is on ${weekday}, ${adText} (${bsText}). Every day of the festival in BS and AD, and its dates in other years.`,
+    };
+  }
+  return {
+    title: `${name} ${y} कहिले? ${part}: ${bsText} (${adText}) | नेपाली पात्रो`,
+    description: `${name} ${y}: ${part} ${bsText}, ${weekday} (ई.सं. ${adText}) मा। चाडका सबै दिनका बि.सं. र ई.सं. मिति, र अरू वर्षका मिति।`,
+  };
+}
+
+/** Home › festivals › one festival. */
+export const festivalCrumbs = (lang: Locale, slug: string, name: string, festivalsName: string): JsonLd =>
+  trail(lang, [[brand[lang], "/"], [festivalsName, "/festivals"], [name, `/festivals/${slug}`]]);
+
 /** The title suffix for the other pages. */
 export const suffix = (lang: Locale) => ` | ${brand[lang]}`;
 

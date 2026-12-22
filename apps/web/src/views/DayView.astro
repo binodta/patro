@@ -6,8 +6,8 @@ import DayHero from "../components/DayHero.astro";
 import MonthBar from "../components/MonthBar.astro";
 import MonthGrid from "../components/MonthGrid.astro";
 import ShareLinks from "../components/ShareLinks.astro";
-import { dayView, pad2, range, today, type DayView } from "../lib/data";
-import { dictionary } from "../lib/i18n";
+import { dayView, festivalsOn, pad2, range, today, type DayView } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
 import { breadcrumbs, dayMeta } from "../lib/seo";
 
 interface Props {
@@ -37,6 +37,24 @@ const meta = dayMeta(range, view.bs, view.ad, extra, lang);
 >
   <DayHero view={view} lang={lang} />
   <ShareLinks lang={lang} path={`/${year}/${pad2(month)}/${pad2(day)}`} text={`${bsText} = ${adText}${extra ? `, ${extra}` : ""}`} />
+  {
+    festivalsOn(view.bs).map((f) => (
+      <p class="major">
+        <a href={`${prefix(lang)}/festivals/${f.slug}`}>{t.festivalMore(lang === "en" ? f.en : f.ne)}</a>
+      </p>
+    ))
+  }
   <MonthBar info={info} lang={lang} />
   <MonthGrid info={info} lang={lang} todayDay={isThisMonth ? today.day : undefined} selectedDay={day} />
 </Base>
+
+<style>
+  .major {
+    margin: -1.5rem 0 2.5rem;
+  }
+  .major a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+</style>

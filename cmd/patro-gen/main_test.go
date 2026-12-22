@@ -185,3 +185,18 @@ func TestManifestMatchesTheFiles(t *testing.T) {
 		}
 	}
 }
+
+func TestFestivalsDashain2083(t *testing.T) {
+	f := buildFestivals()
+	for _, e := range f.Festivals {
+		if e.Slug != "dashain" {
+			continue
+		}
+		days := e.Years["2083"]
+		if len(days) != 5 || days[e.Main] == nil || days[e.Main][0] != 7 || days[e.Main][1] != 4 {
+			t.Errorf("Dashain 2083 = %v, want Vijaya Dashami on Kartik 4", days)
+		}
+		return
+	}
+	t.Error("no dashain in festivals.json")
+}

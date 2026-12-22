@@ -1,0 +1,239 @@
+---
+/**
+ * One major festival (.arch/0006), for "dashain 2083 date" and "tihar kahile":
+ * the coming year's days in BS and AD with each day's published text, then
+ * the main day in every other year with data. Which day is which comes from
+ * festivals.json, written by the generator (festivals/major.go).
+ */
+import {
+  daysBetween,
+  eventFor,
+  formatADDate,
+  formatBSDate,
+  numeral,
+  toAD,
+  weekdayName,
+  weekdayOf,
+  type BSDate,
+  type Locale,
+} from "@patro/core";
+import Base from "../layouts/Base.astro";
+import ShareLinks from "../components/ShareLinks.astro";
+import { DAY_PAGES, builtDay, eventsFor, featuredYear, pad2, range, type MajorFestival } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+import { festivalCrumbs, festivalMeta } from "../lib/seo";
+
+interface Props {
+  lang: Locale;
+  festival: MajorFestival;
+}
+
+const { lang, festival } = Astro.props;
+const t = dictionary[lang];
+const en = lang === "en";
+const name = en ? festival.en : festival.ne;
+const year = featuredYear(festival);
+const at = (y: number, d: [number, number]): BSDate => ({ year: y, month: d[0], day: d[1] });
+const dayHref = (bs: BSDate) =>
+  `${prefix(lang)}/${bs.year}/${pad2(bs.month)}` + (bs.year >= DAY_PAGES.from && bs.year <= DAY_PAGES.to ? `/${pad2(bs.day)}` : "");
+
+const events = eventsFor(year);
+const days = festival.parts.map((part, i) => {
+  const d = festival.years[year][i];
+  if (!d) return { part, bs: null };
+  const bs = at(year, d);
+  const ad = toAD(range, bs) as string;
+  return { part, bs, ad, text: eventFor(events, bs).festival ?? "" };
+});
+const main = days[festival.main] as { part: { en: string; ne: string }; bs: BSDate; ad: string };
+const mainPart = en ? main.part.en : main.part.ne;
+const mainBS = formatBSDate(range, main.bs, lang);
+const mainAD = formatADDate(main.ad, lang);
+const mainWeekday = weekdayName(weekdayOf(main.ad), lang);
+const inDays = daysBetween(builtDay, main.ad);
+const countdown = inDays === 0 ? t.today : inDays === 1 ? t.tomorrow : t.inDays(numeral(inDays, lang));
+const meta = festivalMeta(name, mainPart, year, mainBS, mainAD, mainWeekday, lang);
+const others = Object.keys(festival.years)
+  .map(Number)
+  .sort((a, b) => b - a)
+  .map((y) => {
+    const bs = at(y, festival.years[y][festival.main] as [number, number]);
+    return { y, bs, ad: toAD(range, bs) as string };
+  });
+const heading = `${name} ${numeral(year, lang)}`;
+---
+
+<Base
+  lang={lang}
+  path={`/festivals/${festival.slug}`}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={[festivalCrumbs(lang, festival.slug, name, t.festivalsTitle)]}
+>
+  <h1>{heading}</h1>
+  <p class="lead">
+    {festival.parts.length > 1 && <span class="part">{mainPart}: </span>}
+    <a href={dayHref(main.bs)}>{mainBS}</a>
+    <span class="ad">{mainWeekday}, {mainAD}</span>
+    {main.ad >= builtDay && <span class="when" data-countdown={main.ad}>{countdown}</span>}
+  </p>
+  <ShareLinks lang={lang} path={`/festivals/${festival.slug}`} text={`${heading}: ${mainPart}, ${mainBS} (${mainAD})`} />
+
+  {
+    festival.parts.length > 1 && (
+      <section aria-labelledby="days-title">
+        <h2 id="days-title">{t.festivalDays(heading)}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.festivalPart}</th>
+              <th scope="col">{t.holidayDate}</th>
+              <th scope="col">{t.festivalText}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {days.map((d) => (
+              <tr>
+                <th scope="row">{en ? d.part.en : d.part.ne}</th>
+                {d.bs ? (
+                  <td>
+                    <a href={dayHref(d.bs)}>{formatBSDate(range, d.bs, lang)}</a>
+                    <span class="ad">
+                      {weekdayName(weekdayOf(d.ad as string), lang)}, {formatADDate(d.ad as string, lang)}
+                    </span>
+                  </td>
+                ) : (
+                  <td class="muted">{t.festivalNotNamed}</td>
+                )}
+                <td class="text">{d.bs ? d.text : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="years-title">
+    <h2 id="years-title">{t.festivalYears(name)}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t.festivalYear}</th>
+          <th scope="col">{festival.parts.length > 1 ? mainPart : t.holidayDate}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          others.map((o) => (
+            <tr class:list={{ current: o.y === year }}>
+              <th scope="row">{numeral(o.y, lang)}</th>
+              <td>
+                <a href={dayHref(o.bs)}>{formatBSDate(range, o.bs, lang)}</a>
+                <span class="ad">
+                  {weekdayName(weekdayOf(o.ad), lang)}, {formatADDate(o.ad, lang)}
+                </span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+  <p class="source">{t.festivalSource}</p>
+</Base>
+
+<script>
+  import "../scripts/today";
+</script>
+
+<style>
+  .lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0.75rem 0 0;
+    font-size: var(--step-1);
+  }
+  .lead a {
+    font-weight: 700;
+    color: var(--sindoor);
+  }
+  .lead .ad {
+    color: var(--muted);
+  }
+  .when {
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  section {
+    margin-top: 2.5rem;
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: start;
+    vertical-align: top;
+    padding: 0.65rem 1.25rem 0.65rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  thead th {
+    border-top: 0;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  td a {
+    font-weight: 600;
+    display: inline-block;
+    padding-block: 0.2rem;
+  }
+  .ad {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .lead .ad {
+    display: inline;
+    font-size: inherit;
+  }
+  .muted,
+  .text {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .current th,
+  .current td {
+    background: color-mix(in srgb, var(--sindoor) 7%, transparent);
+  }
+  .source {
+    margin-top: 2rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  @media (max-width: 40rem) {
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      border-top: 1px solid var(--rule);
+      padding-block: 0.45rem;
+    }
+    th,
+    td {
+      border: 0;
+      padding: 0.1rem 0;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+import FestivalView from "../../../views/FestivalView.astro";
+import { festivalPaths } from "../../../lib/paths";
+
+export const getStaticPaths = festivalPaths;
+const { festival } = Astro.props;
+---
+
+<FestivalView lang="en" festival={festival} />

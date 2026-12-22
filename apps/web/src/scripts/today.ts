@@ -29,7 +29,7 @@ const day = nepalDay(Date.now());
 for (const el of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
   const n = daysBetween(day, el.dataset.countdown as string);
   if (n < 0) {
-    el.closest("li")?.remove();
+    (el.closest("li") ?? el).remove();
     continue;
   }
   el.textContent = n === 0 ? t.today : n === 1 ? t.tomorrow : t.inDays(numeral(n, lang));

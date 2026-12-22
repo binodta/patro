@@ -15,7 +15,8 @@ the owner.
 Phase 1 detail: The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
 built: today (with the BS↔AD converter), month, day and year pages,
-`/festivals`, `/subscribe`, `/converter`, `/age`, `/<year>/holidays`, the sitemap, and a 404 page that renders days
+`/festivals`, `/festivals/<slug>`, `/subscribe`, `/converter`, `/age`,
+`/<year>/holidays`, the sitemap, and a 404 page that renders days
 outside the pre-rendered window, all in both languages. Still to do for
 Phase 1: hosting on the hh-ktm cluster at 400bc.com/calendar behind
 Cloudflare (`.arch/0005`; `deploy/`, `.github/workflows/image.yml`; Pages
@@ -91,7 +92,8 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   the day-page window so far; the ICS feeds start at 2082). `holidays/`: the
   official public-holiday lists.
 - `cmd/patro-gen/`: writes `data/`.
-- `data/`: generated: `range.json`, `events/<year>.json`, `manifest.json`
+- `data/`: generated: `range.json`, `events/<year>.json`, `festivals.json`
+  (the major festivals' days, from `festivals/major.go`), `manifest.json`
   (their sha256, for app updates), `golden/days.json`, `ics/`.
 - `tools/festivals/build.py`: builds `festivals/seed/` from Sajilo's dataset.
 - `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and

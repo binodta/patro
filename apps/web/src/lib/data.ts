@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 import {
   dayView as coreDayView,
   nepalDay,
+  toAD,
   toBS,
   upcomingFestivals as coreUpcoming,
   type BSDate,
@@ -71,4 +72,35 @@ export function upcomingFestivals(from: string, count: number): UpcomingFestival
 /** "2083" + "9" → "09": the zero-padded path segment. */
 export function pad2(n: number): string {
   return String(n).padStart(2, "0");
+}
+
+/** festivals.json: the major festivals and each part's day per year (.arch/0006). */
+export interface MajorFestival {
+  slug: string;
+  en: string;
+  ne: string;
+  /** The part that dates the festival, such as Dashain's tika. */
+  main: number;
+  parts: { en: string; ne: string }[];
+  /** Per BS year, each part's [month, day], or null where the text names none. */
+  years: Record<string, ([number, number] | null)[]>;
+}
+
+export const majorFestivals = readJSON<{ festivals: MajorFestival[] }>("festivals.json").festivals;
+
+/** The year a festival page leads with: the next one from the build day, else the latest. */
+export function featuredYear(f: MajorFestival): number {
+  const years = Object.keys(f.years).map(Number).sort((a, b) => a - b);
+  for (const year of years) {
+    const [month, day] = f.years[year][f.main] as [number, number];
+    if ((toAD(range, { year, month, day }) as string) >= builtDay) return year;
+  }
+  return years[years.length - 1];
+}
+
+/** The major festivals a BS day belongs to, for the link on its day page. */
+export function festivalsOn(bs: BSDate): MajorFestival[] {
+  return majorFestivals.filter((f) =>
+    f.years[bs.year]?.some((d) => d !== null && d[0] === bs.month && d[1] === bs.day),
+  );
 }

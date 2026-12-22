@@ -3,7 +3,7 @@
  * every day inside DAY_PAGES. Both languages use the same lists.
  */
 import { monthInfo, type MonthInfo } from "@patro/core";
-import { DAY_PAGES, eventYears, pad2, range } from "./data";
+import { DAY_PAGES, eventYears, majorFestivals, pad2, range } from "./data";
 
 export function monthPaths() {
   const out = [];
@@ -42,4 +42,9 @@ export function dayPaths() {
 /** A holiday list for every year with festival data. */
 export function holidayPaths() {
   return eventYears.map((year) => ({ params: { year: String(year) }, props: { year } }));
+}
+
+/** A page for every major festival (festivals.json). */
+export function festivalPaths() {
+  return majorFestivals.map((festival) => ({ params: { slug: festival.slug }, props: { festival } }));
 }

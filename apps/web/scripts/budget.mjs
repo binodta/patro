@@ -17,6 +17,7 @@ const pages = [
   { path: "festivals/index.html", js: 50 * KB },
   { path: "converter/index.html", js: 30 * KB },
   { path: "age/index.html", js: 30 * KB },
+  { path: "festivals/dashain/index.html", js: 50 * KB },
   { path: "2083/holidays/index.html", js: 50 * KB },
   { path: "2083/index.html", js: 50 * KB },
 ];

@@ -3,7 +3,7 @@
 import { numeral, type Locale } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import Upcoming from "../components/Upcoming.astro";
-import { eventsFor, eventYears, today } from "../lib/data";
+import { eventsFor, eventYears, featuredYear, majorFestivals, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 import { suffix } from "../lib/seo";
 
@@ -21,6 +21,20 @@ const t = dictionary[lang];
     <p>{t.festivalsIntro}</p>
     {eventsFor(today.year) && <p><a href={`${prefix(lang)}/${today.year}/holidays`}>{t.navHolidays(numeral(today.year, lang))}</a></p>}
   </div>
+  <section class="majors" aria-labelledby="majors-title">
+    <h2 id="majors-title">{t.majorFestivals}</h2>
+    <ul role="list">
+      {
+        majorFestivals.map((f) => (
+          <li>
+            <a href={`${prefix(lang)}/festivals/${f.slug}`}>
+              {lang === "en" ? f.en : f.ne} {numeral(featuredYear(f), lang)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
   <Upcoming lang={lang} count={Infinity} grouped />
   <p class="end">{t.festivalsEnd(numeral(eventYears.at(-1) ?? 0, lang))}</p>
 </Base>
@@ -30,6 +44,21 @@ const t = dictionary[lang];
 </script>
 
 <style>
+  .majors {
+    margin-top: 1.5rem;
+  }
+  .majors ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .majors a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
   .intro {
     padding-top: 1.5rem;
     max-width: 40rem;
