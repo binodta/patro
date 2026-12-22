@@ -1,0 +1,168 @@
+---
+/** /vehicle-tax: a private vehicle's yearly tax by province, from each province's Finance Act, 2083. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { rupees } from "../../lib/format.ts";
+import { fuelTax, PROVINCES } from "../../lib/vehicle/tax.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("vehicle-tax");
+const en = lang === "en";
+const NAMES = {
+  koshi: ["कोशी", "Koshi"], madhesh: ["मधेश", "Madhesh"], bagmati: ["बागमती", "Bagmati"], gandaki: ["गण्डकी", "Gandaki"],
+  lumbini: ["लुम्बिनी", "Lumbini"], karnali: ["कर्णाली", "Karnali"], sudurpashchim: ["सुदूरपश्चिम", "Sudurpashchim"],
+} as const;
+const t = en
+  ? {
+      title: "Vehicle Tax Nepal 2083/84: Bike and Car Tax by Province, CC and EV | 400bc.com",
+      description: "The yearly tax on a private bike, scooter or car in each of Nepal's seven provinces for 2083/84, by engine cc or electric motor power, from each province's Finance Act, 2083.",
+      h1: "Vehicle tax",
+      intro: "The yearly tax on a privately registered vehicle in fiscal year 2083/84, from each province's Finance Act, 2083.",
+      province: "Province",
+      kind: "Vehicle",
+      bike: "Bike or scooter",
+      car: "Car, jeep, van",
+      fuel: "Runs on",
+      petrol: "Petrol or diesel",
+      ev: "Electric",
+      cc: "Engine (cc)",
+      watts: "Motor power (watts)",
+      price: "Price (Rs)",
+      tax: "Yearly tax",
+      upTo: "Up to",
+      above: "Above",
+      act: "The province's Finance Act, 2083",
+      discount: "Includes the Act's 20% discount on a private electric vehicle.",
+      invalid: "Type a number.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "सवारी साधन कर २०८३/८४: प्रदेशअनुसार बाइक र कारको कर, सीसी र विद्युतीय | 400bc.com",
+      description: "नेपालका सातै प्रदेशमा २०८३/८४ मा निजी बाइक, स्कुटर र कारमा लाग्ने वार्षिक सवारी साधन कर, इन्जिनको सीसी वा विद्युतीय मोटरको क्षमताअनुसार, प्रदेशका आर्थिक ऐन, २०८३ बाट।",
+      h1: "सवारी साधन कर",
+      intro: "आर्थिक वर्ष २०८३/८४ मा निजी दर्ताका सवारीमा लाग्ने वार्षिक कर, प्रत्येक प्रदेशको आर्थिक ऐन, २०८३ अनुसार।",
+      province: "प्रदेश",
+      kind: "सवारी",
+      bike: "मोटरसाइकल वा स्कुटर",
+      car: "कार, जीप, भ्यान",
+      fuel: "इन्धन",
+      petrol: "पेट्रोल वा डिजेल",
+      ev: "विद्युतीय",
+      cc: "इन्जिन (सीसी)",
+      watts: "मोटरको क्षमता (वाट)",
+      price: "मूल्य (रु.)",
+      tax: "वार्षिक कर",
+      upTo: "सम्म",
+      above: "भन्दा माथि",
+      act: "प्रदेशको आर्थिक ऐन, २०८३",
+      discount: "निजी विद्युतीय सवारीमा ऐनको २०% छुट घटाइएको।",
+      invalid: "अङ्क लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Where do these rates come from?", "Schedule 2 of each province's Finance Act, 2083, as published on the province's own website. Each province sets its own rates, so the same bike pays differently in Koshi and Bagmati."],
+      ["Is this all I pay at renewal?", "No. The bluebook renewal fee is charged on top, a fine is added when the tax is paid late, and some provinces add 5% a year for vehicles over 15 years old. Those differ by province and are not counted here."],
+      ["How is an electric vehicle taxed?", "By the motor's power in watts or kilowatts, with lower rates than petrol. Madhesh taxes an electric vehicle by its price instead, and Lumbini takes 20% off a private one."],
+    ]
+  : [
+      ["यी दर कहाँबाट लिइएका हुन्?", "प्रत्येक प्रदेशको आर्थिक ऐन, २०८३ को अनुसूची २ बाट, प्रदेशकै वेबसाइटमा प्रकाशितअनुसार। हरेक प्रदेशले आफ्नै दर तोक्छ, त्यसैले एउटै बाइकको कर कोशी र बागमतीमा फरक हुन्छ।"],
+      ["नवीकरणमा यति मात्र तिर्नुपर्छ?", "होइन। ब्लुबुक नवीकरण दस्तुर छुट्टै लाग्छ, ढिला तिरे जरिवाना थपिन्छ, र कतिपय प्रदेशमा १५ वर्षभन्दा पुराना सवारीमा हरेक वर्ष ५% थपिन्छ। ती प्रदेशअनुसार फरक छन्, यहाँ जोडिएका छैनन्।"],
+      ["विद्युतीय सवारीमा कर कसरी लाग्छ?", "मोटरको क्षमता (वाट वा किलोवाट) अनुसार, पेट्रोलभन्दा कम दरमा। मधेशले भने मूल्यअनुसार कर लगाउँछ, र लुम्बिनीले निजी विद्युतीय सवारीमा २०% छुट दिन्छ।"],
+    ];
+const first = fuelTax("bagmati", "bike", 125);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-vtax data-lang={lang} data-invalid={t.invalid} data-labels={JSON.stringify({ cc: t.cc, watts: t.watts, price: t.price, upTo: t.upTo, above: t.above })} onsubmit="return false">
+    <label class="field">{t.province}
+      <select name="province">{PROVINCES.map((p) => <option value={p} selected={p === "bagmati"}>{NAMES[p][en ? 1 : 0]}</option>)}</select>
+    </label>
+    <fieldset class="field choice">
+      <legend>{t.kind}</legend>
+      <label class="check"><input type="radio" name="kind" value="bike" checked /> {t.bike}</label>
+      <label class="check"><input type="radio" name="kind" value="car" /> {t.car}</label>
+    </fieldset>
+    <fieldset class="field choice">
+      <legend>{t.fuel}</legend>
+      <label class="check"><input type="radio" name="fuel" value="petrol" checked /> {t.petrol}</label>
+      <label class="check"><input type="radio" name="fuel" value="ev" /> {t.ev}</label>
+    </fieldset>
+    <label class="field"><span data-size-label>{t.cc}</span><input name="size" inputmode="decimal" autocomplete="off" value={en ? "125" : "१२५"} /></label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows"><div class="total"><dt>{t.tax}</dt><dd>Rs <span data-out="tax">{rupees(first, lang)}</span></dd></div></dl>
+    <p class="note" data-discount hidden>{t.discount}</p>
+  </div>
+  <table>
+    <thead><tr><th data-head>{t.cc}</th><th>{t.tax} (Rs)</th></tr></thead>
+    <tbody data-bands></tbody>
+  </table>
+  <p class="more"><a data-act href="https://moeap.bagamati.gov.np/content/13440/state-economic-bill--2083/" rel="noopener">{t.act}</a></p>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .note {
+    color: var(--muted);
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.35rem;
+  }
+</style>
+
+<script>
+  import { digits, grouped, rupees } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { evTax, fuelTax, VEHICLE_TAX, type Kind, type Province } from "../../lib/vehicle/tax.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-vtax]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const L = JSON.parse(form.dataset.labels ?? "{}") as Record<string, string>;
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const pick = (name: string) => (form.elements.namedItem(name) as RadioNodeList | HTMLSelectElement).value;
+    const n = (x: number) => digits(grouped(String(x)), lang);
+    const update = () => {
+      const province = pick("province") as Province, kind = pick("kind") as Kind, ev = pick("fuel") === "ev";
+      const p = VEHICLE_TAX[province];
+      const unit = !ev ? "cc" : p.evBy === "price" ? "price" : "watts";
+      (document.querySelector("[data-size-label]") as HTMLElement).textContent = L[unit];
+      (document.querySelector("[data-head]") as HTMLElement).textContent = L[unit];
+      (document.querySelector("[data-act]") as HTMLAnchorElement).href = p.source;
+      const bands = ev ? (kind === "bike" ? p.evBike : p.evCar) : p[kind];
+      let prev = 0;
+      (document.querySelector("[data-bands]") as HTMLElement).replaceChildren(...bands.map(([upTo, rs]) => {
+        const tr = document.createElement("tr");
+        const range = upTo === Infinity ? (lang === "en" ? `${L.above} ${n(prev)}` : `${n(prev)} ${L.above}`) : lang === "en" ? `${L.upTo} ${n(upTo)}` : `${n(upTo)} ${L.upTo}`;
+        prev = upTo;
+        for (const text of [range, rupees(ev ? rs * (1 - p.evDiscount) : rs, lang)]) {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.append(td);
+        }
+        return tr;
+      }));
+      (document.querySelector("[data-discount]") as HTMLElement).hidden = !(ev && p.evDiscount);
+      const size = parseAmount((form.elements.namedItem("size") as HTMLInputElement).value);
+      const bad = !(size > 0);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (bad) return;
+      (document.querySelector('[data-out="tax"]') as HTMLElement).textContent = rupees(ev ? evTax(province, kind, size) : fuelTax(province, kind, size), lang);
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
+  }
+</script>

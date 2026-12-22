@@ -40,6 +40,7 @@ export const tools: Tool[] = [
   { slug: "gpa", ne: "जीपीए गणना", en: "GPA calculator", neNote: "एसईई र एनईबीको ग्रेड र जीपीए", enNote: "SEE and NEB grades and GPA" },
   { slug: "cgpa", ne: "सीजीपीए गणना", en: "CGPA calculator", neNote: "टीयू, केयू, पीयूका सेमेस्टरबाट", enNote: "From TU, KU and PU semesters" },
   { slug: "nea", ne: "बिजुली बिल", en: "Electricity bill", neNote: "युनिट र एम्पियरअनुसार", enNote: "By units and meter amperes" },
+  { slug: "vehicle-tax", ne: "सवारी साधन कर", en: "Vehicle tax", neNote: "सातै प्रदेश, सीसी र विद्युतीय", enNote: "All seven provinces, by cc and EV" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;
