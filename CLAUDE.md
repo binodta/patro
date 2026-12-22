@@ -12,8 +12,9 @@ Status: Phase 1 in progress. The Go engine, generator and data are done.
 built: today (with the BS↔AD converter), month, day and year pages,
 `/festivals`, `/subscribe`, the sitemap, and a 404 page that renders days
 outside the pre-rendered window, all in both languages. Still to do for
-Phase 1: the daily rebuild and deploy workflow, Lighthouse CI, pointing
-400bc.com at Cloudflare Pages, and the data check (`.arch/0001` §8).
+Phase 1: the Cloudflare Pages project and secrets for
+`.github/workflows/deploy.yml` (push to main plus daily 18:16 UTC), pointing
+400bc.com at it, Lighthouse CI, and the data check (`.arch/0001` §8).
 
 ## Commands
 

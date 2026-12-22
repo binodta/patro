@@ -1,0 +1,44 @@
+# Builds the site and deploys it to Cloudflare Pages (.arch/0001 §3a, D9):
+# on every push to main, and every day at 18:16 UTC, one minute after Nepal
+# midnight, so the pre-rendered "today" is the new Nepal day. GitHub can start
+# a scheduled run late; scripts/today.ts corrects the page in the meantime.
+#
+# Needs the repository secrets CLOUDFLARE_API_TOKEN (Pages: Edit, for this
+# account only) and CLOUDFLARE_ACCOUNT_ID, and a Pages project named patro.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "16 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: test
+        run: npm test
+      - name: build
+        run: npm run build
+      - name: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=patro --branch=main

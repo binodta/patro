@@ -348,7 +348,9 @@ The only runtime dependency is the static CDN.
     a missing path. The same script sends `/2082/9` to `/2082/09`, which
     replaces a redirect rule.
   - `public/_headers` sets `max-age=300` on HTML and a year on hashed assets.
-- `.github/workflows/rebuild.yml` runs the daily 18:16 UTC deploy, and
+- `.github/workflows/deploy.yml` (written; it runs once the Pages project
+  and secrets exist) runs the daily 18:16 UTC deploy and the deploy on
+  every push. Still to come:
   Lighthouse CI enforces the §3b budget on `/` and one month page.
 - **Data check before launch:** check every public holiday in BS 2083 and
   2084 against the published Panchanga Samiti calendar, and record the check
