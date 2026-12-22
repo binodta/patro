@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buy, commissionRate, sell } from "./share.ts";
+import { adjustedPrice, allotmentChance, buy, commissionRate, sell } from "./share.ts";
 
 const near = (a: number, b: number, d = 0.01) => assert.ok(Math.abs(a - b) <= d, `${a} vs ${b}`);
 
@@ -28,4 +28,17 @@ test("no tax on a loss", () => {
   assert.ok(s.profit < 0);
   assert.equal(s.tax, 0);
   near(s.net, s.total);
+});
+
+test("bonus and right price adjustment", () => {
+  near(adjustedPrice(600, 20, 0), 500);
+  near(adjustedPrice(390, 0, 25), 332);
+  // Both: right first, (600 + 50) / 1.5, then bonus / 1.1.
+  near(adjustedPrice(600, 10, 50), 393.94);
+});
+
+test("an IPO's chance of allotment", () => {
+  // 10 lakh units in lots of 10 among 5 lakh applicants: 1 in 5.
+  near(allotmentChance(1_000_000, 500_000), 0.2);
+  assert.equal(allotmentChance(1_000_000, 50_000), 1);
 });

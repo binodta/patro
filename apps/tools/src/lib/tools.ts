@@ -36,7 +36,9 @@ export const tools: Tool[] = [
   { slug: "romanize", ne: "नेपालीबाट रोमन", en: "Nepali to Roman", neNote: "नाम अंग्रेजी अक्षरमा", enNote: "Names in English letters" },
   { slug: "nepali-date-words", ne: "मिति अक्षरमा", en: "Date in words", neNote: "वि.सं. मिति शब्दमा", enNote: "A BS date written in words" },
   { slug: "share", ne: "सेयर गणना", en: "Share calculator", neNote: "कमिसन, सेबोन शुल्क, डिपी र पुँजीगत लाभ कर", enNote: "Commission, SEBON fee, DP charge and capital gains tax" },
+  { slug: "ipo", ne: "बोनस, हकप्रद र आईपीओ", en: "Bonus, right and IPO", neNote: "बुक क्लोजरपछिको मूल्य र आईपीओ पर्ने सम्भावना", enNote: "Price after book closure, and IPO allotment chance" },
   { slug: "gpa", ne: "जीपीए गणना", en: "GPA calculator", neNote: "एसईई र एनईबीको ग्रेड र जीपीए", enNote: "SEE and NEB grades and GPA" },
+  { slug: "nea", ne: "बिजुली बिल", en: "Electricity bill", neNote: "युनिट र एम्पियरअनुसार", enNote: "By units and meter amperes" },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;

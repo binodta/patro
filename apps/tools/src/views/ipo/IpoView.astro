@@ -1,0 +1,122 @@
+---
+/** /ipo: a share's price adjusted for a bonus or right issue, and an IPO's chance of allotment. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits, money } from "../../lib/format.ts";
+import { adjustedPrice, allotmentChance } from "../../lib/share/share.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("ipo");
+const en = lang === "en";
+const pct = (x: number) => digits((x * 100).toFixed(x < 0.01 ? 2 : 1), lang) + "%";
+const oneIn = (x: number) => digits(String(Math.round(1 / x)), lang);
+const firstChance = allotmentChance(1_000_000, 500_000);
+const t = en
+  ? {
+      title: "Bonus and Right Share Price Adjustment, IPO Allotment Chance | 400bc.com",
+      description: "The price a NEPSE share opens at after book closure for a bonus or right issue, and the chance of getting 10 units in an IPO lottery from the units offered and applicants.",
+      h1: "Bonus, right and IPO",
+      adjustTitle: "Price after book closure",
+      price: "Price before (Rs)",
+      bonus: "Bonus (%)",
+      right: "Right (%)",
+      rightPrice: "Right share price (Rs)",
+      adjusted: "Adjusted price",
+      ipoTitle: "IPO allotment",
+      offered: "Units for the public",
+      applicants: "Applicants",
+      chance: "Chance of 10 units",
+      oneIn: "1 in",
+      invalid: "Type numbers in each box.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "बोनस र हकप्रद सेयरको मूल्य समायोजन, आईपीओ पर्ने सम्भावना | 400bc.com",
+      description: "बुक क्लोजरपछि बोनस वा हकप्रद सेयरका कारण नेप्सेमा सेयर खुल्ने मूल्य, र निष्कासित कित्ता र आवेदकबाट आईपीओमा १० कित्ता पर्ने सम्भावना।",
+      h1: "बोनस, हकप्रद र आईपीओ",
+      adjustTitle: "बुक क्लोजरपछिको मूल्य",
+      price: "अघिको मूल्य (रु.)",
+      bonus: "बोनस (%)",
+      right: "हकप्रद (%)",
+      rightPrice: "हकप्रदको मूल्य (रु.)",
+      adjusted: "समायोजित मूल्य",
+      ipoTitle: "आईपीओ बाँडफाँड",
+      offered: "सर्वसाधारणका लागि कित्ता",
+      applicants: "आवेदक",
+      chance: "१० कित्ता पर्ने सम्भावना",
+      oneIn: "प्रत्येक",
+      invalid: "हरेक कोठामा अङ्क लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How is the price adjusted for a bonus share?", "The price is divided by 1 plus the bonus: Rs 600 with a 20% bonus opens at 600 ÷ 1.20 = Rs 500."],
+      ["And for a right share?", "(price + right share × its price) ÷ (1 + right share): Rs 390 with a 25% right at Rs 100 opens at (390 + 25) ÷ 1.25 = Rs 332. With both, NEPSE publishes no single formula; this page applies the right first, then the bonus."],
+      ["How is an IPO allotted?", "When more people apply than there are units, a lottery gives 10 units each to as many applicants as the units allow. The chance is the number of 10-unit lots divided by the applicants."],
+    ]
+  : [
+      ["बोनस सेयरमा मूल्य कसरी समायोजन हुन्छ?", "मूल्यलाई १ जोड बोनसले भाग गरिन्छ: २०% बोनस भएको रु. ६०० को सेयर ६०० ÷ १.२० = रु. ५०० मा खुल्छ।"],
+      ["हकप्रद सेयरमा?", "(मूल्य + हकप्रद × त्यसको मूल्य) ÷ (१ + हकप्रद): रु. १०० मा २५% हकप्रद भएको रु. ३९० को सेयर (३९० + २५) ÷ १.२५ = रु. ३३२ मा खुल्छ। दुवै भएमा नेप्सेले एउटै सूत्र प्रकाशित गरेको छैन; यो पेजले पहिले हकप्रद, अनि बोनस लगाउँछ।"],
+      ["आईपीओ कसरी बाँडिन्छ?", "कित्ताभन्दा बढी आवेदन परे गोलाप्रथाबाट जति पुग्छ उति आवेदकलाई १० कित्ता दिइन्छ। सम्भावना = १० कित्ताका भाग ÷ आवेदक।"],
+    ];
+const n = (x: number) => digits(String(x), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <h2>{t.adjustTitle}</h2>
+  <form class="form" data-adjust data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.price}<input name="price" inputmode="decimal" autocomplete="off" value={n(600)} /></label>
+    <label class="field">{t.bonus}<input name="bonus" inputmode="decimal" autocomplete="off" value={n(20)} /></label>
+    <label class="field">{t.right}<input name="right" inputmode="decimal" autocomplete="off" value={n(0)} /></label>
+    <label class="field">{t.rightPrice}<input name="rightPrice" inputmode="decimal" autocomplete="off" value={n(100)} /></label>
+  </form>
+  <p class="error" data-error="adjust" hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows"><div class="total"><dt>{t.adjusted}</dt><dd>Rs <span data-out="adjusted">{money(adjustedPrice(600, 20, 0), lang)}</span></dd></div></dl>
+  </div>
+  <h2>{t.ipoTitle}</h2>
+  <form class="form" data-ipo data-lang={lang} data-invalid={t.invalid} data-one-in={t.oneIn} onsubmit="return false">
+    <label class="field">{t.offered}<input name="offered" inputmode="numeric" autocomplete="off" value={n(1000000)} /></label>
+    <label class="field">{t.applicants}<input name="applicants" inputmode="numeric" autocomplete="off" value={n(500000)} /></label>
+  </form>
+  <p class="error" data-error="ipo" hidden></p>
+  <div class="result" aria-live="polite">
+    <dl class="rows"><div class="total"><dt>{t.chance}</dt><dd><span data-out="chance">{pct(firstChance)} ({t.oneIn} {oneIn(firstChance)})</span></dd></div></dl>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import { digits, money } from "../../lib/format.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+  import { adjustedPrice, allotmentChance } from "../../lib/share/share.ts";
+
+  const wire = (sel: string, names: string[], ok: (v: number[]) => boolean, show: (v: number[], lang: "en" | "ne", form: HTMLFormElement) => void) => {
+    const form = document.querySelector<HTMLFormElement>(sel);
+    if (!form) return;
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const error = form.nextElementSibling as HTMLElement;
+    form.addEventListener("input", () => {
+      const v = names.map((name) => parseAmount((form.elements.namedItem(name) as HTMLInputElement).value));
+      const bad = !ok(v);
+      error.hidden = !bad;
+      error.textContent = bad ? (form.dataset.invalid ?? "") : "";
+      if (!bad) show(v, lang, form);
+    });
+  };
+  wire("[data-adjust]", ["price", "bonus", "right", "rightPrice"], ([p, b, r, rp]) => p > 0 && b >= 0 && r >= 0 && rp >= 0, ([p, b, r, rp], lang) => {
+    (document.querySelector('[data-out="adjusted"]') as HTMLElement).textContent = money(adjustedPrice(p, b, r, rp), lang);
+  });
+  wire("[data-ipo]", ["offered", "applicants"], ([o, a]) => o >= 10 && a >= 1, ([o, a], lang, form) => {
+    const c = allotmentChance(o, a);
+    (document.querySelector('[data-out="chance"]') as HTMLElement).textContent =
+      digits((c * 100).toFixed(c < 0.01 ? 2 : 1), lang) + "% (" + form.dataset.oneIn + " " + digits(String(Math.round(1 / c)), lang) + ")";
+  });
+</script>

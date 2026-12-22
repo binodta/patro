@@ -57,3 +57,21 @@ export function sell(units: number, price: number, cost: number, long: boolean):
   const tax = profit > 0 ? profit * (long ? CGT_LONG : CGT_SHORT) : 0;
   return { amount, commission, sebon, dp: DP_CHARGE, total, profit, tax, net: total - tax };
 }
+
+/**
+ * A share's price adjusted at book closure for a bonus and a right issue,
+ * each in percent of shares held; a right share is paid for at `rightPrice`
+ * (usually the Rs 100 face value). Bonus: price ÷ (1 + bonus). Right:
+ * (price + right × rightPrice) ÷ (1 + right). NEPSE publishes no formula
+ * for both at once: this applies the right first, then the bonus.
+ */
+export function adjustedPrice(price: number, bonusPct: number, rightPct: number, rightPrice = 100): number {
+  const right = rightPct / 100;
+  return (price + right * rightPrice) / (1 + right) / (1 + bonusPct / 100);
+}
+
+/** An IPO lottery gives each winner 10 units: the share of applicants who win. */
+export const IPO_LOT = 10;
+export function allotmentChance(unitsOffered: number, applicants: number): number {
+  return Math.min(1, Math.floor(unitsOffered / IPO_LOT) / applicants);
+}
