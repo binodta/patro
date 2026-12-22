@@ -20,10 +20,10 @@ node_modules/
 
 # Astro
 apps/web/dist/
-apps/web/root/
+
 apps/web/.astro/
-apps/land/dist/
-apps/land/.astro/
+apps/tools/dist/
+apps/tools/.astro/
 # Copied from data/ by apps/web/scripts/copy-data.mjs
 apps/web/public/data/
 apps/web/public/*.ics

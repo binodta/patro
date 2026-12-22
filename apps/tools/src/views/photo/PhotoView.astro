@@ -1,0 +1,110 @@
+---
+/** /photo: resize and compress a photo for an online form, in the browser. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { PRESETS } from "../../lib/photo/photo.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("photo");
+const en = lang === "en";
+const first = PRESETS[0];
+const t = en
+  ? {
+      title: "Photo Resizer for Lok Sewa and Online Forms: Size in KB and Pixels | 400bc.com",
+      description: "Resize and compress a photo or signature for Lok Sewa, passport and other online forms in Nepal: set the pixels and the KB limit. Runs in your browser: the photo is never uploaded.",
+      h1: "Photo resizer",
+      intro: "Choose a photo, then the size the form asks for. The photo stays on your device.",
+      file: "Photo",
+      preset: "Size",
+      width: "Width (px)",
+      height: "Height (px)",
+      maxKb: "Largest file (KB)",
+      download: "Download photo",
+      result: "Ready",
+      tooBig: "This photo cannot get that small. Choose fewer pixels or a larger KB limit.",
+      unreadable: "This file could not be read as a photo. Choose a JPEG or PNG.",
+      noScript: "This tool runs in your browser and needs JavaScript.",
+      check: "These sizes are common ones. Each form's own instructions come first: check the size and KB limit it gives.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "फोटो रिसाइज: लोक सेवा र अनलाइन फारमका लागि KB र पिक्सेल | 400bc.com",
+      description: "लोक सेवा, पासपोर्ट र अरू अनलाइन फारमका लागि फोटो वा हस्ताक्षर सानो बनाउनुहोस्: पिक्सेल र KB सीमा राखेर। ब्राउजरमै चल्छ: फोटो कतै अपलोड हुँदैन।",
+      h1: "फोटो रिसाइज",
+      intro: "फोटो छान्नुहोस्, अनि फारमले माग्ने नाप। फोटो तपाईंकै उपकरणमा रहन्छ।",
+      file: "फोटो",
+      preset: "नाप",
+      width: "चौडाइ (पिक्सेल)",
+      height: "उचाइ (पिक्सेल)",
+      maxKb: "बढीमा फाइल (KB)",
+      download: "फोटो डाउनलोड गर्नुहोस्",
+      result: "तयार",
+      tooBig: "यो फोटो त्यति सानो हुन सक्दैन। कम पिक्सेल वा बढी KB राख्नुहोस्।",
+      unreadable: "यो फाइल फोटोका रूपमा पढ्न सकिएन। JPEG वा PNG छान्नुहोस्।",
+      noScript: "यो औजार ब्राउजरमा चल्छ र यसलाई JavaScript चाहिन्छ।",
+      check: "यी नाप प्रायः माग्ने नाप हुन्। हरेक फारमको आफ्नै निर्देशन पहिले: त्यसले भनेको नाप र KB सीमा हेर्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Is my photo uploaded anywhere?", "No. The photo is read, cropped and compressed by this page in your browser, and the file you download is made there too."],
+      ["What size photo does the Lok Sewa form need?", "Online forms commonly ask for a square photo of about 350 × 350 pixels under 200 KB, but the limit is set by each advertisement and the upload screen: use the numbers they give."],
+    ]
+  : [
+      ["मेरो फोटो कतै अपलोड हुन्छ?", "हुँदैन। फोटो यही पेजले तपाईंको ब्राउजरमा पढ्छ, काट्छ र सानो बनाउँछ, र डाउनलोड हुने फाइल पनि त्यहीँ बन्छ।"],
+      ["लोक सेवा फारमलाई कति नापको फोटो चाहिन्छ?", "अनलाइन फारमले प्रायः करिब ३५० × ३५० पिक्सेलको, २०० KB भन्दा सानो वर्गाकार फोटो माग्छन्, तर सीमा हरेक विज्ञापन र अपलोड पेजले तोक्छ: त्यहीँको नाप राख्नुहोस्।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <noscript><p class="error">{t.noScript}</p></noscript>
+  <form class="form" data-photo data-lang={lang} data-too-big={t.tooBig} data-unreadable={t.unreadable} onsubmit="return false" hidden>
+    <label class="field file">{t.file}<input type="file" name="file" accept="image/*" /></label>
+    <label class="field">
+      {t.preset}
+      <select name="preset">
+        {PRESETS.map((p) => <option value={p.id} data-w={p.width} data-h={p.height} data-kb={p.maxKb}>{p[lang]}</option>)}
+      </select>
+    </label>
+    <label class="field">{t.width}<input name="width" type="number" min="16" max="4000" value={first.width} /></label>
+    <label class="field">{t.height}<input name="height" type="number" min="16" max="4000" value={first.height} /></label>
+    <label class="field">{t.maxKb}<input name="maxKb" type="number" min="5" max="10000" value={first.maxKb} /></label>
+  </form>
+  <div class="result" data-photo-result hidden aria-live="polite">
+    <p class="error" data-error hidden></p>
+    <img data-preview alt="" />
+    <p class="note" data-info></p>
+    <a class="button" data-download download="photo.jpg">{t.download}</a>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.check}</p>
+</Base>
+
+<script>
+  import "./photo.ts";
+</script>
+
+<style>
+  .file {
+    grid-column: 1 / -1;
+  }
+  .file input {
+    font-size: 1rem;
+    border-bottom-width: 1px;
+  }
+  [data-preview] {
+    display: block;
+    max-width: min(100%, 20rem);
+    max-height: 20rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--rule);
+  }
+</style>

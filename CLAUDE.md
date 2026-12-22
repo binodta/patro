@@ -30,7 +30,7 @@ go run ./cmd/patro-gen     # regenerate data/ (commit the result; CI fails on dr
 npm install                # once
 npm test                   # packages/core against data/golden/days.json
 npm run dev                # the site at localhost:4321/calendar
-npm run dev:land           # the land converter at localhost:4322/land
+npm run dev:tools          # the home page and tools at localhost:4322
 npm run build              # apps/web/dist: ~14k static pages in ~15 s
 npm run typecheck          # tsc + astro check
 npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b
@@ -107,9 +107,9 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   it and the language where the widget reads them too (`.arch/0004`);
   `modules/patro-widget` is the local Expo module that tells the widget to
   redraw.
-- `apps/land/`: the land area converter at 400bc.com/land (`.arch/0008`),
-  Astro, built into the same image. `src/lib/units.ts` holds every unit as
-  exact square feet (tested); `lib/pairs.ts` lists the pair pages.
+- `apps/tools/`: 400bc.com's root: the home page and every tool (`.arch/0008`),
+  Astro, built into the same image; tools listed in `src/lib/tools.ts`.
+  Price tools read nginx's cached `/api/*` proxies.
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`
@@ -118,7 +118,7 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
   `/converter`), `src/scripts/fallback.ts` (the 404 page) and
   `src/scripts/share.ts` (the share row's copy button) and
   `src/scripts/age.ts` (`/age`, over core's tested `age.ts`) are the others.
-  `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). `scripts/home.mjs` writes `root/index.html`, 400bc.com's own home page,
+  `src/lib/seo.ts` holds the search titles and structured data (`.arch/0006`). 400bc.com's own home page is built by `apps/tools`,
   and `root/robots.txt` (both sitemaps), which the image serves at `/` (`.arch/0007`). `scripts/after-build.mjs` moves the
   English 404 to `dist/en/404.html`, where Cloudflare Pages looks for it.
 

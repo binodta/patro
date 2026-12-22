@@ -1,0 +1,118 @@
+---
+/** /fuel: Nepal Oil Corporation's retail prices, by depot group. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { adDate, money } from "../../lib/format.ts";
+import { FUELS, type Fuel, type FuelGroup } from "../../lib/prices/prices.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  groups: FuelGroup[] | null;
+}
+const { lang, groups } = Astro.props;
+const tool = toolBySlug("fuel");
+const en = lang === "en";
+const fuelNames: Record<Fuel, [string, string]> = {
+  petrol: ["पेट्रोल (प्रति लिटर)", "Petrol (per litre)"],
+  diesel: ["डिजेल (प्रति लिटर)", "Diesel (per litre)"],
+  kerosene: ["मट्टितेल (प्रति लिटर)", "Kerosene (per litre)"],
+  "lp-gas": ["एलपी ग्यास (१४.२ के.जी. सिलिन्डर)", "LP gas (14.2 kg cylinder)"],
+};
+const groupNames: Record<string, string> = { "पहिलो वर्ग": "First group", "दोस्रो वर्ग": "Second group", "तेस्रो वर्ग": "Third group" };
+const latest = groups?.map((g) => g.date).sort().at(-1);
+const kathmandu = groups?.find((g) => g.places.some((p) => p.en === "Kathmandu"));
+const t = en
+  ? {
+      title: "Petrol Price in Nepal Today: Diesel, Kerosene, LP Gas (NOC) | 400bc.com",
+      description: "Today's petrol, diesel, kerosene and LP gas prices in Nepal, from Nepal Oil Corporation, for Kathmandu, Pokhara, Biratnagar, Birgunj and every depot.",
+      h1: "Fuel prices today",
+      since: "Nepal Oil Corporation's prices from",
+      noDate: "Today's prices are loading.",
+      stale: "Could not reach the source just now: these may be older prices.",
+      fuel: "Fuel",
+      places: "Places",
+      source: "Retail prices published by Nepal Oil Corporation (noc.org.np), read through 400bc.com and refreshed hourly. Prices differ by depot group, and change when NOC revises them, often twice a month.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "आजको पेट्रोलको भाउ: डिजेल, मट्टितेल, ग्यास (नेपाल आयल निगम) | 400bc.com",
+      description: "नेपाल आयल निगमको आजको पेट्रोल, डिजेल, मट्टितेल र एलपी ग्यासको मूल्य: काठमाडौं, पोखरा, विराटनगर, वीरगन्ज र सबै डिपोका लागि।",
+      h1: "आजको इन्धनको भाउ",
+      since: "नेपाल आयल निगमको मूल्य, लागू मिति",
+      noDate: "आजको मूल्य आउँदैछ।",
+      stale: "अहिले स्रोतमा पुग्न सकिएन: यो पुरानो मूल्य हुन सक्छ।",
+      fuel: "इन्धन",
+      places: "ठाउँ",
+      source: "नेपाल आयल निगम (noc.org.np) ले प्रकाशित गर्ने खुद्रा मूल्य, 400bc.com मार्फत, हरेक घण्टा ताजा। मूल्य डिपो समूहअनुसार फरक हुन्छ, र निगमले परिमार्जन गर्दा (प्रायः महिनामा दुई पटक) बदलिन्छ।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["What is the petrol price in Kathmandu today?", kathmandu ? `Rs ${money(kathmandu.prices.petrol, "en")} a litre, from ${adDate(kathmandu.date, "en")}; diesel is Rs ${money(kathmandu.prices.diesel, "en")}.` : "See the table above: it holds NOC's current prices."],
+      ["Why is fuel cheaper in some places?", "NOC sets prices by depot group, from the cost of bringing fuel to each depot. Places near the border depots pay less than those far from them."],
+    ]
+  : [
+      ["काठमाडौंमा आज पेट्रोल कति छ?", kathmandu ? `${adDate(kathmandu.date, "ne")} देखि प्रति लिटर रु. ${money(kathmandu.prices.petrol, "ne")}; डिजेल रु. ${money(kathmandu.prices.diesel, "ne")}।` : "माथिको तालिका हेर्नुहोस्: त्यसमा निगमको हालको मूल्य छ।"],
+      ["केही ठाउँमा इन्धन किन सस्तो?", "निगमले डिपो समूहअनुसार मूल्य तोक्छ, डिपोसम्म ल्याउने खर्च हेरेर। सीमानजिकका डिपोमा टाढाका भन्दा सस्तो पर्छ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro"><span data-date-label hidden={!latest}>{t.since} </span><strong data-date>{latest ? adDate(latest, lang) : t.noDate}</strong></p>
+  <p class="error" data-stale hidden>{t.stale}</p>
+  <div class="groups" data-fuel data-lang={lang}>
+    {
+      (groups ?? []).map((g) => (
+        <section class="group">
+          <h2>{en ? (groupNames[g.ne] ?? g.ne) : g.ne}</h2>
+          <p class="note">{g.places.map((p) => (en ? p.en : p.ne)).join(", ")}</p>
+          <table>
+            <tbody>
+              {FUELS.map((f) => (
+                <tr>
+                  <th scope="row">{fuelNames[f][en ? 1 : 0]}</th>
+                  <td data-price={`${g.id}-${f}`}>Rs {money(g.prices[f], lang)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))
+    }
+  </div>
+  <script type="application/json" data-fuel-names set:html={JSON.stringify({ fuels: fuelNames, groups: groupNames })} />
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.source}</p>
+</Base>
+
+<script>
+  import "./fuel.ts";
+</script>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem 2rem;
+  }
+  .groups :global(.group h2) {
+    margin: 2rem 0 0.25rem;
+  }
+  .groups :global(.group .note) {
+    margin: 0 0 0.5rem;
+  }
+  .groups :global(tbody th) {
+    font-weight: 400;
+  }
+  .groups :global(td) {
+    text-align: end;
+    padding-right: 0;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+/** /forex: Nepal Rastra Bank's exchange rates today, and a converter at them. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { adDate, digits, money } from "../../lib/format.ts";
+import type { ForexDay } from "../../lib/prices/prices.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  day: ForexDay | null;
+}
+const { lang, day } = Astro.props;
+const tool = toolBySlug("forex");
+const en = lang === "en";
+const usd = day?.currencies.find((c) => c.iso3 === "USD");
+const t = en
+  ? {
+      title: "Exchange Rate Nepal Today: Dollar, Rupee, Euro to NPR (NRB) | 400bc.com",
+      description: "Nepal Rastra Bank's official exchange rates for today: US dollar, Indian rupee, euro, pound, riyal, dirham and more against the Nepali rupee, with a converter.",
+      h1: "Exchange rates today",
+      ratesFor: "Nepal Rastra Bank's rates for",
+      noDate: "Today's rates are loading.",
+      stale: "Could not reach the source just now: these may be an earlier day's rates.",
+      currency: "Currency",
+      unit: "Unit",
+      buy: "Buying (Rs)",
+      sell: "Selling (Rs)",
+      convert: "Convert",
+      amount: "Amount",
+      in: "Currency",
+      atBuy: "At the buying rate (what you get for it)",
+      atSell: "At the selling rate (what it costs)",
+      source: "Official rates published daily by Nepal Rastra Bank (nrb.org.np), read through 400bc.com and refreshed hourly. Banks and money changers set their own rates near these.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "आजको विदेशी मुद्रा विनिमय दर: डलर, भारु, युरो (राष्ट्र बैंक) | 400bc.com",
+      description: "नेपाल राष्ट्र बैंकको आजको आधिकारिक विनिमय दर: अमेरिकी डलर, भारतीय रुपैयाँ, युरो, पाउन्ड, रियाल, दिराम र अरू, रूपान्तरकसहित।",
+      h1: "आजको विदेशी मुद्रा दर",
+      ratesFor: "नेपाल राष्ट्र बैंकको दर, मिति",
+      noDate: "आजको दर आउँदैछ।",
+      stale: "अहिले स्रोतमा पुग्न सकिएन: यो अघिल्लो दिनको दर हुन सक्छ।",
+      currency: "मुद्रा",
+      unit: "एकाइ",
+      buy: "खरिद (रु.)",
+      sell: "बिक्री (रु.)",
+      convert: "रूपान्तर",
+      amount: "रकम",
+      in: "मुद्रा",
+      atBuy: "खरिद दरमा (बेच्दा पाउने)",
+      atSell: "बिक्री दरमा (किन्दा लाग्ने)",
+      source: "नेपाल राष्ट्र बैंक (nrb.org.np) ले दैनिक प्रकाशित गर्ने आधिकारिक दर, 400bc.com मार्फत, हरेक घण्टा ताजा। बैंक र मनी चेन्जरको दर यसको नजिक हुन्छ।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["What is the dollar rate in Nepal today?", usd && day ? `Nepal Rastra Bank buys a US dollar at Rs ${money(usd.buy, "en")} and sells at Rs ${money(usd.sell, "en")} on ${adDate(day.date, "en")}.` : "See the table above: it holds Nepal Rastra Bank's rates for today."],
+      ["Why are the Indian rupee and yen rates for 100 and 10?", "NRB quotes small units in bunches: Indian rupees and Korean won per 100, Japanese yen per 10. The converter divides for you."],
+    ]
+  : [
+      ["आज डलरको भाउ कति छ?", usd && day ? `${adDate(day.date, "ne")} मा राष्ट्र बैंकले एक अमेरिकी डलर रु. ${money(usd.buy, "ne")} मा किन्छ र रु. ${money(usd.sell, "ne")} मा बेच्छ।` : "माथिको तालिका हेर्नुहोस्: त्यसमा राष्ट्र बैंकको आजको दर छ।"],
+      ["भारु र येनको दर किन १०० र १० को हुन्छ?", "राष्ट्र बैंकले साना एकाइको दर थोकमा दिन्छ: भारतीय रुपैयाँ र कोरियन वन १०० को, जापानी येन १० को। रूपान्तरकले आफैं भाग गर्छ।"],
+    ];
+const currencies = day?.currencies ?? [];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro"><span data-date-label hidden={!day}>{t.ratesFor} </span><strong data-date>{day ? adDate(day.date, lang) : t.noDate}</strong></p>
+  <p class="error" data-stale hidden>{t.stale}</p>
+
+  <h2>{t.convert}</h2>
+  <form class="form" data-forex data-lang={lang} onsubmit="return false">
+    <label class="field">{t.amount}<input name="amount" inputmode="decimal" autocomplete="off" value={digits("100", lang)} /></label>
+    <label class="field">
+      {t.in}
+      <select name="currency">
+        {currencies.map((c) => <option value={c.iso3} selected={c.iso3 === "USD"}>{c.iso3} · {c.name}</option>)}
+      </select>
+    </label>
+  </form>
+  <dl class="sums" aria-live="polite">
+    <div><dt>{t.atBuy}</dt><dd>Rs <span data-out="buy">{usd ? money(usd.buy * 100, lang) : "—"}</span></dd></div>
+    <div><dt>{t.atSell}</dt><dd>Rs <span data-out="sell">{usd ? money(usd.sell * 100, lang) : "—"}</span></dd></div>
+  </dl>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">{t.currency}</th><th scope="col">{t.unit}</th><th scope="col">{t.buy}</th><th scope="col">{t.sell}</th></tr>
+      </thead>
+      <tbody data-rows>
+        {
+          currencies.map((c) => (
+            <tr>
+              <th scope="row"><span class="iso">{c.iso3}</span> {c.name}</th>
+              <td>{digits(String(c.unit), lang)}</td>
+              <td data-buy={c.iso3}>{money(c.buy, lang)}</td>
+              <td data-sell={c.iso3}>{money(c.sell, lang)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <script type="application/json" data-forex-json set:html={JSON.stringify(day)} />
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.source}</p>
+</Base>
+
+<script>
+  import "./forex.ts";
+</script>
+
+<style>
+  .sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 1rem 0 2rem;
+  }
+  .sums dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .sums dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .scroll :global(.iso) {
+    display: inline-block;
+    min-width: 2.75rem;
+    font-weight: 700;
+  }
+  .scroll :global(tbody th) {
+    font-weight: 400;
+  }
+  .scroll :global(td) {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

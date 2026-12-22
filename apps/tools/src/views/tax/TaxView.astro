@@ -1,0 +1,154 @@
+---
+/** /tax: income tax on a salary at the 2083/84 rates, slab by slab. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits, rupees } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { FISCAL_YEAR, incomeTax } from "../../lib/tax/tax.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("tax");
+const en = lang === "en";
+const input = { income: 1_200_000, retirement: 0, lifeInsurance: 0, healthInsurance: 0, ssf: false, woman: false };
+const r = incomeTax(input);
+const fy = digits(FISCAL_YEAR, lang);
+const pct = (rate: number) => digits(`${Math.round(rate * 100)}%`, lang);
+const band = (from: number, to: number) =>
+  to === Infinity ? (en ? `Above ${rupees(from, lang)}` : `${rupees(from, lang)} भन्दा माथि`) : `${rupees(from, lang)} – ${rupees(to, lang)}`;
+const t = en
+  ? {
+      title: `Income Tax Calculator Nepal ${FISCAL_YEAR}: Salary Tax Slabs | 400bc.com`,
+      description: `Work out income tax on a salary in Nepal at the ${FISCAL_YEAR} rates: 1% up to 10 lakh, then 10%, 20%, 27% and 29%, with SSF, insurance and retirement deductions. Free, no ads.`,
+      h1: `Income tax ${FISCAL_YEAR}`,
+      intro: "For a resident's yearly salary. The same slabs apply to single people and couples this year.",
+      income: "Yearly income (Rs)",
+      retirement: "EPF, CIT, SSF or pension paid in the year",
+      life: "Life insurance premium",
+      health: "Health insurance premium",
+      ssf: "I contribute to the SSF or a pension fund (no 1% tax)",
+      woman: "Woman with income only from employment (10% off)",
+      tax: "Tax for the year",
+      monthly: "A month",
+      taxable: "Taxable income",
+      deductions: "Deductions",
+      slab: "Income slab",
+      rate: "Rate",
+      taxed: "Income in slab",
+      slabTax: "Tax",
+      rebate: "Rebate",
+      check: `The ${FISCAL_YEAR} slabs from the Finance Act 2083, as tax publishers summarise them. Check ird.gov.np before you file: this is a guide, not tax advice. Remote-area and disability allowances are not included.`,
+      invalid: "Type amounts in rupees.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: `आयकर गणना ${fy}: तलबमा लाग्ने कर र स्ल्याब | 400bc.com`,
+      description: `आर्थिक वर्ष ${fy} को दरमा तलबको आयकर निकाल्नुहोस्: १० लाखसम्म १%, त्यसपछि १०%, २०%, २७% र २९%; एसएसएफ, बीमा र अवकाश कोषको छुटसहित।`,
+      h1: `आयकर ${fy}`,
+      intro: "बासिन्दा व्यक्तिको वार्षिक तलबका लागि। यस वर्ष एकल र दम्पतीको स्ल्याब एउटै छ।",
+      income: "वार्षिक आम्दानी (रु.)",
+      retirement: "वर्षभरिमा जम्मा गरेको सञ्चय कोष, नागरिक लगानी, एसएसएफ वा पेन्सन",
+      life: "जीवन बीमाको प्रिमियम",
+      health: "स्वास्थ्य बीमाको प्रिमियम",
+      ssf: "म सामाजिक सुरक्षा कोष वा पेन्सन कोषमा योगदान गर्छु (१% कर लाग्दैन)",
+      woman: "रोजगारीबाट मात्र आय भएकी महिला (१०% छुट)",
+      tax: "वार्षिक कर",
+      monthly: "मासिक",
+      taxable: "करयोग्य आय",
+      deductions: "कट्टी",
+      slab: "आयको स्ल्याब",
+      rate: "दर",
+      taxed: "स्ल्याबमा पर्ने आय",
+      slabTax: "कर",
+      rebate: "छुट",
+      check: `${fy} का स्ल्याब आर्थिक ऐन २०८३ बाट, कर प्रकाशकहरूले सारांश गरे अनुसार। विवरण बुझाउनुअघि ird.gov.np मा हेर्नुहोस्: यो मार्गदर्शन हो, कर सल्लाह होइन। दुर्गम क्षेत्र र अपाङ्गता भत्ता यसमा छैनन्।`,
+      invalid: "रकम रुपैयाँमा लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      [`What are the income tax slabs for ${FISCAL_YEAR}?`, "1% up to Rs 10 lakh, 10% from 10 to 15 lakh, 20% from 15 to 25 lakh, 27% from 25 to 40 lakh, and 29% above 40 lakh. Single people and couples use the same slabs."],
+      ["Who does not pay the 1%?", "People who contribute to the Social Security Fund or an approved pension fund do not pay the 1% on the first slab."],
+    ]
+  : [
+      [`${fy} का आयकर स्ल्याब के हुन्?`, "१० लाखसम्म १%, १० देखि १५ लाख १०%, १५ देखि २५ लाख २०%, २५ देखि ४० लाख २७%, र ४० लाखभन्दा माथि २९%। एकल र दम्पतीको स्ल्याब एउटै छ।"],
+      ["१% कसलाई लाग्दैन?", "सामाजिक सुरक्षा कोष वा स्वीकृत पेन्सन कोषमा योगदान गर्नेलाई पहिलो स्ल्याबको १% लाग्दैन।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-tax data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.income}<input name="income" inputmode="decimal" autocomplete="off" value={digits("1200000", lang)} /></label>
+    <label class="field">{t.retirement}<input name="retirement" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="field">{t.life}<input name="life" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="field">{t.health}<input name="health" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="check"><input type="checkbox" name="ssf" /> {t.ssf}</label>
+    <label class="check"><input type="checkbox" name="woman" /> {t.woman}</label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <p class="note">{t.tax}</p>
+    <p class="big">Rs <span data-out="tax">{rupees(r.tax, lang)}</span></p>
+    <dl class="sums">
+      <div><dt>{t.monthly}</dt><dd data-out="monthly">{rupees(r.tax / 12, lang)}</dd></div>
+      <div><dt>{t.taxable}</dt><dd data-out="taxable">{rupees(r.taxable, lang)}</dd></div>
+      <div><dt>{t.deductions}</dt><dd data-out="deductions">{rupees(r.deductions, lang)}</dd></div>
+      <div><dt>{t.rebate}</dt><dd data-out="rebate">{rupees(r.rebate, lang)}</dd></div>
+    </dl>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">{t.slab}</th><th scope="col">{t.rate}</th><th scope="col">{t.taxed}</th><th scope="col">{t.slabTax}</th></tr>
+      </thead>
+      <tbody data-out="rows">
+        {
+          r.rows.map((row) => (
+            <tr><th scope="row">{band(row.from, row.to)}</th><td>{pct(row.rate)}</td><td>{rupees(row.taxed, lang)}</td><td>{rupees(row.tax, lang)}</td></tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.check}</p>
+</Base>
+
+<script>
+  import "./tax.ts";
+</script>
+
+<style>
+  .check {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+  }
+  .sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0.75rem 0 0;
+  }
+  .sums dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .sums dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

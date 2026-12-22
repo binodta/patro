@@ -108,3 +108,23 @@ another release rhythm than the calendar's daily rebuild.
   sitemaps.
 - In a browser at 360 px: no sideways scroll, no tap target under 24 px,
   and typing in each group gives the figures in "Examples".
+
+## Second pass: every tool (2026-12-22)
+
+`apps/land` became `apps/tools`, which owns the site root: the home page
+(moved from `apps/web/scripts/home.mjs`), `robots.txt`, one `/sitemap.xml`,
+the 404 page, and every tool at `/<tool>` and `/<tool>/en`, listed in
+`src/lib/tools.ts`: land, preeti, unicode, words, gold, forex, fuel, tax,
+emi, units, photo. Each tool's logic is in `src/lib/<tool>/` with tests.
+
+- Preeti: our own converter over the font's key layout (the reference
+  converter we checked is CC BY-NC-SA, so none of its code is used).
+- Units: from the Standard Measurement and Weight Act, 2025 (1968).
+- Tax: the 2083/84 slabs as tax publishers summarise the Finance Act 2083;
+  the IRD's own schedule could not be read. The page says to check IRD.
+- Photo: in the browser only; presets are common sizes, labelled as such.
+- Prices: read at build time for the first view, then from nginx's cached
+  proxies `/api/gold` (FENEGOSIDA), `/api/forex` (NRB app-rate),
+  `/api/fuel` (NOC), an hour fresh, served stale up to 30 days. Gold and
+  fuel send no CORS header; proxying also keeps readers' requests on
+  400bc.com. The pod's network policy now allows DNS and HTTPS out.

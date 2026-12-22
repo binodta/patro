@@ -1,0 +1,97 @@
+---
+/** /preeti: text typed in the Preeti font, converted to Unicode as it is pasted. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { preetiToUnicode } from "../../lib/unicode/preeti.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("preeti");
+const en = lang === "en";
+const sample = "g]kfn ;'Gb/ b]z xf] . xfdL ;a}nfO{ /fd|f] ;fdu|L pknAw u/fpg rfxG5f}+ .";
+const t = en
+  ? {
+      title: "Preeti to Unicode Converter: Nepali Font to Unicode | 400bc.com",
+      description: "Paste text typed in the Preeti font and get Nepali Unicode you can use anywhere: in Word, Facebook, email and websites. Free, no ads, nothing uploaded.",
+      h1: "Preeti to Unicode",
+      intro: "Paste text that was typed in the Preeti font. It turns into Unicode as you paste, here in your browser.",
+      input: "Preeti text",
+      output: "Unicode",
+      copy: "Copy Unicode",
+      copied: "Copied",
+      clear: "Clear",
+      privacy: "The text never leaves your device: the conversion runs in this page.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "प्रीति देखि युनिकोड: प्रीति फन्टको नेपाली युनिकोडमा | 400bc.com",
+      description: "प्रीति फन्टमा टाइप गरिएको पाठ टाँस्नुहोस् र जहाँ पनि चल्ने नेपाली युनिकोड पाउनुहोस्: वर्ड, फेसबुक, इमेल र वेबसाइटमा। निःशुल्क, विज्ञापनबिना।",
+      h1: "प्रीति देखि युनिकोड",
+      intro: "प्रीति फन्टमा टाइप गरिएको पाठ टाँस्नुहोस्। टाँस्नेबित्तिकै यही ब्राउजरमा युनिकोडमा बदलिन्छ।",
+      input: "प्रीति पाठ",
+      output: "युनिकोड",
+      copy: "युनिकोड कपी गर्नुहोस्",
+      copied: "कपी भयो",
+      clear: "खाली गर्नुहोस्",
+      privacy: "पाठ तपाईंको उपकरणबाट कतै जाँदैन: परिवर्तन यही पेजमा हुन्छ।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Why does my Preeti text show as English letters?", "Preeti is a font, not a script: it draws Nepali shapes on English letter codes. Without the font installed, or when pasted somewhere that uses another font, the codes show as they are, like g]kfn for नेपाल. Unicode stores real Nepali letters, so it shows everywhere."],
+      ["Does it work for Kantipur or other fonts?", "This page reads Preeti only. Text from fonts with another layout will come out wrong."],
+    ]
+  : [
+      ["प्रीतिको पाठ किन अंग्रेजी अक्षरमा देखिन्छ?", "प्रीति लिपि होइन, फन्ट हो: यसले अंग्रेजी अक्षरको कोडमा नेपाली आकार देखाउँछ। फन्ट नभएको ठाउँमा कोड जस्ताको तस्तै देखिन्छ, जस्तै नेपाल को सट्टा g]kfn। युनिकोडमा साँच्चिकै नेपाली अक्षर हुन्छ, त्यसैले जहाँ पनि देखिन्छ।"],
+      ["कान्तिपुर वा अरू फन्ट पनि चल्छ?", "यो पेजले प्रीति मात्र पढ्छ। अर्कै लेआउटका फन्टको पाठ गलत आउँछ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <div class="pair" data-convert="preeti">
+    <label class="field">
+      {t.input}
+      <textarea id="u-in" spellcheck="false" autocomplete="off" autocapitalize="off">{sample}</textarea>
+    </label>
+    <label class="field">
+      {t.output}
+      <textarea id="u-out" lang="ne" readonly>{preetiToUnicode(sample)}</textarea>
+    </label>
+  </div>
+  <p class="actions">
+    <button class="button" type="button" data-copy="u-out" data-copied={t.copied} hidden>{t.copy}</button>
+    <button class="button quiet" type="button" data-clear hidden>{t.clear}</button>
+  </p>
+  <p class="note">{t.privacy}</p>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "../../scripts/copy.ts";
+  import "../unicode/convert.ts";
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  #u-out {
+    font-size: 1.2rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import PairView from "../../views/land/PairView.astro";
+import { pairs } from "../../lib/land/pairs.ts";
+
+export function getStaticPaths() {
+  return pairs.map((pair) => ({ params: { pair: pair.slug }, props: { pair } }));
+}
+const { pair } = Astro.props;
+---
+
+<PairView lang="ne" pair={pair} />

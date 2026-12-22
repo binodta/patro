@@ -1,0 +1,46 @@
+---
+/** Links to every conversion page, minus the one being read. */
+import { dictionary, pagePath, type Locale } from "../../lib/land/i18n.ts";
+import { pairs } from "../../lib/land/pairs.ts";
+import { pairTitle } from "../../lib/land/seo.ts";
+
+interface Props {
+  lang: Locale;
+  except?: string;
+}
+
+const { lang, except } = Astro.props;
+---
+
+<section aria-labelledby="pairs-title">
+  <h2 id="pairs-title">{dictionary[lang].common}</h2>
+  <ul role="list">
+    {
+      pairs
+        .filter((p) => p.slug !== except)
+        .map((p) => (
+          <li>
+            <a href={pagePath(lang, `/${p.slug}`)}>{pairTitle(p, lang)}</a>
+          </li>
+        ))
+    }
+  </ul>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    border-top: 1px solid var(--rule);
+  }
+  a {
+    display: block;
+    padding-block: 0.6rem;
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+/** /emi: the monthly instalment of a loan, its interest, and a year-by-year table. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits, rupees } from "../../lib/format.ts";
+import { emi, schedule } from "../../lib/emi/emi.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("emi");
+const en = lang === "en";
+const loan = { principal: 5_000_000, annualRate: 11, months: 240 };
+const pay = emi(loan);
+const rows = schedule(loan);
+const t = en
+  ? {
+      title: "EMI Calculator Nepal: Home and Car Loan Instalment | 400bc.com",
+      description: "Work out the monthly EMI of a home, car or personal loan in Nepal: instalment, total interest and a year-by-year table, on the reducing balance. Free, no ads.",
+      h1: "Loan EMI",
+      intro: "Interest on the reducing balance, as Nepal's banks charge it. Rates change: use the one your bank quotes.",
+      principal: "Loan (Rs)",
+      rate: "Interest a year (%)",
+      years: "Years",
+      monthly: "Monthly instalment",
+      interest: "Total interest",
+      total: "Total paid",
+      year: "Year",
+      principalPaid: "Principal paid",
+      interestPaid: "Interest paid",
+      balance: "Still owed",
+      invalid: "Type a loan, a rate and a term.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "EMI क्याल्कुलेटर: घर र गाडी ऋणको मासिक किस्ता | 400bc.com",
+      description: "घर, गाडी वा व्यक्तिगत ऋणको मासिक किस्ता (EMI), कुल ब्याज र वर्षैपिच्छेको तालिका, घट्दो साँवामा। निःशुल्क, विज्ञापनबिना।",
+      h1: "ऋणको किस्ता (EMI)",
+      intro: "बैंकले लिने जस्तै घट्दो साँवामा ब्याज। दर बदलिइरहन्छ: आफ्नो बैंकले भनेको दर राख्नुहोस्।",
+      principal: "ऋण (रु.)",
+      rate: "वार्षिक ब्याज (%)",
+      years: "वर्ष",
+      monthly: "मासिक किस्ता",
+      interest: "कुल ब्याज",
+      total: "जम्मा तिर्ने",
+      year: "वर्ष",
+      principalPaid: "तिरेको साँवा",
+      interestPaid: "तिरेको ब्याज",
+      balance: "बाँकी साँवा",
+      invalid: "ऋण, ब्याज र अवधि लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How is EMI calculated?", "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan, r the monthly rate (the yearly rate ÷ 12 ÷ 100) and n the number of months."],
+      ["What is the EMI on 50 lakh for 20 years at 11%?", `About Rs ${rupees(pay, "en")} a month, with Rs ${rupees(pay * 240 - 5_000_000, "en")} paid in interest over the 20 years.`],
+    ]
+  : [
+      ["EMI कसरी निकालिन्छ?", "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), जहाँ P ऋण, r मासिक दर (वार्षिक दर ÷ १२ ÷ १००) र n महिनाको सङ्ख्या हो।"],
+      ["५० लाखको २० वर्षको ११% मा EMI कति?", `मासिक करिब रु. ${rupees(pay, "ne")}, र २० वर्षमा ब्याज रु. ${rupees(pay * 240 - 5_000_000, "ne")}।`],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-emi data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.principal}<input name="principal" inputmode="decimal" autocomplete="off" value={digits("5000000", lang)} /></label>
+    <label class="field">{t.rate}<input name="rate" inputmode="decimal" autocomplete="off" value={digits("11", lang)} /></label>
+    <label class="field">{t.years}<input name="years" inputmode="decimal" autocomplete="off" value={digits("20", lang)} /></label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <p class="note">{t.monthly}</p>
+    <p class="big">Rs <span data-out="emi">{rupees(pay, lang)}</span></p>
+    <dl class="sums">
+      <div><dt>{t.interest}</dt><dd data-out="interest">{rupees(pay * loan.months - loan.principal, lang)}</dd></div>
+      <div><dt>{t.total}</dt><dd data-out="total">{rupees(pay * loan.months, lang)}</dd></div>
+    </dl>
+  </div>
+  <h2>{t.year}</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">{t.year}</th><th scope="col">{t.principalPaid}</th><th scope="col">{t.interestPaid}</th><th scope="col">{t.balance}</th></tr>
+      </thead>
+      <tbody data-out="rows">
+        {
+          rows.map((r) => (
+            <tr><th scope="row">{digits(String(r.year), lang)}</th><td>{rupees(r.principal, lang)}</td><td>{rupees(r.interest, lang)}</td><td>{rupees(r.balance, lang)}</td></tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "./emi.ts";
+</script>
+
+<style>
+  .sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0.75rem 0 0;
+  }
+  .sums dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .sums dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

@@ -1,6 +1,6 @@
-# deploy/Dockerfile needs only the built site and the nginx config.
+# deploy/Dockerfile needs only the built sites and the nginx files.
 *
 !apps/web/dist
-!apps/web/root
-!apps/land/dist
+!apps/tools/dist
 !deploy/nginx.conf
+!deploy/resolver.sh

@@ -1,0 +1,8 @@
+---
+import GoldView from "../../../views/gold/GoldView.astro";
+import { fetchAtBuild, parseGold } from "../../../lib/prices/prices.ts";
+
+const data = await fetchAtBuild("gold", parseGold);
+---
+
+<GoldView lang="en" day={data} />

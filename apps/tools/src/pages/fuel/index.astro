@@ -1,0 +1,8 @@
+---
+import FuelView from "../../views/fuel/FuelView.astro";
+import { fetchAtBuild, parseFuel } from "../../lib/prices/prices.ts";
+
+const data = await fetchAtBuild("fuel", parseFuel);
+---
+
+<FuelView lang="ne" groups={data} />

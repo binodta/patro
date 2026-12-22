@@ -1,0 +1,8 @@
+---
+import ForexView from "../../../views/forex/ForexView.astro";
+import { fetchAtBuild, parseForex } from "../../../lib/prices/prices.ts";
+
+const data = await fetchAtBuild("forex", parseForex);
+---
+
+<ForexView lang="en" day={data} />

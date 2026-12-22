@@ -1,0 +1,157 @@
+---
+/** /units: tola, lal, pau, ser, dharni, man in grams; mana, pathi, muri in litres. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { amount, digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { GRAMS, LITRES, type Measure, type Weight } from "../../lib/units/units.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("units");
+const en = lang === "en";
+const names: Record<Weight | Measure, [string, string]> = {
+  lal: ["लाल", "lal"], tola: ["तोला", "tola"], pau: ["पाउ", "pau"], ser: ["सेर", "ser"], dharni: ["धार्नी", "dharni"],
+  man: ["मन", "man"], g: ["ग्राम", "grams"], kg: ["किलो", "kg"],
+  mana: ["माना", "mana"], pathi: ["पाथी", "pathi"], muri: ["मुरी", "muri"], l: ["लिटर", "litres"],
+};
+const name = (u: Weight | Measure) => names[u][en ? 1 : 0];
+const weights = Object.keys(GRAMS) as Weight[];
+const measures = Object.keys(LITRES) as Measure[];
+const t = en
+  ? {
+      title: "Tola to Gram, Dharni to Kg, Pathi to Litre: Nepali Units Converter | 400bc.com",
+      description: "Convert Nepal's old weights and measures: 1 tola = 11.66 g, 1 dharni = 2.39 kg, 1 pathi = 4.55 litres, with lal, pau, ser, man, mana and muri. From the Standard Measurement and Weight Act.",
+      h1: "Tola, dharni, pathi",
+      intro: "Type an amount in any box: the others change to match.",
+      weight: "Weight",
+      volume: "Grain by volume",
+      glance: "The units at a glance",
+      unit: "Unit",
+      in: "In",
+      invalid: "Type a number.",
+      source: "Figures from the schedule of the Standard Measurement and Weight Act, 2025 (1968). The lal is the gold trade's: 100 lal to a tola.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "तोला ग्राममा, धार्नी किलोमा, पाथी लिटरमा: नेपाली नापतौल | 400bc.com",
+      description: "नेपालका पुराना नापतौल बदल्नुहोस्: १ तोला = ११.६६ ग्राम, १ धार्नी = २.३९ किलो, १ पाथी = ४.५५ लिटर; लाल, पाउ, सेर, मन, माना र मुरीसहित।",
+      h1: "तोला, धार्नी, पाथी",
+      intro: "कुनै पनि खानामा लेख्नुहोस्: बाँकी आफैं बदलिन्छन्।",
+      weight: "तौल",
+      volume: "अन्न (आयतन)",
+      glance: "एकाइहरू एकै ठाउँमा",
+      unit: "एकाइ",
+      in: "मा",
+      invalid: "अङ्कमा लेख्नुहोस्।",
+      source: "अङ्क नाप तथा तौल ऐन, २०२५ को अनुसूचीबाट। लाल सुनचाँदी व्यापारको हो: १ तोला = १०० लाल।",
+      faqTitle: "प्रश्नहरू",
+    };
+const glance: [Weight | Measure, string][] = [
+  ["tola", `${amount(GRAMS.tola, lang)} ${name("g")}`],
+  ["lal", `${amount(GRAMS.lal, lang)} ${name("g")}`],
+  ["pau", `${amount(GRAMS.pau, lang)} ${name("g")}`],
+  ["ser", `${amount(GRAMS.ser, lang)} ${name("g")}`],
+  ["dharni", `${amount(GRAMS.dharni / 1000, lang)} ${name("kg")}`],
+  ["man", `${amount(GRAMS.man / 1000, lang)} ${name("kg")}`],
+  ["mana", `${amount(LITRES.mana, lang)} ${name("l")}`],
+  ["pathi", `${amount(LITRES.pathi, lang)} ${name("l")}`],
+  ["muri", `${amount(LITRES.muri, lang)} ${name("l")}`],
+];
+const faq: [string, string][] = en
+  ? [
+      ["How many grams is one tola?", "One tola is 11.6638 grams under the Act; gold dealers round it to 11.664 g. 10 grams is about 0.857 tola."],
+      ["How many kg is a dharni?", "One dharni is 2.3934 kg, which is 12 pau. A man is 40 ser, about 37.32 kg."],
+      ["How many mana in a pathi, and pathi in a muri?", "8 mana make a pathi (4.546 litres), and 20 pathi make a muri (90.92 litres)."],
+    ]
+  : [
+      ["एक तोलामा कति ग्राम?", "ऐनअनुसार एक तोला ११.६६३८ ग्राम हो; सुन व्यापारीले ११.६६४ ग्राम मान्छन्। १० ग्राम करिब ०.८५७ तोला हो।"],
+      ["एक धार्नीमा कति किलो?", "एक धार्नी २.३९३४ किलो, अर्थात् १२ पाउ हो। एक मन ४० सेर, करिब ३७.३२ किलो हो।"],
+      ["एक पाथीमा कति माना, र मुरीमा कति पाथी?", "८ माना = १ पाथी (४.५४६ लिटर), र २० पाथी = १ मुरी (९०.९२ लिटर)।"],
+    ];
+const value = (n: number) => digits(String(Number(n.toPrecision(6))), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="units" data-units data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <fieldset data-kind="weight">
+      <legend>{t.weight}</legend>
+      <div class="fields">
+        {
+          weights.map((u) => (
+            <label class="field">
+              {name(u)}
+              <input data-unit={u} inputmode="decimal" autocomplete="off" value={value(GRAMS.tola / GRAMS[u])} />
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <fieldset data-kind="measure">
+      <legend>{t.volume}</legend>
+      <div class="fields">
+        {
+          measures.map((u) => (
+            <label class="field">
+              {name(u)}
+              <input data-unit={u} inputmode="decimal" autocomplete="off" value={value(LITRES.pathi / LITRES[u])} />
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p class="error" data-error hidden></p>
+  </form>
+  <h2>{t.glance}</h2>
+  <table>
+    <tbody>
+      {
+        glance.map(([u, v]) => (
+          <tr>
+            <th scope="row">{(en ? "1 " : "१ ") + name(u)}</th>
+            <td>{v}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.source}</p>
+</Base>
+
+<script>
+  import "./units.ts";
+</script>
+
+<style>
+  .units {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  fieldset {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  legend {
+    padding: 0 0.35rem;
+    color: var(--muted);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.75rem;
+  }
+  tbody th {
+    font-weight: 600;
+    width: 40%;
+  }
+</style>

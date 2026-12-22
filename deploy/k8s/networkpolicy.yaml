@@ -1,4 +1,5 @@
-# Only Traefik (kube-system) reaches nginx, and nginx reaches nothing.
+# Only Traefik (kube-system) reaches nginx. nginx reaches only DNS and
+# HTTPS outside the cluster: the /api/* price sources (.arch/0008).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -19,4 +20,20 @@ spec:
       ports:
         - protocol: TCP
           port: 8080
-  egress: []
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
+      ports:
+        - protocol: TCP
+          port: 443

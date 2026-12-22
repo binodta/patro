@@ -1,0 +1,124 @@
+---
+/** /unicode: Nepali typed in Roman letters, written in Devanagari as it is typed. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { romanToUnicode } from "../../lib/unicode/roman.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("unicode");
+const en = lang === "en";
+const sample = "nepaal sundar desh ho. mero naam raam ho.";
+const t = en
+  ? {
+      title: "Nepali Unicode Typing: Romanised to Nepali Converter | 400bc.com",
+      description: "Type Nepali in English letters and get Devanagari Unicode: mero naam becomes मेरो नाम. Copy it into Facebook, Word or email. Free, no ads, no install.",
+      h1: "Nepali Unicode typing",
+      intro: "Type Nepali in Roman letters. It is written in Devanagari as you type.",
+      input: "Romanised Nepali",
+      output: "Nepali Unicode",
+      copy: "Copy Nepali",
+      copied: "Copied",
+      clear: "Clear",
+      privacy: "What you type never leaves your device.",
+      keys: "Which letters to type",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "नेपाली युनिकोड टाइपिङ: रोमनबाट नेपाली | 400bc.com",
+      description: "अंग्रेजी अक्षरमा नेपाली लेख्नुहोस्, देवनागरी युनिकोड पाउनुहोस्: mero naam लेख्दा मेरो नाम। फेसबुक, वर्ड वा इमेलमा कपी गर्नुहोस्। निःशुल्क।",
+      h1: "नेपाली युनिकोड टाइपिङ",
+      intro: "रोमन अक्षरमा नेपाली लेख्नुहोस्। लेख्दै जाँदा देवनागरीमा आउँछ।",
+      input: "रोमनमा नेपाली",
+      output: "नेपाली युनिकोड",
+      copy: "नेपाली कपी गर्नुहोस्",
+      copied: "कपी भयो",
+      clear: "खाली गर्नुहोस्",
+      privacy: "तपाईंले लेखेको कतै जाँदैन।",
+      keys: "कुन अक्षर थिच्ने",
+      faqTitle: "प्रश्नहरू",
+    };
+const keys: [string, string][] = [
+  ["a aa i ee u oo", "अ आ इ ई उ ऊ"], ["e ai o au", "ए ऐ ओ औ"], ["A I U", "आ ई ऊ"],
+  ["k kh g gh", "क ख ग घ"], ["ch chh j jh", "च छ ज झ"], ["T Th D Dh N", "ट ठ ड ढ ण"],
+  ["t th d dh n", "त थ द ध न"], ["p ph/f b bh m", "प फ ब भ म"], ["y r l w/v", "य र ल व"],
+  ["sh Sh s h", "श ष स ह"], ["ksh gy", "क्ष ज्ञ"], ["M ~ H", "ं ँ ः"], [". ..", "। ."],
+];
+const faq: [string, string][] = en
+  ? [
+      ["How do I type आ, ई and ऊ?", "Double the vowel or use a capital: aa or A for आ, ee or I for ई, oo or U for ऊ. So aamaa gives आमा."],
+      ["How do I type half letters like the र in गर्नु?", "Type the consonants one after the other with no vowel between: garnu gives गर्नु, and shree gives श्री."],
+    ]
+  : [
+      ["आ, ई र ऊ कसरी लेख्ने?", "स्वर दोहोर्याउनुहोस् वा ठूलो अक्षर: आ का लागि aa वा A, ई का लागि ee वा I, ऊ का लागि oo वा U। aamaa लेख्दा आमा।"],
+      ["गर्नु को आधा र जस्ता अक्षर कसरी?", "बीचमा स्वर नराखी व्यञ्जन लगातार लेख्नुहोस्: garnu लेख्दा गर्नु, shree लेख्दा श्री।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <div class="pair" data-convert="roman">
+    <label class="field">
+      {t.input}
+      <textarea id="u-in" spellcheck="false" autocomplete="off" autocapitalize="off">{sample}</textarea>
+    </label>
+    <label class="field">
+      {t.output}
+      <textarea id="u-out" lang="ne" readonly>{romanToUnicode(sample)}</textarea>
+    </label>
+  </div>
+  <p class="actions">
+    <button class="button" type="button" data-copy="u-out" data-copied={t.copied} hidden>{t.copy}</button>
+    <button class="button quiet" type="button" data-clear hidden>{t.clear}</button>
+  </p>
+  <p class="note">{t.privacy}</p>
+  <h2>{t.keys}</h2>
+  <table class="keys">
+    <tbody>
+      {
+        keys.map(([typed, out]) => (
+          <tr>
+            <th scope="row" lang="en"><code>{typed}</code></th>
+            <td lang="ne">{out}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "../../scripts/copy.ts";
+  import "../unicode/convert.ts";
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .keys code {
+    font-size: 1rem;
+  }
+  .keys td {
+    font-size: 1.15rem;
+  }
+  #u-out {
+    font-size: 1.2rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+</style>

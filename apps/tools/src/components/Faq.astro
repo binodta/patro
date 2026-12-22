@@ -1,0 +1,36 @@
+---
+/** Questions and answers under a tool; the same pairs go into its FAQPage data. */
+interface Props {
+  title: string;
+  items: [string, string][];
+}
+const { title, items } = Astro.props;
+---
+
+<section aria-labelledby="faq-title">
+  <h2 id="faq-title">{title}</h2>
+  <dl>
+    {
+      items.map(([q, a]) => (
+        <>
+          <dt>{q}</dt>
+          <dd>{a}</dd>
+        </>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-weight: 600;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+  dd {
+    margin: 0.3rem 0 0.8rem;
+  }
+</style>

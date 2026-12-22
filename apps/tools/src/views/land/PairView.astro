@@ -1,0 +1,79 @@
+---
+/** /land/ropani-to-square-feet: the answer, a converter, a table of amounts. */
+import Base from "../../layouts/Base.astro";
+import Converter from "./Converter.astro";
+import PairLinks from "./PairLinks.astro";
+import { amount, digits } from "../../lib/format.ts";
+import { dictionary, pagePath, unitNames, type Locale } from "../../lib/land/i18n.ts";
+import { TABLE_AMOUNTS, type Pair } from "../../lib/land/pairs.ts";
+import { crumbs, oneIs, pairMeta, pairTitle } from "../../lib/land/seo.ts";
+import { fromSqft, toSqft } from "../../lib/land/units.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  pair: Pair;
+}
+
+const { lang, pair } = Astro.props;
+const t = dictionary[lang];
+const u = unitNames[lang];
+const meta = pairMeta(pair, lang);
+const title = pairTitle(pair, lang);
+const convert = (x: number) => fromSqft(toSqft(x, pair.from), pair.to);
+---
+
+<Base
+  lang={lang}
+  tool={toolBySlug("land")}
+  path={`/${pair.slug}`}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={[crumbs(lang, [title, `/${pair.slug}`])]}
+>
+  <h1>{title}</h1>
+  <p class="answer">{oneIs(pair, lang)}</p>
+  <Converter lang={lang} sqft={toSqft(1, pair.from)} />
+
+  <section aria-labelledby="table-title">
+    <h2 id="table-title">{title}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{u[pair.from]}</th>
+          <th scope="col">{u[pair.to]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          TABLE_AMOUNTS.map((x) => (
+            <tr>
+              <th scope="row">{digits(String(x), lang)}</th>
+              <td>{amount(convert(x), lang)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <PairLinks lang={lang} except={pair.slug} />
+  <p class="back"><a href={pagePath(lang, "/")}>{t.name}</a></p>
+  <p slot="note">{t.lalpurja}</p>
+</Base>
+
+<style>
+  .answer {
+    margin: 0.5rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  tbody th {
+    font-weight: 600;
+    width: 40%;
+  }
+  .back {
+    margin-top: 2rem;
+  }
+</style>

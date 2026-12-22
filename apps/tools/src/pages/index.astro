@@ -1,0 +1,154 @@
+---
+/**
+ * 400bc.com's home page (.arch/0007, moved here by .arch/0008): the
+ * calendar first, then every tool, each in both languages. No script, its
+ * stylesheet inline, the calendar's wordmark font. It names this BS year's
+ * holiday list, so it reads data/range.json; the image is rebuilt daily.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { tools } from "../lib/tools.ts";
+
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as { years: Record<string, { start_ad: string }[]> };
+// The Nepal day (+05:45) and its BS year: the last year started by then.
+const day = new Date(Date.now() + (5 * 60 + 45) * 60_000).toISOString().slice(0, 10);
+const year = Number(Object.keys(range.years).filter((y) => range.years[y][0].start_ad <= day).at(-1));
+const deva = (n: number) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]);
+const hasHolidays = existsSync(join(data, `events/${year}.json`));
+
+type Row = [string, string, string, string, string];
+const calendar = (
+  [
+    ["/converter", "मिति परिवर्तक", "Date converter", "बि.सं. ↔ ई.सं.", "BS to AD and back"],
+    ["/age", "उमेर गणना", "Age calculator", "वर्ष, महिना र दिनमा", "In BS years, months and days"],
+    hasHolidays && [`/${year}/holidays`, `सार्वजनिक बिदा ${deva(year)}`, `Public holidays ${year}`, "पूरा सूची", "The full list"],
+    ["/festivals", "चाडपर्व", "Festivals", "दशैं, तिहार, छठ…", "Dashain, Tihar, Chhath…"],
+    ["/subscribe", "आफ्नो क्यालेन्डरमा", "In your calendar app", "बिदा र चाडपर्व", "Holidays and festivals"],
+  ].filter(Boolean) as Row[]
+).map(([path, ne, en, neNote, enNote]) => ({ ne: `/calendar${path}`, en: `/calendar/en${path}`, neName: ne, enName: en, neNote, enNote }));
+const toolRows = tools.map((t) => ({ ne: `/${t.slug}`, en: `/${t.slug}/en`, neName: t.ne, enName: t.en, neNote: t.neNote, enNote: t.enNote }));
+const title = "400bc.com – Nepali Patro and everyday tools for Nepal";
+const description =
+  "Free tools for everyday life in Nepal, with no ads and no sign-up: Nepali Patro, the Bikram Sambat calendar, Preeti to Unicode, Nepali typing, land area, gold, exchange rates, fuel prices, income tax, EMI, amount in words and a photo resizer for forms.";
+const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "400bc.com", url: "https://400bc.com/", inLanguage: ["ne", "en"] };
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://400bc.com/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://400bc.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="The Nepali calendar and everyday tools for Nepal. Free, no ads." />
+    <meta property="og:image" content="https://400bc.com/calendar/og-en.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/calendar/fonts/patro-display-deva.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:inline>
+    @font-face {
+      font-family: "Patro Display";
+      src: url(/calendar/fonts/patro-display-deva.woff2) format("woff2");
+      font-display: swap;
+    }
+    :root {
+      --paper: #fafaf8; --ink: #22223b; --muted: #6b6a7a; --rule: #e3e2dc; --sindoor: #d0201a;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #16172a; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --sindoor: #ff5a4e; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+    }
+    main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    .site { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+    .pitch { margin: 0.25rem 0 0; color: var(--muted); }
+    .patro {
+      display: block;
+      margin-top: 3rem;
+      padding-block: 1.75rem;
+      border-block: 1px solid var(--rule);
+      color: inherit;
+      text-decoration: none;
+    }
+    .mark { font-family: "Patro Display", "Noto Serif Devanagari", serif; font-size: 4.5rem; line-height: 1; color: var(--sindoor); }
+    .patro h1 { margin: 0.75rem 0 0; font-size: 1.563rem; line-height: 1.25; }
+    .patro p { margin: 0.35rem 0 0; color: var(--muted); }
+    .open { display: inline-block; margin-top: 1rem; padding: 0.55rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; }
+    .patro:hover .open, .patro:focus-visible .open { background: var(--sindoor); }
+    h2 { margin: 2.5rem 0 0.5rem; font-size: 1rem; color: var(--muted); font-weight: 400; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1.5rem;
+      padding-block: 0.8rem;
+      border-top: 1px solid var(--rule);
+    }
+    li a { font-weight: 600; color: var(--ink); text-underline-offset: 0.2em; padding-block: 0.15rem; }
+    li .note { grid-row: 2; font-size: 0.875rem; color: var(--muted); }
+    li .en, li .note:last-child { grid-column: 2; }
+    li .note:last-child { grid-row: 2; }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: var(--muted); }
+    a:focus-visible { outline: 2px solid #2f5bd3; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="site">400bc.com</p>
+      <p class="pitch">Everyday tools for Nepal. Free, no ads, no sign-up.</p>
+
+      <a class="patro" href="/calendar" lang="ne">
+        <span class="mark" aria-hidden="true">पात्रो</span>
+        <h1>नेपाली पात्रो <span lang="en">· Nepali Patro</span></h1>
+        <p>आजको मिति, तिथि, चाडपर्व र सार्वजनिक बिदा</p>
+        <p lang="en">Today's Nepali date, tithi, festivals and public holidays</p>
+        <span class="open">पात्रो हेर्नुहोस्</span>
+      </a>
+
+      <h2>औजारहरू <span lang="en">· Tools</span></h2>
+      <ul role="list">
+        {
+          toolRows.map((r) => (
+            <li>
+              <a href={r.ne} lang="ne">{r.neName}</a>
+              <span class="note" lang="ne">{r.neNote}</span>
+              <a class="en" href={r.en}>{r.enName}</a>
+              <span class="note">{r.enNote}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>पात्रोमा अरू <span lang="en">· Also in the calendar</span></h2>
+      <ul role="list">
+        {
+          calendar.map((r) => (
+            <li>
+              <a href={r.ne} lang="ne">{r.neName}</a>
+              <span class="note" lang="ne">{r.neNote}</span>
+              <a class="en" href={r.en}>{r.enName}</a>
+              <span class="note">{r.enNote}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <footer>
+        <p><a href="/calendar/en" style="color: inherit; display: inline-block; padding-block: 0.4rem">Nepali calendar in English</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

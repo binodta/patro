@@ -1,0 +1,309 @@
+---
+/**
+ * Every tool page: head (canonical, hreflang, share card, structured data),
+ * a slim header with the domain, the tool and the language switch, and a
+ * footer with the tool's note and every other tool. The calendar's colours,
+ * system fonts only (.arch/0008).
+ */
+import { SITE, calendarHref, common, href, type Locale } from "../lib/site.ts";
+import { tools, type Tool } from "../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  /** The tool this page belongs to; none for the 404 page. */
+  tool?: Tool;
+  path?: string;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { lang, tool, path = "/", title, description, jsonLd = [], noindex = false } = Astro.props;
+const c = common[lang];
+const other: Locale = lang === "en" ? "ne" : "en";
+const nePath = tool ? href(tool.slug, "ne", path) : "/";
+const enPath = tool ? href(tool.slug, "en", path) : "/";
+const canonical = SITE + (lang === "en" ? enPath : nePath);
+const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="ne" href={SITE + nePath} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={SITE + enPath} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE + nePath} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="400bc.com" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
+    {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <header class="top page">
+      <a class="domain" href="/">{c.home}</a>
+      {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
+      {
+        tool && (
+          <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
+            {c.switchLang}
+          </a>
+        )
+      }
+    </header>
+    <main class="page"><slot /></main>
+    <footer class="page">
+      <slot name="note" />
+      <nav aria-label={c.tools}>
+        <a href={calendarHref(lang)}>{c.calendar}</a>
+        {tools.filter((t) => t !== tool).map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #fafaf8;
+    --ink: #22223b;
+    --muted: #6b6a7a;
+    --rule: #e3e2dc;
+    --field: #ffffff;
+    --accent: #0f6b5c;
+    --focus: #2f5bd3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16172a;
+      --ink: #edebe4;
+      --muted: #a3a1b3;
+      --rule: #2c2d45;
+      --field: #1f2036;
+      --accent: #5fd4bd;
+      --focus: #8fb0ff;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.55 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  }
+  .page {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    line-height: 1.2;
+  }
+  h2 {
+    margin: 2.75rem 0 0.75rem;
+    font-size: 1.2rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    text-align: start;
+    padding: 0.55rem 1rem 0.55rem 0;
+    border-top: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  thead th {
+    border-top: 0;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  /* What the tools share: an intro line, a form of labelled fields, buttons,
+     and the answer they give. */
+  .intro {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+  .form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .field input,
+  .field select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-bottom: 2px solid var(--ink);
+    border-radius: 6px 6px 0 0;
+  }
+  .field input {
+    font-variant-numeric: tabular-nums;
+  }
+  textarea {
+    display: block;
+    min-height: 9rem;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+  }
+  .check input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .button.quiet {
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+  }
+  .button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .result {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .big {
+    margin: 0;
+    font-size: clamp(1.5rem, 6vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .error {
+    color: #d0201a;
+  }
+  @media (prefers-color-scheme: dark) {
+    .error {
+      color: #ff5a4e;
+    }
+  }
+  [hidden] {
+    display: none !important;
+  }
+</style>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    padding-block: 1.25rem 1.75rem;
+  }
+  .domain {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tool {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lang {
+    margin-left: auto;
+    padding-block: 0.3rem;
+  }
+  main {
+    min-height: 60vh;
+  }
+  footer {
+    margin-top: 3.5rem;
+    padding-block: 2rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  footer :global(p) {
+    max-width: 40rem;
+    margin: 0 0 1rem;
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  footer nav a {
+    color: var(--ink);
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+</style>

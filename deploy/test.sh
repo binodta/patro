@@ -56,17 +56,37 @@ check /calendar/holidays.ics       200 "$hour" "text/calendar; charset=utf-8" "B
 check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
 check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
-check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/land/sitemap.xml"
+check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/sitemap.xml"
+check /sitemap.xml          200 "$html" "text/xml" "https://400bc.com/land/en/ropani-to-square-feet"
 check /land                 200 "$html" "text/html" 'lang="ne"'
 check /land/en              200 "$html" "text/html" 'lang="en"'
 check /land/ropani-to-square-feet 200 "$html" "text/html" "५,४७६"
 check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
 check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
 check /land/nope            404 "$html" "text/html" "404"
-check /land/sitemap.xml     200 "$html" "text/xml" "https://400bc.com/land/en/ropani-to-square-feet"
+# Every tool answers in both languages (.arch/0008).
+for tool in preeti unicode words gold forex fuel tax emi units photo; do
+  check "/$tool"            200 "$html" "text/html" 'lang="ne"'
+  check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
+done
+check /words/en             200 "$html" "text/html" "one lakh twenty-five thousand"
+check /preeti               200 "$html" "text/html" "नेपाल सुन्दर देश हो"
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
 check /index.html           404 "$html" "text/html"
+
+# The price proxies: today's JSON, or a gateway error if the publisher is
+# down and nothing is cached yet. Never a 404, an HTML page or a POST.
+for api in gold forex fuel; do
+  got=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 30 "http://127.0.0.1:$port/api/$api")
+  case $got in
+    "200 application/json"*) echo "ok   /api/$api" ;;
+    502\ *|504\ *) echo "ok   /api/$api (source unreachable: $got)" ;;
+    *) echo "FAIL /api/$api: $got (want 200 application/json, or 502/504)"; fail=1 ;;
+  esac
+done
+post=$(curl -s -o /dev/null -w '%{http_code}' -X POST "http://127.0.0.1:$port/api/gold")
+if [[ $post == 403 ]]; then echo "ok   POST /api/gold refused"; else echo "FAIL POST /api/gold: $post (want 403)"; fail=1; fi
 
 # Redirects: /patro to the calendar (permanent).
 redirect() {

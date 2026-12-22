@@ -1,0 +1,128 @@
+---
+/** /words: an amount in figures, in words for a cheque, in Nepali and English. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { money } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { chequeWords } from "../../lib/words/words.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("words");
+const en = lang === "en";
+const sample = 125350.5;
+const t = en
+  ? {
+      title: "Amount in Words: Rupees in Nepali and English for Cheques | 400bc.com",
+      description: "Write any amount in words for a cheque or bill: lakh and crore, in Nepali (एक लाख पच्चीस हजार) and English, with paisa. Free, no ads.",
+      h1: "Amount in words",
+      intro: "Type an amount in rupees. The words are written for a cheque, in both languages.",
+      amount: "Amount (Rs)",
+      figure: "In figures",
+      ne: "In Nepali",
+      en: "In English",
+      copy: "Copy",
+      copied: "Copied",
+      tooBig: "Up to 99 kharab, with paisa.",
+      invalid: "Type a number.",
+      scales: "Lakh and crore",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "अङ्कलाई अक्षरमा: चेकका लागि रकम नेपाली र अंग्रेजीमा | 400bc.com",
+      description: "चेक वा बिलका लागि जुनसुकै रकम अक्षरमा लेख्नुहोस्: लाख र करोडमा, नेपाली र अंग्रेजीमा, पैसासहित। निःशुल्क, विज्ञापनबिना।",
+      h1: "अङ्कलाई अक्षरमा",
+      intro: "रकम रुपैयाँमा लेख्नुहोस्। चेकमा लेखिने गरी दुवै भाषामा अक्षर आउँछ।",
+      amount: "रकम (रु.)",
+      figure: "अङ्कमा",
+      ne: "नेपालीमा",
+      en: "अंग्रेजीमा",
+      copy: "कपी",
+      copied: "कपी भयो",
+      tooBig: "९९ खर्बसम्म, पैसासहित।",
+      invalid: "अङ्कमा लेख्नुहोस्।",
+      scales: "लाख र करोड",
+      faqTitle: "प्रश्नहरू",
+    };
+const scales: [string, string, string][] = [
+  ["1,00,000", "एक लाख", "one lakh = 100 thousand"],
+  ["10,00,000", "दश लाख", "ten lakh = 1 million"],
+  ["1,00,00,000", "एक करोड", "one crore = 10 million"],
+  ["1,00,00,00,000", "एक अर्ब", "one arab = 1 billion"],
+  ["1,00,00,00,00,000", "एक खर्ब", "one kharab = 100 billion"],
+];
+const faq: [string, string][] = en
+  ? [
+      ["How do I write 1,25,000 in words on a cheque?", "Rupees one lakh twenty-five thousand only. In Nepali: रुपैयाँ एक लाख पच्चीस हजार मात्र."],
+      ["How much is one crore?", "One crore is 1,00,00,000: a hundred lakh, or ten million."],
+    ]
+  : [
+      ["चेकमा १,२५,००० कसरी लेख्ने?", "रुपैयाँ एक लाख पच्चीस हजार मात्र। अंग्रेजीमा: Rupees one lakh twenty-five thousand only."],
+      ["एक करोडमा कति लाख हुन्छ?", "एक करोड १,००,००,०००, अर्थात् सय लाख हो।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-words data-lang={lang} data-invalid={t.invalid} data-too-big={t.tooBig} onsubmit="return false">
+    <label class="field">
+      {t.amount}
+      <input name="amount" inputmode="decimal" autocomplete="off" value={en ? "125350.50" : "१२५३५०.५०"} />
+    </label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <p class="note">{t.figure}</p>
+    <p class="big" id="w-figure">{money(sample, lang)}</p>
+    <p class="note">{t.ne} <button class="button quiet small" type="button" data-copy="w-ne" data-copied={t.copied} hidden>{t.copy}</button></p>
+    <p class="words" id="w-ne" lang="ne">{chequeWords(sample, "ne")}</p>
+    <p class="note">{t.en} <button class="button quiet small" type="button" data-copy="w-en" data-copied={t.copied} hidden>{t.copy}</button></p>
+    <p class="words" id="w-en" lang="en">{chequeWords(sample, "en")}</p>
+  </div>
+  <h2>{t.scales}</h2>
+  <table>
+    <tbody>
+      {
+        scales.map(([n, ne, enName]) => (
+          <tr>
+            <th scope="row">{en ? n : n.replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)])}</th>
+            <td>{en ? enName : ne}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "../../scripts/copy.ts";
+  import "./words.ts";
+</script>
+
+<style>
+  .words {
+    margin: 0.2rem 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .result .note {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .result .big {
+    margin-bottom: 1rem;
+  }
+  :global(.button.small) {
+    min-height: 2rem;
+    padding: 0.1rem 0.9rem;
+    font-size: 0.85rem;
+  }
+</style>
