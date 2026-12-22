@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bandOf, gpa, gradeOf } from "./gpa.ts";
+import { bandOf, cgpa, gpa, gradeOf } from "./gpa.ts";
 
 test("each band's edges", () => {
   assert.deepEqual(gradeOf(90), { grade: "A+", point: 4 });
@@ -19,4 +19,10 @@ test("a GPA's grade and band of marks", () => {
   assert.deepEqual(bandOf(3.76), { grade: "A", from: 80, to: 90 });
   assert.deepEqual(bandOf(4), { grade: "A+", from: 90, to: 100 });
   assert.equal(bandOf(1.2), null);
+});
+
+test("a CGPA weights each term by its credits", () => {
+  // (3.5 x 15 + 3.0 x 18 + 3.8 x 12) / 45 = 152.1 / 45 = 3.38
+  assert.equal(cgpa([{ gpa: 3.5, credit: 15 }, { gpa: 3.0, credit: 18 }, { gpa: 3.8, credit: 12 }]), 3.38);
+  assert.equal(cgpa([]), null);
 });

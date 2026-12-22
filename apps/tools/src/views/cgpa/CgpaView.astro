@@ -1,0 +1,118 @@
+---
+/** /cgpa: a university CGPA from each semester's GPA and credits. */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("cgpa");
+const en = lang === "en";
+const ROWS = 8;
+const t = en
+  ? {
+      title: "CGPA Calculator: TU, KU, PU Semester GPA to CGPA | 400bc.com",
+      description: "Work out your CGPA from each semester's GPA and credit hours, as Tribhuvan, Kathmandu and Pokhara universities weight them.",
+      h1: "CGPA calculator",
+      intro: "Type each semester's GPA and its credit hours from your grade sheet. Leave the rest empty.",
+      term: "Semester",
+      gpa: "GPA",
+      credit: "Credits",
+      result: "CGPA",
+      empty: "Type GPAs to see the CGPA.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "सीजीपीए क्याल्कुलेटर: टीयू, केयू, पीयू सेमेस्टर जीपीएबाट सीजीपीए | 400bc.com",
+      description: "प्रत्येक सेमेस्टरको जीपीए र क्रेडिट आवरबाट सीजीपीए निकाल्नुहोस्, त्रिभुवन, काठमाडौं र पोखरा विश्वविद्यालयले जस्तै भार दिएर।",
+      h1: "सीजीपीए गणना",
+      intro: "ग्रेड सिटबाट प्रत्येक सेमेस्टरको जीपीए र क्रेडिट आवर लेख्नुहोस्। बाँकी खाली छोड्नुहोस्।",
+      term: "सेमेस्टर",
+      gpa: "जीपीए",
+      credit: "क्रेडिट",
+      result: "सीजीपीए",
+      empty: "सीजीपीए हेर्न जीपीए लेख्नुहोस्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How is a CGPA worked out?", "Each semester's GPA is multiplied by its credit hours, the results are added, and the sum is divided by all the credit hours: (3.5 × 15 + 3.0 × 18 + 3.8 × 12) ÷ 45 = 3.38."],
+      ["Can I turn a CGPA into a percentage?", "Each university, and some faculties, publish their own scale. Use the one printed on your transcript; this page does not guess one."],
+    ]
+  : [
+      ["सीजीपीए कसरी निकालिन्छ?", "प्रत्येक सेमेस्टरको जीपीएलाई क्रेडिट आवरले गुणन गरी जोडिन्छ, र जम्मा क्रेडिट आवरले भाग गरिन्छ: (३.५ × १५ + ३.० × १८ + ३.८ × १२) ÷ ४५ = ३.३८।"],
+      ["सीजीपीएलाई प्रतिशतमा बदल्न मिल्छ?", "हरेक विश्वविद्यालय र कतिपय सङ्कायको आफ्नै तालिका हुन्छ। ट्रान्सक्रिप्टमा छापिएको तालिका प्रयोग गर्नुहोस्; यो पेजले अनुमान गर्दैन।"],
+    ];
+const n = (x: number) => digits(String(x), lang);
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form data-cgpa data-lang={lang} data-empty={t.empty} onsubmit="return false">
+    <table class="terms">
+      <thead><tr><th>{t.term}</th><th>{t.gpa}</th><th>{t.credit}</th></tr></thead>
+      <tbody>
+        {Array.from({ length: ROWS }, (_, i) => (
+          <tr>
+            <td>{n(i + 1)}</td>
+            <td><input name="gpa" inputmode="decimal" autocomplete="off" aria-label={`${t.term} ${i + 1}: ${t.gpa}`} /></td>
+            <td><input name="credit" inputmode="decimal" autocomplete="off" aria-label={`${t.term} ${i + 1}: ${t.credit}`} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </form>
+  <div class="result" aria-live="polite">
+    <dl class="rows"><div class="total"><dt>{t.result}</dt><dd data-cgpa-out>–</dd></div></dl>
+    <p class="note" data-cgpa-note>{t.empty}</p>
+  </div>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .terms input {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    padding: 0.4rem 0.5rem;
+  }
+  .terms td {
+    vertical-align: middle;
+  }
+  .terms td:first-child {
+    width: 5rem;
+  }
+  .note {
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { digits } from "../../lib/format.ts";
+  import { cgpa, type Term } from "../../lib/edu/gpa.ts";
+  import { parseAmount } from "../../lib/land/units.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-cgpa]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const out = document.querySelector("[data-cgpa-out]") as HTMLElement;
+    const note = document.querySelector("[data-cgpa-note]") as HTMLElement;
+    form.addEventListener("input", () => {
+      const terms: Term[] = [];
+      for (const row of form.querySelectorAll("tbody tr")) {
+        const [g, c] = row.querySelectorAll("input");
+        const gpa = parseAmount(g.value), credit = parseAmount(c.value);
+        if (gpa >= 0 && gpa <= 4 && credit > 0) terms.push({ gpa, credit });
+      }
+      const r = cgpa(terms);
+      out.textContent = r === null ? "–" : digits(r.toFixed(2), lang);
+      note.hidden = r !== null;
+    });
+  }
+</script>

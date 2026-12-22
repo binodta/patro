@@ -50,3 +50,15 @@ export function bandOf(point: number): { grade: string; from: number; to: number
   if (i < 0) return null;
   return { grade: GRADES[i][1], from: GRADES[i][0], to: i === 0 ? 100 : GRADES[i - 1][0] };
 }
+
+export interface Term {
+  gpa: number;
+  credit: number;
+}
+
+/** A CGPA: each term's GPA weighted by its credits, to two decimals. */
+export function cgpa(terms: Term[]): number | null {
+  const credits = terms.reduce((sum, t) => sum + t.credit, 0);
+  if (!credits) return null;
+  return Math.round((terms.reduce((sum, t) => sum + t.gpa * t.credit, 0) / credits) * 100) / 100;
+}
