@@ -1,0 +1,22 @@
+# Only Traefik (kube-system) reaches nginx, and nginx reaches nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: patro-web-network-policy
+  namespace: hh-apps
+spec:
+  podSelector:
+    matchLabels:
+      app: patro-web
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress: []

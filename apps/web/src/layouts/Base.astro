@@ -19,7 +19,7 @@ interface Props {
 
 const { lang, title, description, path, noindex = false } = Astro.props;
 const t = dictionary[lang];
-const site = "https://400bc.com";
+const site = "https://patro.400bc.com";
 const nePath = path;
 const enPath = `/en${path === "/" ? "" : path}`;
 const here = lang === "en" ? enPath : nePath;

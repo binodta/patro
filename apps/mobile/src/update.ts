@@ -13,7 +13,7 @@ import { bundledVersion, dataVersion, type Current, type Manifest } from "./data
 import { patroDir, patroFile, readJSON, writeJSONAtomic } from "./storage";
 
 /** The site serves data/ under /data/. In development, the local dev server (adb reverse tcp:4321). */
-const BASE = __DEV__ ? "http://localhost:4321/data/" : "https://400bc.com/data/";
+const BASE = __DEV__ ? "http://localhost:4321/data/" : "https://patro.400bc.com/data/";
 const DAY = 24 * 60 * 60 * 1000;
 const TIMEOUT = 10_000;
 const RETRIES = 3;

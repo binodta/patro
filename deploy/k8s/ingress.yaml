@@ -1,0 +1,29 @@
+# Cloudflare proxies patro.400bc.com here in Full (strict) mode, so the
+# origin needs a real certificate: Let's Encrypt via cert-manager, like every
+# host on the node. patro.400bc.com must be in cert-manager's hostAliases
+# (hh-ktm-cluster core/configuration/cert-manager/values.yaml).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: patro-web-ingress
+  namespace: hh-apps
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-https-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - patro.400bc.com
+      secretName: patro-tls-secret
+  rules:
+    - host: patro.400bc.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: patro-web
+                port:
+                  number: 8080

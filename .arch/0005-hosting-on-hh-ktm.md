@@ -1,0 +1,204 @@
+# 0005: Host the site at patro.400bc.com on the hh-ktm k3s cluster, behind Cloudflare
+
+Status: **accepted** (2026-12-22); Phase 1 in progress. This replaces `.arch/0001` D6 (Cloudflare
+Pages) as the origin, and moves the site from the apex `400bc.com` to the
+subdomain **`patro.400bc.com`** (the owner's decision, 2026-12-22). The apex
+is left as it is. Cloudflare stays in front as the CDN.
+
+## Goal
+
+patro is served at `https://patro.400bc.com` from the owner's k3s node
+(`hh-ktm`, the `hh-ktm-cluster` repo) instead of Cloudflare Pages. It keeps
+the same paths, headers, 404 pages, speed and daily 18:16 UTC refresh. The
+app's update check moves to `https://patro.400bc.com/data/manifest.json`
+(`.arch/0004`).
+
+## What this is NOT
+
+- **Not a server.** It is nginx serving the same static `apps/web/dist`. No
+  runtime code, database, or state. `.arch/0001` §2 still holds.
+- **Not a move off Cloudflare.** The DNS for 400bc.com is already on
+  Cloudflare (`ligia`/`archer.ns.cloudflare.com`). The new `patro` record is
+  proxied too. The home node is the origin, never the edge.
+- **Not a change to the apex.** Whatever `400bc.com` serves today stays. No
+  redirect from it is part of this plan.
+- **Not built on the node.** GitHub Actions builds, tests and checks the byte
+  budget as it does now. The node only pulls a finished image.
+- **Not a change to the cluster's other apps.** It does not touch `hh-internal`, the
+  databases, MinIO or the GitLab deploys. The only cluster-repo change is
+  one cert-manager host alias.
+- **Not a credential with cluster-wide access.** CI gets one SSH key that can
+  only roll this one Deployment to a given image digest.
+
+## Example
+
+```
+push to main (or 18:16 UTC daily)
+  └─ GitHub Actions: npm ci → test → build → budget
+       └─ docker build → ghcr.io/binodta/patro-web:<sha>  (public, ~10 MB)
+            └─ ssh deploy@110.44.116.144 "sha256:3f9c…"     (forced command)
+                 └─ kubectl -n hh-apps set image deploy/patro-web web=ghcr.io/binodta/patro-web@sha256:3f9c…
+                      └─ rollout status (new pod ready, old pod stops: no gap)
+                           └─ Cloudflare: purge the patro.400bc.com cache
+
+GET https://patro.400bc.com/2083/09
+  Cloudflare edge ── hit → served from cache (most requests)
+                 └─ miss → 110.44.116.144:443 → Traefik → patro-web:8080
+                           nginx: /2083/09 → 2083/09/index.html, Cache-Control: max-age=300
+```
+
+## Decisions
+
+| # | Decision | Why |
+|---|---|---|
+| H1 | **Cloudflare proxies patro.400bc.com to the node and caches HTML at the edge for a day**, purged on every deploy | The node is one home machine on one ISP and one power line. It went down for days in 2026-12 (disk). With an edge copy, an origin outage of under a day stays invisible to visitors, and readers abroad get CDN speed. `scripts/today.ts` already corrects a stale "today" in the browser |
+| H2 | **The image is nginx with `dist` baked in**, pinned by digest | Mirrors the cluster's rule of pinned images. The image is immutable, so a rollback is a re-pin. A gzipped `dist` is 7 MB (445 MB on disk is mostly block rounding over 14.3k files) |
+| H3 | **GHCR, public package** | The site is public anyway. With no pull secret, an expired registry token cannot take it down. That exact failure stopped `hh-apps` after the 2026-12-21 reboot |
+| H4 | **Push deploy over SSH with a forced-command key** (`restrict,command="/usr/local/bin/patro-deploy"`) | The kube API is not exposed, and the GitLab agent is gone. A forced command only accepts a `sha256:<64 hex>` argument and runs one `kubectl set image`. Actions shows the result of `rollout status` |
+| H5 | **Namespace `hh-apps`**, like the cluster's other apps, with its own Deployment, Service, Ingress and NetworkPolicy | Follows the cluster's layout (`AGENTS.md`: a NetworkPolicy per service, non-root, requests and limits) |
+| H6 | **TLS: Let's Encrypt via cert-manager, Cloudflare in Full (strict) mode** | The same issuer as every other host on the node. Needs `patro.400bc.com` in cert-manager's `hostAliases` (the NAT loopback gotcha) |
+| H7 | **The manifests, Dockerfile and nginx.conf live in this repo** under `deploy/` | The cluster repo does not hold app manifests (`AGENTS.md`: apps are deployed by CI). Version the manifests with the site they serve |
+
+Rejected:
+- **A pull-based rollout in the cluster** (a CronJob that polls GHCR, or Flux
+  image automation). It has no inbound credential, but needs either a
+  `:latest`-style tag, which breaks the pinning rule, or Flux's controllers
+  (about 200 MB of RAM) for one static site.
+- **Building in the cluster** (a CronJob runs `npm run build` into a PVC).
+  The node has no registry dependency, but a 1 GB Node build would run daily
+  on the node that serves the business apps. Tests and the budget would also
+  have to run twice.
+- **The node with no Cloudflare proxy.** The home IP would be exposed, there
+  would be no CDN for readers abroad, and every node or ISP outage would be
+  a site outage.
+
+## Translating Cloudflare Pages behaviour to nginx
+
+| Pages | nginx (`deploy/nginx.conf`) |
+|---|---|
+| `/2083/09` → `2083/09/index.html` (format directory, no trailing slash) | `try_files $uri $uri/index.html =404;` and `absolute_redirect off;` so a directory never gets a 301 to `/2083/09/` |
+| `404.html` at the root, and `en/404.html` for `/en/*` | `error_page 404 /404.html;`, plus `location /en/ { error_page 404 /en/404.html; }` |
+| `public/_headers` | The same values per location: HTML `max-age=300`; `/_astro/` and `/fonts/` a year, immutable; `/data/` and `*.ics` an hour, with `text/calendar` for `.ics`; `nosniff` and `Referrer-Policy` on all |
+| Brotli and gzip at the edge | Cloudflare still compresses at the edge. The origin gzips on the fly for the few requests that miss the cache; no `.gz` copies are baked in, which would double the image's 14k files |
+
+Edge cache rule for the host `patro.400bc.com`: cache HTML (Cloudflare skips it by default),
+edge TTL 1 day, and respect origin headers for the browser. `/data/*` keeps
+its one-hour TTL, so the app's daily check gets fresh data with no purge.
+
+## Kubernetes objects (`deploy/k8s/`)
+
+- **Deployment `patro-web`**, 1 replica.
+  - Rollout: `maxSurge: 1, maxUnavailable: 0`.
+  - Image `nginxinc/nginx-unprivileged:<pinned>-alpine` + `dist`, UID 101, `readOnlyRootFilesystem` with `emptyDir` for `/tmp`, all capabilities dropped.
+  - Resources: requests 10m CPU / 16Mi, limits 200m / 64Mi.
+  - Readiness and liveness probes on `/404.html`.
+- **Service `patro-web`** on port 8080.
+- **Ingress** for `patro.400bc.com`: `ingressClassName: traefik`,
+  `cert-manager.io/cluster-issuer: letsencrypt-prod`, and the
+  `kube-system-https-redirect` middleware, as `core/minio/ingress.yaml` does.
+- **NetworkPolicy**: ingress only from the `kube-system` namespace (Traefik) on 8080, and no egress.
+- **Role `patro-deployer`**: `get` and `patch` on `deployments`, `resourceNames: [patro-web]`, in `hh-apps`, bound to a ServiceAccount. The forced-command script runs kubectl as that account, through a kubeconfig readable only by the `deploy` user.
+
+## Implementation plan
+
+Phase 1: serve from the node, deployed by hand. Ship this alone.
+0. Move the site's own URL to `https://patro.400bc.com` in:
+   - `apps/web/astro.config.mjs` (`site`, used for canonical URLs and the sitemap)
+   - `apps/web/src/layouts/Base.astro` (`site`)
+   - `apps/web/src/views/SubscribeView.astro` (the `webcal://` link and the shown URL)
+   - `apps/mobile/src/update.ts` (`BASE` for release builds)
+
+   The ICS `PRODID` and the event UIDs (`…@400bc.com`) stay. They are
+   identifiers, not addresses, and changing them would duplicate events for
+   anyone who has already subscribed.
+1. `deploy/Dockerfile`, `deploy/nginx.conf`, `deploy/k8s/*.yaml`.
+2. A test: run the image locally and `curl` a set of paths. Check the status
+   code, `Cache-Control` and `Content-Type` for `/`, `/en`, `/2083/09`,
+   `/2083/09/07`, `/2099/01/01` (the fallback 404), `/en/nope` (the English
+   404), `/data/manifest.json` and `/festivals.ics`.
+3. Build and push the image to GHCR by hand. Apply the manifests in the
+   cluster through `scripts/ssh-tunnel.sh -b`.
+4. In the cluster repo, add `patro.400bc.com` to
+   `core/configuration/cert-manager/values.yaml` `hostAliases`, and re-run
+   `install.sh`. The certificate can only be issued after step 5's DNS
+   change, since Let's Encrypt resolves the public name. Until then, test
+   the origin with `curl --resolve patro.400bc.com:443:192.168.2.200 -k`.
+5. Cloudflare DNS: add `patro` (A, proxied) → `110.44.116.144`. The apex
+   record is not touched. SSL mode is set per zone, so check that the
+   zone's current mode (Full or Full (strict)) also suits whatever the apex
+   serves. If it doesn't, use a Configuration Rule to set Full (strict) for
+   the `patro.400bc.com` host only.
+6. The cache rule (H1).
+
+Phase 2: CI deploys.
+1. On the node: a `deploy` user, the `patro-deployer` ServiceAccount and
+   kubeconfig, and `/usr/local/bin/patro-deploy`. The script checks its
+   argument against `^sha256:[0-9a-f]{64}$`, runs `set image` and
+   `rollout status --timeout=120s`, and exits non-zero on failure. Add the
+   key to `authorized_keys` with `restrict,command=…`. These node scripts go
+   in the cluster repo's `scripts/`, next to `node-dns-fix.sh` and the
+   others.
+2. `.github/workflows/deploy.yml` replaces the Wrangler step with:
+   - `docker/build-push-action` to GHCR, with `permissions: packages: write`
+   - the SSH step, with secrets `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`
+   - a Cloudflare cache purge by hostname (`patro.400bc.com`), with secret
+     `CLOUDFLARE_PURGE_TOKEN`: Zone, Cache Purge, the 400bc.com zone only.
+     Purging by hostname leaves the apex's cache alone
+
+   The daily 18:16 UTC schedule stays.
+3. Lighthouse CI against the live site (still to do, from `.arch/0001` §8).
+
+Phase 3: tidy up.
+- `CLAUDE.md` and `.arch/0001` D6 point here.
+- The cluster repo's `AGENTS.md` lists `patro-web` among the `hh-apps`
+  workloads, and adds patro.400bc.com to its domain list.
+- `CLAUDE.md`, `README.md`, `package.json` and `.arch/0001` (the domain line,
+  the Phase 1 checklist) say patro.400bc.com.
+
+## External calls and failure
+
+- **The node is down** (power, ISP or disk). Cloudflare serves its edge copy
+  for up to a day. After that visitors get a Cloudflare 52x error. The app
+  is unaffected: it has its bundled data, and its update check fails
+  quietly (`.arch/0004`).
+- **A deploy fails** (build, push, SSH or rollout). The old pod keeps
+  serving, since `maxUnavailable: 0`, and the Actions run goes red. The
+  next day's run retries. Roll back with `patro-deploy <previous digest>`.
+- **GHCR is down at pull time.** The rollout times out and the old pod keeps
+  serving. No pull secret can expire (H3).
+- **The certificate fails to renew.** Cloudflare Full (strict) mode then
+  rejects the origin. cert-manager renews 30 days ahead, and the cluster's
+  existing alerting is its only monitor. If this repeats, the fallback is
+  a Cloudflare Origin CA certificate (15 years) as the TLS secret.
+- **Load:** nearly all requests are edge hits. The origin sees cache misses,
+  purge refills (about 14k pages, filled lazily) and `/data/*` once an hour
+  per edge location, all static file reads well within 200m CPU.
+
+## Verification
+
+- [ ] The local image test (Phase 1, step 2) passes in CI before every push.
+- [ ] `curl -sI https://patro.400bc.com/2083/09` shows `cf-cache-status: HIT` on a
+      second request, and `max-age=300`.
+- [ ] `/2099/01/01` and `/en/2099/01/01` render the Nepali and English
+      fallback pages.
+- [ ] The app on the phone (a release build) completes its update check
+      against `https://patro.400bc.com/data/manifest.json`, and
+      `checked.json` is written.
+- [ ] `https://400bc.com/` answers exactly as it did before the change.
+- [ ] A push to main is live within 5 minutes, with no failed requests
+      during the rollout (`curl` in a loop).
+- [ ] With `patro-web` scaled to 0, cached pages still load, and an
+      uncached one gets a Cloudflare error, not a hang. Scale back to 1.
+- [ ] `kubectl -n hh-apps top pod` shows patro-web well under its limits a
+      day after launch.
+
+## Decided by the owner (2026-12-22)
+
+1. The GHCR package is **public** (H3).
+2. A CI SSH key on the node, limited to the one deploy command, is
+   accepted (H4).
+3. **Cloudflare Pages is kept as a standby origin.** The Wrangler step
+   stays in `deploy.yml` as a separate job that can be run by hand
+   (`workflow_dispatch`), so switching the `patro` record to the Pages
+   project is a DNS change, not a rebuild.
+4. **The apex `400bc.com` is left alone.**

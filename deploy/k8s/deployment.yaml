@@ -1,0 +1,71 @@
+# patro.400bc.com on the hh-ktm cluster (.arch/0005). Static files only:
+# no state, no egress, no service account token.
+# The image is pinned by digest; a deploy changes only that line
+# (kubectl set image deployment/patro-web web=ghcr.io/binodta/patro-web@sha256:…).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patro-web
+  namespace: hh-apps
+  labels:
+    app: patro-web
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: patro-web
+  template:
+    metadata:
+      labels:
+        app: patro-web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: ghcr.io/binodta/patro-web@sha256:IMAGE_DIGEST
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "10m"
+            limits:
+              memory: "64Mi"
+              cpu: "200m"
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

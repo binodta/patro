@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 
 // Static output only: every page is pre-rendered HTML (.arch/0001 D3, D6).
 export default defineConfig({
-  site: "https://400bc.com",
+  site: "https://patro.400bc.com",
   output: "static",
   trailingSlash: "never",
   build: { format: "directory" },
