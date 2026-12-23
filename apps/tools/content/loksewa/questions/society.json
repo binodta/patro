@@ -1,0 +1,618 @@
+[
+ {
+  "n": 6001,
+  "slug": "number-of-caste-and-ethnic-groups-2078-census",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार नेपालमा कति जातजाति छन्?",
+   "en": "According to the 2078 BS census, how many caste and ethnic groups are there in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "१०३",
+    "en": "103"
+   },
+   {
+    "ne": "१२४",
+    "en": "124"
+   },
+   {
+    "ne": "१२५",
+    "en": "125"
+   },
+   {
+    "ne": "१४२",
+    "en": "142"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "वि.सं. २०७८ को जनगणनामा १४२ जातजाति र १२४ मातृभाषा पाइएका थिए। वि.सं. २०६८ मा भने १२५ जातजाति र १२३ मातृभाषा थिए।",
+   "en": "The 2078 census recorded 142 caste and ethnic groups and 124 mother tongues. The 2068 census had recorded 125 groups and 123 mother tongues."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=2",
+   "page": 2
+  }
+ },
+ {
+  "n": 6002,
+  "slug": "second-most-spoken-mother-tongue",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार नेपालीपछि सबैभन्दा धेरै मानिसको मातृभाषा कुन हो?",
+   "en": "According to the 2078 BS census, which is the most widely spoken mother tongue after Nepali?"
+  },
+  "options": [
+   {
+    "ne": "भोजपुरी",
+    "en": "Bhojpuri"
+   },
+   {
+    "ne": "मैथिली",
+    "en": "Maithili"
+   },
+   {
+    "ne": "थारू",
+    "en": "Tharu"
+   },
+   {
+    "ne": "तामाङ",
+    "en": "Tamang"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "वि.सं. २०७८ को जनगणनामा नेपालीपछि क्रमशः मैथिली, भोजपुरी, थारू र तामाङ थिए। मैथिली करिब ३२ लाख मानिसको मातृभाषा हो।",
+   "en": "In the 2078 census Nepali was followed by Maithili, Bhojpuri, Tharu and Tamang, in that order. Maithili is the mother tongue of about 3.2 million people."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=5",
+   "page": 5
+  }
+ },
+ {
+  "n": 6003,
+  "slug": "largest-caste-group-in-nepal",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार नेपालमा सबैभन्दा धेरै जनसङ्ख्या भएको जाति कुन हो?",
+   "en": "Which caste or ethnic group had the largest population in the 2078 BS census?"
+  },
+  "options": [
+   {
+    "ne": "क्षेत्री",
+    "en": "Kshetri"
+   },
+   {
+    "ne": "पहाडी ब्राह्मण",
+    "en": "Hill Brahman"
+   },
+   {
+    "ne": "मगर",
+    "en": "Magar"
+   },
+   {
+    "ne": "थारू",
+    "en": "Tharu"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "क्षेत्री करिब ४८ लाख, पहाडी ब्राह्मण ३३ लाख, मगर २० लाख र थारू १८ लाख थिए। जनजातिमध्ये मगर सबैभन्दा ठुलो समूह हो।",
+   "en": "There were about 4.8 million Kshetri, 3.3 million Hill Brahman, 2 million Magar and 1.8 million Tharu. Magar is the largest of the indigenous (Janajati) groups."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=4",
+   "page": 4
+  }
+ },
+ {
+  "n": 6004,
+  "slug": "share-of-population-in-the-terai",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार तराईमा नेपालको कुल जनसङ्ख्याको करिब कति प्रतिशत बस्छन्?",
+   "en": "According to the 2078 BS census, about what percentage of Nepal's people live in the Terai?"
+  },
+  "options": [
+   {
+    "ne": "६.१%",
+    "en": "6.1%"
+   },
+   {
+    "ne": "१७%",
+    "en": "17%"
+   },
+   {
+    "ne": "४०.३%",
+    "en": "40.3%"
+   },
+   {
+    "ne": "५३.६%",
+    "en": "53.6%"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "तराईमा ५३.६, पहाडमा ४०.३ र हिमालमा ६.१ प्रतिशत मानिस बस्छन्। जनगणनामा तराई भनिएका जिल्लाले देशको करिब २३ प्रतिशत भूभाग मात्र ओगट्छन्, त्यसैले त्यहाँ जनघनत्व सबैभन्दा बढी छ।",
+   "en": "The Terai has 53.6 percent of the people, the Hills 40.3 and the Mountains 6.1. The districts the census counts as Terai cover only about 23 percent of the land, so it is the most densely populated region."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=2",
+   "page": 2
+  }
+ },
+ {
+  "n": 6005,
+  "slug": "literacy-rate-2078-census",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार नेपालको साक्षरता दर कति हो?",
+   "en": "What was Nepal's literacy rate in the 2078 BS census?"
+  },
+  "options": [
+   {
+    "ne": "५४.१%",
+    "en": "54.1%"
+   },
+   {
+    "ne": "६६.६%",
+    "en": "66.6%"
+   },
+   {
+    "ne": "७६.२%",
+    "en": "76.2%"
+   },
+   {
+    "ne": "८३.६%",
+    "en": "83.6%"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "कुल साक्षरता ७६.२ प्रतिशत थियो, पुरुषको ८३.६ र महिलाको ६९.४ प्रतिशत।",
+   "en": "Overall literacy was 76.2 percent: 83.6 for men and 69.4 for women."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=6",
+   "page": 6
+  }
+ },
+ {
+  "n": 6006,
+  "slug": "population-growth-rate-2078-census",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. २०७८ को जनगणनाअनुसार नेपालको वार्षिक जनसङ्ख्या वृद्धिदर कति हो?",
+   "en": "What was Nepal's annual population growth rate according to the 2078 BS census?"
+  },
+  "options": [
+   {
+    "ne": "०.९२%",
+    "en": "0.92%"
+   },
+   {
+    "ne": "१.३५%",
+    "en": "1.35%"
+   },
+   {
+    "ne": "२.०८%",
+    "en": "2.08%"
+   },
+   {
+    "ne": "२.२५%",
+    "en": "2.25%"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "वि.सं. २०५८ मा २.२५ र २०६८ मा १.३५ प्रतिशत रहेको वृद्धिदर २०७८ मा ०.९२ प्रतिशतमा झर्‍यो। त्यतिबेला कुल जनसङ्ख्या करिब २ करोड ९२ लाख थियो।",
+   "en": "Growth fell from 2.25 percent in the 2058 census and 1.35 in 2068 to 0.92 in 2078, when the population was about 29.2 million."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  }
+ },
+ {
+  "n": 6007,
+  "slug": "when-regular-censuses-began",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा नियमित रूपमा जनगणना लिन कहिलेदेखि सुरु भयो?",
+   "en": "When did regular censuses begin in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. १९१०",
+    "en": "1910 BS"
+   },
+   {
+    "ne": "वि.सं. १९६८",
+    "en": "1968 BS"
+   },
+   {
+    "ne": "वि.सं. २००७",
+    "en": "2007 BS"
+   },
+   {
+    "ne": "वि.सं. २०१८",
+    "en": "2018 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "चन्द्रशमशेरको पालामा वि.सं. १९६८ बाट नियमित जनगणना सुरु भयो र त्यसपछि प्रायः हरेक १० वर्षमा लिइँदै आएको छ। पछिल्लो जनगणना वि.सं. २०७८ मा भयो।",
+   "en": "Regular censuses began in 1968 BS under Chandra Shamsher and have been held about every ten years since. The latest was in 2078 BS."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=186",
+   "page": 186
+  }
+ },
+ {
+  "n": 6008,
+  "slug": "community-that-celebrates-udhauli-and-ubhauli",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "उँधौली र उँभौली कुन समुदायका मुख्य चाड हुन्?",
+   "en": "Udhauli and Ubhauli are main festivals of which community?"
+  },
+  "options": [
+   {
+    "ne": "थारू",
+    "en": "Tharu"
+   },
+   {
+    "ne": "शेर्पा",
+    "en": "Sherpa"
+   },
+   {
+    "ne": "किरात",
+    "en": "Kirat"
+   },
+   {
+    "ne": "नेवार",
+    "en": "Newar"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "प्रकृतिपूजक किरात समुदायले वैशाखमा उँभौली र मङ्सिरमा उँधौली मनाउँछ, र साकेला नाच नाचिन्छ। थारूको माघी र शेर्पाको ल्होसार मुख्य चाड हुन्।",
+   "en": "The nature-worshipping Kirat community marks Ubhauli in Baishakh and Udhauli in Mangsir with the Sakela dance. The main festival of the Tharu is Maghi and of the Sherpa, Lhosar."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=37",
+   "page": 37
+  }
+ },
+ {
+  "n": 6009,
+  "slug": "founder-of-nepal-sambat",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल संवत्को सुरुआत गर्ने राष्ट्रिय विभूति को हुन्?",
+   "en": "Which national hero is credited with starting Nepal Sambat?"
+  },
+  "options": [
+   {
+    "ne": "शङ्खधर साख्वा",
+    "en": "Shankhadhar Sakhwa"
+   },
+   {
+    "ne": "अंशुवर्मा",
+    "en": "Amshuverma"
+   },
+   {
+    "ne": "अरनिको",
+    "en": "Araniko"
+   },
+   {
+    "ne": "राम शाह",
+    "en": "Ram Shah"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "व्यापारी शङ्खधर साख्वाले आफ्नो सम्पत्तिले गरिब जनताको ऋण तिरिदिएको सम्झनामा नेपाल संवत् सुरु भएको मानिन्छ। उनलाई वि.सं. २०५६ मा राष्ट्रिय विभूति घोषणा गरियो।",
+   "en": "Nepal Sambat is held to mark the merchant Shankhadhar Sakhwa paying off poor people's debts with his own wealth. He was declared a national hero in 2056 BS."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=75",
+   "page": 75
+  }
+ },
+ {
+  "n": 6010,
+  "slug": "first-nepali-woman-to-climb-sagarmatha",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सगरमाथा आरोहण गर्ने पहिलो नेपाली महिला को हुन्?",
+   "en": "Who was the first Nepali woman to climb Sagarmatha (Everest)?"
+  },
+  "options": [
+   {
+    "ne": "लाक्पा शेर्पा",
+    "en": "Lhakpa Sherpa"
+   },
+   {
+    "ne": "पेम्बा डोमा शेर्पा",
+    "en": "Pemba Doma Sherpa"
+   },
+   {
+    "ne": "जुन्को ताबेई",
+    "en": "Junko Tabei"
+   },
+   {
+    "ne": "पासाङ ल्हामु शेर्पा",
+    "en": "Pasang Lhamu Sherpa"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पासाङ ल्हामु शेर्पाले वि.सं. २०५० वैशाख १० मा आरोहण गरिन् तर फर्कने क्रममा उनको मृत्यु भयो। उनी राष्ट्रिय विभूति हुन्। जुन्को ताबेई सगरमाथा चढ्ने विश्वकै पहिलो महिला हुन्, उनी जापानी थिइन्।",
+   "en": "Pasang Lhamu Sherpa reached the top on 10 Baishakh 2050 BS but died on the way down. She is a national hero. Junko Tabei of Japan was the first woman in the world to climb it."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=75",
+   "page": 75
+  }
+ },
+ {
+  "n": 6011,
+  "slug": "phalgunanda-reformer-of-which-religion",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "राष्ट्रिय विभूति फाल्गुनन्द लिङ्देन कुन धर्मका गुरु तथा समाज सुधारक थिए?",
+   "en": "National hero Phalgunanda Lingden was a teacher and reformer of which religion?"
+  },
+  "options": [
+   {
+    "ne": "बौद्ध",
+    "en": "Buddhism"
+   },
+   {
+    "ne": "किरात",
+    "en": "Kirat"
+   },
+   {
+    "ne": "जैन",
+    "en": "Jainism"
+   },
+   {
+    "ne": "बोन",
+    "en": "Bon"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "उनले वि.सं. १९८८ मा सत्य धर्म मुचुल्का जारी गरी विवाहमा फजुल खर्च, मासु र रक्सी त्याग्न आह्वान गरे। उनी वि.सं. २०६६ मा १६औँ राष्ट्रिय विभूति घोषित भए।",
+   "en": "In 1988 BS he issued the Satya Dharma Muchulka, which called for giving up wasteful weddings, meat and alcohol. He was declared the 16th national hero in 2066 BS."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=75",
+   "page": 75
+  }
+ },
+ {
+  "n": 6012,
+  "slug": "jhijhiya-dance-region",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "झिझिया नाच मुख्य रूपमा नेपालको कुन क्षेत्रमा नाचिन्छ?",
+   "en": "In which part of Nepal is the Jhijhiya dance mainly performed?"
+  },
+  "options": [
+   {
+    "ne": "सुदूरपश्चिमको पहाड",
+    "en": "The far-western hills"
+   },
+   {
+    "ne": "काठमाडौँ उपत्यका",
+    "en": "The Kathmandu Valley"
+   },
+   {
+    "ne": "तराई-मधेस",
+    "en": "Terai-Madhesh"
+   },
+   {
+    "ne": "हिमाली क्षेत्र",
+    "en": "The mountain region"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "दसैँताका मिथिला क्षेत्रका महिलाले टाउकामा प्वाल परेको माटाको घडाभित्र दियो राखेर झिझिया नाच्छन्। देउडा सुदूरपश्चिमको र लाखे काठमाडौँ उपत्यकाको नाच हो।",
+   "en": "Around Dashain, women of the Mithila area dance Jhijhiya carrying clay pots with holes and a lamp inside on their heads. Deuda belongs to the far west and Lakhe to the Kathmandu Valley."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=42",
+   "page": 42
+  }
+ },
+ {
+  "n": 6013,
+  "slug": "tune-played-at-dashain",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "दसैँमा बजाइने परम्परागत धुन कुन हो?",
+   "en": "Which traditional tune is played at Dashain?"
+  },
+  "options": [
+   {
+    "ne": "असारे",
+    "en": "Asare"
+   },
+   {
+    "ne": "देउसी",
+    "en": "Deusi"
+   },
+   {
+    "ne": "मालश्री",
+    "en": "Malshree"
+   },
+   {
+    "ne": "मङ्गल धुन",
+    "en": "Mangal dhun"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "मालश्री दसैँको आगमन जनाउने धुन हो। असारे असारमा धान रोप्दा, देउसी तिहारमा र मङ्गल धुन विवाहजस्ता शुभ कार्यमा सुनिन्छ।",
+   "en": "Malshree marks the coming of Dashain. Asare is sung while planting rice in Asar, Deusi at Tihar, and Mangal dhun is played at weddings and other auspicious events."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=36",
+   "page": 36
+  }
+ },
+ {
+  "n": 6014,
+  "slug": "natural-world-heritage-site-in-nepal",
+  "topic": "society/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलकामध्ये कुन युनेस्कोको प्राकृतिक विश्व सम्पदा सूचीमा छ?",
+   "en": "Which of these is on UNESCO's list as a natural World Heritage Site?"
+  },
+  "options": [
+   {
+    "ne": "लुम्बिनी",
+    "en": "Lumbini"
+   },
+   {
+    "ne": "चितवन राष्ट्रिय निकुञ्ज",
+    "en": "Chitwan National Park"
+   },
+   {
+    "ne": "चाँगुनारायण",
+    "en": "Changunarayan"
+   },
+   {
+    "ne": "बर्दिया राष्ट्रिय निकुञ्ज",
+    "en": "Bardiya National Park"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नेपालका प्राकृतिक सम्पदा सगरमाथा र चितवन राष्ट्रिय निकुञ्ज हुन्। लुम्बिनी र काठमाडौँ उपत्यका सांस्कृतिक सम्पदा हुन्, चाँगुनारायण उपत्यकाभित्रै पर्छ। बर्दिया सूचीमा छैन।",
+   "en": "Nepal's natural sites are Sagarmatha and Chitwan National Parks. Lumbini and the Kathmandu Valley, which includes Changunarayan, are cultural sites. Bardiya is not on the list."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=45",
+   "page": 45
+  }
+ }
+]

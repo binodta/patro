@@ -1,0 +1,620 @@
+[
+ {
+  "n": 7001,
+  "slug": "year-planned-development-began",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा योजनाबद्ध विकास कहिलेदेखि सुरु भयो?",
+   "en": "When did planned development begin in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २००७",
+    "en": "2007 BS"
+   },
+   {
+    "ne": "वि.सं. २०१३",
+    "en": "2013 BS"
+   },
+   {
+    "ne": "वि.सं. २०१७",
+    "en": "2017 BS"
+   },
+   {
+    "ne": "वि.सं. २०४६",
+    "en": "2046 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "वि.सं. २०१३ मा पहिलो पञ्चवर्षीय योजना लागु भयो। नेपाल राष्ट्र बैङ्क पनि त्यही वर्ष स्थापना भएको हो।",
+   "en": "The first five-year plan began in 2013 BS. Nepal Rastra Bank was founded in the same year."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=258",
+   "page": 258
+  }
+ },
+ {
+  "n": 7002,
+  "slug": "body-that-prepares-periodic-plans",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको आवधिक योजना तर्जुमा गर्ने निकाय कुन हो?",
+   "en": "Which body prepares Nepal's periodic plans?"
+  },
+  "options": [
+   {
+    "ne": "राष्ट्रिय योजना आयोग",
+    "en": "National Planning Commission"
+   },
+   {
+    "ne": "नेपाल राष्ट्र बैङ्क",
+    "en": "Nepal Rastra Bank"
+   },
+   {
+    "ne": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग",
+    "en": "National Natural Resources and Fiscal Commission"
+   },
+   {
+    "ne": "महालेखापरीक्षकको कार्यालय",
+    "en": "Office of the Auditor General"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "राष्ट्रिय योजना आयोगले आवधिक योजना बनाउने र त्यसको अनुगमन गर्ने काम गर्छ। वित्त आयोगले तीन तहका सरकारबिच राजस्व र अनुदान बाँडफाँट सिफारिस गर्छ।",
+   "en": "The National Planning Commission draws up the periodic plans and monitors them. The Fiscal Commission recommends how revenue and grants are shared among the three levels of government."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=258",
+   "page": 258
+  }
+ },
+ {
+  "n": 7003,
+  "slug": "vision-of-the-sixteenth-plan",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सोह्रौँ योजना (आ.व. २०८१/८२–२०८५/८६) को सोच के हो?",
+   "en": "What is the vision of the Sixteenth Plan (fiscal years 2081/82 to 2085/86)?"
+  },
+  "options": [
+   {
+    "ne": "समृद्ध नेपाल, सुखी नेपाली",
+    "en": "Prosperous Nepal, Happy Nepali"
+   },
+   {
+    "ne": "शान्ति, सुशासन र विकास",
+    "en": "Peace, good governance and development"
+   },
+   {
+    "ne": "गरिबी निवारण र रोजगारी",
+    "en": "Poverty reduction and employment"
+   },
+   {
+    "ne": "सुशासन, सामाजिक न्याय र समृद्धि",
+    "en": "Good governance, social justice and prosperity"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "सोह्रौँ योजनाको सोच \"सुशासन, सामाजिक न्याय र समृद्धि\" हो। \"समृद्ध नेपाल, सुखी नेपाली\" पन्ध्रौँ योजनाको दीर्घकालीन सोच थियो।",
+   "en": "The Sixteenth Plan's vision is \"good governance, social justice and prosperity\". \"Prosperous Nepal, Happy Nepali\" was the long-term vision in the Fifteenth Plan."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=258",
+   "page": 258
+  }
+ },
+ {
+  "n": 7004,
+  "slug": "who-issues-nepali-banknotes",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा नोट निष्कासन गर्ने अधिकार कसलाई छ?",
+   "en": "Who has the authority to issue banknotes in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "अर्थ मन्त्रालय",
+    "en": "Ministry of Finance"
+   },
+   {
+    "ne": "नेपाल बैङ्क लिमिटेड",
+    "en": "Nepal Bank Limited"
+   },
+   {
+    "ne": "नेपाल राष्ट्र बैङ्क",
+    "en": "Nepal Rastra Bank"
+   },
+   {
+    "ne": "राष्ट्रिय वाणिज्य बैङ्क",
+    "en": "Rastriya Banijya Bank"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "नेपाल राष्ट्र बैङ्क देशको केन्द्रीय बैङ्क हो। त्यसैले नोट निष्कासन, मौद्रिक नीति र अन्य बैङ्कको नियमन उसैले गर्छ। नेपाल बैङ्क र राष्ट्रिय वाणिज्य बैङ्क वाणिज्य बैङ्क हुन्।",
+   "en": "Nepal Rastra Bank is the central bank, so it issues notes, sets monetary policy and regulates other banks. Nepal Bank and Rastriya Banijya Bank are commercial banks."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=129",
+   "page": 129
+  }
+ },
+ {
+  "n": 7005,
+  "slug": "first-bank-of-nepal",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको पहिलो बैङ्क कुन हो?",
+   "en": "Which was the first bank in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "नेपाल राष्ट्र बैङ्क",
+    "en": "Nepal Rastra Bank"
+   },
+   {
+    "ne": "नेपाल बैङ्क लिमिटेड",
+    "en": "Nepal Bank Limited"
+   },
+   {
+    "ne": "राष्ट्रिय वाणिज्य बैङ्क",
+    "en": "Rastriya Banijya Bank"
+   },
+   {
+    "ne": "कृषि विकास बैङ्क",
+    "en": "Agricultural Development Bank"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नेपाल बैङ्क लिमिटेड वि.सं. १९९४ मा जुद्धशमशेरको पालामा स्थापना भयो। नेपाल राष्ट्र बैङ्क २०१३ मा र राष्ट्रिय वाणिज्य बैङ्क २०२२ मा खुलेका हुन्।",
+   "en": "Nepal Bank Limited was founded in 1994 BS under Juddha Shamsher. Nepal Rastra Bank opened in 2013 BS and Rastriya Banijya Bank in 2022 BS."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=203",
+   "page": 203
+  }
+ },
+ {
+  "n": 7006,
+  "slug": "when-paper-money-began-in-nepal",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा कागजी मुद्रा कहिलेदेखि प्रचलनमा आयो?",
+   "en": "When did paper money come into use in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. १९९४",
+    "en": "1994 BS"
+   },
+   {
+    "ne": "वि.सं. २००२",
+    "en": "2002 BS"
+   },
+   {
+    "ne": "वि.सं. २०१३",
+    "en": "2013 BS"
+   },
+   {
+    "ne": "वि.सं. २०२२",
+    "en": "2022 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "वि.सं. २००२ मा कागजी नोट सुरु हुनुअघि धातुका सिक्का मात्र चल्थे। वि.सं. २०१३ मा राष्ट्र बैङ्क स्थापना भएपछि नोट निष्कासन उसको जिम्मामा गयो।",
+   "en": "Only metal coins were used before notes began in 2002 BS. After Nepal Rastra Bank was founded in 2013 BS, issuing notes became its job."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=129",
+   "page": 129
+  }
+ },
+ {
+  "n": 7007,
+  "slug": "example-of-an-indirect-tax",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलकामध्ये कुन अप्रत्यक्ष कर हो?",
+   "en": "Which of these is an indirect tax?"
+  },
+  "options": [
+   {
+    "ne": "मूल्य अभिवृद्धि कर",
+    "en": "Value added tax"
+   },
+   {
+    "ne": "आयकर",
+    "en": "Income tax"
+   },
+   {
+    "ne": "सम्पत्ति कर",
+    "en": "Property tax"
+   },
+   {
+    "ne": "सवारी कर",
+    "en": "Vehicle tax"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "मूल्य अभिवृद्धि कर, अन्तःशुल्क र भन्सार महसुलको भार अन्तिम उपभोक्तामा सारिन्छ, त्यसैले ती अप्रत्यक्ष कर हुन्। आयकर, सम्पत्ति कर र सवारी करको भार तिर्ने व्यक्तिमै रहन्छ।",
+   "en": "The burden of VAT, excise and customs duty is passed on to the final consumer, so they are indirect. Income, property and vehicle taxes stay with the person who pays them."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=254",
+   "page": 254
+  }
+ },
+ {
+  "n": 7008,
+  "slug": "exchange-of-goods-without-money",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मुद्रा प्रयोग नगरी एउटा वस्तुसँग अर्को वस्तु साट्ने चलनलाई के भनिन्छ?",
+   "en": "What is the exchange of one good for another without using money called?"
+  },
+  "options": [
+   {
+    "ne": "मौद्रिक कारोबार",
+    "en": "Monetary transaction"
+   },
+   {
+    "ne": "वैदेशिक व्यापार",
+    "en": "Foreign trade"
+   },
+   {
+    "ne": "विप्रेषण",
+    "en": "Remittance"
+   },
+   {
+    "ne": "वस्तु विनिमय",
+    "en": "Barter"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "वस्तु विनिमयमा दुवै पक्षलाई एकअर्काको वस्तु चाहिनुपर्छ र मूल्य तुलना गर्न गाह्रो हुन्छ। यही समस्या हटाउन मुद्राको चलन सुरु भयो।",
+   "en": "In barter each side must want what the other has, and values are hard to compare. Money came into use to solve this problem."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=128",
+   "page": 128
+  }
+ },
+ {
+  "n": 7009,
+  "slug": "principle-of-cooperatives",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलकामध्ये कुन सहकारिताको सिद्धान्त हो?",
+   "en": "Which of these is a principle of cooperatives?"
+  },
+  "options": [
+   {
+    "ne": "सरकारद्वारा नियन्त्रण",
+    "en": "Control by the government"
+   },
+   {
+    "ne": "सदस्यद्वारा प्रजातान्त्रिक नियन्त्रण",
+    "en": "Democratic control by members"
+   },
+   {
+    "ne": "अनिवार्य सदस्यता",
+    "en": "Compulsory membership"
+   },
+   {
+    "ne": "सेयरअनुसार मताधिकार",
+    "en": "Votes in proportion to shares"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सहकारीमा सदस्यता स्वेच्छिक र खुला हुन्छ, र जतिसुकै सेयर भए पनि एक सदस्यको एक मत हुन्छ। सेयरअनुसार मत हुने कम्पनीमा हो।",
+   "en": "Membership of a cooperative is voluntary and open, and each member has one vote however many shares they hold. Votes in proportion to shares belong to companies."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=247",
+   "page": 247
+  }
+ },
+ {
+  "n": 7010,
+  "slug": "three-pillars-of-nepals-economy",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको संविधानले मानेको तीनखम्बे अर्थनीतिका तीन खम्बा कुन हुन्?",
+   "en": "Which are the three pillars of the economy in Nepal's constitution?"
+  },
+  "options": [
+   {
+    "ne": "कृषि, उद्योग र सेवा",
+    "en": "Agriculture, industry and services"
+   },
+   {
+    "ne": "सङ्घ, प्रदेश र स्थानीय तह",
+    "en": "Federation, provinces and local level"
+   },
+   {
+    "ne": "सार्वजनिक, निजी र सहकारी क्षेत्र",
+    "en": "Public, private and cooperative sectors"
+   },
+   {
+    "ne": "राजस्व, ऋण र अनुदान",
+    "en": "Revenue, loans and grants"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "संविधानको धारा ५० ले सार्वजनिक, निजी र सहकारी क्षेत्रको सहभागिता र विकासमार्फत अर्थतन्त्र बलियो बनाउने लक्ष्य राखेको छ। कृषि, उद्योग र सेवा भने उत्पादनका क्षेत्र हुन्।",
+   "en": "Article 50 of the constitution aims to build the economy through the public, private and cooperative sectors. Agriculture, industry and services are sectors of production."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=248",
+   "page": 248
+  }
+ },
+ {
+  "n": 7011,
+  "slug": "sector-with-the-largest-share-of-gdp",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आ.व. २०८२/८३ को अनुमानअनुसार नेपालको कुल गार्हस्थ्य उत्पादनमा सबैभन्दा ठुलो हिस्सा कुन क्षेत्रको छ?",
+   "en": "By the estimate for fiscal year 2082/83, which sector has the largest share of Nepal's GDP?"
+  },
+  "options": [
+   {
+    "ne": "सेवा क्षेत्र",
+    "en": "Services"
+   },
+   {
+    "ne": "कृषि क्षेत्र",
+    "en": "Agriculture"
+   },
+   {
+    "ne": "उद्योग क्षेत्र",
+    "en": "Industry"
+   },
+   {
+    "ne": "निर्माण क्षेत्र",
+    "en": "Construction"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सेवाको हिस्सा करिब ६१.८, कृषिको २४ र उद्योगको १४.२ प्रतिशत छ। आ.व. २०४७/४८ मा भने कृषिको हिस्सा सबैभन्दा ठुलो (४८ प्रतिशत) थियो।",
+   "en": "Services make up about 61.8 percent, agriculture 24 and industry 14.2. In 2047/48 agriculture was the largest, at 48 percent."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  },
+  "validUntil": "2027-05-29"
+ },
+ {
+  "n": 7012,
+  "slug": "per-capita-gdp-2082-83",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आ.व. २०८२/८३ मा नेपालको प्रतिव्यक्ति कुल गार्हस्थ्य उत्पादन कति अमेरिकी डलर रहने अनुमान छ?",
+   "en": "What is Nepal's estimated GDP per person in US dollars for fiscal year 2082/83?"
+  },
+  "options": [
+   {
+    "ne": "२०४",
+    "en": "204"
+   },
+   {
+    "ne": "८८८",
+    "en": "888"
+   },
+   {
+    "ne": "१,५१३",
+    "en": "1,513"
+   },
+   {
+    "ne": "२,३५१",
+    "en": "2,351"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "यो अघिल्लो वर्षको १,५१६ डलरभन्दा अलि कम हो। आ.व. २०४७/४८ मा २०४ डलर मात्र थियो, र सोह्रौँ योजनाले प्रतिव्यक्ति आय २,३५१ डलर पुर्‍याउने लक्ष्य राखेको छ।",
+   "en": "This is slightly below the previous year's 1,516 dollars. It was only 204 dollars in 2047/48, and the Sixteenth Plan aims to raise income per person to 2,351 dollars."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  },
+  "validUntil": "2027-05-29"
+ },
+ {
+  "n": 7013,
+  "slug": "poverty-rate-fourth-living-standards-survey",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल जीवनस्तर सर्वेक्षण, चौथो (२०७९/८०) अनुसार नेपालको कति प्रतिशत जनसङ्ख्या गरिबीको रेखामुनि छ?",
+   "en": "According to the fourth Nepal Living Standards Survey (2079/80), what percentage of people live below the poverty line?"
+  },
+  "options": [
+   {
+    "ne": "१५.५%",
+    "en": "15.5%"
+   },
+   {
+    "ne": "२०.२७%",
+    "en": "20.27%"
+   },
+   {
+    "ne": "२५.२%",
+    "en": "25.2%"
+   },
+   {
+    "ne": "४१.८%",
+    "en": "41.8%"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "आ.व. २०५२/५३ मा ४१.८ र २०६७/६८ मा २५.२ प्रतिशत थियो। तर २०७९/८० मा गरिबीको रेखा नयाँ र माथिल्लो राखिएकाले यी दर सीधै तुलना गर्न मिल्दैन। ग्रामीण क्षेत्रमा (२४.७) सहरमा (१८.३) भन्दा गरिबी बढी छ।",
+   "en": "It was 41.8 percent in 2052/53 and 25.2 in 2067/68, but the 2079/80 survey used a new, higher poverty line, so the rates are not directly comparable. Poverty is higher in rural areas (24.7) than in urban ones (18.3)."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  }
+ },
+ {
+  "n": 7014,
+  "slug": "theoretical-hydropower-potential-of-nepal",
+  "topic": "economy/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको कुल सैद्धान्तिक जलविद्युत् क्षमता परम्परागत रूपमा करिब कति मेगावाट मानिँदै आएको छ?",
+   "en": "What is Nepal's total theoretical hydropower potential traditionally put at, in megawatts?"
+  },
+  "options": [
+   {
+    "ne": "३,६००",
+    "en": "3,600"
+   },
+   {
+    "ne": "२५,०००",
+    "en": "25,000"
+   },
+   {
+    "ne": "४२,०००",
+    "en": "42,000"
+   },
+   {
+    "ne": "८३,०००",
+    "en": "83,000"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "सैद्धान्तिक क्षमता करिब ८३,००० मेगावाट मानिन्छ, तर त्यसमध्ये करिब ४२,००० मेगावाट मात्र आर्थिक रूपमा सम्भाव्य भनिन्छ। अहिलेसम्म यसको सानो अंश मात्र उत्पादन भएको छ।",
+   "en": "The theoretical potential is put at about 83,000 MW, of which about 42,000 MW is usually said to be economically feasible. Only a small part has been developed so far."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  }
+ }
+]
