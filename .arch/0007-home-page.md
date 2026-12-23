@@ -56,3 +56,12 @@ with it and lists every tool's sitemap. This image then answers only
       23 checks pass.
 - [x] Screenshots at 412 px (light and dark) and 1280 px: no overflow.
 - [x] Live: `https://400bc.com/` returns the page.
+
+## The logo
+
+"400bc" in Eczar ExtraBold, its zeros a pair of eyes looking for something,
+in the sindoor red: what the site is for. `apps/tools/src/components/Logo.astro`
+draws it inline (outlines, so no font to load); on the home page the eyes
+look round once, by CSS alone, and stay still under reduced motion. The tab
+icon is the eyes on red. `brand/` holds both as files for other uses. The
+Patro app keeps its own icon.

@@ -5,6 +5,7 @@
  * footer with the tool's note and every other tool. The calendar's colours,
  * system fonts only (.arch/0008).
  */
+import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, href, type Locale } from "../lib/site.ts";
 import { tools, type Tool } from "../lib/tools.ts";
 
@@ -58,7 +59,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
   </head>
   <body>
     <header class="top page">
-      <a class="domain" href="/">{c.home}</a>
+      <a class="domain" href="/"><Logo /></a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
       {
         tool && both && (
@@ -87,6 +88,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
     --rule: #e3e2dc;
     --field: #ffffff;
     --accent: #0f6b5c;
+    --sindoor: #d0201a;
     --focus: #2f5bd3;
     color-scheme: light dark;
   }
@@ -98,6 +100,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
       --rule: #2c2d45;
       --field: #1f2036;
       --accent: #5fd4bd;
+      --sindoor: #ff5a4e;
       --focus: #8fb0ff;
     }
   }
@@ -309,13 +312,17 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
   .top {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.25rem 1.25rem;
     padding-block: 1.25rem 1.75rem;
   }
   .domain {
-    font-weight: 700;
-    text-decoration: none;
+    padding-block: 0.35rem;
+  }
+  .domain :global(.logo) {
+    display: block;
+    width: auto;
+    height: 1.6rem;
   }
   .tool {
     color: var(--accent);

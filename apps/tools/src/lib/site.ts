@@ -16,6 +16,6 @@ export const calendarHref = (lang: Locale, path = "") => (lang === "en" ? "/cale
 
 /** The strings of the frame around every tool. */
 export const common = {
-  ne: { switchLang: "English", calendar: "नेपाली पात्रो", tools: "अरू औजार", home: "400bc.com" },
-  en: { switchLang: "नेपाली", calendar: "Nepali Patro (calendar)", tools: "More tools", home: "400bc.com" },
+  ne: { switchLang: "English", calendar: "नेपाली पात्रो", tools: "अरू औजार" },
+  en: { switchLang: "नेपाली", calendar: "Nepali Patro (calendar)", tools: "More tools" },
 } satisfies Record<Locale, Record<string, string>>;

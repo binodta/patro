@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import Logo from "../components/Logo.astro";
 import { tools } from "../lib/tools.ts";
 
 const data = join(process.cwd(), "../../data");
@@ -73,8 +74,15 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
       font: 1rem/1.55 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
     }
     main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
-    .site { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
-    .pitch { margin: 0.25rem 0 0; color: var(--muted); }
+    .site { margin: 0; }
+    .logo { display: block; width: auto; height: 3.5rem; }
+    /* The eyes look round once, blink, and settle. */
+    .look { animation: look 3.6s ease-in-out; }
+    .lid { transform-box: fill-box; transform-origin: center; animation: blink 3.6s linear; }
+    @keyframes look { 0%, 100% { transform: none; } 12%, 30% { transform: translate(-16px, 0); } 42%, 60% { transform: translate(0, -11px); } 72%, 84% { transform: translate(-8px, 2px); } }
+    @keyframes blink { 0%, 33%, 39%, 100% { transform: none; } 36% { transform: scaleY(0.08); } }
+    @media (prefers-reduced-motion: reduce) { .look, .lid { animation: none; } }
+    .pitch { margin: 0.9rem 0 0; color: var(--muted); }
     .patro {
       display: block;
       margin-top: 3rem;
@@ -107,7 +115,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
   </head>
   <body>
     <main>
-      <p class="site">400bc.com</p>
+      <p class="site"><Logo /></p>
       <p class="pitch">Everyday tools for Nepal. Free, no ads, no sign-up.</p>
 
       <a class="patro" href="/calendar" lang="ne">
