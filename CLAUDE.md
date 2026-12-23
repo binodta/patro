@@ -43,6 +43,7 @@ tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the dis
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
 python3 tools/fares/build.py <find-rental-rates.html> <notice.txt> <date> <url>  # refresh /bus-fare from a new DoTM notice
 python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /license's banks from DoTM's question collections
+python3 -I tools/kundali/places.py <NP.txt from GeoNames>   # /kundali's district headquarters
 node apps/tools/scripts/check-loksewa.mjs && python3 tools/loksewa/source.py  # check /loksewa's questions, and their quotes against the constitution
 python3 tools/loksewa/syllabi.py                       # monthly: has a commission changed a syllabus /loksewa follows?
 python3 -m unittest discover tools/loksewa             # the Loksewa tools' own tests
@@ -66,7 +67,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   (`bsdate.FromGregorianInNepal`).
 - **BS 2085+ is provisional** (`bsdate.Provisional`). Label it on every surface.
 - **Tithi and festival text are published data, passed through verbatim.**
-  Nothing is computed from an ephemeris, and nothing is reworded.
+  Nothing is computed from an ephemeris, and nothing is reworded. `/kundali` alone
+  computes positions (`.arch/0011`), and nothing from it feeds the calendar.
 - **Public holidays come from the government's list** in
   `festivals/holidays/<year>.json` (`.arch/0002`), with a source for every day.
   The seed's own `holiday` flag is set on every Saturday and was wrong on four

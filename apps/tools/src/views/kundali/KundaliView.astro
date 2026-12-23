@@ -1,0 +1,266 @@
+---
+/**
+ * /kundali: a birth chart worked out on the reader's phone (.arch/0011).
+ * The form's fields have no `name`, so a birth can never end up in an
+ * address, script or no script.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import places from "../../lib/kundali/places.json";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("kundali");
+const en = lang === "en";
+const range = JSON.parse(readFileSync(join(process.cwd(), "../../data/range.json"), "utf8")) as { month_names: Record<Locale, string[]> };
+const months = range.month_names[lang];
+const t = en
+  ? {
+      title: "Kundali by Birth Date in BS or AD: Lagna, Rashi, Dasha | 400bc.com",
+      description: "Make a kundali from a Nepali birth date, time and district: lagna, rashi, nakshatra, navamsa and dasha dates. Worked out on your phone; nothing is sent.",
+      h1: "Kundali",
+      intro: "Your lagna, rashi, nakshatra and dasha dates from a birth in Nepal. It is worked out on your phone: the birth details are never sent or saved.",
+      calendar: "Birth date in",
+      bs: "BS (Nepali)",
+      ad: "AD (English)",
+      year: "Year (BS)",
+      month: "Month",
+      day: "Day",
+      adDate: "Date (AD)",
+      time: "Birth time",
+      place: "Birth district",
+      make: "Make the kundali",
+      methodTitle: "How it is worked out",
+      method: [
+        "The Sun and the Moon follow the Surya Siddhanta, and the other planets modern astronomy. That is the split Nepal's almanac committee announced for the patro.",
+        "The zodiac is Lahiri (Chitra-paksha). Rahu is the mean node. A dasha year is 365.25636 days.",
+        "Births before 1986 use Nepal's clock of the time, 5 hours 30 minutes ahead of UTC. It has been 5:45 since.",
+        "The place is the district's headquarters. Somewhere 25 km away moves the lagna by about a quarter of a degree. Coordinates: GeoNames (CC BY 4.0).",
+      ],
+      faqTitle: "Questions",
+      faq: [
+        ["Why is my dasha different in another app?", "Many apps use modern astronomy for the Moon. Nepal's patro follows the Surya Siddhanta, which puts the Moon about a degree away on average, and that moves the dasha dates by months. The result shows where the two differ."],
+        ["How exact must the birth time be?", "The lagna moves about one degree every four minutes, and changes sign about every two hours. If five minutes would change your lagna, rashi, nakshatra or pada, the page says so."],
+        ["Are my birth details stored?", "No. They stay in this page on your phone and are gone when you close it."],
+        ["Does it tell the future?", "No. It gives positions and dates only. For what they mean, ask a jyotishi."],
+      ] as [string, string][],
+      errors: {
+        number: "Write the year and day as numbers.",
+        range: "This works for births from 13 April 1935 (BS 1992) on.",
+        days: "That month has only {n} days.",
+        date: "Choose the birth date.",
+        time: "Choose the birth time.",
+        future: "This time has not come yet.",
+        load: "The page could not load what it needs. Check your connection and try again.",
+      },
+    }
+  : {
+      title: "जन्मकुण्डली: जन्म मितिबाट लग्न, राशि, दशा | 400bc.com",
+      description: "वि.सं. वा ई.सं. जन्म मिति, समय र जिल्लाबाट कुण्डली: लग्न, राशि, नक्षत्र, नवांश र दशाका मिति। तपाईंकै फोनमा गणना हुन्छ, केही पठाइँदैन।",
+      h1: "जन्मकुण्डली",
+      intro: "नेपालमा जन्मेको मिति, समय र जिल्लाबाट लग्न, राशि, नक्षत्र र दशाका मिति। गणना तपाईंकै फोनमा हुन्छ: जन्म विवरण कतै पठाइँदैन, राखिँदैन।",
+      calendar: "जन्म मिति",
+      bs: "वि.सं.",
+      ad: "ई.सं.",
+      year: "साल (वि.सं.)",
+      month: "महिना",
+      day: "गते",
+      adDate: "मिति (ई.सं.)",
+      time: "जन्म समय",
+      place: "जन्म जिल्ला",
+      make: "कुण्डली बनाउनुहोस्",
+      methodTitle: "गणना कसरी हुन्छ",
+      method: [
+        "सूर्य र चन्द्र सूर्यसिद्धान्तबाट, अरू ग्रह आधुनिक खगोल गणितबाट। नेपाल पञ्चाङ्ग निर्णायक विकास समितिले पात्रोका लागि यसै गरी छुट्याएको छ।",
+        "अयनांश लाहिरी (चित्रापक्ष) हो। राहु मध्यम हो। दशाको एक वर्ष ३६५.२५६३६ दिनको हो।",
+        "सन् १९८६ अघिको जन्ममा त्यसबेलाको नेपाली समय (UTC भन्दा ५ घण्टा ३० मिनेट अगाडि) लिइन्छ। त्यसपछि ५:४५ हो।",
+        "स्थान जिल्लाको सदरमुकाम हो। २५ किलोमिटर पर जन्मेको भए लग्न करिब चौथाइ अंश फरक पर्छ। निर्देशाङ्क: GeoNames (CC BY 4.0)।",
+      ],
+      faqTitle: "प्रश्नहरू",
+      faq: [
+        ["अर्को एपमा दशा किन फरक देखिन्छ?", "धेरै एपले चन्द्रमा आधुनिक खगोल गणितबाट निकाल्छन्। नेपालको पात्रो सूर्यसिद्धान्तमा चल्छ, जसमा चन्द्रमा औसतमा करिब एक अंश फरक पर्छ, र दशाका मिति महिनौँ सर्छन्। दुई विधि कहाँ फरक पर्छन्, नतिजामै देखाइन्छ।"],
+        ["जन्म समय कति ठीक हुनुपर्छ?", "लग्न हरेक चार मिनेटमा करिब एक अंश सर्छ, र करिब दुई घण्टामा राशि बदलिन्छ। पाँच मिनेटले लग्न, राशि, नक्षत्र वा पाउ बदलिने भए यहाँ लेखिन्छ।"],
+        ["मेरो जन्म विवरण राखिन्छ?", "राखिँदैन। विवरण तपाईंको फोनको यही पृष्ठमा रहन्छ, बन्द गरेपछि हट्छ।"],
+        ["यसले भविष्य बताउँछ?", "बताउँदैन। ग्रहको स्थिति र मिति मात्र दिन्छ। अर्थका लागि ज्योतिषीलाई सोध्नुहोस्।"],
+      ] as [string, string][],
+      errors: {
+        number: "साल र गते अङ्कमा लेख्नुहोस्।",
+        range: "वि.सं. १९९२ (१३ अप्रिल १९३५) यताको जन्मका लागि मात्र हो।",
+        days: "त्यो महिनामा {n} दिन मात्र छन्।",
+        date: "जन्म मिति छान्नुहोस्।",
+        time: "जन्म समय छान्नुहोस्।",
+        future: "यो समय अझै आएको छैन।",
+        load: "चाहिने कुरा लोड भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।",
+      },
+    };
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, t.faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <form class="form" data-kundali data-lang={lang} data-errors={JSON.stringify(t.errors)} autocomplete="off" onsubmit="return false">
+    <label class="field">{t.calendar}<select id="k-cal"><option value="bs">{t.bs}</option><option value="ad">{t.ad}</option></select></label>
+    <label class="field" data-bs>{t.year}<input id="k-year" inputmode="numeric" maxlength="4" placeholder={en ? "2055" : "२०५५"} /></label>
+    <label class="field" data-bs>{t.month}<select id="k-month">{months.map((m, i) => <option value={i + 1}>{m}</option>)}</select></label>
+    <label class="field" data-bs>{t.day}<input id="k-day" inputmode="numeric" maxlength="2" placeholder={en ? "10" : "१०"} /></label>
+    <label class="field" data-ad hidden>{t.adDate}<input id="k-ad" type="date" min="1935-04-13" /></label>
+    <label class="field">{t.time}<input id="k-time" type="time" /></label>
+    <label class="field">
+      {t.place}
+      <select id="k-place">
+        {places.map((p) => <option value={`${p.lat},${p.lon}`} selected={p.en === "Kathmandu"}>{p[lang]}</option>)}
+      </select>
+    </label>
+    <button class="button" type="submit">{t.make}</button>
+  </form>
+  <p class="error" role="alert" data-error hidden></p>
+  <section data-out tabindex="-1" hidden></section>
+
+  <h2>{t.methodTitle}</h2>
+  <ul class="method">{t.method.map((line) => <li>{line}</li>)}</ul>
+  <Faq title={t.faqTitle} items={t.faq} />
+</Base>
+
+<script>
+  import { convertADInput, convertBSInput, type RangeFile } from "@patro/core";
+  import { digits } from "../../lib/format.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-kundali]");
+  if (form) {
+    const lang = form.dataset.lang === "en" ? "en" : "ne";
+    const errors = JSON.parse(form.dataset.errors ?? "{}") as Record<string, string>;
+    const error = document.querySelector("[data-error]") as HTMLElement;
+    const out = document.querySelector("[data-out]") as HTMLElement;
+    const value = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+    let range: Promise<RangeFile> | undefined;
+    // The library and the calendar load when the form is first touched.
+    const load = () => {
+      range ??= fetch("/calendar/data/range.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("range"))));
+      return Promise.all([range, import("./result.ts")]);
+    };
+    form.addEventListener("focusin", () => load().catch(() => (range = undefined)), { once: true });
+
+    const calendar = document.getElementById("k-cal") as HTMLSelectElement;
+    const showFields = () => {
+      for (const el of form.querySelectorAll<HTMLElement>("[data-bs]")) el.hidden = calendar.value !== "bs";
+      for (const el of form.querySelectorAll<HTMLElement>("[data-ad]")) el.hidden = calendar.value !== "ad";
+    };
+    calendar.addEventListener("change", showFields);
+    showFields(); // a browser may restore the choice
+
+    const fail = (message: string) => {
+      error.textContent = message;
+      error.hidden = false;
+      out.hidden = true;
+    };
+    form.addEventListener("submit", async () => {
+      error.hidden = true;
+      let loaded;
+      try {
+        loaded = await load();
+      } catch {
+        range = undefined;
+        return fail(errors.load);
+      }
+      const [data, { render }] = loaded;
+      let ad = value("k-ad");
+      if (calendar.value === "bs") {
+        const r = convertBSInput(data, value("k-year"), Number(value("k-month")), value("k-day"));
+        if (!r.ok) return fail(r.error === "not-a-number" ? errors.number : r.error === "out-of-range" ? errors.range : errors.days.replace("{n}", digits(String(r.days), lang)));
+        ad = r.ad;
+      } else if (!ad) return fail(errors.date);
+      else if (!convertADInput(data, ad).ok) return fail(errors.range);
+      const time = /^(\d\d):(\d\d)/.exec(value("k-time"));
+      if (!time) return fail(errors.time);
+      const [lat, lon] = value("k-place").split(",").map(Number);
+      const html = render({ ad, minutes: Number(time[1]) * 60 + Number(time[2]), lat, lon }, data, lang);
+      if (!html) return fail(errors.future);
+      out.innerHTML = html;
+      out.hidden = false;
+      out.focus({ preventScroll: true });
+      out.scrollIntoView({ block: "start" });
+    });
+  }
+</script>
+
+<style>
+  .form .button {
+    align-self: end;
+  }
+  .method {
+    padding-inline-start: 1.2rem;
+  }
+  .method li {
+    margin-bottom: 0.4rem;
+  }
+  [data-out] {
+    margin-top: 2rem;
+    outline: none;
+  }
+  /* The result is written by the script, so its styles are global to it. */
+  [data-out] :global(.facts) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 1rem;
+    margin: 0 0 1rem;
+  }
+  [data-out] :global(.facts dt) {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  [data-out] :global(.facts dd) {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  [data-out] :global(.warn) {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--sindoor);
+    border-radius: 8px;
+  }
+  [data-out] :global(.charts) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  [data-out] :global(.deg) {
+    white-space: nowrap;
+  }
+  [data-out] :global(figure) {
+    margin: 0;
+  }
+  [data-out] :global(figcaption) {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  [data-out] :global(svg) {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+  }
+  [data-out] :global(svg path) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  [data-out] :global(svg text) {
+    text-anchor: middle;
+    fill: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  [data-out] :global(svg .n) {
+    fill: var(--accent);
+    font-size: 11px;
+    font-weight: 400;
+  }
+</style>

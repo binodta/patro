@@ -60,6 +60,18 @@ the pdf.js contributors, under the Apache License 2.0
 Dillon, under the MIT License (https://github.com/Hopding/pdf-lib). Both are
 loaded only on that page, when a PDF is opened.
 
+## Kundali (400bc.com/kundali)
+
+- **Astronomy Engine**, Copyright (c) 2019-2023 Don Cross, MIT License
+  (https://github.com/cosinekitty/astronomy), gives the planets, the lagna's
+  sidereal time and the sunrise. It is loaded only on that page, when the
+  form is first used.
+- **District headquarters' coordinates** (`places.json`) are from GeoNames
+  (https://www.geonames.org), CC BY 4.0, rounded to three decimals.
+- The Surya Siddhanta's constants are from Ebenezer Burgess's translation
+  (1860), in the public domain.
+- `jpl.json` holds positions from NASA/JPL's Horizons system, for the tests.
+
 ## Preeti keyboard layout
 
 `apps/tools/src/lib/unicode/preeti.ts` is our own converter. Only the Preeti

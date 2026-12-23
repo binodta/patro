@@ -60,7 +60,8 @@ and holiday data for KharchaPana.
   are no user data, no auth and no backend database.
 - It does **NOT compute the panchanga.** Tithi, festivals and saait are
   published data, passed through verbatim. Nothing is computed from an
-  ephemeris, and no festival text is composed or reworded (`.arch/0009` §6).
+  ephemeris, and no festival text is composed or reworded (`.arch/0009` §6). The
+  one exception is the kundali tool, which feeds nothing back (`.arch/0011`).
 - It has **NO server.** Every surface reads static, generated files. A server
   appears only when a concrete feature needs one, and none in scope does.
 - Clients do **NOT carry a BS table or BS rules.** They look dates up in
