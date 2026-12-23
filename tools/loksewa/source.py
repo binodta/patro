@@ -83,7 +83,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         if not pdf:
             pdf = f"{tmp}/constitution.pdf"
-            subprocess.run(["curl", "-sfL", "--max-time", "60", "--retry", "3", "-o", pdf, URL], check=True)
+            subprocess.run(["curl", "-sfL", "--max-time", "60", "--retry", "3", "--retry-all-errors", "-o", pdf, URL], check=True)
         got = hashlib.sha256(Path(pdf).read_bytes()).hexdigest()
         if got != SHA256:
             sys.exit(f"the PDF's sha256 is {got}, not {SHA256}: read the new edition, then update SHA256")
