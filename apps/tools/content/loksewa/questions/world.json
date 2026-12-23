@@ -1,0 +1,841 @@
+[
+ {
+  "n": 11001,
+  "slug": "date-the-united-nations-was-founded",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घको औपचारिक स्थापना कहिले भयो?",
+   "en": "When did the United Nations officially come into being?"
+  },
+  "options": [
+   {
+    "ne": "२८ अप्रिल १९१९",
+    "en": "28 April 1919"
+   },
+   {
+    "ne": "२६ जुन १९४५",
+    "en": "26 June 1945"
+   },
+   {
+    "ne": "२४ अक्टोबर १९४५",
+    "en": "24 October 1945"
+   },
+   {
+    "ne": "१० डिसेम्बर १९४८",
+    "en": "10 December 1948"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सन् १९४५ को २६ जुनमा सान फ्रान्सिस्कोमा बडापत्रमा हस्ताक्षर भयो र त्यो २४ अक्टोबरमा लागू भयो। त्यसैले २४ अक्टोबरलाई संयुक्त राष्ट्रसङ्घ दिवस मनाइन्छ।",
+   "en": "The Charter was signed in San Francisco on 26 June 1945 and came into force on 24 October. That is why 24 October is United Nations Day."
+  },
+  "source": {
+   "doc": "un-history",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घको इतिहास, un.org",
+    "en": "History of the United Nations, un.org"
+   },
+   "url": "https://www.un.org/en/about-us/history-of-the-un",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11002,
+  "slug": "number-of-un-member-states",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घमा हाल कति सदस्य राष्ट्र छन्?",
+   "en": "How many member states does the United Nations have now?"
+  },
+  "options": [
+   {
+    "ne": "५१",
+    "en": "51"
+   },
+   {
+    "ne": "१८७",
+    "en": "187"
+   },
+   {
+    "ne": "१८९",
+    "en": "189"
+   },
+   {
+    "ne": "१९३",
+    "en": "193"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "सन् १९४५ मा ५१ राष्ट्रले सुरु गरेको सङ्घमा अहिले १९३ सदस्य छन्। सबै सदस्य राष्ट्र महासभाका सदस्य हुन्।",
+   "en": "It began with 51 members in 1945 and now has 193. Every member state sits in the General Assembly."
+  },
+  "source": {
+   "doc": "un-about",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घबारे, un.org",
+    "en": "About the United Nations, un.org"
+   },
+   "url": "https://www.un.org/en/about-us",
+   "readOn": "2026-12-23"
+  },
+  "validUntil": "2027-12-22"
+ },
+ {
+  "n": 11003,
+  "slug": "members-of-the-security-council",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घको सुरक्षा परिषद्मा जम्मा कति सदस्य हुन्छन्?",
+   "en": "How many members does the UN Security Council have in total?"
+  },
+  "options": [
+   {
+    "ne": "५",
+    "en": "5"
+   },
+   {
+    "ne": "१५",
+    "en": "15"
+   },
+   {
+    "ne": "१०",
+    "en": "10"
+   },
+   {
+    "ne": "५४",
+    "en": "54"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सुरक्षा परिषद्मा ५ स्थायी र १० अस्थायी गरी १५ सदस्य हुन्छन्। ५४ सदस्य हुने अङ्ग भने आर्थिक तथा सामाजिक परिषद् हो।",
+   "en": "The Security Council has 15 members: 5 permanent and 10 non-permanent. The body with 54 members is the Economic and Social Council."
+  },
+  "source": {
+   "doc": "un-bodies",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घका मुख्य अङ्ग, un.org",
+    "en": "Main bodies of the United Nations, un.org"
+   },
+   "url": "https://www.un.org/en/about-us/main-bodies",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11004,
+  "slug": "not-a-permanent-member-of-the-security-council",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये कुन देश संयुक्त राष्ट्रसङ्घको सुरक्षा परिषद्को स्थायी सदस्य होइन?",
+   "en": "Which of these countries is not a permanent member of the UN Security Council?"
+  },
+  "options": [
+   {
+    "ne": "जर्मनी",
+    "en": "Germany"
+   },
+   {
+    "ne": "फ्रान्स",
+    "en": "France"
+   },
+   {
+    "ne": "चीन",
+    "en": "China"
+   },
+   {
+    "ne": "बेलायत",
+    "en": "United Kingdom"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "चीन, फ्रान्स, रुस, बेलायत र अमेरिका पाँच स्थायी सदस्य हुन्। सोभियत सङ्घ विघटन भएपछि उसको स्थान रुसले पाएको हो। स्थायी सदस्यसँग भिटोको अधिकार हुन्छ।",
+   "en": "The five permanent members are China, France, Russia, the United Kingdom and the United States. Russia took the seat of the Soviet Union after it broke up. Permanent members have the power of veto."
+  },
+  "source": {
+   "doc": "un-charter",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घको बडापत्र (PDF)",
+    "en": "Charter of the United Nations (PDF)"
+   },
+   "url": "https://treaties.un.org/doc/publication/ctc/uncharter.pdf#page=6",
+   "page": 6
+  }
+ },
+ {
+  "n": 11005,
+  "slug": "seat-of-the-international-court-of-justice",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अन्तर्राष्ट्रिय न्यायालय (ICJ) कहाँ छ?",
+   "en": "Where is the International Court of Justice (ICJ)?"
+  },
+  "options": [
+   {
+    "ne": "न्युयोर्क",
+    "en": "New York"
+   },
+   {
+    "ne": "जेनेभा",
+    "en": "Geneva"
+   },
+   {
+    "ne": "भियना",
+    "en": "Vienna"
+   },
+   {
+    "ne": "द हेग",
+    "en": "The Hague"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "नेदरल्यान्ड्सको द हेगमा रहेको यो न्यायालय न्युयोर्कबाहिर रहेको संयुक्त राष्ट्रसङ्घको एक मात्र मुख्य अङ्ग हो। यसले राष्ट्रहरूबिचका कानुनी विवाद हेर्छ।",
+   "en": "The court is in The Hague, in the Netherlands, and is the only main UN body outside New York. It settles legal disputes between states."
+  },
+  "source": {
+   "doc": "un-bodies",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घका मुख्य अङ्ग, un.org",
+    "en": "Main bodies of the United Nations, un.org"
+   },
+   "url": "https://www.un.org/en/about-us/main-bodies",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11006,
+  "slug": "official-language-of-the-united-nations",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये संयुक्त राष्ट्रसङ्घको आधिकारिक भाषा कुन हो?",
+   "en": "Which of these is an official language of the United Nations?"
+  },
+  "options": [
+   {
+    "ne": "हिन्दी",
+    "en": "Hindi"
+   },
+   {
+    "ne": "जर्मन",
+    "en": "German"
+   },
+   {
+    "ne": "अरबी",
+    "en": "Arabic"
+   },
+   {
+    "ne": "जापानी",
+    "en": "Japanese"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "अरबी, चिनियाँ, अङ्ग्रेजी, फ्रान्सेली, रुसी र स्पेनी गरी छ आधिकारिक भाषा छन्।",
+   "en": "There are six official languages: Arabic, Chinese, English, French, Russian and Spanish."
+  },
+  "source": {
+   "doc": "un-languages",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घका आधिकारिक भाषा, un.org",
+    "en": "Official languages of the United Nations, un.org"
+   },
+   "url": "https://www.un.org/en/our-work/official-languages",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11007,
+  "slug": "year-nepal-joined-the-united-nations",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल कुन सालमा संयुक्त राष्ट्रसङ्घको सदस्य बन्यो?",
+   "en": "In which year did Nepal become a member of the United Nations?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २००२",
+    "en": "2002 BS"
+   },
+   {
+    "ne": "वि.सं. २०१२",
+    "en": "2012 BS"
+   },
+   {
+    "ne": "वि.सं. २०१५",
+    "en": "2015 BS"
+   },
+   {
+    "ne": "वि.सं. २०२६",
+    "en": "2026 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नेपाल वि.सं. २०१२ (सन् १९५५ डिसेम्बर १४) मा सदस्य बन्यो। त्यसयता नेपालले सङ्घको शान्ति स्थापनामा ठुलो योगदान दिएको छ।",
+   "en": "Nepal became a member in 2012 BS (14 December 1955 AD). It has since contributed greatly to UN peacekeeping."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  }
+ },
+ {
+  "n": 11008,
+  "slug": "date-the-universal-declaration-of-human-rights-was-proclaimed",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घले मानव अधिकारको विश्वव्यापी घोषणापत्र कुन मितिमा जारी गर्‍यो?",
+   "en": "On which date did the United Nations proclaim the Universal Declaration of Human Rights?"
+  },
+  "options": [
+   {
+    "ne": "१० डिसेम्बर १९४८",
+    "en": "10 December 1948"
+   },
+   {
+    "ne": "२४ अक्टोबर १९४५",
+    "en": "24 October 1945"
+   },
+   {
+    "ne": "८ मार्च १९५२",
+    "en": "8 March 1952"
+   },
+   {
+    "ne": "५ जुन १९७२",
+    "en": "5 June 1972"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "महासभाले पेरिसमा यो घोषणापत्र जारी गरेको थियो। त्यसैले हरेक वर्ष १० डिसेम्बरमा मानव अधिकार दिवस मनाइन्छ।",
+   "en": "The General Assembly proclaimed it in Paris. Human Rights Day is therefore marked on 10 December each year."
+  },
+  "source": {
+   "doc": "udhr",
+   "title": {
+    "ne": "मानव अधिकारको विश्वव्यापी घोषणापत्र, un.org",
+    "en": "Universal Declaration of Human Rights, un.org"
+   },
+   "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11009,
+  "slug": "un-agency-founded-in-1919",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सरकार, रोजगारदाता र श्रमिक तीनै पक्ष मिलेर चल्ने, सन् १९१९ मा स्थापित अन्तर्राष्ट्रिय निकाय कुन हो?",
+   "en": "Which international body, founded in 1919 AD, is run jointly by governments, employers and workers?"
+  },
+  "options": [
+   {
+    "ne": "विश्व स्वास्थ्य सङ्गठन (WHO)",
+    "en": "World Health Organization (WHO)"
+   },
+   {
+    "ne": "अन्तर्राष्ट्रिय मुद्रा कोष (IMF)",
+    "en": "International Monetary Fund (IMF)"
+   },
+   {
+    "ne": "अन्तर्राष्ट्रिय श्रम सङ्गठन (ILO)",
+    "en": "International Labour Organization (ILO)"
+   },
+   {
+    "ne": "युनेस्को (UNESCO)",
+    "en": "UNESCO"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "ILO ले श्रमिकको अधिकार र कामको अन्तर्राष्ट्रिय मापदण्ड हेर्छ। यो संयुक्त राष्ट्रसङ्घभन्दा पहिले नै स्थापना भएको हो।",
+   "en": "The ILO deals with workers' rights and international labour standards. It is older than the United Nations itself."
+  },
+  "source": {
+   "doc": "ilo",
+   "title": {
+    "ne": "अन्तर्राष्ट्रिय श्रम सङ्गठनबारे, ilo.org",
+    "en": "About the International Labour Organization, ilo.org"
+   },
+   "url": "https://www.ilo.org/about-ilo",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11010,
+  "slug": "city-of-the-saarc-secretariat",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सार्क (SAARC) को सचिवालय कहाँ छ?",
+   "en": "Where is the Secretariat of SAARC?"
+  },
+  "options": [
+   {
+    "ne": "काठमाडौँ",
+    "en": "Kathmandu"
+   },
+   {
+    "ne": "नयाँ दिल्ली",
+    "en": "New Delhi"
+   },
+   {
+    "ne": "ढाका",
+    "en": "Dhaka"
+   },
+   {
+    "ne": "कोलम्बो",
+    "en": "Colombo"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सार्क सचिवालय सन् १९८७ देखि काठमाडौँमा छ। नेपाल सार्कको संस्थापक सदस्य हो।",
+   "en": "The Secretariat has been in Kathmandu since 1987 AD. Nepal is a founding member of SAARC."
+  },
+  "source": {
+   "doc": "nif",
+   "title": {
+    "ne": "Nepal in Figures 2026, राष्ट्रिय तथ्याङ्क कार्यालय (PDF)",
+    "en": "Nepal in Figures 2026, National Statistics Office (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Nepal%20In%20%20Figure%202026_English_fawgcbx.pdf#page=3",
+   "page": 3
+  }
+ },
+ {
+  "n": 11011,
+  "slug": "city-where-the-saarc-charter-was-adopted",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सार्कको बडापत्र सन् १९८५ मा कुन सहरमा भएको पहिलो शिखर सम्मेलनमा पारित भयो?",
+   "en": "The SAARC Charter was adopted in 1985 AD at the first summit, held in which city?"
+  },
+  "options": [
+   {
+    "ne": "काठमाडौँ",
+    "en": "Kathmandu"
+   },
+   {
+    "ne": "ढाका",
+    "en": "Dhaka"
+   },
+   {
+    "ne": "इस्लामाबाद",
+    "en": "Islamabad"
+   },
+   {
+    "ne": "माले",
+    "en": "Malé"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "बडापत्र ८ डिसेम्बर १९८५ मा ढाकामा पारित भयो, र त्यही दिन सार्क दिवस मनाइन्छ। काठमाडौँमा भने यसको सचिवालय छ।",
+   "en": "The Charter was adopted in Dhaka on 8 December 1985, and SAARC Charter Day is marked on that date. Kathmandu is where the Secretariat is."
+  },
+  "source": {
+   "doc": "saarc",
+   "title": {
+    "ne": "SAARC परिचय, विदेश मन्त्रालय, भारत सरकार (PDF)",
+    "en": "Explainer on SAARC, Ministry of External Affairs, India (PDF)"
+   },
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/dec/doc2022128141701.pdf#page=1",
+   "page": 1
+  }
+ },
+ {
+  "n": 11012,
+  "slug": "latest-country-to-join-saarc",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सार्कमा सबैभन्दा पछि सदस्य बनेको देश कुन हो?",
+   "en": "Which country was the last to join SAARC?"
+  },
+  "options": [
+   {
+    "ne": "माल्दिभ्स",
+    "en": "Maldives"
+   },
+   {
+    "ne": "भुटान",
+    "en": "Bhutan"
+   },
+   {
+    "ne": "श्रीलङ्का",
+    "en": "Sri Lanka"
+   },
+   {
+    "ne": "अफगानिस्तान",
+    "en": "Afghanistan"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "अफगानिस्तान सन् २००७ मा आठौँ सदस्य बन्यो। बङ्गलादेश, भुटान, भारत, माल्दिभ्स, नेपाल, पाकिस्तान र श्रीलङ्का संस्थापक सदस्य हुन्।",
+   "en": "Afghanistan became the eighth member in 2007 AD. Bangladesh, Bhutan, India, the Maldives, Nepal, Pakistan and Sri Lanka are the founding members."
+  },
+  "source": {
+   "doc": "saarc",
+   "title": {
+    "ne": "SAARC परिचय, विदेश मन्त्रालय, भारत सरकार (PDF)",
+    "en": "Explainer on SAARC, Ministry of External Affairs, India (PDF)"
+   },
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/dec/doc2022128141701.pdf#page=3",
+   "page": 3
+  },
+  "validUntil": "2027-12-22"
+ },
+ {
+  "n": 11013,
+  "slug": "city-of-the-asean-secretariat",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आसियान (ASEAN) को सचिवालय कुन सहरमा छ?",
+   "en": "In which city is the ASEAN Secretariat?"
+  },
+  "options": [
+   {
+    "ne": "ब्याङ्कक",
+    "en": "Bangkok"
+   },
+   {
+    "ne": "सिङ्गापुर",
+    "en": "Singapore"
+   },
+   {
+    "ne": "जकार्ता",
+    "en": "Jakarta"
+   },
+   {
+    "ne": "मनिला",
+    "en": "Manila"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "दक्षिणपूर्वी एसियाली राष्ट्रहरूको सङ्गठन (ASEAN) को सचिवालय इन्डोनेसियाको जकार्तामा छ। आसियानको स्थापना भने ब्याङ्ककमा भएको थियो।",
+   "en": "The Secretariat of the Association of Southeast Asian Nations is in Jakarta, Indonesia. ASEAN itself was founded in Bangkok."
+  },
+  "source": {
+   "doc": "asean",
+   "title": {
+    "ne": "ASEAN Charter, आसियान सचिवालय (PDF)",
+    "en": "The ASEAN Charter, ASEAN Secretariat (PDF)"
+   },
+   "url": "https://asean.org/wp-content/uploads/images/archive/publications/ASEAN-Charter.pdf#page=4",
+   "page": 4
+  }
+ },
+ {
+  "n": 11014,
+  "slug": "year-asean-was-established",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आसियान (ASEAN) को स्थापना कहिले भएको हो?",
+   "en": "When was ASEAN established?"
+  },
+  "options": [
+   {
+    "ne": "सन् १९४५",
+    "en": "1945 AD"
+   },
+   {
+    "ne": "सन् १९६७",
+    "en": "1967 AD"
+   },
+   {
+    "ne": "सन् १९८५",
+    "en": "1985 AD"
+   },
+   {
+    "ne": "सन् १९९७",
+    "en": "1997 AD"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "आसियान ८ अगस्ट १९६७ मा स्थापना भएको हो। सन् १९४५ मा संयुक्त राष्ट्रसङ्घ, १९८५ मा सार्क र १९९७ मा बिमस्टेक स्थापना भएका हुन्।",
+   "en": "ASEAN was established on 8 August 1967. The United Nations dates from 1945, SAARC from 1985 and BIMSTEC from 1997."
+  },
+  "source": {
+   "doc": "asean",
+   "title": {
+    "ne": "ASEAN Charter, आसियान सचिवालय (PDF)",
+    "en": "The ASEAN Charter, ASEAN Secretariat (PDF)"
+   },
+   "url": "https://asean.org/wp-content/uploads/images/archive/publications/ASEAN-Charter.pdf#page=4",
+   "page": 4
+  }
+ },
+ {
+  "n": 11015,
+  "slug": "number-of-european-union-countries",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "युरोपेली सङ्घ (EU) मा हाल कति सदस्य राष्ट्र छन्?",
+   "en": "How many member countries does the European Union (EU) have now?"
+  },
+  "options": [
+   {
+    "ne": "२७",
+    "en": "27"
+   },
+   {
+    "ne": "२५",
+    "en": "25"
+   },
+   {
+    "ne": "२८",
+    "en": "28"
+   },
+   {
+    "ne": "३०",
+    "en": "30"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सन् २०२० मा बेलायत बाहिरिएपछि २८ बाट २७ सदस्य भएका हुन्।",
+   "en": "The number fell from 28 to 27 when the United Kingdom left in 2020 AD."
+  },
+  "source": {
+   "doc": "eu",
+   "title": {
+    "ne": "युरोपेली सङ्घ, europa.eu",
+    "en": "The European Union, europa.eu"
+   },
+   "url": "https://european-union.europa.eu/easy-read_en",
+   "readOn": "2026-12-23"
+  },
+  "validUntil": "2027-12-22"
+ },
+ {
+  "n": 11016,
+  "slug": "motto-of-the-european-union",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "युरोपेली सङ्घको आदर्श वाक्य कुन हो?",
+   "en": "What is the motto of the European Union?"
+  },
+  "options": [
+   {
+    "ne": "एक दृष्टि, एक पहिचान, एक समुदाय",
+    "en": "One Vision, One Identity, One Community"
+   },
+   {
+    "ne": "सबैका लागि न्याय र शान्ति",
+    "en": "Justice and Peace for All"
+   },
+   {
+    "ne": "स्वतन्त्रता, समानता, भ्रातृत्व",
+    "en": "Liberty, Equality, Fraternity"
+   },
+   {
+    "ne": "विविधतामा एकता",
+    "en": "United in Diversity"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "\"विविधतामा एकता\" सन् २००० मा अपनाइएको हो। \"एक दृष्टि, एक पहिचान, एक समुदाय\" आसियानको र \"स्वतन्त्रता, समानता, भ्रातृत्व\" फ्रान्सको आदर्श वाक्य हो।",
+   "en": "\"United in Diversity\" was adopted in 2000 AD. \"One Vision, One Identity, One Community\" is the motto of ASEAN, and \"Liberty, Equality, Fraternity\" that of France."
+  },
+  "source": {
+   "doc": "eu-symbols",
+   "title": {
+    "ne": "युरोपेली सङ्घका प्रतीक, europa.eu",
+    "en": "European Union symbols, europa.eu"
+   },
+   "url": "https://european-union.europa.eu/principles-countries-history/symbols_en",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11017,
+  "slug": "country-that-is-not-a-bimstec-member",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये कुन देश बिमस्टेक (BIMSTEC) को सदस्य होइन?",
+   "en": "Which of these countries is not a member of BIMSTEC?"
+  },
+  "options": [
+   {
+    "ne": "थाइल्यान्ड",
+    "en": "Thailand"
+   },
+   {
+    "ne": "भुटान",
+    "en": "Bhutan"
+   },
+   {
+    "ne": "पाकिस्तान",
+    "en": "Pakistan"
+   },
+   {
+    "ne": "म्यानमार",
+    "en": "Myanmar"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "बिमस्टेक बङ्गालको खाडी वरपरका सात देशको सङ्गठन हो: बङ्गलादेश, भुटान, भारत, म्यानमार, नेपाल, श्रीलङ्का र थाइल्यान्ड। यसको सचिवालय ढाकामा छ।",
+   "en": "BIMSTEC groups seven countries around the Bay of Bengal: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand. Its Secretariat is in Dhaka."
+  },
+  "source": {
+   "doc": "bimstec",
+   "title": {
+    "ne": "बिमस्टेकका सदस्य राष्ट्र, bimstec.org",
+    "en": "BIMSTEC member states, bimstec.org"
+   },
+   "url": "https://www.bimstec.org/member-states",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11018,
+  "slug": "year-nepal-joined-the-wto",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल विश्व व्यापार सङ्गठन (WTO) को सदस्य कुन सालमा बन्यो?",
+   "en": "In which year did Nepal become a member of the World Trade Organization (WTO)?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २०१२",
+    "en": "2012 BS"
+   },
+   {
+    "ne": "वि.सं. २०६१",
+    "en": "2061 BS"
+   },
+   {
+    "ne": "वि.सं. २०५२",
+    "en": "2052 BS"
+   },
+   {
+    "ne": "वि.सं. २०७२",
+    "en": "2072 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नेपाल वि.सं. २०६१ वैशाख ११ (२३ अप्रिल २००४) मा सदस्य बन्यो। विश्व व्यापार सङ्गठनले सदस्य राष्ट्रबिचको व्यापारका नियम बनाउँछ।",
+   "en": "Nepal joined on 11 Baishakh 2061 BS (23 April 2004 AD). The WTO sets the rules of trade between its members."
+  },
+  "source": {
+   "doc": "wto",
+   "title": {
+    "ne": "नेपाल र विश्व व्यापार सङ्गठन, wto.org",
+    "en": "Nepal and the WTO, wto.org"
+   },
+   "url": "https://www.wto.org/english/thewto_e/countries_e/nepal_e.htm",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 11019,
+  "slug": "mountain-research-centre-based-in-nepal",
+  "topic": "world/organisations",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "हिन्दुकुश हिमालय क्षेत्रका आठ देशका लागि काम गर्ने, नेपालमा मुख्यालय भएको संस्था कुन हो?",
+   "en": "Which organisation based in Nepal works for eight countries of the Hindu Kush Himalaya?"
+  },
+  "options": [
+   {
+    "ne": "इसिमोड (ICIMOD)",
+    "en": "ICIMOD"
+   },
+   {
+    "ne": "बिमस्टेक (BIMSTEC)",
+    "en": "BIMSTEC"
+   },
+   {
+    "ne": "एसियाली विकास बैङ्क (ADB)",
+    "en": "Asian Development Bank (ADB)"
+   },
+   {
+    "ne": "आसियान (ASEAN)",
+    "en": "ASEAN"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "इसिमोडले हिमाली क्षेत्रको वातावरण र जीविकोपार्जनबारे अनुसन्धान गर्छ। बिमस्टेकको मुख्यालय ढाका, एसियाली विकास बैङ्कको मनिला र आसियानको जकार्तामा छ।",
+   "en": "ICIMOD does research on the environment and livelihoods of the Himalayan region. BIMSTEC is based in Dhaka, the ADB in Manila and ASEAN in Jakarta."
+  },
+  "source": {
+   "doc": "icimod",
+   "title": {
+    "ne": "इसिमोडबारे, icimod.org",
+    "en": "About ICIMOD, icimod.org"
+   },
+   "url": "https://www.icimod.org/who-we-are/",
+   "readOn": "2026-12-23"
+  }
+ }
+]
