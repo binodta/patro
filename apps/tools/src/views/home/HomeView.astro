@@ -80,17 +80,27 @@ const calendar: Row[] = (
   note: en ? enNote : neNote,
   find: [ne, enName, neNote, enNote].join(" ").toLowerCase(),
 }));
+/** Our sister site: spending, the one money job no tool here does. */
+const kharchapana: Row = {
+  href: en ? "https://kharchapana.com/" : "https://kharchapana.com/ne/",
+  name: en ? "KharchaPana" : "खर्चपाना",
+  note: en ? "Track your spending and budget, at kharchapana.com" : "खर्च र बजेटको हिसाब, kharchapana.com मा",
+  find: "kharchapana खर्चपाना खर्च बजेट हिसाब expense tracker spending budget money पैसा",
+};
 const cards = groups.map((g) => ({
   id: g.id,
   name: g[lang],
-  rows: tools
-    .filter((tool) => tool.group === g.id)
-    .map((tool): Row => ({
-      href: href(tool.slug, lang),
-      name: tool[lang],
-      note: en ? tool.enNote : tool.neNote,
-      find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
-    })),
+  rows: [
+    ...tools
+      .filter((tool) => tool.group === g.id)
+      .map((tool): Row => ({
+        href: href(tool.slug, lang),
+        name: tool[lang],
+        note: en ? tool.enNote : tool.neNote,
+        find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
+      })),
+    ...(g.id === "money" ? [kharchapana] : []),
+  ],
 }));
 const url = SITE + homeHref(lang);
 const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] };
@@ -172,6 +182,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
     </main>
     <footer class="page">
       <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
+      <a href={kharchapana.href}>{kharchapana.name}</a>
     </footer>
     <script is:inline type="application/json" id="near" data-lang={lang} data-none={t.none} set:html={JSON.stringify(near)} />
     <script>
@@ -293,5 +304,5 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
     .also ul { display: grid; grid-template-columns: 1fr 1fr; }
   }
   footer { margin-top: 2rem; padding-block: 1.5rem 2.5rem; font-size: 0.875rem; color: var(--muted); }
-  footer a { display: inline-block; padding-block: 0.6rem; }
+  footer a { display: inline-block; margin-right: 1.25rem; padding-block: 0.6rem; }
 </style>
