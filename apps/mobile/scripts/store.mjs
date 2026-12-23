@@ -45,7 +45,7 @@ const DARK = { paper: "#16172a", ink: "#edebe4", muted: "#a3a1b3", sindoor: "#ff
 const SANS = "font-family:Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif";
 const FACE = `@font-face{font-family:P;src:url(data:font/ttf;base64,${font})}*{box-sizing:border-box;margin:0;text-wrap:balance}`;
 
-/** PatroWidget.kt's wide layout, in dp. */
+/** PatroWidget.kt's small and wide layouts, in dp. */
 function widget(lang, c, width = 300, height = 160) {
   const n = digits[lang];
   const ne = lang === "ne";
@@ -59,13 +59,24 @@ function widget(lang, c, width = 300, height = 160) {
       <div style="${line};color:${c.muted}">${WEEKDAY[lang]}</div>
       <div style="${line}">${events[`${MONTH}-${DAY}`].tithi}</div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column">
+    ${width < 250 ? "" : `<div style="flex:1;display:flex;flex-direction:column">
       <div style="${line};color:${c.muted}">${ne ? "अर्को सार्वजनिक बिदा" : "Next public holiday"}</div>
       <div style="font-size:15px;font-weight:700;line-height:1.3;margin-top:4px;color:${c.sindoor}">${next.name}</div>
       <div style="flex:1"></div>
       <div style="${line};font-size:15px;font-weight:700">${when}</div>
       <div style="${line};color:${c.muted}">${months[lang][MONTH - 1]} ${n(next.day)}</div>
-    </div></div>`;
+    </div>`}</div>`;
+}
+
+/** PatroWidget.kt's Strip, at its widest. */
+function strip(lang, c, width = 350, height = 84) {
+  const n = digits[lang];
+  const line = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3";
+  const pair = (top, colour, bottom, flex) => `<div style="${flex}"><div style="${line};font-size:15px;font-weight:700;color:${colour}">${top}</div><div style="${line};color:${c.muted}">${bottom}</div></div>`;
+  return `<div style="width:${width}px;height:${height}px;border-radius:20px;background:${c.paper};color:${c.ink};padding:4px 16px;display:flex;align-items:center;gap:12px;${SANS};font-size:13px">
+    <div class="numeral" data-height="40">${n(DAY)}</div>
+    ${pair(`${months[lang][MONTH - 1]} ${n(YEAR)}`, c.ink, `${WEEKDAY[lang]}, ${events[`${MONTH}-${DAY}`].tithi}`, "margin-right:8px")}
+    ${pair(next.name, c.sindoor, lang === "ne" ? `${n(next.inDays)} दिनमा` : `In ${next.inDays} days`, "flex:1;min-width:0")}</div>`;
 }
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".ttf": "font/ttf", ".json": "application/json", ".ico": "image/x-icon" };
@@ -109,7 +120,8 @@ const CROP_NUMERALS = `for (const e of document.querySelectorAll(".numeral")) {
   c.font = "100px P";
   const m = c.measureText(e.textContent), l = m.actualBoundingBoxLeft, a = m.actualBoundingBoxAscent;
   const box = [-l, -a, l + m.actualBoundingBoxRight, a + m.actualBoundingBoxDescent];
-  e.innerHTML = '<svg height="64" style="display:block" width="' + 64 * box[2] / box[3] + '" viewBox="' + box.join(" ") + '"><text font-family="P" font-size="100" fill="currentColor">' + e.textContent + "</text></svg>";
+  const h = e.dataset.height ?? 64;
+  e.innerHTML = '<svg height="' + h + '" style="display:block" width="' + h * box[2] / box[3] + '" viewBox="' + box.join(" ") + '"><text font-family="P" font-size="100" fill="currentColor">' + e.textContent + "</text></svg>";
 }`;
 async function draw(width, height, scale, body) {
   await size(width, height, scale);
@@ -174,13 +186,14 @@ for (const lang of ["ne", "en"]) {
   save(join(dir, "feature.png"), await draw(1024, 500, 1, `<div style="position:relative;height:500px;background:${LIGHT.sindoor}">${row}<div style="position:absolute;left:170px;top:76.25px;zoom:1.6">${widget(lang, LIGHT)}</div></div>`));
 }
 
-// The widget picker's preview, for a light and a dark phone.
+// The widget list's previews, for a light and a dark phone.
+const PREVIEWS = [["patro_widget_preview", 160, 160, widget], ["patro_widget_strip_preview", 350, 84, strip], ["patro_widget_wide_preview", 300, 160, widget]];
 for (const [folder, colours] of [["drawable-nodpi", LIGHT], ["drawable-night-nodpi", DARK]]) {
-  await size(300, 160, 2);
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
-  const png = await draw(300, 160, 2, widget("ne", colours));
   mkdirSync(join(RES, folder), { recursive: true });
-  writeFileSync(join(RES, folder, "patro_widget_preview.png"), png);
+  for (const [name, width, height, layout] of PREVIEWS) {
+    writeFileSync(join(RES, folder, `${name}.png`), await draw(width, height, 2, layout("ne", colours, width, height)));
+  }
   console.log(folder);
 }
 server.close();

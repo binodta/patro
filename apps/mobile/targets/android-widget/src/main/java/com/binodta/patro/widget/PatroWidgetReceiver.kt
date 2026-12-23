@@ -21,8 +21,12 @@ import kotlinx.coroutines.launch
  * (ACTION_RELOAD). The alarm is exact up to Android 12L and may run late from
  * 13 on (.arch/0012); the 30-minute updatePeriodMillis in
  * patro_widget_info.xml is the safety net. No network, ever.
+ *
+ * Each entry of the phone's widget list needs its own receiver. This one is the
+ * 2x2 entry, and it alone hears the alarm and the broadcasts above, for all of
+ * them: updateAll redraws every PatroWidget, whichever receiver placed it.
  */
-class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
+open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = PatroWidget()
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -32,7 +36,7 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        alarms(context).cancel(midnightIntent(context))
+        if (!hasWidgets(context)) alarms(context).cancel(midnightIntent(context))
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -67,9 +71,12 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
 
         private fun alarms(context: Context) = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-        private fun hasWidgets(context: Context): Boolean =
-            AppWidgetManager.getInstance(context)
-                .getAppWidgetIds(ComponentName(context, PatroWidgetReceiver::class.java)).isNotEmpty()
+        private val RECEIVERS =
+            listOf(PatroWidgetReceiver::class.java, PatroStripWidgetReceiver::class.java, PatroWideWidgetReceiver::class.java)
+
+        private fun hasWidgets(context: Context): Boolean = RECEIVERS.any {
+            AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, it)).isNotEmpty()
+        }
 
         private fun midnightIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
             context,
@@ -92,3 +99,9 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
         }
     }
 }
+
+/** The 4x1 entry: one line. */
+class PatroStripWidgetReceiver : PatroWidgetReceiver()
+
+/** The 4x2 entry: today and the next public holiday. */
+class PatroWideWidgetReceiver : PatroWidgetReceiver()

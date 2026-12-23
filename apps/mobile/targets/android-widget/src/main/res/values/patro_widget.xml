@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="patro_widget_description">आजको मिति, तिथि र अर्को सार्वजनिक बिदा</string>
+    <string name="patro_widget_description">आजको मिति, बार र तिथि</string>
+    <string name="patro_widget_strip_description">एक लाइनमा आजको मिति, तिथि र अर्को सार्वजनिक बिदा</string>
+    <string name="patro_widget_wide_description">आजको मिति, तिथि र अर्को सार्वजनिक बिदा</string>
 </resources>

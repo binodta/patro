@@ -57,6 +57,15 @@ the safety net.
 **What the widget shows:**
 - **Small:** the month and year, the day numeral, the weekday and the tithi.
 - **Wide:** the next public holiday as well, with its countdown.
+- **Strip,** when it is one row high: the numeral, the month over the weekday
+  and tithi, and the next holiday over its countdown, on one line. A narrow
+  one drops the tithi, then the holiday.
+
+The phone's widget list has three entries (2x2, 4x1 and 4x2), each with its own
+receiver, because Android starts a widget at one size per receiver. They share
+one `PatroWidget`, whose layout depends only on its size, so resizing any of
+them gives the others. Only `PatroWidgetReceiver` hears the midnight alarm and
+the system's broadcasts, and it redraws them all.
 
 The numeral is Eczar ExtraBold, drawn to a white bitmap and tinted through a
 day/night `ColorProvider`, so it follows dark mode like the text does. The

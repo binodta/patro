@@ -145,6 +145,22 @@ const withUploadSigning = (config) =>
     return config;
   });
 
+/**
+ * The entries of the phone's widget list (PatroWidgetReceiver.kt). The first
+ * hears the alarm and the system's broadcasts for all of them.
+ */
+const WIDGETS = [
+  { receiver: ".widget.PatroWidgetReceiver", label: "पात्रो", info: "@xml/patro_widget_info" },
+  { receiver: ".widget.PatroStripWidgetReceiver", label: "पात्रो: एक लाइन", info: "@xml/patro_widget_strip_info" },
+  { receiver: ".widget.PatroWideWidgetReceiver", label: "पात्रो र अर्को बिदा", info: "@xml/patro_widget_wide_info" },
+];
+const BROADCASTS = [
+  "android.intent.action.TIME_SET",
+  "android.intent.action.TIMEZONE_CHANGED",
+  "android.intent.action.BOOT_COMPLETED",
+  "android.intent.action.MY_PACKAGE_REPLACED",
+];
+
 const withReceiver = (config) =>
   withAndroidManifest(config, (config) => {
     const manifest = config.modResults.manifest;
@@ -160,21 +176,14 @@ const withReceiver = (config) =>
     add("android.permission.RECEIVE_BOOT_COMPLETED");
 
     const application = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
-    application.receiver = (application.receiver ?? []).filter((r) => r.$["android:name"] !== ".widget.PatroWidgetReceiver");
-    application.receiver.push({
-      $: { "android:name": ".widget.PatroWidgetReceiver", "android:exported": "true", "android:label": "पात्रो" },
-      "intent-filter": [
-        {
-          action: [
-            "android.appwidget.action.APPWIDGET_UPDATE",
-            "android.intent.action.TIME_SET",
-            "android.intent.action.TIMEZONE_CHANGED",
-            "android.intent.action.BOOT_COMPLETED",
-            "android.intent.action.MY_PACKAGE_REPLACED",
-          ].map((name) => ({ $: { "android:name": name } })),
-        },
-      ],
-      "meta-data": [{ $: { "android:name": "android.appwidget.provider", "android:resource": "@xml/patro_widget_info" } }],
+    application.receiver = (application.receiver ?? []).filter((r) => !WIDGETS.some((w) => w.receiver === r.$["android:name"]));
+    WIDGETS.forEach(({ receiver, label, info }, i) => {
+      const actions = ["android.appwidget.action.APPWIDGET_UPDATE", ...(i === 0 ? BROADCASTS : [])];
+      application.receiver.push({
+        $: { "android:name": receiver, "android:exported": "true", "android:label": label },
+        "intent-filter": [{ action: actions.map((name) => ({ $: { "android:name": name } })) }],
+        "meta-data": [{ $: { "android:name": "android.appwidget.provider", "android:resource": info } }],
+      });
     });
     return config;
   });

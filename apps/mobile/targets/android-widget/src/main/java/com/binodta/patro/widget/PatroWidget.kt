@@ -8,6 +8,7 @@ import android.graphics.Rect
 import android.graphics.Typeface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,14 +48,19 @@ import com.binodta.patro.widget.PatroCalendar.BSDate
 
 /**
  * Today on the Home screen, as a printed patro: the BS day large, the month,
- * weekday and tithi, and on the wide size the next public holiday, in the
- * app's language. It reads the data on the device (WidgetData), never the
+ * weekday and tithi, and where there is width the next public holiday, in the
+ * app's language. One row high it is a single line (Strip). The entries of the
+ * phone's widget list (PatroWidgetReceiver) differ only in the size they start
+ * at: the size alone picks the layout, so resizing one gives another. It reads the data on the device (WidgetData), never the
  * network (.arch/0001 §7).
  */
 class PatroWidget : GlanceAppWidget() {
     companion object {
         private val SMALL = DpSize(110.dp, 110.dp)
         private val WIDE = DpSize(250.dp, 110.dp)
+        private val STRIP_SMALL = DpSize(110.dp, 40.dp)
+        private val STRIP = DpSize(250.dp, 40.dp)
+        private val STRIP_WIDE = DpSize(330.dp, 40.dp)
 
         // The printed-patro tokens (design/references.md), each light then dark.
         val PAPER = ColorProvider(Color(0xFFFAFAF8), Color(0xFF16172A))
@@ -63,7 +69,7 @@ class PatroWidget : GlanceAppWidget() {
         val SINDOOR = ColorProvider(Color(0xFFD0201A), Color(0xFFFF5A4E))
     }
 
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE))
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE, STRIP_SMALL, STRIP, STRIP_WIDE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = withContext(Dispatchers.IO) { WidgetData.snapshot(context, System.currentTimeMillis()) }
@@ -74,7 +80,10 @@ class PatroWidget : GlanceAppWidget() {
     private fun Content(today: WidgetData.Snapshot?) {
         val context = LocalContext.current
         val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
-        var root = GlanceModifier.fillMaxSize().appWidgetBackground().background(PAPER).cornerRadius(20.dp).padding(16.dp)
+        val size = LocalSize.current
+        val strip = size.height < SMALL.height
+        var root = GlanceModifier.fillMaxSize().appWidgetBackground().background(PAPER).cornerRadius(20.dp)
+            .padding(horizontal = 16.dp, vertical = if (strip) 4.dp else 16.dp)
         if (open != null) root = root.clickable(actionStartActivity(open))
         if (today == null) {
             Column(root, verticalAlignment = Alignment.CenterVertically) {
@@ -82,7 +91,11 @@ class PatroWidget : GlanceAppWidget() {
             }
             return
         }
-        val wide = LocalSize.current.width >= WIDE.width
+        val wide = size.width >= WIDE.width
+        if (strip) {
+            Strip(today, root, wide, withTithi = size.width >= STRIP_WIDE.width)
+            return
+        }
         Row(root, verticalAlignment = Alignment.CenterVertically) {
             Day(today)
             if (wide && today.next != null) {
@@ -94,7 +107,6 @@ class PatroWidget : GlanceAppWidget() {
 
     @Composable
     private fun Day(today: WidgetData.Snapshot) {
-        val context = LocalContext.current
         val digits = digitsFor(today.en)
         Column(GlanceModifier.fillMaxHeight()) {
             Text(
@@ -102,35 +114,65 @@ class PatroWidget : GlanceAppWidget() {
                 style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
-            Image(
-                provider = ImageProvider(Numeral.render(context, digits(today.date.day))),
-                contentDescription = "${today.monthName} ${digits(today.date.day)}",
-                modifier = GlanceModifier.height(64.dp),
-                colorFilter = ColorFilter.tint(if (today.red) SINDOOR else INK),
-            )
+            DayNumeral(today, 64.dp)
             Spacer(GlanceModifier.defaultWeight())
-            Text((if (today.en) PatroCalendar.WEEKDAYS_EN else PatroCalendar.WEEKDAYS_NE)[today.weekday], style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text(weekdayName(today), style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
             if (today.tithi != null) {
                 Text(today.tithi, style = TextStyle(color = INK, fontSize = 13.sp), maxLines = 1)
             }
         }
     }
 
+    /** One row high: the numeral, the month over the weekday (and tithi), and the next holiday over its countdown. */
+    @Composable
+    private fun Strip(today: WidgetData.Snapshot, modifier: GlanceModifier, withNext: Boolean, withTithi: Boolean) {
+        val digits = digitsFor(today.en)
+        val day = weekdayName(today)
+        Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            DayNumeral(today, 40.dp)
+            Spacer(GlanceModifier.width(12.dp))
+            Column {
+                Text(
+                    "${today.monthName} ${digits(today.date.year)}",
+                    style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                    maxLines = 1,
+                )
+                Text(
+                    if (withTithi && today.tithi != null) "$day, ${today.tithi}" else day,
+                    style = TextStyle(color = MUTED, fontSize = 13.sp),
+                    maxLines = 1,
+                )
+            }
+            if (withNext && today.next != null) {
+                Spacer(GlanceModifier.width(20.dp))
+                Column(GlanceModifier.defaultWeight()) {
+                    Text(today.next.name, style = TextStyle(color = SINDOOR, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+                    Text(whenText(today.next, today.en), style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun DayNumeral(today: WidgetData.Snapshot, height: Dp) {
+        val day = digitsFor(today.en)(today.date.day)
+        Image(
+            provider = ImageProvider(Numeral.render(LocalContext.current, day)),
+            contentDescription = "${today.monthName} $day",
+            modifier = GlanceModifier.height(height),
+            colorFilter = ColorFilter.tint(if (today.red) SINDOOR else INK),
+        )
+    }
+
     @Composable
     private fun Next(next: WidgetData.NextHoliday, en: Boolean, modifier: GlanceModifier) {
         val digits = digitsFor(en)
-        val whenText = when {
-            next.inDays == 0 -> if (en) "Today" else "आज"
-            next.inDays == 1 -> if (en) "Tomorrow" else "भोलि"
-            en -> "In ${next.inDays} days"
-            else -> "${digits(next.inDays)} दिनमा"
-        }
         Column(modifier.fillMaxHeight()) {
             Text(if (en) "Next public holiday" else "अर्को सार्वजनिक बिदा", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
             Spacer(GlanceModifier.height(4.dp))
             Text(next.name, style = TextStyle(color = SINDOOR, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 2)
             Spacer(GlanceModifier.defaultWeight())
-            Text(whenText, style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Text(whenText(next, en), style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
             Text("${next.monthName} ${digits(next.date.day)}", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
         }
     }
@@ -138,6 +180,16 @@ class PatroWidget : GlanceAppWidget() {
 
 /** Devanagari digits in Nepali, Latin in English, as on the web and in the app. */
 private fun digitsFor(en: Boolean): (Int) -> String = if (en) { n -> n.toString() } else PatroCalendar::nepaliDigits
+
+private fun weekdayName(today: WidgetData.Snapshot): String =
+    (if (today.en) PatroCalendar.WEEKDAYS_EN else PatroCalendar.WEEKDAYS_NE)[today.weekday]
+
+private fun whenText(next: WidgetData.NextHoliday, en: Boolean): String = when {
+    next.inDays == 0 -> if (en) "Today" else "आज"
+    next.inDays == 1 -> if (en) "Tomorrow" else "भोलि"
+    en -> "In ${next.inDays} days"
+    else -> "${digitsFor(en)(next.inDays)} दिनमा"
+}
 
 /** The hero numeral in Eczar ExtraBold, drawn white so Glance can tint it for light and dark. */
 private object Numeral {

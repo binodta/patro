@@ -113,6 +113,8 @@ only for faults and abuse. So "none" fits, and the owner makes the declaration.
   Play Console; the owner made the upload key; 1.0.0 (1) is out as an
   internal test for the owner alone. Cloudflare's visit measuring is off for
   400bc.com, so `/privacy` can say no tracking.
+- **1.1.0 (2)** adds the 4x1 and 4x2 widgets. It goes to the internal test once
+  its widgets have been seen on a phone.
 - **Next:** the owner installs it from Play and checks the widget overnight;
   then the closed test, which waits on 12 or more testers' Gmail addresses.
 
