@@ -89,9 +89,16 @@ Rejected:
 | `public/_headers` | The same values per location: HTML `max-age=300`; `/_astro/` and `/fonts/` a year, immutable; `/data/` and `*.ics` an hour, with `text/calendar` for `.ics`; `nosniff` and `Referrer-Policy` on all |
 | Brotli and gzip at the edge | Cloudflare still compresses at the edge. The origin gzips on the fly for the few requests that miss the cache; no `.gz` copies are baked in, which would double the image's 14k files |
 
-Edge cache rule for `400bc.com/calendar*`: cache HTML (Cloudflare skips it by default),
-edge TTL 1 day, and respect origin headers for the browser. `/data/*` keeps
-its one-hour TTL, so the app's daily check gets fresh data with no purge.
+Edge cache rule (set 2026-12-23, "Cache pages, not the price proxies"): all of
+`400bc.com` but `/api/*` and `/healthz` is eligible for cache (Cloudflare skips
+HTML by default), and both the edge and the browser follow the origin's
+`Cache-Control`. **Deviation from H1:** pages stay fresh at the edge for 5
+minutes, not a day, because deploys are by hand and nothing purges the cache
+yet: a day-old page would ask for hashed files the new image no longer has.
+`stale-if-error=86400` keeps H1's point, a copy for a day while the node is
+down. `/api/*` is left out so a source's error is never cached. `/data/*`
+keeps its one-hour TTL, so the app's daily check gets fresh data with no purge.
+Cloudflare's Web Analytics is disabled for 400bc.com (`/privacy` says no tracking).
 
 ## Kubernetes objects (`deploy/k8s/`)
 

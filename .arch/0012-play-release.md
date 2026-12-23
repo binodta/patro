@@ -107,6 +107,15 @@ does hold the IP address. Google asks for IP addresses to be declared by how
 they are used, such as to find a location or identify a person; the log is used
 only for faults and abuse. So "none" fits, and the owner makes the declaration.
 
+## Progress
+
+- **2026-12-23:** the app, the listing and Google's declarations are done in
+  Play Console; the owner made the upload key; 1.0.0 (1) is out as an
+  internal test for the owner alone. Cloudflare's visit measuring is off for
+  400bc.com, so `/privacy` can say no tracking.
+- **Next:** the owner installs it from Play and checks the widget overnight;
+  then the closed test, which waits on 12 or more testers' Gmail addresses.
+
 ## Open
 
 - **April 2027.** New apps and updates will need three foldable screenshots
@@ -115,8 +124,6 @@ only for faults and abuse. So "none" fits, and the owner makes the declaration.
   date. New festival data reaches installed apps without an update (`.arch/0004`).
 - **BS 2084 data** is due before 2027-04-14, and the listing's "BS 2075 to
   2083" changes with it.
-- **The privacy page** must first describe Cloudflare's visit measuring, or
-  that must be turned off.
 
 ## Success
 

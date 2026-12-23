@@ -36,7 +36,7 @@ check() {
   rm -f "$out"
 }
 
-html="public, max-age=300"
+html="public, max-age=300, stale-if-error=86400"
 hour="public, max-age=3600"
 year="public, max-age=31536000, immutable"
 
