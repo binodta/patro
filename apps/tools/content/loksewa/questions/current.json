@@ -1,0 +1,399 @@
+[
+ {
+  "n": 12001,
+  "slug": "nobel-peace-prize-2026-winner",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् २०२६ को नोबेल शान्ति पुरस्कार कसले पाए?",
+   "en": "Who was awarded the 2026 Nobel Peace Prize?"
+  },
+  "options": [
+   {
+    "ne": "मारिया कोरिना माचाडो",
+    "en": "María Corina Machado"
+   },
+   {
+    "ne": "नाभी पिल्ले",
+    "en": "Navi Pillay"
+   },
+   {
+    "ne": "नर्गिस मोहम्मदी",
+    "en": "Narges Mohammadi"
+   },
+   {
+    "ne": "मलाला युसुफजाई",
+    "en": "Malala Yousafzai"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "दक्षिण अफ्रिकाकी न्यायाधीश नाभी पिल्ले संयुक्त राष्ट्रसङ्घकी पूर्व मानव अधिकार उच्चायुक्त हुन्। माचाडोले सन् २०२५, मोहम्मदीले २०२३ र मलालाले २०१४ मा यो पुरस्कार पाएका थिए।",
+   "en": "Navi Pillay, a South African judge, is a former UN High Commissioner for Human Rights. Machado won in 2025, Mohammadi in 2023 and Malala in 2014."
+  },
+  "source": {
+   "doc": "un-nobel",
+   "title": {
+    "ne": "नोबेल शान्ति पुरस्कार २०२६, un.org",
+    "en": "Nobel Peace Prize 2026, un.org"
+   },
+   "url": "https://www.un.org/en/about-us/nobel-peace-prize/navi-pillay-2026",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 12002,
+  "slug": "nobel-literature-prize-2026-winner",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् २०२६ को नोबेल साहित्य पुरस्कार पाउने लेखक को हुन्?",
+   "en": "Which writer was awarded the 2026 Nobel Prize in Literature?"
+  },
+  "options": [
+   {
+    "ne": "हान काङ",
+    "en": "Han Kang"
+   },
+   {
+    "ne": "लास्लो क्रास्नाहोर्काई",
+    "en": "László Krasznahorkai"
+   },
+   {
+    "ne": "एन कार्सन",
+    "en": "Anne Carson"
+   },
+   {
+    "ne": "योन फोसे",
+    "en": "Jon Fosse"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "एन कार्सन क्यानडाकी लेखक हुन्। फोसेले सन् २०२३, हान काङले २०२४ र क्रास्नाहोर्काईले २०२५ मा यो पुरस्कार पाएका थिए।",
+   "en": "Anne Carson is a Canadian writer. Fosse won in 2023, Han Kang in 2024 and Krasznahorkai in 2025."
+  },
+  "source": {
+   "doc": "nobel",
+   "title": {
+    "ne": "नोबेल पुरस्कार २०२६, nobelprize.org",
+    "en": "All Nobel Prizes 2026, nobelprize.org"
+   },
+   "url": "https://www.nobelprize.org/all-nobel-prizes-2026/",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 12003,
+  "slug": "new-year-of-nepals-ldc-graduation",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घको महासभाले सन् २०२६ मा गरेको निर्णयअनुसार नेपाल कहिले अतिकम विकसित राष्ट्र (LDC) बाट स्तरोन्नति हुनेछ?",
+   "en": "Under the UN General Assembly's 2026 AD decision, when is Nepal to graduate from the least developed countries (LDC)?"
+  },
+  "options": [
+   {
+    "ne": "सन् २०२६",
+    "en": "2026 AD"
+   },
+   {
+    "ne": "सन् २०२७",
+    "en": "2027 AD"
+   },
+   {
+    "ne": "सन् २०३२",
+    "en": "2032 AD"
+   },
+   {
+    "ne": "सन् २०२९",
+    "en": "2029 AD"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पहिले २४ नोभेम्बर २०२६ तोकिएको थियो। नेपाल र बङ्गलादेशका लागि तयारी अवधि तीन वर्ष थपिएपछि नयाँ मिति २४ नोभेम्बर २०२९ (वि.सं. २०८६ मङ्सिर) भएको छ।",
+   "en": "It was first set for 24 November 2026. The preparatory period for Nepal and Bangladesh was extended by three years, so the new date is 24 November 2029 (Mangsir 2086 BS)."
+  },
+  "source": {
+   "doc": "un-ga-81-30",
+   "title": {
+    "ne": "संयुक्त राष्ट्रसङ्घीय महासभा, ८१औँ अधिवेशन, ३०औँ बैठक",
+    "en": "UN General Assembly, 81st session, 30th plenary meeting"
+   },
+   "url": "https://transcripts.un.org/en/ga/81/30",
+   "readOn": "2026-12-23"
+  },
+  "validUntil": "2027-12-22"
+ },
+ {
+  "n": 12004,
+  "slug": "international-year-observed-in-2026",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संयुक्त राष्ट्रसङ्घले सन् २०२६ लाई कुन अन्तर्राष्ट्रिय वर्षका रूपमा घोषणा गरेको थियो?",
+   "en": "The United Nations declared 2026 AD the International Year of what?"
+  },
+  "options": [
+   {
+    "ne": "महिला किसान",
+    "en": "The Woman Farmer"
+   },
+   {
+    "ne": "हिमनदी संरक्षण",
+    "en": "Glaciers' Preservation"
+   },
+   {
+    "ne": "सहकारी",
+    "en": "Cooperatives"
+   },
+   {
+    "ne": "क्वान्टम विज्ञान तथा प्रविधि",
+    "en": "Quantum Science and Technology"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सन् २०२६ महिला किसानका साथै स्वयंसेवक र चरन क्षेत्र तथा पशुपालकको पनि अन्तर्राष्ट्रिय वर्ष हो। बाँकी तीन विकल्प सन् २०२५ का हुन्।",
+   "en": "Besides the woman farmer, 2026 was also the year of volunteers and of rangelands and pastoralists. The other three options belong to 2025."
+  },
+  "source": {
+   "doc": "un-years",
+   "title": {
+    "ne": "अन्तर्राष्ट्रिय वर्षहरू, un.org",
+    "en": "International Years, un.org"
+   },
+   "url": "https://www.un.org/en/observances/international-years",
+   "readOn": "2026-12-23"
+  }
+ },
+ {
+  "n": 12005,
+  "slug": "author-of-the-wealth-of-nations",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "\"द वेल्थ अफ नेसन्स\" (The Wealth of Nations, सन् १७७६) पुस्तकका लेखक को हुन्?",
+   "en": "Who wrote \"The Wealth of Nations\" (1776 AD)?"
+  },
+  "options": [
+   {
+    "ne": "कार्ल मार्क्स",
+    "en": "Karl Marx"
+   },
+   {
+    "ne": "जाँ-ज्याक रुसो",
+    "en": "Jean-Jacques Rousseau"
+   },
+   {
+    "ne": "एडम स्मिथ",
+    "en": "Adam Smith"
+   },
+   {
+    "ne": "जोन लक",
+    "en": "John Locke"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "स्कटल्यान्डका विचारक एडम स्मिथलाई आधुनिक अर्थशास्त्रका पिता भनिन्छ। उनले बजारमा सरकारको हस्तक्षेप कम हुनुपर्ने विचार राखे।",
+   "en": "The Scottish thinker Adam Smith is called the father of modern economics. He argued that governments should interfere little in the market."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=243",
+   "page": 243
+  }
+ },
+ {
+  "n": 12006,
+  "slug": "co-author-of-the-communist-manifesto",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १८४८ मा कार्ल मार्क्ससँग मिलेर \"कम्युनिस्ट घोषणापत्र\" लेख्ने को हुन्?",
+   "en": "Who wrote \"The Communist Manifesto\" with Karl Marx in 1848 AD?"
+  },
+  "options": [
+   {
+    "ne": "भ्लादिमिर लेनिन",
+    "en": "Vladimir Lenin"
+   },
+   {
+    "ne": "फ्रेडरिक एङ्गेल्स",
+    "en": "Friedrich Engels"
+   },
+   {
+    "ne": "माओ त्सेतुङ",
+    "en": "Mao Zedong"
+   },
+   {
+    "ne": "जोसेफ स्टालिन",
+    "en": "Joseph Stalin"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "मार्क्स र एङ्गेल्सले समाजको इतिहासलाई वर्गसङ्घर्षको इतिहास भनेका छन्। लेनिन, माओ र स्टालिन पछि यही विचारबाट प्रभावित नेता हुन्।",
+   "en": "Marx and Engels described the history of society as a history of class struggle. Lenin, Mao and Stalin were later leaders influenced by these ideas."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=249",
+   "page": 249
+  }
+ },
+ {
+  "n": 12007,
+  "slug": "author-of-the-social-contract",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "\"द सोसल कन्ट्र्याक्ट\" (The Social Contract) नामक प्रसिद्ध कृति कसको हो?",
+   "en": "Who wrote the famous work \"The Social Contract\"?"
+  },
+  "options": [
+   {
+    "ne": "जाँ-ज्याक रुसो",
+    "en": "Jean-Jacques Rousseau"
+   },
+   {
+    "ne": "एडम स्मिथ",
+    "en": "Adam Smith"
+   },
+   {
+    "ne": "मन्टेस्क्यु",
+    "en": "Montesquieu"
+   },
+   {
+    "ne": "महात्मा गान्धी",
+    "en": "Mahatma Gandhi"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "रुसो युरोपको ज्ञानोदय युगका विचारक हुन्। सामाजिक सम्झौताको विचारअनुसार मानिसले आफ्ना अधिकारको रक्षाका लागि राज्य बनाउन सहमति गर्छन्।",
+   "en": "Rousseau was a thinker of the European Enlightenment. The idea of a social contract is that people agree to form a state so that it will protect their rights."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=262",
+   "page": 262
+  }
+ },
+ {
+  "n": 12008,
+  "slug": "leader-elected-south-african-president-in-1994",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "रङ्गभेदविरुद्धको आन्दोलनका कुन नेता सन् १९९४ मा दक्षिण अफ्रिकाका राष्ट्रपति बने?",
+   "en": "Which anti-apartheid leader became President of South Africa in 1994 AD?"
+  },
+  "options": [
+   {
+    "ne": "डेसमन्ड टुटु",
+    "en": "Desmond Tutu"
+   },
+   {
+    "ne": "क्वामे एनक्रुमा",
+    "en": "Kwame Nkrumah"
+   },
+   {
+    "ne": "कोफी अन्नान",
+    "en": "Kofi Annan"
+   },
+   {
+    "ne": "नेल्सन मन्डेला",
+    "en": "Nelson Mandela"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "मन्डेलाले रङ्गभेदविरुद्ध लड्दा २७ वर्ष जेल बिताए। सन् १९९४ को चुनाव सबै जातिका मानिसले मत दिन पाएको पहिलो चुनाव थियो।",
+   "en": "Mandela spent 27 years in prison for fighting apartheid. The 1994 election was the first in which South Africans of every race could vote."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=620",
+   "page": 620
+  }
+ },
+ {
+  "n": 12009,
+  "slug": "chair-of-the-committee-that-drafted-the-udhr",
+  "topic": "current",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मानव अधिकारको विश्वव्यापी घोषणापत्र मस्यौदा गर्ने समितिको अध्यक्ष को थिइन्?",
+   "en": "Who chaired the committee that drafted the Universal Declaration of Human Rights?"
+  },
+  "options": [
+   {
+    "ne": "मदर टेरेसा",
+    "en": "Mother Teresa"
+   },
+   {
+    "ne": "इन्दिरा गान्धी",
+    "en": "Indira Gandhi"
+   },
+   {
+    "ne": "एलिनोर रुजबेल्ट",
+    "en": "Eleanor Roosevelt"
+   },
+   {
+    "ne": "मार्गरेट थ्याचर",
+    "en": "Margaret Thatcher"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "एलिनोर रुजबेल्ट अमेरिकाकी पूर्व प्रथम महिला र मानव अधिकारकी पक्षधर थिइन्। घोषणापत्र १० डिसेम्बर १९४८ मा जारी भयो।",
+   "en": "Eleanor Roosevelt was a former First Lady of the United States and a champion of human rights. The declaration was proclaimed on 10 December 1948."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=22",
+   "page": 22
+  }
+ }
+]
