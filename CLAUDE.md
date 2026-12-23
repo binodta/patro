@@ -77,6 +77,9 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   out of scope by decision (`.arch/0001` §2). Ask before adding one. The one
   exception is the planned service for readers' Loksewa reports
   (`.arch/0010`, Phase 2).
+- **`/privacy` describes the code as it is** (`apps/tools/src/views/privacy/`).
+  Anything that stores, sends or logs something new changes it in the same
+  commit.
 - **Loksewa questions reach the site only through a pull request the owner
   merges** (`.arch/0010`, D9, D10). Claude never merges one. `image.yml`
   leaves out questions pushed any other way. A published question is

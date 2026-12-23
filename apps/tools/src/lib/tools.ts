@@ -46,4 +46,7 @@ export const tools: Tool[] = [
   { slug: "license", ne: "लाइसेन्स परीक्षा", en: "Licence test", neNote: "विभागका ५०० प्रश्न, नमुना परीक्षा", enNote: "DoTM's 500 questions, mock test" },
 ];
 
+/** The privacy policy: a page in the tools' frame, not a tool, so not in the list. */
+export const privacyPage: Tool = { slug: "privacy", ne: "गोपनीयता", en: "Privacy", neNote: "", enNote: "" };
+
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;
