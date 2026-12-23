@@ -5,7 +5,7 @@
  */
 import { dictionary, monthInfo, upcomingFestivals, type BSDate, type Locale, type MonthInfo } from "@patro/core";
 import { useMemo } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { DayHero } from "../components/DayHero";
 import { FestivalRow } from "../components/FestivalRow";
 import { MonthGrid } from "../components/MonthGrid";
@@ -66,6 +66,14 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
           ))}
         </View>
       ) : null}
+      {/* Google Play requires the policy to be linked inside the app too. */}
+      <Pressable
+        onPress={() => Linking.openURL(`https://400bc.com/privacy${lang === "en" ? "/en" : ""}`)}
+        style={styles.privacy}
+        accessibilityRole="link"
+      >
+        <Text style={[styles.link, { color: p.muted }]}>{t.navPrivacy}</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -75,5 +83,6 @@ const styles = StyleSheet.create({
   backRow: { minHeight: 36, justifyContent: "center", marginBottom: 8 },
   link: { fontSize: 15, textDecorationLine: "underline" },
   upcoming: { marginTop: 32 },
+  privacy: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 24 },
   heading: { fontSize: 22, fontWeight: "700", marginBottom: 8 },
 });
