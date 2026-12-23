@@ -2,8 +2,9 @@
 /**
  * The 400bc wordmark: Eczar ExtraBold outlines, its two zeros a pair of eyes
  * looking for something. The letters take the text colour and the rings
- * --sindoor, so it follows the theme. brand/ holds it as files. The home page
- * animates .look and .lid; elsewhere it is still.
+ * --sindoor, so it follows the theme. brand/ holds it as files. In a link the
+ * eyes glance around when it is pointed at or focused; the home page also
+ * plays a longer look when it opens.
  */
 ---
 
@@ -23,3 +24,27 @@
   <circle cx="175.6" cy="47.4" r="12.8" fill="#22223b"/>
   <circle cx="179.6" cy="43.1" r="3.4" fill="#fafaf8"/></g></g>
 </svg>
+
+<style is:global>
+  .lid {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a:is(:hover, :focus-visible) .look {
+      animation: glance 1.8s ease-in-out;
+    }
+    a:is(:hover, :focus-visible) .lid {
+      animation: wink 1.8s linear;
+    }
+  }
+  @keyframes glance {
+    0%, 100% { transform: none; }
+    20%, 40% { transform: translate(-16px, 0); }
+    60%, 80% { transform: translate(-6px, -11px); }
+  }
+  @keyframes wink {
+    0%, 44%, 56%, 100% { transform: none; }
+    50% { transform: scaleY(0.08); }
+  }
+</style>
