@@ -1,7 +1,7 @@
 /**
  * Data updates without an app release (.arch/0001 §7, .arch/0004). At most
  * once a day, the app fetches manifest.json from the site. If it names a set
- * other than the one in use, every file is downloaded into data/<version>.part,
+ * newer than the one in use, every file is downloaded into data/<version>.part,
  * checked against its sha256 and its schema, and only then made current by
  * renaming the folder and rewriting current.json whole. A reader sees the old
  * set or the new one, never a mix. Any failure keeps the current data and
@@ -9,7 +9,8 @@
  */
 import { Directory, File } from "expo-file-system";
 import { reloadWidget } from "../modules/patro-widget";
-import { bundledVersion, dataVersion, type Current, type Manifest } from "./data";
+import { bundledSet, type Current } from "./data";
+import { planUpdate, type Manifest } from "./plan";
 import { patroDir, patroFile, readJSON, writeJSONAtomic } from "./storage";
 
 /** The site serves data/ under /data/. In development, the local dev server (adb reverse tcp:4321). */
@@ -42,12 +43,11 @@ export async function checkForUpdate(now = Date.now()): Promise<boolean> {
 
 async function update(): Promise<boolean> {
   const manifest = JSON.parse(await get("manifest.json", (r) => r.text())) as Manifest;
-  if (manifest.schema !== 1 || !/^[0-9a-f]{16}$/.test(manifest.version)) return false;
   const current = readJSON<Current>(patroFile("data", "current.json"));
-  const inUse = current?.base === bundledVersion ? current.version : bundledVersion;
-  if (manifest.version === inUse || manifest.version === dataVersion) return false;
-  if (manifest.version === bundledVersion) {
-    // The site went back to what this build ships: drop the downloaded set.
+  const inUse = current?.base === bundledSet.version ? { version: current.version, revision: current.revision ?? 0 } : bundledSet;
+  const plan = planUpdate(manifest, inUse, bundledSet);
+  if (plan === "keep") return false;
+  if (plan === "bundled") {
     patroFile("data", "current.json").delete();
     cleanUp(null);
     reloadWidget();
@@ -67,7 +67,7 @@ async function update(): Promise<boolean> {
   const dir = patroDir("data", manifest.version);
   if (dir.exists) dir.delete();
   part.rename(manifest.version);
-  writeJSONAtomic(patroFile("data", "current.json"), { version: manifest.version, base: bundledVersion } satisfies Current);
+  writeJSONAtomic(patroFile("data", "current.json"), { version: manifest.version, base: bundledSet.version, revision: manifest.revision } satisfies Current);
   cleanUp(manifest.version);
   reloadWidget();
   return true;

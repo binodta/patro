@@ -33,3 +33,8 @@ __pycache__/
 
 # The reviewed merges tools/loksewa/reviewed.py found, in CI
 .loksewa-reviewed
+
+# The widget tests on plain Java
+apps/mobile/widget-test/build/
+apps/mobile/widget-test/.gradle/
+apps/mobile/widget-test/.kotlin/

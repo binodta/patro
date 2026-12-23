@@ -58,3 +58,16 @@ jobs:
         run: node apps/tools/scripts/check-loksewa.mjs
       - name: test the Loksewa tools
         run: python3 -m unittest discover tools/loksewa
+
+  widget:
+    # The Android widget's own lookup, in Kotlin, against the same golden days.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: test
+        run: gradle -p apps/mobile/widget-test test --console=plain

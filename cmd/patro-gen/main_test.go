@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -183,6 +184,21 @@ func TestManifestMatchesTheFiles(t *testing.T) {
 		if hex.EncodeToString(sum[:]) != f.SHA256 || len(data) != f.Bytes {
 			t.Errorf("%s: manifest says %s (%d bytes), file is %x (%d bytes)", f.Path, f.SHA256, f.Bytes, sum, len(data))
 		}
+	}
+}
+
+func TestRevisionRisesOnlyWithNewData(t *testing.T) {
+	seal := func(old manifestFile, sha string) manifestFile {
+		m := manifestFile{Files: []manifestItem{{Path: "range.json", SHA256: sha}}}
+		m.seal(old)
+		return m
+	}
+	first := seal(manifestFile{}, "a")
+	same := seal(first, "a")
+	next := seal(same, "b")
+	back := seal(next, "a") // an earlier set again is still newer
+	if got := []int{first.Revision, same.Revision, next.Revision, back.Revision}; !slices.Equal(got, []int{1, 1, 2, 3}) {
+		t.Errorf("revisions = %v, want [1 1 2 3]", got)
 	}
 }
 

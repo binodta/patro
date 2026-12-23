@@ -25,6 +25,7 @@
     "start": "npm run data && expo start",
     "android": "npm run data && expo run:android",
     "web": "npm run data && expo start --web",
+    "test": "node --test \"src/**/*.test.ts\"",
     "typecheck": "npm run data && tsc --noEmit"
   },
   "private": true

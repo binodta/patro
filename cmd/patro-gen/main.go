@@ -15,7 +15,8 @@
 //	ics/holidays.ics    public holidays, for calendar subscriptions
 //	ics/festivals.ics   every day with festival text
 //
-// Every file is deterministic: the same inputs give the same bytes.
+// Every file is deterministic: the same inputs give the same bytes. Only the
+// manifest's revision also depends on the manifest it replaces.
 package main
 
 import (
@@ -44,6 +45,13 @@ func main() {
 }
 
 func run(out string) error {
+	if err := festivals.Check(); err != nil {
+		return err
+	}
+	old, err := readManifest(out)
+	if err != nil {
+		return err
+	}
 	m := manifestFile{Schema: schema}
 	if err := m.writeData(out, "range.json", buildRange()); err != nil {
 		return err
@@ -56,7 +64,7 @@ func run(out string) error {
 	if err := writeJSON(filepath.Join(out, "festivals.json"), buildFestivals()); err != nil {
 		return err
 	}
-	m.seal()
+	m.seal(old)
 	if err := writeJSON(filepath.Join(out, "manifest.json"), m); err != nil {
 		return err
 	}

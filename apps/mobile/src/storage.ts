@@ -3,7 +3,7 @@
  * app's filesDir, which the widget reads too; .arch/0004):
  *
  *   settings.json            {"lang": "ne" | "en", "theme"?: "light" | "dark"}
- *   data/current.json        {"version", "base"}: the downloaded set in use
+ *   data/current.json        {"version", "base", "revision"}: the downloaded set in use
  *   data/<version>/          a verified copy of manifest.json, range.json, events/
  *   data/checked.json        {"at"}: when the last update check finished
  *

@@ -1,0 +1,31 @@
+// The widget's calendar lookup against every golden day, on plain Java: no
+// Android SDK and no generated android/ folder, so CI runs it on every push.
+// The same test also runs in the app's own build.
+//   gradle -p apps/mobile/widget-test test
+plugins {
+    id "org.jetbrains.kotlin.jvm" version "2.2.21"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20261213"
+}
+
+def widget = file("../targets/android-widget")
+def sources = "src/%s/java/com/binodta/patro/widget"
+
+sourceSets {
+    test.kotlin.srcDirs = [new File(widget, String.format(sources, "main")), new File(widget, String.format(sources, "test"))]
+    test.kotlin.include "PatroCalendar.kt", "PatroCalendarTest.kt"
+}
+
+test {
+    // Four levels below the repo root, where the test looks for data/.
+    workingDir = widget
+    inputs.dir file("../../../data")
+    testLogging.events "passed", "failed"
+}

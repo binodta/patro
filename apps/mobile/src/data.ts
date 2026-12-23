@@ -13,6 +13,7 @@ import { nepalDay, nextNepalMidnight, type EventsFile, type RangeFile } from "@p
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import * as bundled from "./generated/data";
+import type { Manifest } from "./plan";
 import { patroDir, patroFile, readJSON } from "./storage";
 
 interface DataSet {
@@ -21,19 +22,15 @@ interface DataSet {
   events: Record<number, EventsFile>;
 }
 
-export interface Manifest {
-  schema: number;
-  version: string;
-  files: { path: string; sha256: string; bytes: number }[];
-}
-
 /** current.json: which downloaded set is in use, and the bundled set it was checked against. */
 export interface Current {
   version: string;
   base: string;
+  /** The set's place in the order of releases; absent in a download from before 2026-12-23. */
+  revision?: number;
 }
 
-export const bundledVersion = bundled.version;
+export const bundledSet = { version: bundled.version, revision: bundled.revision };
 
 /** The downloaded set, or null if there is none for this build or any file of it is unreadable. */
 function downloaded(): DataSet | null {
