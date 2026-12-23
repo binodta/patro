@@ -73,7 +73,12 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
   </head>
   <body>
     <header class="masthead page no-print">
-      <a class="wordmark" href={prefix(lang)} lang="ne">पात्रो</a>
+      <div class="brand">
+        <a class="home" href="/" aria-label={t.navHome} title={t.navHome}>
+          <img src={`${BASE}/favicon.svg`} width="28" height="28" alt="" />
+        </a>
+        <a class="wordmark" href={prefix(lang)} lang="ne">पात्रो</a>
+      </div>
       <nav class="site-nav" aria-label={t.siteName}>
         <a href={`${prefix(lang)}/converter`}>{t.navConvert}</a>
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
@@ -102,6 +107,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
           )
         }
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
+        <a href="/">{t.navHome}</a>
       </nav>
       <p>{t.credit}</p>
     </footer>
@@ -166,6 +172,21 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     text-decoration: none;
     color: var(--sindoor);
     view-transition-name: wordmark;
+  }
+  /* 400bc.com's own home page, beside the calendar's. */
+  .brand {
+    display: flex;
+    align-items: center;
+  }
+  .home {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px 0 -8px -8px;
+  }
+  .home img {
+    display: block;
   }
   .theme-switch {
     align-self: center;
