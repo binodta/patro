@@ -50,9 +50,11 @@ class PatroCalendarTest {
     fun publicHolidaysFollowTheOfficialList() {
         val events = PatroCalendar.parseEvents(File(data, "events/2083.json").readText())
         val constitutionDay = PatroCalendar.BSDate(2083, 6, 3) // a Saturday, on the official list
-        val womensDay = PatroCalendar.BSDate(2083, 11, 24) // for women employees only
+        val womensDay = PatroCalendar.BSDate(2083, 11, 24) // for everyone, by the Gazette
+        val teej = PatroCalendar.BSDate(2083, 5, 29) // for women only
         assertEquals(true, PatroCalendar.isPublicHoliday(events.on(constitutionDay), events, 6))
-        assertEquals(false, PatroCalendar.isPublicHoliday(events.on(womensDay), events, 1))
-        assertEquals("women", events.on(womensDay)?.scope)
+        assertEquals(true, PatroCalendar.isPublicHoliday(events.on(womensDay), events, 1))
+        assertEquals(false, PatroCalendar.isPublicHoliday(events.on(teej), events, 1))
+        assertEquals("women", events.on(teej)?.scope)
     }
 }
