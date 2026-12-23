@@ -10,8 +10,15 @@
 export const nepalDate = (iso: string) => new Date(Date.parse(iso) + (5 * 60 + 45) * 60_000).toISOString().slice(0, 10);
 
 const num = (v: unknown) => {
-  const n = typeof v === "number" ? v : Number(v);
+  const n = typeof v === "number" || (typeof v === "string" && v.trim()) ? Number(v) : NaN;
   if (!Number.isFinite(n)) throw new Error(`not a number: ${String(v)}`);
+  return n;
+};
+
+/** A price or a unit: a blank or zero one is a missing one, never "Rs 0". */
+const positive = (v: unknown) => {
+  const n = num(v);
+  if (n <= 0) throw new Error(`not a price: ${String(v)}`);
   return n;
 };
 
@@ -39,10 +46,12 @@ export function parseGold(json: unknown): GoldDay {
     const name = String(r.rateType);
     const metal: Metal | null = name.includes("छापावाल") ? "fine" : name.includes("तेजाबी") ? "tejabi" : name.includes("चाँदी") ? "silver" : null;
     const unit = name.includes("तोला") ? "tola" : name.includes("ग्राम") ? "10g" : null;
-    const today = num(r.todayBaseRatePerGram);
+    if (!metal || !unit) continue;
     // The source lists tejabi gold at Rs 1 while it has no rate: skip those.
-    if (!metal || !unit || today <= 1) continue;
-    rates.push({ metal, unit, today, yesterday: num(r.yestardayBaseRatePerGram) });
+    const today = num(r.todayBaseRatePerGram);
+    if (metal === "tejabi" && today <= 1) continue;
+    if (today <= 1) throw new Error(`gold: no rate for ${metal}`);
+    rates.push({ metal, unit, today, yesterday: positive(r.yestardayBaseRatePerGram) });
   }
   if (!rates.some((r) => r.metal === "fine")) throw new Error("gold: no fine gold rate");
   return { date: nepalDate(String((json as Record<string, unknown>[])[0].todayDate)), rates };
@@ -67,9 +76,11 @@ export interface ForexDay {
 export function parseForex(json: unknown): ForexDay {
   if (!Array.isArray(json) || json.length === 0) throw new Error("forex: no rates");
   const rows = json as Record<string, unknown>[];
-  const currencies = rows.map((r) => ({ iso3: String(r.iso3), name: String(r.name), unit: num(r.unit), buy: num(r.buy), sell: num(r.sell) }));
+  const currencies = rows.map((r) => ({ iso3: String(r.iso3), name: String(r.name), unit: positive(r.unit), buy: positive(r.buy), sell: positive(r.sell) }));
   if (!currencies.some((c) => c.iso3 === "USD")) throw new Error("forex: no USD");
-  return { date: String(rows[0].date), currencies };
+  const date = String(rows[0].date);
+  if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error(`forex: no date: ${date}`);
+  return { date, currencies };
 }
 
 // Fuel: Nepal Oil Corporation, fuel-prices. Prices differ by depot group.
@@ -112,7 +123,7 @@ export function parseFuel(json: unknown): FuelGroup[] {
     const key = `${id}/${fuel}`;
     if ((seen.get(key) ?? "") < date) {
       seen.set(key, date);
-      g.prices[fuel] = num(r.price);
+      g.prices[fuel] = positive(r.price);
       if (g.date < date) g.date = date;
     }
   }

@@ -1,6 +1,7 @@
 ---
 /** /tax: income tax on a salary at the 2083/84 rates, slab by slab. */
 import Base from "../../layouts/Base.astro";
+import RatesYear from "../../components/RatesYear.astro";
 import Faq from "../../components/Faq.astro";
 import { digits, rupees } from "../../lib/format.ts";
 import { toolLd } from "../../lib/seo.ts";
@@ -41,7 +42,7 @@ const t = en
       taxed: "Income in slab",
       slabTax: "Tax",
       rebate: "Rebate",
-      check: `The ${FISCAL_YEAR} slabs from the Finance Act 2083, as tax publishers summarise them. Check ird.gov.np before you file: this is a guide, not tax advice. Remote-area and disability allowances are not included.`,
+      check: `The ${FISCAL_YEAR} slabs from the Inland Revenue Department's notice for the year (ird.gov.np). This is a guide, not tax advice. Remote-area and disability allowances are not included.`,
       invalid: "Type amounts in rupees.",
       faqTitle: "Questions",
     }
@@ -65,7 +66,7 @@ const t = en
       taxed: "स्ल्याबमा पर्ने आय",
       slabTax: "कर",
       rebate: "छुट",
-      check: `${fy} का स्ल्याब आर्थिक ऐन २०८३ बाट, कर प्रकाशकहरूले सारांश गरे अनुसार। विवरण बुझाउनुअघि ird.gov.np मा हेर्नुहोस्: यो मार्गदर्शन हो, कर सल्लाह होइन। दुर्गम क्षेत्र र अपाङ्गता भत्ता यसमा छैनन्।`,
+      check: `${fy} का स्ल्याब आन्तरिक राजस्व विभागको यस वर्षको सूचनाबाट (ird.gov.np)। यो मार्गदर्शन हो, कर सल्लाह होइन। दुर्गम क्षेत्र र अपाङ्गता भत्ता यसमा छैनन्।`,
       invalid: "रकम रुपैयाँमा लेख्नुहोस्।",
       faqTitle: "प्रश्नहरू",
     };
@@ -83,6 +84,7 @@ const faq: [string, string][] = en
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
   <h1>{t.h1}</h1>
   <p class="intro">{t.intro}</p>
+  <RatesYear fiscalYear={FISCAL_YEAR} lang={lang} />
   <form class="form" data-tax data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <label class="field">{t.income}<input name="income" inputmode="decimal" autocomplete="off" value={digits("1200000", lang)} /></label>
     <label class="field">{t.retirement}<input name="retirement" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>

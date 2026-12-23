@@ -1,0 +1,12 @@
+---
+/** The light or dark theme chosen on the calendar (its header switch), set
+ * before first paint. Same site, same storage key; with no choice, the
+ * reader's system decides. */
+---
+
+<script is:inline>
+  try {
+    var theme = localStorage.getItem("patro-theme");
+    if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+  } catch (e) {}
+</script>

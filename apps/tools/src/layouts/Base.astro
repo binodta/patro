@@ -5,6 +5,7 @@
  * footer with the tool's note and every other tool. The calendar's colours,
  * system fonts only (.arch/0008).
  */
+import Theme from "../components/Theme.astro";
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, href, type Locale } from "../lib/site.ts";
 import { privacyPage, tools, type Tool } from "../lib/tools.ts";
@@ -54,6 +55,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <Theme />
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
     {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
   </head>
@@ -94,8 +96,9 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     --focus: #2f5bd3;
     color-scheme: light dark;
   }
+  /* Dark follows the system unless the reader chose on the calendar. */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --paper: #16172a;
       --ink: #edebe4;
       --muted: #a3a1b3;
@@ -105,6 +108,20 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
       --sindoor: #ff5a4e;
       --focus: #8fb0ff;
     }
+  }
+  :root[data-theme="dark"] {
+    --paper: #16172a;
+    --ink: #edebe4;
+    --muted: #a3a1b3;
+    --rule: #2c2d45;
+    --field: #1f2036;
+    --accent: #5fd4bd;
+    --sindoor: #ff5a4e;
+    --focus: #8fb0ff;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
   }
   * {
     box-sizing: border-box;

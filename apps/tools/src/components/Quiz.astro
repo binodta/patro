@@ -207,7 +207,7 @@ const t = lang === "en"
     color: var(--accent);
   }
   .options :global(.is-wrong) {
-    border: 2px dashed #d0201a;
+    border: 2px dashed var(--sindoor);
     padding: calc(0.65rem - 1px) calc(0.9rem - 1px);
   }
   .feedback {
@@ -218,7 +218,7 @@ const t = lang === "en"
     color: var(--accent);
   }
   .feedback :global(strong.no) {
-    color: #d0201a;
+    color: var(--sindoor);
   }
   .q:focus,
   .feedback:focus {
@@ -237,14 +237,6 @@ const t = lang === "en"
   }
   .review :global(p) {
     margin: 0.25rem 0 0;
-  }
-  @media (prefers-color-scheme: dark) {
-    .options :global(.is-wrong) {
-      border-color: #ff5a4e;
-    }
-    .feedback :global(strong.no) {
-      color: #ff5a4e;
-    }
   }
 </style>
 <script>

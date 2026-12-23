@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Logo from "../components/Logo.astro";
+import Theme from "../components/Theme.astro";
 import { tools } from "../lib/tools.ts";
 
 const data = join(process.cwd(), "../../data");
@@ -50,6 +51,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
     <meta property="og:description" content="The Nepali calendar and everyday tools for Nepal. Free, no ads." />
     <meta property="og:image" content="https://400bc.com/calendar/og-en.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <Theme />
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/calendar/fonts/patro-display-deva.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -64,8 +66,10 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
       color-scheme: light dark;
     }
     @media (prefers-color-scheme: dark) {
-      :root { --paper: #16172a; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --sindoor: #ff5a4e; }
+      :root:not([data-theme="light"]) { --paper: #16172a; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --sindoor: #ff5a4e; }
     }
+    :root[data-theme="dark"] { --paper: #16172a; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --sindoor: #ff5a4e; color-scheme: dark; }
+    :root[data-theme="light"] { color-scheme: light; }
     * { box-sizing: border-box; }
     body {
       margin: 0;

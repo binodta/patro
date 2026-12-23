@@ -6,6 +6,8 @@
  * watts, except in Madhesh, which taxes an electric vehicle by its price.
  */
 
+export const FISCAL_YEAR = "2083/84";
+
 export type Province = "koshi" | "madhesh" | "bagmati" | "gandaki" | "lumbini" | "karnali" | "sudurpashchim";
 export type Kind = "bike" | "car";
 type Bands = [number, number][];

@@ -1,0 +1,23 @@
+# A weekly reminder: fails, which GitHub emails, from 30 days before the
+# yearly rates on /tax and /vehicle-tax run out. Apart from ci.yml, so it never
+# makes a code change look broken or stops a deploy.
+name: rates
+
+on:
+  schedule:
+    - cron: "37 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node apps/tools/scripts/check-rates.mjs

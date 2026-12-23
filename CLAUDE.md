@@ -39,6 +39,8 @@ npm run android --workspace @patro/mobile   # build, install and run on a USB ph
 (cd apps/mobile && npx expo prebuild -p android && cd android && ./gradlew :app:testDebugUnitTest)  # widget lookup vs golden
 (cd apps/mobile && npx expo prebuild -p android --clean && cd android && ./gradlew assembleRelease)  # standalone APK (debug-signed)
 CHROME=<headless chrome> node apps/mobile/scripts/store.mjs <web export dir>   # redraw the Play images and widget preview (.arch/0012)
+gradle -p apps/mobile/widget-test test   # the widget's lookup vs golden, no Android needed (CI runs it)
+node apps/tools/scripts/check-rates.mjs  # are the yearly tax rates about to run out? (rates.yml asks weekly)
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
@@ -75,7 +77,7 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   The seed's own `holiday` flag is set on every Saturday and was wrong on four
   BS 2083 days, so it is only the fallback for a year with no list. When the
   Ministry publishes a year's list, or the Cabinet adds a holiday, edit that
-  file and regenerate.
+  file and regenerate. The generator refuses a list it cannot read whole.
 - **No ads, analytics SDKs, personal events, accounts or server.** Each is
   out of scope by decision (`.arch/0001` §2). Ask before adding one. The one
   exception is the planned service for readers' Loksewa reports
@@ -122,7 +124,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   with the data bundled by `scripts/bundle-data.mjs`. `targets/android-widget/`
   is the Glance widget (Kotlin), wired into the generated `android/` by
   `plugins/withPatroWidget.js`. Never edit `android/`; it is regenerated.
-  `src/update.ts` fetches newer data at most daily and `src/storage.ts` keeps
+  `src/update.ts` fetches newer data at most daily (never older:
+  `manifest.json`'s `revision`, `src/plan.ts`) and `src/storage.ts` keeps
   it and the language where the widget reads them too (`.arch/0004`);
   `modules/patro-widget` is the local Expo module that tells the widget to
   redraw.

@@ -29,6 +29,25 @@ test("forex: NRB's rates per unit", () => {
   assert.throws(() => parseForex([{ iso3: "USD", unit: 1, buy: "x", sell: "1" }]));
 });
 
+test("a blank or zero price is refused, never shown as Rs 0", () => {
+  for (const blank of [null, "", " ", 0, "0", false, []]) {
+    for (const field of ["buy", "sell", "unit"]) {
+      const rows = fixture("forex");
+      rows[1][field] = blank;
+      assert.throws(() => parseForex(rows), `${field}: ${JSON.stringify(blank)}`);
+    }
+    const gold = fixture("gold");
+    gold.find((r: { rateType: string }) => r.rateType.includes("छापावाल")).todayBaseRatePerGram = blank;
+    assert.throws(() => parseGold(gold), `gold: ${JSON.stringify(blank)}`);
+    const fuel = fixture("fuel");
+    for (const row of fuel.data) row.price = blank;
+    assert.throws(() => parseFuel(fuel), `fuel: ${JSON.stringify(blank)}`);
+  }
+  const undated = fixture("forex");
+  delete undated[0].date;
+  assert.throws(() => parseForex(undated));
+});
+
 test("fuel: the latest price of each fuel in each depot group", () => {
   const groups = parseFuel(fixture("fuel"));
   assert.deepEqual(groups.map((g) => g.ne), ["पहिलो वर्ग", "दोस्रो वर्ग", "तेस्रो वर्ग"]);
