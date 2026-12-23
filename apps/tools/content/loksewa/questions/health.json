@@ -1,0 +1,618 @@
+[
+ {
+  "n": 9001,
+  "slug": "type-of-germ-that-causes-tuberculosis",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्षयरोग (TB) कुन प्रकारको सूक्ष्म जीवले गराउँछ?",
+   "en": "What type of microorganism causes tuberculosis (TB)?"
+  },
+  "options": [
+   {
+    "ne": "भाइरस",
+    "en": "Virus"
+   },
+   {
+    "ne": "ब्याक्टेरिया",
+    "en": "Bacterium"
+   },
+   {
+    "ne": "ढुसी",
+    "en": "Fungus"
+   },
+   {
+    "ne": "प्रोटोजोआ",
+    "en": "Protozoan"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "क्षयरोग माइकोब्याक्टेरियम ट्युबरकुलोसिस नामको ब्याक्टेरियाले गराउँछ। बिरामीले खोक्दा हावाबाट सर्छ र प्रायः फोक्सोमा असर गर्छ।",
+   "en": "Tuberculosis is caused by the bacterium Mycobacterium tuberculosis. It spreads through the air when a sick person coughs, and usually affects the lungs."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=259",
+   "page": 259
+  }
+ },
+ {
+  "n": 9002,
+  "slug": "mosquito-that-spreads-dengue",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "डेङ्गु कुन जातको लामखुट्टेले सार्छ?",
+   "en": "Which kind of mosquito spreads dengue?"
+  },
+  "options": [
+   {
+    "ne": "एनोफिलिस",
+    "en": "Anopheles"
+   },
+   {
+    "ne": "क्युलेक्स",
+    "en": "Culex"
+   },
+   {
+    "ne": "एडिस",
+    "en": "Aedes"
+   },
+   {
+    "ne": "मान्सोनिया",
+    "en": "Mansonia"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "डेङ्गु एडिस एजिप्टाई र एडिस एल्बोपिक्टस लामखुट्टेको टोकाइबाट सर्छ। एनोफिलिसले मलेरिया सार्छ। नेपालमा डेङ्गु पहिलो पटक चितवनमा देखिएको थियो।",
+   "en": "Dengue spreads through the bite of Aedes aegypti and Aedes albopictus mosquitoes. Anopheles spreads malaria. Nepal's first dengue case was reported from Chitwan."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=231",
+   "page": 231
+  }
+ },
+ {
+  "n": 9003,
+  "slug": "insect-that-spreads-kala-azar",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कालाजार केको टोकाइबाट सर्छ?",
+   "en": "The bite of which insect spreads kala-azar?"
+  },
+  "options": [
+   {
+    "ne": "भुसुना (sandfly)",
+    "en": "Sandfly"
+   },
+   {
+    "ne": "उपियाँ",
+    "en": "Flea"
+   },
+   {
+    "ne": "जुम्रा",
+    "en": "Louse"
+   },
+   {
+    "ne": "एडिस लामखुट्टे",
+    "en": "Aedes mosquito"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "कालाजार लेस्मानिया परजीवीले गराउँछ र सङ्क्रमित पोथी भुसुनाको टोकाइबाट सर्छ। दुई हप्ताभन्दा लामो ज्वरो र फियो बढ्नु यसका मुख्य लक्षण हुन्।",
+   "en": "Kala-azar is caused by the Leishmania parasite and spreads through the bite of an infected female sandfly. Fever for more than two weeks and an enlarged spleen are its main signs."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=211",
+   "page": 211
+  }
+ },
+ {
+  "n": 9004,
+  "slug": "disease-commonly-called-elephantiasis",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "हात्तीपाइले भनेर चिनिने रोग कुन हो?",
+   "en": "Which disease is commonly known as elephantiasis?"
+  },
+  "options": [
+   {
+    "ne": "कुष्ठरोग",
+    "en": "Leprosy"
+   },
+   {
+    "ne": "कालाजार",
+    "en": "Kala-azar"
+   },
+   {
+    "ne": "मलेरिया",
+    "en": "Malaria"
+   },
+   {
+    "ne": "लिम्फ्याटिक फाइलेरियासिस",
+    "en": "Lymphatic filariasis"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "यो लामखुट्टेले सार्ने धागोजस्तो जुकाले गराउने रोग हो। यसले लसिका प्रणालीमा असर गरी हातखुट्टा सुनिन्छन्।",
+   "en": "It is caused by thread-like worms spread by mosquitoes. It damages the lymphatic system and makes the limbs swell."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=219",
+   "page": 219
+  }
+ },
+ {
+  "n": 9005,
+  "slug": "animal-behind-most-human-rabies-cases",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा मानिसमा देखिने रेबिजका प्रायः सबै घटना कुन जनावरको टोकाइबाट हुन्छन्?",
+   "en": "Almost all human rabies cases in Nepal come from the bite of which animal?"
+  },
+  "options": [
+   {
+    "ne": "बिरालो",
+    "en": "Cat"
+   },
+   {
+    "ne": "कुकुर",
+    "en": "Dog"
+   },
+   {
+    "ne": "स्याल",
+    "en": "Jackal"
+   },
+   {
+    "ne": "न्याउरी मुसा",
+    "en": "Mongoose"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "करिब ९९ प्रतिशत घटना कुकुरको टोकाइबाट हुन्छन्। लक्षण देखिएपछि रेबिज प्रायः घातक हुन्छ, त्यसैले टोकेपछि घाउ साबुनपानीले धोएर तुरुन्तै खोप लगाउनुपर्छ।",
+   "en": "About 99 percent of cases come from dog bites. Rabies is almost always fatal once signs appear, so after a bite the wound should be washed with soap and water and the vaccine started at once."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=255",
+   "page": 255
+  }
+ },
+ {
+  "n": 9006,
+  "slug": "example-of-a-non-communicable-disease",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये नसर्ने रोग कुन हो?",
+   "en": "Which of these is a non-communicable disease?"
+  },
+  "options": [
+   {
+    "ne": "क्षयरोग",
+    "en": "Tuberculosis"
+   },
+   {
+    "ne": "डेङ्गु",
+    "en": "Dengue"
+   },
+   {
+    "ne": "हैजा",
+    "en": "Cholera"
+   },
+   {
+    "ne": "मधुमेह",
+    "en": "Diabetes"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "मुटु तथा रक्तनलीका रोग, क्यान्सर, मधुमेह र दीर्घ श्वासप्रश्वासका रोग मुख्य नसर्ने रोग हुन्। सुर्तीजन्य पदार्थ, अस्वस्थ खाना र शारीरिक निष्क्रियताले जोखिम बढाउँछन्।",
+   "en": "Heart and blood vessel disease, cancer, diabetes and chronic respiratory disease are the main non-communicable diseases. Tobacco, unhealthy food and lack of exercise raise the risk."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=289",
+   "page": 289
+  }
+ },
+ {
+  "n": 9007,
+  "slug": "non-communicable-disease-causing-most-deaths-in-nepal",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "स्वास्थ्य सेवा विभागको वार्षिक प्रतिवेदन २०७७/७८ अनुसार नेपालमा सबैभन्दा धेरै मृत्यु गराउने नसर्ने रोग कुन हो?",
+   "en": "According to the Department of Health Services' Annual Report 2077/78, which non-communicable disease causes the most deaths in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "मुटु तथा रक्तनलीका रोग",
+    "en": "Cardiovascular disease"
+   },
+   {
+    "ne": "क्यान्सर",
+    "en": "Cancer"
+   },
+   {
+    "ne": "मधुमेह",
+    "en": "Diabetes"
+   },
+   {
+    "ne": "दीर्घ श्वासप्रश्वासका रोग",
+    "en": "Chronic respiratory disease"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "मुटु तथा रक्तनलीका रोगले ३० प्रतिशत, दीर्घ श्वासप्रश्वासका रोगले १०, क्यान्सरले ९ र मधुमेहले ४ प्रतिशत मृत्यु गराएको प्रतिवेदनमा छ।",
+   "en": "The report attributes 30 percent of deaths to cardiovascular disease, 10 to chronic respiratory disease, 9 to cancer and 4 to diabetes."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=289",
+   "page": 289
+  }
+ },
+ {
+  "n": 9008,
+  "slug": "what-the-two-child-logo-on-salt-certifies",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा नुनको प्याकेटमा हुने \"दुई बालबालिका\" को चिह्नले के प्रमाणित गर्छ?",
+   "en": "In Nepal, what does the \"two-child\" logo on a packet of salt certify?"
+  },
+  "options": [
+   {
+    "ne": "नुनमा आइरन मिसाइएको",
+    "en": "The salt has added iron"
+   },
+   {
+    "ne": "नुन बालबालिकाका लागि मात्र हो",
+    "en": "The salt is only for children"
+   },
+   {
+    "ne": "नुनमा पर्याप्त आयोडिन छ",
+    "en": "The salt has enough iodine"
+   },
+   {
+    "ne": "नुन नेपालमै उत्पादन भएको",
+    "en": "The salt was produced in Nepal"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "नेपाल सरकारले पर्याप्त आयोडिन मिसाइएको नुनलाई यो चिह्न दिन्छ। आयोडिनको कमीले गलगाँड हुन्छ र बच्चाको मानसिक विकासमा असर पर्छ।",
+   "en": "The Government of Nepal uses this logo for salt with enough iodine. Lack of iodine causes goitre and harms children's mental development."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=156",
+   "page": 156
+  }
+ },
+ {
+  "n": 9009,
+  "slug": "age-group-given-vitamin-a-capsules",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको राष्ट्रिय कार्यक्रमले कुन उमेरका बालबालिकालाई वर्षको दुई पटक भिटामिन ए क्याप्सुल खुवाउँछ?",
+   "en": "Nepal's national programme gives vitamin A capsules twice a year to children of what age?"
+  },
+  "options": [
+   {
+    "ne": "०-५ महिना",
+    "en": "0-5 months"
+   },
+   {
+    "ne": "६-५९ महिना",
+    "en": "6-59 months"
+   },
+   {
+    "ne": "५-९ वर्ष",
+    "en": "5-9 years"
+   },
+   {
+    "ne": "१०-१९ वर्ष",
+    "en": "10-19 years"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "छ महिनादेखि पाँच वर्ष नपुगेका सबै बालबालिकालाई यो क्याप्सुल दिइन्छ। भिटामिन ए को कमीले रतन्धो र आँखाका अन्य समस्या हुन्छन्।",
+   "en": "All children from six months to under five years receive it. Lack of vitamin A causes night blindness and other eye problems."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=146",
+   "page": 146
+  }
+ },
+ {
+  "n": 9010,
+  "slug": "what-iron-tablets-in-pregnancy-prevent",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "गर्भवती महिलालाई आइरन चक्की मुख्यतः कुन समस्या घटाउन दिइन्छ?",
+   "en": "Iron tablets are given to pregnant women mainly to reduce which problem?"
+  },
+  "options": [
+   {
+    "ne": "गलगाँड",
+    "en": "Goitre"
+   },
+   {
+    "ne": "रतन्धो",
+    "en": "Night blindness"
+   },
+   {
+    "ne": "रक्तअल्पता",
+    "en": "Anaemia"
+   },
+   {
+    "ne": "रिकेट्स",
+    "en": "Rickets"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "आइरनले रगतमा हेमोग्लोबिन बनाउन मद्दत गर्छ, त्यसैले यसको कमीले रक्तअल्पता हुन्छ। गलगाँड आयोडिन, रतन्धो भिटामिन ए र रिकेट्स भिटामिन डी को कमीले हुन्छ।",
+   "en": "Iron helps the body make haemoglobin, so a lack of it causes anaemia. Goitre comes from a lack of iodine, night blindness from vitamin A and rickets from vitamin D."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=154",
+   "page": 154
+  }
+ },
+ {
+  "n": 9011,
+  "slug": "age-to-start-complementary-feeding",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "शिशुलाई आमाको दुधसँगै पूरक खाना कति महिनाको उमेरदेखि सुरु गर्नुपर्छ?",
+   "en": "At what age should a baby start complementary foods along with breast milk?"
+  },
+  "options": [
+   {
+    "ne": "३ महिना",
+    "en": "3 months"
+   },
+   {
+    "ne": "६ महिना",
+    "en": "6 months"
+   },
+   {
+    "ne": "९ महिना",
+    "en": "9 months"
+   },
+   {
+    "ne": "१२ महिना",
+    "en": "12 months"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पहिलो छ महिना आमाको दुध मात्र पर्याप्त हुन्छ। त्यसपछि शिशुको पोषण आवश्यकता बढ्ने भएकाले दुधसँगै पूरक खाना चाहिन्छ।",
+   "en": "Breast milk alone is enough for the first six months. After that the baby needs more nutrition, so other foods are added alongside it."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=155",
+   "page": 155
+  }
+ },
+ {
+  "n": 9012,
+  "slug": "vaccine-given-at-birth-in-nepal",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको राष्ट्रिय खोप तालिकाअनुसार जन्मनेबित्तिकै दिइने खोप कुन हो?",
+   "en": "Under Nepal's national immunisation schedule, which vaccine is given at birth?"
+  },
+  "options": [
+   {
+    "ne": "बीसीजी",
+    "en": "BCG"
+   },
+   {
+    "ne": "दादुरा-रुबेला",
+    "en": "Measles-rubella"
+   },
+   {
+    "ne": "जापानिज इन्सेफलाइटिस",
+    "en": "Japanese encephalitis"
+   },
+   {
+    "ne": "रोटाभाइरस",
+    "en": "Rotavirus"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "क्षयरोगविरुद्धको बीसीजी जन्मनेबित्तिकै वा स्वास्थ्य संस्थामा पहिलो पटक आउँदा दिइन्छ। दादुरा-रुबेलाको पहिलो मात्रा ९ महिनामा र जापानिज इन्सेफलाइटिस १२ महिनामा दिइन्छ।",
+   "en": "BCG, against tuberculosis, is given at birth or at the first contact with a health institution. The first measles-rubella dose is given at 9 months and Japanese encephalitis at 12 months."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=92",
+   "page": 92
+  }
+ },
+ {
+  "n": 9013,
+  "slug": "when-the-fchv-programme-started",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा महिला सामुदायिक स्वास्थ्य स्वयंसेविका कार्यक्रम कुन आर्थिक वर्षमा सुरु भयो?",
+   "en": "In which fiscal year did Nepal start the Female Community Health Volunteer programme?"
+  },
+  "options": [
+   {
+    "ne": "२०३५/३६",
+    "en": "2035/36"
+   },
+   {
+    "ne": "२०५५/५६",
+    "en": "2055/56"
+   },
+   {
+    "ne": "२०६५/६६",
+    "en": "2065/66"
+   },
+   {
+    "ne": "२०४५/४६",
+    "en": "2045/46"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "सुरुमा २७ जिल्लामा चलाइएको यो कार्यक्रम पछि सबै ७७ जिल्लामा पुग्यो। स्वयंसेविकाले भिटामिन ए, आइरन चक्की र जीवनजल बाँड्छन् र आमाहरूलाई सल्लाह दिन्छन्।",
+   "en": "It began in 27 districts and later reached all 77. The volunteers hand out vitamin A, iron tablets and oral rehydration salts, and advise mothers."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=35",
+   "page": 35
+  }
+ },
+ {
+  "n": 9014,
+  "slug": "first-modern-hospital-of-nepal",
+  "topic": "health/public",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा आधुनिक चिकित्सा प्रणालीको संस्थागत विकास कुन अस्पतालको स्थापनाबाट सुरु भयो?",
+   "en": "The establishment of which hospital began the institutional development of modern medicine in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "पाटन अस्पताल",
+    "en": "Patan Hospital"
+   },
+   {
+    "ne": "वीर अस्पताल",
+    "en": "Bir Hospital"
+   },
+   {
+    "ne": "त्रिवि शिक्षण अस्पताल",
+    "en": "TU Teaching Hospital"
+   },
+   {
+    "ne": "कान्ति बाल अस्पताल",
+    "en": "Kanti Children's Hospital"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "वीर अस्पताल राणाकालमा वीरशमशेरले काठमाडौँमा स्थापना गरेका हुन्। त्यसअघि सिंहदरबार वैद्यखानाजस्ता आयुर्वेद उपचारका संस्था थिए।",
+   "en": "Bir Hospital was set up in Kathmandu by Bir Shamsher in the Rana period. Before it there were Ayurvedic institutions such as the Singha Durbar Vaidyakhana."
+  },
+  "source": {
+   "doc": "dohs",
+   "title": {
+    "ne": "वार्षिक प्रतिवेदन २०७७/७८, स्वास्थ्य सेवा विभाग (PDF)",
+    "en": "Annual Report 2077/78, Department of Health Services (PDF)"
+   },
+   "url": "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/2669/1/2077-78.pdf#page=40",
+   "page": 40
+  }
+ }
+]

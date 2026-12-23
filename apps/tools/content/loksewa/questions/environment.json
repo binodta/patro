@@ -1,0 +1,750 @@
+[
+ {
+  "n": 10001,
+  "slug": "gas-that-is-not-a-greenhouse-gas",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये कुन हरितगृह ग्यास होइन?",
+   "en": "Which of these is not a greenhouse gas?"
+  },
+  "options": [
+   {
+    "ne": "मिथेन",
+    "en": "Methane"
+   },
+   {
+    "ne": "नाइट्रोजन",
+    "en": "Nitrogen"
+   },
+   {
+    "ne": "कार्बन डाइअक्साइड",
+    "en": "Carbon dioxide"
+   },
+   {
+    "ne": "नाइट्रस अक्साइड",
+    "en": "Nitrous oxide"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "नाइट्रोजन (N₂) हावामा सबैभन्दा धेरै हुन्छ, तर यसले ताप समात्दैन। कार्बन डाइअक्साइड, मिथेन, नाइट्रस अक्साइड, जलवाष्प र ओजोन हरितगृह ग्यास हुन्।",
+   "en": "Nitrogen (N₂) makes up most of the air but does not trap heat. Carbon dioxide, methane, nitrous oxide, water vapour and ozone are greenhouse gases."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=31",
+   "page": 31
+  }
+ },
+ {
+  "n": 10002,
+  "slug": "rays-absorbed-by-the-ozone-layer",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "ओजोन तहले सूर्यबाट आउने कुन हानिकारक किरण सोस्छ?",
+   "en": "Which harmful rays from the sun does the ozone layer absorb?"
+  },
+  "options": [
+   {
+    "ne": "इन्फ्रारेड",
+    "en": "Infrared"
+   },
+   {
+    "ne": "एक्स-रे",
+    "en": "X-rays"
+   },
+   {
+    "ne": "रेडियो तरङ्ग",
+    "en": "Radio waves"
+   },
+   {
+    "ne": "पराबैजनी (UV)",
+    "en": "Ultraviolet (UV)"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पराबैजनी किरण बढी परे छालाको क्यान्सर र मोतीबिन्दु हुन सक्छ। ओजोन तह वायुमण्डलको दोस्रो तह समतापमण्डलमा हुन्छ।",
+   "en": "Too much ultraviolet light can cause skin cancer and cataracts. The ozone layer lies in the stratosphere, the second layer of the atmosphere."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=32",
+   "page": 32
+  }
+ },
+ {
+  "n": 10003,
+  "slug": "chemical-that-destroys-the-ozone-layer",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "ओजोन तह नष्ट गर्ने मुख्य रासायनिक पदार्थ कुन हो?",
+   "en": "Which chemical is a main cause of damage to the ozone layer?"
+  },
+  "options": [
+   {
+    "ne": "क्लोरोफ्लोरोकार्बन (CFC)",
+    "en": "Chlorofluorocarbon (CFC)"
+   },
+   {
+    "ne": "अक्सिजन",
+    "en": "Oxygen"
+   },
+   {
+    "ne": "जलवाष्प",
+    "en": "Water vapour"
+   },
+   {
+    "ne": "क्याल्सियम कार्बोनेट",
+    "en": "Calcium carbonate"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "पहिले फ्रिज र स्प्रेमा प्रयोग हुने CFC समतापमण्डलमा पुगेर ओजोनका अणु टुक्र्याउँछ। यसैले मन्ट्रियल प्रोटोकलले यसको प्रयोग हटाउँदै लगेको छ।",
+   "en": "CFCs, once used in refrigerators and sprays, reach the stratosphere and break up ozone molecules. The Montreal Protocol has therefore phased them out."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=32",
+   "page": 32
+  }
+ },
+ {
+  "n": 10004,
+  "slug": "what-the-montreal-protocol-protects",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९८७ को मन्ट्रियल प्रोटोकल केको संरक्षणसँग सम्बन्धित छ?",
+   "en": "The Montreal Protocol of 1987 AD is about protecting what?"
+  },
+  "options": [
+   {
+    "ne": "सिमसार क्षेत्र",
+    "en": "Wetlands"
+   },
+   {
+    "ne": "लोपोन्मुख वन्यजन्तु",
+    "en": "Endangered wildlife"
+   },
+   {
+    "ne": "ओजोन तह",
+    "en": "The ozone layer"
+   },
+   {
+    "ne": "समुद्री माछा",
+    "en": "Ocean fish"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "यसले ओजोन तह नष्ट गर्ने रासायनिक पदार्थलाई प्रतिबन्ध लगाउँदै हटाउने सम्झौता गर्‍यो। सिमसारका लागि रामसार महासन्धि र लोपोन्मुख जीवको व्यापारका लागि CITES छन्।",
+   "en": "It is an agreement to ban and phase out chemicals that destroy ozone. Wetlands are covered by the Ramsar Convention, and trade in endangered species by CITES."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=651",
+   "page": 651
+  }
+ },
+ {
+  "n": 10005,
+  "slug": "temperature-limit-in-the-paris-agreement",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पेरिस सम्झौता (सन् २०१५) ले पृथ्वीको तापक्रम वृद्धि औद्योगिक युगअघिको तुलनामा कतिभन्दा कम राख्ने लक्ष्य लिएको छ?",
+   "en": "The Paris Agreement (2015 AD) aims to keep global warming below what level above pre-industrial temperatures?"
+  },
+  "options": [
+   {
+    "ne": "२°C",
+    "en": "2°C"
+   },
+   {
+    "ne": "३°C",
+    "en": "3°C"
+   },
+   {
+    "ne": "४°C",
+    "en": "4°C"
+   },
+   {
+    "ne": "५°C",
+    "en": "5°C"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "लक्ष्य २°C भन्दा निकै कम राख्ने र सकेसम्म १.५°C मा सीमित गर्ने हो। नेपालले वि.सं. २०७३ मा यो सम्झौता अनुमोदन गर्‍यो।",
+   "en": "The aim is to stay well below 2°C and, if possible, limit the rise to 1.5°C. Nepal ratified the agreement in 2073 BS."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=652",
+   "page": 652
+  }
+ },
+ {
+  "n": 10006,
+  "slug": "years-used-to-measure-climate",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कुनै ठाउँको जलवायु प्रायः कति वर्षको मौसमको औसतका आधारमा मापन गरिन्छ?",
+   "en": "Climate is usually measured from the average weather over how many years?"
+  },
+  "options": [
+   {
+    "ne": "१",
+    "en": "1"
+   },
+   {
+    "ne": "५",
+    "en": "5"
+   },
+   {
+    "ne": "३०",
+    "en": "30"
+   },
+   {
+    "ne": "१००",
+    "en": "100"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "मौसमले दिनदिनैको अवस्था जनाउँछ भने जलवायुले लामो समयको औसत जनाउँछ। त्यसैले एउटै वर्षको गर्मी वा वर्षालाई जलवायु भनिँदैन।",
+   "en": "Weather is the day-to-day state of the air; climate is its long-term average. So the heat or rain of a single year is not called climate."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=28",
+   "page": 28
+  }
+ },
+ {
+  "n": 10007,
+  "slug": "what-carbon-footprint-means",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कार्बन फुटप्रिन्ट भन्नाले के बुझिन्छ?",
+   "en": "What does carbon footprint mean?"
+  },
+  "options": [
+   {
+    "ne": "जमिनमुनि रहेको कोइलाको भण्डार",
+    "en": "The store of coal under the ground"
+   },
+   {
+    "ne": "कुनै व्यक्ति वा संस्थाले उत्सर्जन गर्ने हरितगृह ग्यासको कुल मात्रा",
+    "en": "The total greenhouse gases a person or organisation gives off"
+   },
+   {
+    "ne": "वनले वर्षभरि सोस्ने कार्बनको मात्रा",
+    "en": "The carbon a forest absorbs in a year"
+   },
+   {
+    "ne": "माटोमा रहेको कार्बनको प्रतिशत",
+    "en": "The percentage of carbon in soil"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "यसलाई सामान्यतया कार्बन डाइअक्साइडमा मापन गरिन्छ। सार्वजनिक यातायात, साइकल र नवीकरणीय ऊर्जाको प्रयोगले यो घटाउँछ।",
+   "en": "It is usually measured as an amount of carbon dioxide. Public transport, cycling and renewable energy reduce it."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=36",
+   "page": 36
+  }
+ },
+ {
+  "n": 10008,
+  "slug": "sdg-number-on-climate-action",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "दिगो विकास लक्ष्य (SDG) मध्ये जलवायु परिवर्तनविरुद्ध कदम चाल्ने लक्ष्य कुन हो?",
+   "en": "Which Sustainable Development Goal (SDG) is about taking action on climate change?"
+  },
+  "options": [
+   {
+    "ne": "लक्ष्य १",
+    "en": "Goal 1"
+   },
+   {
+    "ne": "लक्ष्य ४",
+    "en": "Goal 4"
+   },
+   {
+    "ne": "लक्ष्य ५",
+    "en": "Goal 5"
+   },
+   {
+    "ne": "लक्ष्य १३",
+    "en": "Goal 13"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "संयुक्त राष्ट्रसङ्घका सदस्य राष्ट्रले सन् २०१५ मा १७ वटा लक्ष्य अपनाएका हुन्। लक्ष्य १ गरिबी अन्त्य, ४ गुणस्तरीय शिक्षा र ५ लैङ्गिक समानतासम्बन्धी हुन्।",
+   "en": "The UN member states adopted 17 goals in 2015 AD. Goal 1 is ending poverty, Goal 4 quality education and Goal 5 gender equality."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=86",
+   "page": 86
+  }
+ },
+ {
+  "n": 10009,
+  "slug": "year-of-nepals-national-climate-change-policy",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको \"राष्ट्रिय जलवायु परिवर्तन नीति\" कुन सालको हो?",
+   "en": "Which year is Nepal's \"National Climate Change Policy\" from?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २०५६",
+    "en": "2056 BS"
+   },
+   {
+    "ne": "वि.सं. २०६३",
+    "en": "2063 BS"
+   },
+   {
+    "ne": "वि.सं. २०७६",
+    "en": "2076 BS"
+   },
+   {
+    "ne": "वि.सं. २०८०",
+    "en": "2080 BS"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "राष्ट्रिय जलवायु परिवर्तन नीति, २०७६ ले असर घटाउने र अनुकूलनका काममा महिला, आदिवासी, दलित र विपन्न समुदायलाई प्राथमिकता दिएको छ। यसअघि २०६७ को नीति थियो।",
+   "en": "The National Climate Change Policy, 2076 covers both cutting emissions and adapting, and gives priority to women, Indigenous people, Dalits and the poor. It followed an earlier policy of 2067."
+  },
+  "source": {
+   "doc": "cdc-climate",
+   "title": {
+    "ne": "जलवायु परिवर्तन शिक्षा स्रोतसामग्री, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Climate Change Education Resource Material, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/Climate%20Change%20Education%20Resource%20Material%20-%20CDC%202026_ovaofiy.pdf#page=84",
+   "page": 84
+  }
+ },
+ {
+  "n": 10010,
+  "slug": "main-gases-behind-acid-rain",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अम्लीय वर्षा मुख्यतः हावामा केका अक्साइड मिसिँदा हुन्छ?",
+   "en": "Acid rain is caused mainly by oxides of what in the air?"
+  },
+  "options": [
+   {
+    "ne": "सल्फर र नाइट्रोजन",
+    "en": "Sulphur and nitrogen"
+   },
+   {
+    "ne": "फलाम र तामा",
+    "en": "Iron and copper"
+   },
+   {
+    "ne": "क्याल्सियम र सोडियम",
+    "en": "Calcium and sodium"
+   },
+   {
+    "ne": "हिलियम र नियोन",
+    "en": "Helium and neon"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "जीवाश्म इन्धन बाल्दा निस्कने यी अक्साइड पानीसँग मिलेर सल्फ्युरिक र नाइट्रिक अम्ल बन्छन्। यसले वन, जलचर र पुराना स्मारकलाई हानि गर्छ।",
+   "en": "These oxides come from burning fossil fuels and combine with water to form sulphuric and nitric acid. Acid rain harms forests, water life and old monuments."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=294",
+   "page": 294
+  }
+ },
+ {
+  "n": 10011,
+  "slug": "example-of-non-renewable-energy",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलका मध्ये अनवीकरणीय ऊर्जाको स्रोत कुन हो?",
+   "en": "Which of these is a non-renewable source of energy?"
+  },
+  "options": [
+   {
+    "ne": "सूर्य",
+    "en": "Sun"
+   },
+   {
+    "ne": "पेट्रोलियम",
+    "en": "Petroleum"
+   },
+   {
+    "ne": "वायु",
+    "en": "Wind"
+   },
+   {
+    "ne": "जल",
+    "en": "Water"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पेट्रोलियम, कोइला र प्राकृतिक ग्यास फेरि बन्न लाखौँ वर्ष लाग्छ। सूर्य, वायु र जल बारम्बार प्रयोग गर्न सकिने नवीकरणीय स्रोत हुन्।",
+   "en": "Petroleum, coal and natural gas take millions of years to form again. The sun, wind and water can be used again and again, so they are renewable."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=224",
+   "page": 224
+  }
+ },
+ {
+  "n": 10012,
+  "slug": "meaning-of-sustainable-development",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "दिगो विकासको सही अर्थ कुन हो?",
+   "en": "Which best describes sustainable development?"
+  },
+  "options": [
+   {
+    "ne": "प्राकृतिक स्रोत पटक्कै प्रयोग नगर्ने विकास",
+    "en": "Development that uses no natural resources at all"
+   },
+   {
+    "ne": "सहरमा मात्र केन्द्रित विकास",
+    "en": "Development centred only on cities"
+   },
+   {
+    "ne": "उद्योगको छिटो विस्तारलाई मात्र जोड दिने विकास",
+    "en": "Development that stresses only the fast growth of industry"
+   },
+   {
+    "ne": "भावी पुस्ताले पनि स्रोत प्रयोग गर्न पाउने गरी गरिने विकास",
+    "en": "Development that leaves resources for future generations to use too"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "दिगो विकासले आजको आवश्यकता पूरा गर्दा भावी पुस्ताको आवश्यकता पनि जोगाउँछ। यो धारणा सन् १९८७ को \"हाम्रो साझा भविष्य\" प्रतिवेदनले चर्चित बनाएको हो।",
+   "en": "Sustainable development meets today's needs while protecting those of future generations. The 1987 AD report \"Our Common Future\" made the idea widely known."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=34",
+   "page": 34
+  }
+ },
+ {
+  "n": 10013,
+  "slug": "example-of-in-situ-conservation",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "जीवजन्तुलाई आफ्नै प्राकृतिक बासस्थानमा संरक्षण गर्ने (in-situ) विधिको उदाहरण कुन हो?",
+   "en": "Which is an example of in-situ conservation, where living things are protected in their natural habitat?"
+  },
+  "options": [
+   {
+    "ne": "चिडियाखाना",
+    "en": "Zoo"
+   },
+   {
+    "ne": "बिउ बैङ्क",
+    "en": "Seed bank"
+   },
+   {
+    "ne": "राष्ट्रिय निकुञ्ज",
+    "en": "National park"
+   },
+   {
+    "ne": "वनस्पति उद्यान",
+    "en": "Botanical garden"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "राष्ट्रिय निकुञ्ज, वन्यजन्तु आरक्ष र संरक्षण क्षेत्र in-situ संरक्षण हुन्। चिडियाखाना, बिउ बैङ्क र वनस्पति उद्यानमा जीवलाई बासस्थानबाहिर राखिन्छ, जसलाई ex-situ भनिन्छ।",
+   "en": "National parks, wildlife reserves and conservation areas are in-situ. Zoos, seed banks and botanical gardens keep living things outside their habitat, which is ex-situ conservation."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=101",
+   "page": 101
+  }
+ },
+ {
+  "n": 10014,
+  "slug": "only-hunting-reserve-of-nepal",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको एक मात्र सिकार आरक्ष कुन हो?",
+   "en": "Which is Nepal's only hunting reserve?"
+  },
+  "options": [
+   {
+    "ne": "ढोरपाटन",
+    "en": "Dhorpatan"
+   },
+   {
+    "ne": "कोशी टप्पु",
+    "en": "Koshi Tappu"
+   },
+   {
+    "ne": "शुक्लाफाँटा",
+    "en": "Shuklaphanta"
+   },
+   {
+    "ne": "खप्तड",
+    "en": "Khaptad"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "कोशी टप्पु नेपालको एक मात्र वन्यजन्तु आरक्ष हो, र शुक्लाफाँटा र खप्तड राष्ट्रिय निकुञ्ज हुन्।",
+   "en": "Koshi Tappu is Nepal's only wildlife reserve, while Shuklaphanta and Khaptad are national parks."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=101",
+   "page": 101
+  }
+ },
+ {
+  "n": 10015,
+  "slug": "bird-found-only-in-nepal",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा मात्र पाइने चरा कुन हो?",
+   "en": "Which bird is found only in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "डाँफे",
+    "en": "Himalayan monal (danphe)"
+   },
+   {
+    "ne": "काँडे भ्याकुर",
+    "en": "Spiny babbler"
+   },
+   {
+    "ne": "मुनाल",
+    "en": "Satyr tragopan (munal)"
+   },
+   {
+    "ne": "सारस",
+    "en": "Sarus crane"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "काँडे भ्याकुर नेपालको मध्यपहाडी क्षेत्रमा मात्र पाइन्छ। डाँफे नेपालको राष्ट्रिय चरा हो, तर भारत र भुटानजस्ता अन्य हिमाली देशमा पनि पाइन्छ।",
+   "en": "The spiny babbler lives only in Nepal's middle hills. The danphe is Nepal's national bird, but it is also found in other Himalayan countries such as India and Bhutan."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=98",
+   "page": 98
+  }
+ },
+ {
+  "n": 10016,
+  "slug": "moving-home-within-the-same-country",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको पहाडबाट तराईमा बसाइँ सर्नु कस्तो बसाइँसराइ हो?",
+   "en": "What kind of migration is moving home from the hills of Nepal to the Terai?"
+  },
+  "options": [
+   {
+    "ne": "आन्तरिक बसाइँसराइ",
+    "en": "Internal migration"
+   },
+   {
+    "ne": "बाह्य बसाइँसराइ",
+    "en": "External migration"
+   },
+   {
+    "ne": "मौसमी बसाइँसराइ",
+    "en": "Seasonal migration"
+   },
+   {
+    "ne": "शरणार्थी बसाइँसराइ",
+    "en": "Refugee migration"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "एउटै देशभित्र ठाउँ सर्नु आन्तरिक र अर्को देशमा सर्नु बाह्य बसाइँसराइ हो। यसले छोडेको ठाउँको जनसङ्ख्या घटाउँछ र पुगेको ठाउँको बढाउँछ।",
+   "en": "Moving within one country is internal migration; moving to another country is external. It lowers the population of the place left and raises that of the destination."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=191",
+   "page": 191
+  }
+ },
+ {
+  "n": 10017,
+  "slug": "what-crude-birth-rate-counts",
+  "topic": "environment",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कोरा जन्मदरले एक वर्षमा कति जनसङ्ख्यामा जन्मेका शिशुको सङ्ख्या देखाउँछ?",
+   "en": "The crude birth rate gives the number of births in a year per how many people?"
+  },
+  "options": [
+   {
+    "ne": "१००",
+    "en": "100"
+   },
+   {
+    "ne": "५००",
+    "en": "500"
+   },
+   {
+    "ne": "१,०००",
+    "en": "1,000"
+   },
+   {
+    "ne": "१०,०००",
+    "en": "10,000"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "वर्षभरि जीवित जन्मेका शिशुको सङ्ख्यालाई मध्यवर्षको जनसङ्ख्याले भाग गरी १,००० ले गुणन गरिन्छ। कोरा मृत्युदर पनि यसरी नै निकालिन्छ।",
+   "en": "The live births in a year are divided by the mid-year population and multiplied by 1,000. The crude death rate is worked out the same way."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=176",
+   "page": 176
+  }
+ }
+]
