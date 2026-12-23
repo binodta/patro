@@ -59,7 +59,8 @@ the safety net.
 - **Wide:** the next public holiday as well, with its countdown.
 - **Strip,** when it is one row high: the numeral, the month over the weekday
   and tithi, and the next holiday over its countdown, on one line. A narrow
-  one drops the tithi, then the holiday.
+  one drops the tithi, then the holiday and the year; a very low one keeps only
+  the first line.
 
 The phone's widget list has three entries (2x2, 4x1 and 4x2), each with its own
 receiver, because Android starts a widget at one size per receiver. They share

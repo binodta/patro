@@ -58,9 +58,14 @@ class PatroWidget : GlanceAppWidget() {
     companion object {
         private val SMALL = DpSize(110.dp, 110.dp)
         private val WIDE = DpSize(250.dp, 110.dp)
-        private val STRIP_SMALL = DpSize(110.dp, 40.dp)
-        private val STRIP = DpSize(250.dp, 40.dp)
-        private val STRIP_WIDE = DpSize(330.dp, 40.dp)
+
+        // One row high: roomy on most phones, compact on small ones and
+        // sideways, and too low for a second line under STRIP_COMPACT.
+        private val STRIP_WIDTHS = listOf(110.dp, 250.dp, 330.dp)
+        private val STRIP_LOW = 40.dp
+        private val STRIP_COMPACT = 52.dp
+        private val STRIP_ROOMY = 64.dp
+        private val STRIPS = STRIP_WIDTHS.flatMap { listOf(STRIP_LOW, STRIP_COMPACT, STRIP_ROOMY).map { height -> DpSize(it, height) } }
 
         // The printed-patro tokens (design/references.md), each light then dark.
         val PAPER = ColorProvider(Color(0xFFFAFAF8), Color(0xFF16172A))
@@ -69,7 +74,7 @@ class PatroWidget : GlanceAppWidget() {
         val SINDOOR = ColorProvider(Color(0xFFD0201A), Color(0xFFFF5A4E))
     }
 
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE, STRIP_SMALL, STRIP, STRIP_WIDE))
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE) + STRIPS)
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = withContext(Dispatchers.IO) { WidgetData.snapshot(context, System.currentTimeMillis()) }
@@ -83,7 +88,7 @@ class PatroWidget : GlanceAppWidget() {
         val size = LocalSize.current
         val strip = size.height < SMALL.height
         var root = GlanceModifier.fillMaxSize().appWidgetBackground().background(PAPER).cornerRadius(20.dp)
-            .padding(horizontal = 16.dp, vertical = if (strip) 4.dp else 16.dp)
+            .padding(horizontal = 16.dp, vertical = if (strip) 2.dp else 16.dp)
         if (open != null) root = root.clickable(actionStartActivity(open))
         if (today == null) {
             Column(root, verticalAlignment = Alignment.CenterVertically) {
@@ -93,7 +98,14 @@ class PatroWidget : GlanceAppWidget() {
         }
         val wide = size.width >= WIDE.width
         if (strip) {
-            Strip(today, root, wide, withTithi = size.width >= STRIP_WIDE.width)
+            Strip(
+                today,
+                root,
+                withNext = wide,
+                withTithi = size.width >= STRIP_WIDTHS.last(),
+                compact = size.height < STRIP_ROOMY,
+                twoLines = size.height >= STRIP_COMPACT,
+            )
             return
         }
         Row(root, verticalAlignment = Alignment.CenterVertically) {
@@ -114,7 +126,7 @@ class PatroWidget : GlanceAppWidget() {
                 style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
-            DayNumeral(today, 64.dp)
+            DayNumeral(today, height = 64.dp, textSize = 64f)
             Spacer(GlanceModifier.defaultWeight())
             Text(weekdayName(today), style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
             if (today.tithi != null) {
@@ -125,39 +137,51 @@ class PatroWidget : GlanceAppWidget() {
 
     /** One row high: the numeral, the month over the weekday (and tithi), and the next holiday over its countdown. */
     @Composable
-    private fun Strip(today: WidgetData.Snapshot, modifier: GlanceModifier, withNext: Boolean, withTithi: Boolean) {
+    private fun Strip(
+        today: WidgetData.Snapshot,
+        modifier: GlanceModifier,
+        withNext: Boolean,
+        withTithi: Boolean,
+        compact: Boolean,
+        twoLines: Boolean,
+    ) {
         val digits = digitsFor(today.en)
         val day = weekdayName(today)
+        val top = if (compact) 13.sp else 15.sp
+        val bottom = if (compact) 11.sp else 13.sp
         Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-            DayNumeral(today, 40.dp)
+            if (compact) DayNumeral(today, height = 26.dp, textSize = 30f) else DayNumeral(today, height = 40.dp, textSize = 46f)
             Spacer(GlanceModifier.width(12.dp))
             Column {
                 Text(
-                    "${today.monthName} ${digits(today.date.year)}",
-                    style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                    if (!withNext) today.monthName else "${today.monthName} ${digits(today.date.year)}",
+                    style = TextStyle(color = INK, fontSize = top, fontWeight = FontWeight.Bold),
                     maxLines = 1,
                 )
-                Text(
-                    if (withTithi && today.tithi != null) "$day, ${today.tithi}" else day,
-                    style = TextStyle(color = MUTED, fontSize = 13.sp),
-                    maxLines = 1,
-                )
+                if (twoLines) {
+                    Text(
+                        if (withTithi && today.tithi != null) "$day, ${today.tithi}" else day,
+                        style = TextStyle(color = MUTED, fontSize = bottom),
+                        maxLines = 1,
+                    )
+                }
             }
             if (withNext && today.next != null) {
                 Spacer(GlanceModifier.width(20.dp))
                 Column(GlanceModifier.defaultWeight()) {
-                    Text(today.next.name, style = TextStyle(color = SINDOOR, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-                    Text(whenText(today.next, today.en), style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+                    Text(today.next.name, style = TextStyle(color = SINDOOR, fontSize = top, fontWeight = FontWeight.Bold), maxLines = 1)
+                    if (twoLines) Text(whenText(today.next, today.en), style = TextStyle(color = MUTED, fontSize = bottom), maxLines = 1)
                 }
             }
         }
     }
 
+    /** Drawn at the size it is shown (textSize in dp): a scaled-down image would keep its full width. */
     @Composable
-    private fun DayNumeral(today: WidgetData.Snapshot, height: Dp) {
+    private fun DayNumeral(today: WidgetData.Snapshot, height: Dp, textSize: Float) {
         val day = digitsFor(today.en)(today.date.day)
         Image(
-            provider = ImageProvider(Numeral.render(LocalContext.current, day)),
+            provider = ImageProvider(Numeral.render(LocalContext.current, day, textSize)),
             contentDescription = "${today.monthName} $day",
             modifier = GlanceModifier.height(height),
             colorFilter = ColorFilter.tint(if (today.red) SINDOOR else INK),
@@ -195,12 +219,12 @@ private fun whenText(next: WidgetData.NextHoliday, en: Boolean): String = when {
 private object Numeral {
     private var typeface: Typeface? = null
 
-    fun render(context: Context, text: String): Bitmap {
+    fun render(context: Context, text: String, size: Float): Bitmap {
         val face = typeface ?: Typeface.createFromAsset(context.assets, "patro/PatroDisplay.ttf").also { typeface = it }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.typeface = face
             color = android.graphics.Color.WHITE
-            textSize = 64f * context.resources.displayMetrics.density
+            textSize = size * context.resources.displayMetrics.density
         }
         val bounds = Rect()
         paint.getTextBounds(text, 0, text.length, bounds)

@@ -9,6 +9,7 @@ import {
   convertBSInput,
   formatADDate,
   formatBSDate,
+  isProvisional,
   numeral,
   weekdayName,
   weekdayOf,
@@ -45,7 +46,7 @@ async function answer(form: HTMLFormElement): Promise<void> {
   const data = new FormData(form);
   if (form.dataset.mode === "bs") {
     const result = convertBSInput(range, String(data.get("year")), Number(data.get("month")), String(data.get("day")));
-    if (result.ok) return show(out, formatADDate(result.ad, lang), result.ad, result.bs);
+    if (result.ok) return show(range, out, formatADDate(result.ad, lang), result.ad, result.bs);
     if (result.error === "day-too-large") {
       const month = (lang === "en" ? range.month_names.en : range.month_names.ne)[Number(data.get("month")) - 1];
       return error(out, t.dayTooLarge(month, numeral(result.days, lang)));
@@ -55,7 +56,7 @@ async function answer(form: HTMLFormElement): Promise<void> {
   const ad = String(data.get("ad"));
   if (!ad) return error(out, "");
   const result = convertADInput(range, ad);
-  if (result.ok) return show(out, formatBSDate(range, result.bs, lang), result.ad, result.bs);
+  if (result.ok) return show(range, out, formatBSDate(range, result.bs, lang), result.ad, result.bs);
   error(out, outOfRange(range));
 }
 
@@ -63,8 +64,8 @@ function outOfRange(range: RangeFile): string {
   return t.outOfRange(numeral(range.first_year, lang), numeral(range.last_year, lang));
 }
 
-/** Writes the answer, its weekday, and a link to the day's page. */
-function show(out: HTMLOutputElement, text: string, ad: string, bs: BSDate): void {
+/** Writes the answer, its weekday, and a link to the day's page; a projected year says so. */
+function show(range: RangeFile, out: HTMLOutputElement, text: string, ad: string, bs: BSDate): void {
   const answer = document.createElement("span");
   answer.className = "answer";
   answer.textContent = `${text}, ${weekdayName(weekdayOf(ad), lang)}`;
@@ -74,7 +75,10 @@ function show(out: HTMLOutputElement, text: string, ad: string, bs: BSDate): voi
   // Days outside the pre-rendered window link to their month instead.
   link.href = pagePrefix + (bs.year >= from && bs.year <= to ? bsPath(bs) : bsPath(bs).slice(0, 8));
   link.textContent = t.openDay;
-  out.replaceChildren(answer, document.createElement("br"), link);
+  const note = document.createElement("div");
+  note.className = "note";
+  note.textContent = isProvisional(range, bs.year) ? t.provisional : "";
+  out.replaceChildren(answer, document.createElement("br"), link, note);
 }
 
 function error(out: HTMLOutputElement, text: string): void {

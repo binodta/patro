@@ -9,6 +9,7 @@ import {
   convertBSInput,
   formatADDate,
   formatBSDate,
+  isProvisional,
   nextBirthday,
   numeral,
   todayBS,
@@ -71,6 +72,7 @@ async function answer(form: HTMLFormElement): Promise<void> {
     if (next) {
       const when = next.days === 0 ? t.today : next.days === 1 ? t.tomorrow : t.inDays(numeral(next.days, lang));
       lines.push(t.nextBirthday(formatBSDate(range, next.bs, lang), when));
+      if (isProvisional(range, next.bs.year)) lines.push(t.provisional);
     }
     return show(out, [spanText(span), ...lines]);
   }
@@ -83,7 +85,9 @@ async function answer(form: HTMLFormElement): Promise<void> {
   const later = from.ad <= to.ad;
   const span = bsSpan(range, later ? from.bs : to.bs, later ? to.bs : from.bs);
   if (!span) return show(out, [], t.outOfRange(numeral(range.first_year, lang), numeral(range.last_year, lang)));
-  show(out, [spanText(span), t.totalDays(numeral(span.totalDays, lang))]);
+  const lines = [spanText(span), t.totalDays(numeral(span.totalDays, lang))];
+  if ([from, to].some(({ bs }) => isProvisional(range, bs.year))) lines.push(t.provisional);
+  show(out, lines);
 }
 
 function spanText(span: { years: number; months: number; days: number }): string {

@@ -29,6 +29,7 @@ const t = en
       month: "Month",
       day: "Day",
       invalid: "This date is not in the calendar.",
+      provisional: "This year's calendar is not published yet. The weekday is projected.",
       faqTitle: "Questions",
     }
   : {
@@ -40,6 +41,7 @@ const t = en
       month: "महिना",
       day: "गते",
       invalid: "यो मिति पात्रोमा छैन।",
+      provisional: "यो वर्षको पात्रो अझै प्रकाशित भएको छैन। बार अनुमानित हो।",
       faqTitle: "प्रश्नहरू",
     };
 const sample = dateInWords({ year: 2083, month: 9, day: 7, monthName: months[8] }, lang);
@@ -60,12 +62,13 @@ const faq: [string, string][] = en
   <div class="result" aria-live="polite">
     <p class="words" id="date-words" data-out>{sample}</p>
     <button class="button quiet" type="button" data-copy="date-words" hidden>{en ? "Copy" : "कपी गर्नुहोस्"}</button>
+    <p class="provisional" data-provisional hidden>{t.provisional}</p>
   </div>
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 
 <script>
-  import { convertBSInput, todayBS, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
+  import { convertBSInput, isProvisional, todayBS, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
   import { digits } from "../../lib/format.ts";
   import { dateInWords } from "../../lib/text/datewords.ts";
   import "../../scripts/copy.ts";
@@ -77,12 +80,14 @@ const faq: [string, string][] = en
     const error = document.querySelector("[data-error]") as HTMLElement;
     const out = document.querySelector("[data-out]") as HTMLElement;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const provisional = document.querySelector("[data-provisional]") as HTMLElement;
     let range: RangeFile | null = null;
     const show = () => {
       if (!range) return;
       const r = convertBSInput(range, field("year").value, Number(field("month").value), field("day").value);
       error.hidden = r.ok;
       error.textContent = r.ok ? "" : (form.dataset.invalid ?? "");
+      provisional.hidden = !r.ok || !isProvisional(range, r.bs.year);
       if (!r.ok) return;
       out.textContent = dateInWords({ ...r.bs, monthName: months[r.bs.month - 1], weekday: weekdayName(weekdayOf(r.ad), lang) }, lang);
     };
@@ -110,5 +115,9 @@ const faq: [string, string][] = en
     font-weight: 600;
     line-height: 1.5;
     margin: 0 0 0.75rem;
+  }
+  .provisional {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
   }
 </style>
