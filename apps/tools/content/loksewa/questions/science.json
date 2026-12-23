@@ -1,0 +1,618 @@
+[
+ {
+  "n": 8001,
+  "slug": "who-developed-the-smallpox-vaccine",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "बिफरविरुद्धको खोप विकास गरेर आधुनिक खोपको सुरुआत गर्ने श्रेय कसलाई दिइन्छ?",
+   "en": "Who is credited with beginning modern vaccination by developing a vaccine against smallpox?"
+  },
+  "options": [
+   {
+    "ne": "लुई पास्चर",
+    "en": "Louis Pasteur"
+   },
+   {
+    "ne": "एडवर्ड जेनर",
+    "en": "Edward Jenner"
+   },
+   {
+    "ne": "अलेक्जेन्डर फ्लेमिङ",
+    "en": "Alexander Fleming"
+   },
+   {
+    "ne": "रोबर्ट कोच",
+    "en": "Robert Koch"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "एडवर्ड जेनरले गाईको बिफर (cowpox) लागेका दुध दुहुने महिलालाई बिफर नलाग्ने देखेर सन् १७९६ मा यसको परीक्षण गरे। Vaccination शब्द गाई जनाउने ल्याटिन शब्द vacca बाट आएको हो।",
+   "en": "Edward Jenner noticed that milkmaids who had caught cowpox did not get smallpox, and tested the idea in 1796 AD. The word vaccination comes from vacca, the Latin word for cow."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=818",
+   "page": 818
+  }
+ },
+ {
+  "n": 8002,
+  "slug": "who-discovered-penicillin",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९२८ मा पेनिसिलिन कसले पत्ता लगाए?",
+   "en": "Who discovered penicillin in 1928 AD?"
+  },
+  "options": [
+   {
+    "ne": "अलेक्जेन्डर फ्लेमिङ",
+    "en": "Alexander Fleming"
+   },
+   {
+    "ne": "जोसेफ लिस्टर",
+    "en": "Joseph Lister"
+   },
+   {
+    "ne": "जोनास साल्क",
+    "en": "Jonas Salk"
+   },
+   {
+    "ne": "एडवर्ड जेनर",
+    "en": "Edward Jenner"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "फ्लेमिङले ढुसीले ब्याक्टेरिया बढ्न नदिएको देखेर पेनिसिलिन पत्ता लगाए। पछि हावर्ड फ्लोरी र अर्न्स्ट चेनले यसलाई शुद्ध गरेर धेरै मात्रामा बनाउने तरिका निकाले।",
+   "en": "Fleming saw that a mould was stopping bacteria from growing, and so found penicillin. Howard Florey and Ernst Chain later worked out how to purify it and make it in quantity."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=620",
+   "page": 620
+  }
+ },
+ {
+  "n": 8003,
+  "slug": "who-developed-the-first-rabies-vaccine",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १८८५ मा मानिसमा पहिलो पटक प्रयोग गरिएको रेबिजविरुद्धको खोप कसले तयार गरेका थिए?",
+   "en": "Who prepared the rabies vaccine first used to treat a person in 1885 AD?"
+  },
+  "options": [
+   {
+    "ne": "रोबर्ट कोच",
+    "en": "Robert Koch"
+   },
+   {
+    "ne": "एडवर्ड जेनर",
+    "en": "Edward Jenner"
+   },
+   {
+    "ne": "जोनास साल्क",
+    "en": "Jonas Salk"
+   },
+   {
+    "ne": "लुई पास्चर",
+    "en": "Louis Pasteur"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "लुई पास्चरले सङ्क्रमित जनावरको सुकाइएको स्नायु तन्तुबाट यो खोप बनाएका थिए। जेनर बिफरको र साल्क पोलियोको खोपका लागि चिनिन्छन्।",
+   "en": "Louis Pasteur made the vaccine from the dried nerve tissue of infected animals. Jenner is known for the smallpox vaccine and Salk for the polio vaccine."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=1203",
+   "page": 1203
+  }
+ },
+ {
+  "n": 8004,
+  "slug": "who-developed-the-first-successful-polio-vaccine",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पोलियोविरुद्ध सफल खोप बनाए पनि त्यसको पेटेन्ट नलिने वैज्ञानिक को हुन्?",
+   "en": "Which scientist developed a successful polio vaccine but chose not to patent it?"
+  },
+  "options": [
+   {
+    "ne": "अलेक्जेन्डर फ्लेमिङ",
+    "en": "Alexander Fleming"
+   },
+   {
+    "ne": "लुई पास्चर",
+    "en": "Louis Pasteur"
+   },
+   {
+    "ne": "जोनास साल्क",
+    "en": "Jonas Salk"
+   },
+   {
+    "ne": "रोबर्ट कोच",
+    "en": "Robert Koch"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "जोनास साल्कले खोप संसारभर निर्बाध प्रयोग होस् भनेर पेटेन्ट लिएनन्। फ्लेमिङ पेनिसिलिन, पास्चर रेबिजको खोप र कोच क्षयरोगका कीटाणुको खोजका लागि चिनिन्छन्।",
+   "en": "Jonas Salk did not patent it so that it could be used freely around the world. Fleming is known for penicillin, Pasteur for the rabies vaccine and Koch for finding the tuberculosis bacterium."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=660",
+   "page": 660
+  }
+ },
+ {
+  "n": 8005,
+  "slug": "who-identified-the-tuberculosis-germ",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्षयरोग र हैजा गराउने कीटाणु पहिचान गर्ने वैज्ञानिक को हुन्?",
+   "en": "Which scientist identified the microbes that cause tuberculosis and cholera?"
+  },
+  "options": [
+   {
+    "ne": "रोबर्ट कोच",
+    "en": "Robert Koch"
+   },
+   {
+    "ne": "रोबर्ट हुक",
+    "en": "Robert Hooke"
+   },
+   {
+    "ne": "अलेक्जेन्डर फ्लेमिङ",
+    "en": "Alexander Fleming"
+   },
+   {
+    "ne": "एडवर्ड जेनर",
+    "en": "Edward Jenner"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "जर्मन वैज्ञानिक रोबर्ट कोचले एन्थ्राक्स, हैजा र क्षयरोगका कीटाणु पहिचान गरे। रोबर्ट हुक भने कोष (cell) पहिलो पटक देख्ने वैज्ञानिक हुन्।",
+   "en": "The German scientist Robert Koch identified the microbes behind anthrax, cholera and tuberculosis. Robert Hooke, by contrast, was the first to observe cells."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=31",
+   "page": 31
+  }
+ },
+ {
+  "n": 8006,
+  "slug": "disease-eradicated-worldwide-by-vaccination-in-1980",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "विश्व स्वास्थ्य सङ्गठनले सन् १९८० मा संसारभरबाट कुन रोग उन्मूलन भएको घोषणा गर्‍यो?",
+   "en": "Which disease did the World Health Organization declare eradicated worldwide in 1980 AD?"
+  },
+  "options": [
+   {
+    "ne": "पोलियो",
+    "en": "Polio"
+   },
+   {
+    "ne": "दादुरा",
+    "en": "Measles"
+   },
+   {
+    "ne": "बिफर",
+    "en": "Smallpox"
+   },
+   {
+    "ne": "मलेरिया",
+    "en": "Malaria"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सन् १९६७ देखि तीव्र पारिएको खोप अभियानले बिफर उन्मूलन भयो। पोलियो, दादुरा र मलेरिया भने संसारका केही भागमा अझै देखिन्छन्।",
+   "en": "A vaccination campaign stepped up in 1967 AD wiped out smallpox. Polio, measles and malaria are still found in parts of the world."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=660",
+   "page": 660
+  }
+ },
+ {
+  "n": 8007,
+  "slug": "who-proposed-the-double-helix-model-of-dna",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९५३ मा DNA को दोहोरो कुण्डली (double helix) संरचनाको नमुना कसले प्रकाशित गरे?",
+   "en": "Who published the double helix model of DNA in 1953 AD?"
+  },
+  "options": [
+   {
+    "ne": "फ्लोरी र चेन",
+    "en": "Florey and Chain"
+   },
+   {
+    "ne": "वाट्सन र क्रिक",
+    "en": "Watson and Crick"
+   },
+   {
+    "ne": "हान र स्ट्रासम्यान",
+    "en": "Hahn and Strassmann"
+   },
+   {
+    "ne": "पास्चर र कोच",
+    "en": "Pasteur and Koch"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "जेम्स वाट्सन र फ्रान्सिस क्रिकले यो नमुना दिए, जसमा रोजालिन्ड फ्र्याङ्क्लिनका एक्स-रे तस्बिरको ठुलो योगदान थियो। हान र स्ट्रासम्यानले भने परमाणु विखण्डन पत्ता लगाएका हुन्।",
+   "en": "James Watson and Francis Crick gave the model, helped greatly by Rosalind Franklin's X-ray images. Hahn and Strassmann discovered nuclear fission."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=431",
+   "page": 431
+  }
+ },
+ {
+  "n": 8008,
+  "slug": "how-human-insulin-is-made-by-genetic-engineering",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आनुवंशिक इन्जिनियरिङबाट मानव इन्सुलिन बनाउन मानिसको जिन केमा हालिन्छ?",
+   "en": "To make human insulin by genetic engineering, the human gene is put into what?"
+  },
+  "options": [
+   {
+    "ne": "रातो रक्तकोष",
+    "en": "Red blood cells"
+   },
+   {
+    "ne": "मानिसको कलेजो",
+    "en": "The human liver"
+   },
+   {
+    "ne": "रगतको प्लाज्मा",
+    "en": "Blood plasma"
+   },
+   {
+    "ne": "ब्याक्टेरिया",
+    "en": "Bacteria"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "मानिसको इन्सुलिन बनाउने जिन ब्याक्टेरियामा राखेपछि त्यसले मानव इन्सुलिन बनाउँछ। यो मधुमेहको उपचारमा प्रयोग हुन्छ।",
+   "en": "Once the human insulin gene is placed in bacteria, they produce human insulin. It is used to treat diabetes."
+  },
+  "source": {
+   "doc": "microbiology",
+   "title": {
+    "ne": "Microbiology, OpenStax (PDF)",
+    "en": "Microbiology, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Microbiology-OP.pdf#page=520",
+   "page": 520
+  }
+ },
+ {
+  "n": 8009,
+  "slug": "who-patented-the-telephone-in-1876",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १८७६ मा टेलिफोनको पेटेन्ट कसले लिए?",
+   "en": "Who patented the telephone in 1876 AD?"
+  },
+  "options": [
+   {
+    "ne": "थोमस एडिसन",
+    "en": "Thomas Edison"
+   },
+   {
+    "ne": "गुग्लिएल्मो मार्कोनी",
+    "en": "Guglielmo Marconi"
+   },
+   {
+    "ne": "अलेक्जेन्डर ग्राहम बेल",
+    "en": "Alexander Graham Bell"
+   },
+   {
+    "ne": "जोसेफ स्वान",
+    "en": "Joseph Swan"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "ग्राहम बेलको टेलिफोनले टाढाका मानिससँग कुरा गर्न सजिलो बनायो। एडिसन र स्वान बिजुलीको चिमका लागि र मार्कोनी रेडियो सञ्चारका लागि चिनिन्छन्।",
+   "en": "Bell's telephone made it easy to talk over long distances. Edison and Swan are known for the light bulb and Marconi for radio."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=342",
+   "page": 342
+  }
+ },
+ {
+  "n": 8010,
+  "slug": "who-sent-the-first-wireless-signal-across-the-atlantic",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९०१ मा एटलान्टिक महासागरपारि बेतार (wireless) सङ्केत पठाउन सफल हुने को हुन्?",
+   "en": "Who succeeded in sending a wireless signal across the Atlantic Ocean in 1901 AD?"
+  },
+  "options": [
+   {
+    "ne": "गुग्लिएल्मो मार्कोनी",
+    "en": "Guglielmo Marconi"
+   },
+   {
+    "ne": "अलेक्जेन्डर ग्राहम बेल",
+    "en": "Alexander Graham Bell"
+   },
+   {
+    "ne": "थोमस एडिसन",
+    "en": "Thomas Edison"
+   },
+   {
+    "ne": "अल्बर्ट आइन्स्टाइन",
+    "en": "Albert Einstein"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "इटालीका इन्जिनियर मार्कोनीले बेलायतको कर्नवालबाट न्युफाउन्डल्यान्डसम्म (हाल क्यानडामा) सङ्केत पठाए। यही प्रविधिबाट पछि रेडियो प्रसारण विकास भयो।",
+   "en": "The Italian engineer Marconi sent the signal from Cornwall in Britain to Newfoundland, now part of Canada. Radio broadcasting later grew out of this technology."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=342",
+   "page": 342
+  }
+ },
+ {
+  "n": 8011,
+  "slug": "country-that-launched-the-first-artificial-satellite",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "संसारको पहिलो कृत्रिम भूउपग्रह कुन देशले प्रक्षेपण गर्‍यो?",
+   "en": "Which country launched the world's first artificial satellite?"
+  },
+  "options": [
+   {
+    "ne": "संयुक्त राज्य अमेरिका",
+    "en": "United States"
+   },
+   {
+    "ne": "सोभियत सङ्घ",
+    "en": "Soviet Union"
+   },
+   {
+    "ne": "चीन",
+    "en": "China"
+   },
+   {
+    "ne": "बेलायत",
+    "en": "Britain"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सोभियत सङ्घले सन् १९५७ मा स्पुतनिक नामको भूउपग्रह प्रक्षेपण गर्‍यो। त्यसपछि अमेरिका र सोभियत सङ्घबिच अन्तरिक्ष प्रतिस्पर्धा तीव्र भयो।",
+   "en": "The Soviet Union launched Sputnik in 1957 AD. The space race between the Soviet Union and the United States sped up after that."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=589",
+   "page": 589
+  }
+ },
+ {
+  "n": 8012,
+  "slug": "network-from-which-the-internet-developed",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "आजको इन्टरनेटको आधार कुन नेटवर्कलाई मानिन्छ?",
+   "en": "Which network is regarded as the basis of today's internet?"
+  },
+  "options": [
+   {
+    "ne": "फेसबुक",
+    "en": "Facebook"
+   },
+   {
+    "ne": "वाइफाइ",
+    "en": "Wi-Fi"
+   },
+   {
+    "ne": "स्पुतनिक",
+    "en": "Sputnik"
+   },
+   {
+    "ne": "आर्पानेट (ARPANET)",
+    "en": "ARPANET"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "आर्पानेट अमेरिकी रक्षा विभागको सहयोगमा कम्प्युटरबिच सूचना आदानप्रदान गर्न बनाइएको नेटवर्क थियो। फेसबुक सामाजिक सञ्जाल हो र वाइफाइ नेटवर्कमा बेतार जोडिने प्रविधि हो।",
+   "en": "ARPANET was a network built with the support of the US Department of Defense so that computers could share information. Facebook is a social network, and Wi-Fi is a way to join a network without a cable."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=656",
+   "page": 656
+  }
+ },
+ {
+  "n": 8013,
+  "slug": "waves-used-by-wi-fi",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वाइफाइ (Wi-Fi) मा उपकरणबिच सञ्चार कुन तरङ्गबाट हुन्छ?",
+   "en": "Which waves do devices use to communicate over Wi-Fi?"
+  },
+  "options": [
+   {
+    "ne": "ध्वनि तरङ्ग",
+    "en": "Sound waves"
+   },
+   {
+    "ne": "एक्स-रे",
+    "en": "X-rays"
+   },
+   {
+    "ne": "रेडियो तरङ्ग",
+    "en": "Radio waves"
+   },
+   {
+    "ne": "पराबैजनी किरण",
+    "en": "Ultraviolet rays"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "वाइफाइले रेडियो तरङ्ग प्रयोग गरेर तारबिनै उपकरणलाई इन्टरनेटमा जोड्छ। एक्स-रे र पराबैजनी किरण यस काममा प्रयोग हुँदैनन्।",
+   "en": "Wi-Fi uses radio waves to connect devices to the internet without cables. X-rays and ultraviolet rays are not used for this."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=30",
+   "page": 30
+  }
+ },
+ {
+  "n": 8014,
+  "slug": "what-phishing-means",
+  "topic": "science",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "विश्वासिलो स्रोतजस्तो देखिने इमेल वा सन्देश पठाएर व्यक्तिगत विवरण ठग्नुलाई के भनिन्छ?",
+   "en": "What is it called when messages that seem to come from a trusted source trick people into giving away personal information?"
+  },
+  "options": [
+   {
+    "ne": "फिसिङ (Phishing)",
+    "en": "Phishing"
+   },
+   {
+    "ne": "फायरवाल (Firewall)",
+    "en": "Firewall"
+   },
+   {
+    "ne": "ब्याकअप (Backup)",
+    "en": "Backup"
+   },
+   {
+    "ne": "रोबोटिक्स (Robotics)",
+    "en": "Robotics"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "फिसिङमा नक्कली इमेल, सन्देश वा वेबसाइटबाट पासवर्ड र बैङ्क विवरण लिइन्छ। फायरवाल र ब्याकअप भने सुरक्षाका उपाय हुन्।",
+   "en": "Phishing uses fake emails, messages or websites to get passwords and bank details. A firewall and a backup are ways to stay safe."
+  },
+  "source": {
+   "doc": "cdc-science-8",
+   "title": {
+    "ne": "Science and Technology, Class 8 (अङ्ग्रेजी संस्करण), पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Science and Technology, Class 8 (English edition), Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%20(%E0%A4%85%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%A6)%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A5%AE%20(%E0%A4%95)_a3cai6y.pdf#page=45",
+   "page": 45
+  }
+ }
+]
