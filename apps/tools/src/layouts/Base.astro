@@ -7,7 +7,7 @@
  */
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, href, type Locale } from "../lib/site.ts";
-import { tools, type Tool } from "../lib/tools.ts";
+import { privacyPage, tools, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -29,7 +29,7 @@ const nePath = tool ? href(tool.slug, "ne", path) : "/";
 const enPath = tool ? href(tool.slug, "en", path) : "/";
 const both = langs.length === 2;
 const canonical = SITE + (lang === "en" ? enPath : nePath);
-const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
+const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${lang}.png`;
 ---
 
 <!doctype html>
@@ -76,6 +76,7 @@ const og = `${SITE}/${tool ? tool.slug : "land"}/og-${lang}.png`;
         <a href="/">{c.home}</a>
         <a href={calendarHref(lang)}>{c.calendar}</a>
         {tools.filter((t) => t !== tool).map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
+        {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
     </footer>
   </body>

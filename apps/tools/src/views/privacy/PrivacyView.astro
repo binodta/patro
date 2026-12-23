@@ -1,0 +1,123 @@
+---
+/**
+ * /privacy: what 400bc.com, the calendar and the Android app do with a
+ * reader's data. Every line describes the code as it is: change this page
+ * in the same commit as anything that stores, sends or logs something new.
+ */
+import Base from "../../layouts/Base.astro";
+import type { Locale } from "../../lib/site.ts";
+import { privacyPage } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const CONTACT = "https://github.com/binodta/patro/issues";
+const t =
+  lang === "en"
+    ? {
+        title: "Privacy Policy | 400bc.com",
+        description: "What 400bc.com, the Nepali Patro calendar and its Android app do with your data: no accounts, ads, tracking or cookies of ours.",
+        h1: "Privacy policy",
+        date: "In effect from 23 December 2026 (Poush 8, 2083).",
+        short: "400bc.com has no accounts, no ads and no tracking, and sets no cookies of its own. What you type or open in a tool stays on your device.",
+        covers: "This covers the website 400bc.com, its Nepali calendar at 400bc.com/calendar, and the Android app and widget (पात्रो).",
+        sections: [
+          ["What you type and open", [
+            "Dates, amounts, text and other values you enter are worked out in your browser. They are not sent to us.",
+            "Photos and PDFs you open in the photo, image and PDF tools are processed on your device. They are never uploaded.",
+          ]],
+          ["What is kept on your device", [
+            "The website keeps two things in your browser's storage: the light or dark theme, if you change it on the calendar, and the practice questions you got wrong, so you can try them again.",
+            "The app keeps your language and the latest calendar data on your phone.",
+            "We cannot see any of this. Clear the site's data in your browser, or uninstall the app, to remove it.",
+          ]],
+          ["What our servers see", [
+            "Like any website, our server receives a request for each page: your IP address, the time, the page, the page you came from, and your browser's type. It writes these to a log that is used only to fix faults and stop abuse.",
+            "We keep the log no longer than that needs. We do not use it to profile you or combine it with anything else.",
+            "The app asks 400bc.com for newer calendar data at most once a day while it is used. That request carries no name, account or device ID.",
+          ]],
+          ["Other companies", [
+            "Cloudflare delivers the site and protects it from attacks, so it handles the same request details as our server, under its own privacy policy. It may set a cookie for security. Your browser may also tell Cloudflare when a page fails to load.",
+            "Gold, exchange and fuel prices are fetched by our server from their publishers. The publishers do not receive your details.",
+            "If you press a share button, WhatsApp, Viber or Facebook opens with the page's link, and that company's policy applies.",
+            "If you subscribe to our calendar feed, your calendar app or its provider, such as Google or Apple, fetches it from us.",
+            "We do not sell or share personal data with anyone else.",
+          ]],
+          ["What the app may do on your phone", [
+            "It uses the internet for calendar updates, and exact alarms and starting after a reboot so the widget changes at midnight in Nepal.",
+            "It does not ask for your location, contacts, camera, microphone or files.",
+          ]],
+          ["Children", ["The site and the app are for everyone and do not knowingly collect personal information from children, or from anyone else, beyond the server log above."]],
+          ["Changes", ["If a new feature needs any of your data, this page will say so before that feature starts, with a new date at the top."]],
+        ] as [string, string[]][],
+        contactTitle: "Contact",
+        contact: ["Questions about privacy? ", "Write to us on GitHub", ". Messages there are public, so leave out personal details."],
+      }
+    : {
+        title: "गोपनीयता नीति | 400bc.com",
+        description: "400bc.com, नेपाली पात्रो र एन्ड्रोइड एपले तपाईंको विवरणलाई के गर्छन्: खाता, विज्ञापन, ट्र्याकिङ र हाम्रो आफ्नै कुकी छैन।",
+        h1: "गोपनीयता नीति",
+        date: "२०८३ पुष ८ (२३ डिसेम्बर २०२६) देखि लागू।",
+        short: "400bc.com मा खाता, विज्ञापन र ट्र्याकिङ छैन, र यसले आफ्नो कुनै कुकी राख्दैन। तपाईंले औजारमा लेखेको वा खोलेको कुरा तपाईंकै उपकरणमा रहन्छ।",
+        covers: "यो नीति 400bc.com वेबसाइट, 400bc.com/calendar को नेपाली पात्रो, र एन्ड्रोइड एप तथा विजेट (पात्रो) मा लागू हुन्छ।",
+        sections: [
+          ["तपाईंले लेखेको र खोलेको कुरा", [
+            "तपाईंले राखेका मिति, रकम, पाठ र अरू विवरणको गणना तपाईंकै ब्राउजरमा हुन्छ। ती हामीकहाँ पठाइँदैनन्।",
+            "फोटो र PDF का औजारमा खोलेका फाइल तपाईंकै उपकरणमा प्रशोधन हुन्छन्। ती कहिल्यै अपलोड हुँदैनन्।",
+          ]],
+          ["तपाईंको उपकरणमा के रहन्छ", [
+            "वेबसाइटले ब्राउजरमा दुई कुरा राख्छ: पात्रोमा तपाईंले बदलेको उज्यालो वा गाढा रङ, र अभ्यासमा नमिलेका प्रश्न, ताकि फेरि प्रयास गर्न सकियोस्।",
+            "एपले तपाईंको भाषा र पात्रोको पछिल्लो डेटा फोनमा राख्छ।",
+            "यी हामी देख्न सक्दैनौँ। हटाउन ब्राउजरबाट यो साइटको डेटा मेटाउनुहोस्, वा एप हटाउनुहोस्।",
+          ]],
+          ["हाम्रो सर्भरले के देख्छ", [
+            "अरू वेबसाइटजस्तै हरेक पृष्ठ खोल्दा हाम्रो सर्भरमा अनुरोध आउँछ: तपाईंको IP ठेगाना, समय, पृष्ठ, अघिल्लो पृष्ठ र ब्राउजरको प्रकार। यो लगमा लेखिन्छ, र गडबडी सुधार्न तथा दुरुपयोग रोक्न मात्र प्रयोग हुन्छ।",
+            "त्यो कामलाई चाहिनेभन्दा बढी समय लग राखिँदैन। यसबाट हामी तपाईंको प्रोफाइल बनाउँदैनौँ, अरू केहीसँग जोड्दैनौँ।",
+            "एप चलाउँदा त्यसले बढीमा दिनको एक पटक 400bc.com मा पात्रोको नयाँ डेटा खोज्छ। त्यसमा नाम, खाता वा उपकरणको परिचय हुँदैन।",
+          ]],
+          ["अरू कम्पनी", [
+            "Cloudflare ले साइट पुर्‍याउँछ र आक्रमणबाट जोगाउँछ, त्यसैले माथिका अनुरोधका विवरण त्यसकहाँ पनि पुग्छन्, र त्यसमा उसकै गोपनीयता नीति लागू हुन्छ। सुरक्षाका लागि उसले कुकी राख्न सक्छ। पृष्ठ लोड नहुँदा तपाईंको ब्राउजरले Cloudflare लाई खबर गर्न पनि सक्छ।",
+            "सुन, विदेशी मुद्रा र इन्धनको भाउ हाम्रो सर्भरले प्रकाशकबाट ल्याउँछ। प्रकाशककहाँ तपाईंको विवरण पुग्दैन।",
+            "सेयर बटन थिच्दा WhatsApp, Viber वा Facebook पृष्ठको लिङ्कसहित खुल्छ, र त्यहाँ उसकै नीति लागू हुन्छ।",
+            "हाम्रो क्यालेन्डर फिड लिनुभयो भने तपाईंको क्यालेन्डर एप वा त्यसको सेवा (जस्तै Google वा Apple) ले हामीबाट ल्याउँछ।",
+            "हामी व्यक्तिगत विवरण अरू कसैलाई बेच्दैनौँ, दिँदैनौँ।",
+          ]],
+          ["एपले फोनमा के गर्न सक्छ", [
+            "पात्रो अद्यावधिक गर्न इन्टरनेट, र नेपालको मध्यरातमा विजेट बदल्न अलार्म तथा फोन खुलेपछि सुरु हुने अनुमति प्रयोग गर्छ।",
+            "यसले स्थान, सम्पर्क, क्यामेरा, माइक वा फाइलको अनुमति माग्दैन।",
+          ]],
+          ["बालबालिका", ["साइट र एप सबैका लागि हुन्। माथिको सर्भर लगबाहेक बालबालिका वा अरू कसैको व्यक्तिगत विवरण जानाजान लिइँदैन।"]],
+          ["परिवर्तन", ["नयाँ सुविधालाई तपाईंको कुनै विवरण चाहिने भए त्यो सुरु हुनुअघि नै यहाँ लेखिनेछ, माथि नयाँ मितिसहित।"]],
+        ] as [string, string[]][],
+        contactTitle: "सम्पर्क",
+        contact: ["गोपनीयताबारे प्रश्न भए ", "GitHub मा लेख्नुहोस्", "। त्यहाँका सन्देश सबैले देख्छन्, त्यसैले व्यक्तिगत विवरण नलेख्नुहोस्।"],
+      };
+---
+
+<Base lang={lang} tool={privacyPage} title={t.title} description={t.description}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.date}</p>
+  <p class="short">{t.short}</p>
+  <p>{t.covers}</p>
+  {
+    t.sections.map(([title, lines]) => (
+      <>
+        <h2>{title}</h2>
+        {lines.map((line) => <p>{line}</p>)}
+      </>
+    ))
+  }
+  <h2>{t.contactTitle}</h2>
+  <p>{t.contact[0]}<a href={CONTACT}>{t.contact[1]}</a>{t.contact[2]}</p>
+</Base>
+
+<style>
+  p {
+    max-width: 40rem;
+  }
+  .short {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+</style>

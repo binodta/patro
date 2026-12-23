@@ -29,6 +29,11 @@ DEV = "०१२३४५६७८९"
 ASCII = "0123456789"
 TRANS = str.maketrans(DEV, ASCII)
 
+# Tithis the source has wrong: (year, month, day): (its text, the published one).
+# 2083-4-8 repeats the day before's; Hamro Patro has the tenth, which also fits
+# the eleventh the day after (checked 2026-12-23).
+CORRECTIONS = {(2083, 4, 8): ("नवमी", "दशमी")}
+
 
 def to_ascii_digits(s):
     return s.translate(TRANS)
@@ -72,6 +77,11 @@ def read_year(src, year):
             if not ad_day.isdigit() or int(ad_day) != ad.day:
                 sys.exit(f"BS {year}/{month}/{day}: source says AD day {row.get('e')!r}, engine says {ad}")
             tithi = (row.get("t") or "").strip()
+            if (year, month, day) in CORRECTIONS:
+                wrong, right = CORRECTIONS[year, month, day]
+                if tithi not in (wrong, right):
+                    sys.exit(f"BS {year}/{month}/{day}: source now says {tithi!r}; look at CORRECTIONS again")
+                tithi = right
             festival = (row.get("f") or "").strip()
             holiday = bool(row.get("h"))
             if not tithi and not festival and not holiday:

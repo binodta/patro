@@ -31,6 +31,14 @@ func TestForTodayAndAKnownFestival(t *testing.T) {
 	}
 }
 
+// The source repeats the ninth on Shrawan 8, 2083; tools/festivals/build.py
+// corrects it.
+func TestCorrectedTithi(t *testing.T) {
+	if d, _ := For(2083, 4, 8); d.Tithi != "दशमी" {
+		t.Errorf("BS 2083/04/08 tithi = %q, want दशमी", d.Tithi)
+	}
+}
+
 func TestForReturnsZeroForADayWithNothing(t *testing.T) {
 	// A covered year with a quiet day still reports covered: "nothing printed"
 	// is a real answer.
