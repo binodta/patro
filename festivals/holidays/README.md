@@ -19,6 +19,10 @@ Each day is keyed `"<month>-<day>"`:
   It is appended to that text.
 - `added`: a holiday declared after the list, with where it was reported.
 
+The generator refuses a file it cannot read whole: a missing bracket, an
+unknown scope or field, a day the month does not have, a day listed twice, or
+a holiday with no name anywhere. It says which, and writes nothing.
+
 Ranges in the notice (Dashain 6-31 to 7-6, Tihar 7-22 to 7-26) are written
 out day by day.
 
