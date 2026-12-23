@@ -47,12 +47,12 @@ generated `android/` at every prebuild:
 
 `android/` stays generated and gitignored.
 
-**The widget refreshes at Nepal midnight without the network.** An exact
-alarm fires at 18:15:01 UTC, and the app takes `USE_EXACT_ALARM` as a
-calendar app (Android 13+). A time change, a time-zone change, a reboot and
-an app update also redraw it. `updatePeriodMillis` of 30 minutes is the
-safety net. If exact alarms are ever denied, it falls back to an inexact
-alarm, which may run a few minutes late.
+**The widget refreshes at Nepal midnight without the network.** An alarm is
+set for 18:15:01 UTC. It is exact up to Android 12L. From Android 13 it is
+inexact and may run late, because Google Play does not allow this app
+`USE_EXACT_ALARM` (`.arch/0012`). A time change, a time-zone change, a reboot
+and an app update also redraw it, and `updatePeriodMillis` of 30 minutes is
+the safety net.
 
 **What the widget shows:**
 - **Small:** the month and year, the day numeral, the weekday and the tithi.

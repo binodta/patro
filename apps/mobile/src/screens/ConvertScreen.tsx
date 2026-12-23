@@ -8,6 +8,7 @@ import {
   dictionary,
   formatADDate,
   formatBSDate,
+  isProvisional,
   numeral,
   toASCIIDigits,
   weekdayName,
@@ -87,7 +88,7 @@ export function ConvertScreen({ lang, today, todayAD, onOpen }: Props) {
           );
         })}
       </View>
-      <AnswerView answer={bsAnswer} p={p} openLabel={t.openDay} onOpen={onOpen} />
+      <AnswerView answer={bsAnswer} p={p} openLabel={t.openDay} provisional={t.provisional} onOpen={onOpen} />
 
       <Text style={[styles.legend, styles.second, { color: p.muted }]}>{t.adToBs}</Text>
       <View style={styles.fields}>
@@ -95,7 +96,7 @@ export function ConvertScreen({ lang, today, todayAD, onOpen }: Props) {
         <Field label={t.month} value={adMonth} onChange={setAdMonth} width={64} p={p} />
         <Field label={t.day} value={adDay} onChange={setAdDay} width={64} p={p} />
       </View>
-      <AnswerView answer={adAnswer} p={p} openLabel={t.openDay} onOpen={onOpen} />
+      <AnswerView answer={adAnswer} p={p} openLabel={t.openDay} provisional={t.provisional} onOpen={onOpen} />
     </ScrollView>
   );
 }
@@ -116,8 +117,8 @@ function Field(props: { label: string; value: string; onChange: (v: string) => v
   );
 }
 
-function AnswerView(props: { answer: Answer; p: Palette; openLabel: string; onOpen: (date: BSDate) => void }) {
-  const { answer, p, openLabel, onOpen } = props;
+function AnswerView(props: { answer: Answer; p: Palette; openLabel: string; provisional: string; onOpen: (date: BSDate) => void }) {
+  const { answer, p, openLabel, provisional, onOpen } = props;
   return (
     <View style={styles.answer} accessibilityLiveRegion="polite">
       {"error" in answer ? (
@@ -125,6 +126,7 @@ function AnswerView(props: { answer: Answer; p: Palette; openLabel: string; onOp
       ) : (
         <>
           <Text style={[styles.answerText, { color: p.ink }]}>{answer.text}</Text>
+          {isProvisional(range, answer.bs.year) ? <Text style={[styles.label, { color: p.muted }]}>{provisional}</Text> : null}
           <Pressable onPress={() => onOpen(answer.bs)} hitSlop={8} accessibilityRole="button">
             <Text style={[styles.link, { color: p.ink }]}>{openLabel}</Text>
           </Pressable>

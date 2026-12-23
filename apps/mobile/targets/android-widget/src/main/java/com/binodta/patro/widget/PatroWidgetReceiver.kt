@@ -15,12 +15,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Keeps the widget on the Nepal day (.arch/0001 §7): an exact alarm at each
- * Nepal midnight (18:15 UTC) redraws it, as do a clock or time-zone change
- * and a reboot, and so does the app after a language switch or a data
- * update (ACTION_RELOAD). The 30-minute updatePeriodMillis in
- * patro_widget_info.xml is the safety net if an alarm is ever late. No
- * network, ever.
+ * Keeps the widget on the Nepal day (.arch/0001 §7): an alarm at each Nepal
+ * midnight (18:15 UTC) redraws it, as do a clock or time-zone change and a
+ * reboot, and so does the app after a language switch or a data update
+ * (ACTION_RELOAD). The alarm is exact up to Android 12L and may run late from
+ * 13 on (.arch/0012); the 30-minute updatePeriodMillis in
+ * patro_widget_info.xml is the safety net. No network, ever.
  */
 class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = PatroWidget()
@@ -86,7 +86,7 @@ class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
             if (exact) {
                 manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, midnightIntent(context))
             } else {
-                // Without exact alarms the system may run it a few minutes late.
+                // Android 13 and later: the system may run it late, more so while the phone sleeps.
                 manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, midnightIntent(context))
             }
         }

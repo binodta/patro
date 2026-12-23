@@ -10,8 +10,8 @@ new decision as a new `.arch/NNNN-*.md`.
 Status: Phase 1 built (deploy waits on the Cloudflare project); Phase 2 started:
 the Android app and widget run on a phone, with its icon, a remembered language
 and daily data updates (`.arch/0004`), and a release build runs standalone. The
-iOS widget waits for a Mac; store listings and a release signing key wait on
-the owner.
+iOS widget waits for a Mac; the Play release is prepared
+(`.arch/0012`) and waits on the owner's account, key and testers.
 Phase 1 detail: The Go engine, generator and data are done.
 `packages/core` (the TS lookup, golden-tested) and `apps/web` (Astro) are
 built: today (with the BS↔AD converter), month, day and year pages,
@@ -38,6 +38,7 @@ npm run mobile             # the Expo app's dev server (press w for a browser pr
 npm run android --workspace @patro/mobile   # build, install and run on a USB phone (ANDROID_HOME=~/Android/Sdk)
 (cd apps/mobile && npx expo prebuild -p android && cd android && ./gradlew :app:testDebugUnitTest)  # widget lookup vs golden
 (cd apps/mobile && npx expo prebuild -p android --clean && cd android && ./gradlew assembleRelease)  # standalone APK (debug-signed)
+CHROME=<headless chrome> node apps/mobile/scripts/store.mjs <web export dir>   # redraw the Play images and widget preview (.arch/0012)
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool

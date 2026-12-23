@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 30 minutes is Android's shortest periodic update: the safety net behind
-     the exact Nepal-midnight alarm (PatroWidgetReceiver). -->
+     the Nepal-midnight alarm (PatroWidgetReceiver). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/patro_widget_description"
     android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewImage="@drawable/patro_widget_preview"
     android:minWidth="110dp"
     android:minHeight="110dp"
     android:minResizeWidth="110dp"

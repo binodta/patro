@@ -109,6 +109,42 @@ const withGlanceDependencies = (config) =>
     return config;
   });
 
+/**
+ * Signs release builds with the Play upload key when the owner's
+ * ~/.gradle/gradle.properties names one (.arch/0012, scripts/upload-key.sh),
+ * and otherwise with the debug key, for a phone at the desk. No secret is
+ * ever in the repo.
+ */
+const withUploadSigning = (config) =>
+  withAppBuildGradle(config, (config) => {
+    let gradle = config.modResults.contents;
+    if (!gradle.includes("PATRO_UPLOAD_STORE_FILE")) {
+      const before = gradle;
+      gradle = gradle.replace(
+        /^    signingConfigs \{\n/m,
+        `    signingConfigs {
+        if (findProperty('PATRO_UPLOAD_STORE_FILE')) {
+            upload {
+                storeFile file(findProperty('PATRO_UPLOAD_STORE_FILE'))
+                storePassword findProperty('PATRO_UPLOAD_STORE_PASSWORD')
+                keyAlias findProperty('PATRO_UPLOAD_KEY_ALIAS')
+                keyPassword findProperty('PATRO_UPLOAD_KEY_PASSWORD')
+            }
+        }
+`,
+      );
+      gradle = gradle.replace(
+        /(\n        release \{[^}]*?signingConfig )signingConfigs\.debug/,
+        "$1findProperty('PATRO_UPLOAD_STORE_FILE') ? signingConfigs.upload : signingConfigs.debug",
+      );
+      if (gradle.split("PATRO_UPLOAD_STORE_FILE").length !== 4 || gradle === before) {
+        throw new Error("withPatroWidget: the build.gradle template changed; the upload signing was not added");
+      }
+    }
+    config.modResults.contents = gradle;
+    return config;
+  });
+
 const withReceiver = (config) =>
   withAndroidManifest(config, (config) => {
     const manifest = config.modResults.manifest;
@@ -116,9 +152,10 @@ const withReceiver = (config) =>
     const add = (name, extra = {}) => {
       if (!permissions.some((p) => p.$["android:name"] === name)) permissions.push({ $: { "android:name": name, ...extra } });
     };
-    // A calendar may use exact alarms (USE_EXACT_ALARM, Android 13+); older
-    // versions ask for SCHEDULE_EXACT_ALARM, which they grant by default.
-    add("android.permission.USE_EXACT_ALARM");
+    // Up to Android 12L exact alarms are granted by default. From 13 on they
+    // need USE_EXACT_ALARM, which Google Play allows only to alarm apps and
+    // calendars with event notifications, so the widget goes without
+    // (.arch/0012).
     add("android.permission.SCHEDULE_EXACT_ALARM", { "android:maxSdkVersion": "32" });
     add("android.permission.RECEIVE_BOOT_COMPLETED");
 
@@ -143,4 +180,4 @@ const withReceiver = (config) =>
   });
 
 module.exports = (config) =>
-  withReceiver(withGlanceDependencies(withComposeClasspath(withKotlinVersion(withFiles(config)))));
+  withReceiver(withUploadSigning(withGlanceDependencies(withComposeClasspath(withKotlinVersion(withFiles(config))))));
