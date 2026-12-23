@@ -122,9 +122,18 @@ const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lan
   @media (max-width: 40rem) {
     .hero {
       grid-template-columns: 1fr;
+      padding-bottom: 1.25rem;
+    }
+    .facts {
+      column-gap: 1rem;
     }
     .details {
       padding-top: 1.25rem;
+    }
+    /* Room for a two-line festival and its note on every day, so that the month under
+       it stays put from one day to the next. */
+    .festival {
+      min-height: 5.6rem;
     }
   }
 </style>

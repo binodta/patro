@@ -37,20 +37,21 @@ const meta = dayMeta(range, view.bs, view.ad, extra, lang);
 >
   <DayHero view={view} lang={lang} />
   <ShareLinks lang={lang} path={`/${year}/${pad2(month)}/${pad2(day)}`} text={`${bsText} = ${adText}${extra ? `, ${extra}` : ""}`} />
+  <MonthBar info={info} lang={lang} />
+  <MonthGrid info={info} lang={lang} todayDay={isThisMonth ? today.day : undefined} selectedDay={day} />
   {
+    // Under the month: over it, the grid would move on these days alone.
     festivalsOn(view.bs).map((f) => (
       <p class="major">
         <a href={`${prefix(lang)}/festivals/${f.slug}`}>{t.festivalMore(lang === "en" ? f.en : f.ne)}</a>
       </p>
     ))
   }
-  <MonthBar info={info} lang={lang} />
-  <MonthGrid info={info} lang={lang} todayDay={isThisMonth ? today.day : undefined} selectedDay={day} />
 </Base>
 
 <style>
   .major {
-    margin: -1.5rem 0 2.5rem;
+    margin: 1.25rem 0 0;
   }
   .major a {
     display: inline-block;

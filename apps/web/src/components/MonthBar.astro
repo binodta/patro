@@ -37,8 +37,8 @@ const name = lang === "en" ? info.nameEn : info.nameNe;
     <a href={`${prefix(lang)}/${info.year}`}>{numeral(info.year, lang)}</a>
   </Heading>
   <nav class="nav no-print" aria-label={name}>
-    {prev && <a href={prev} rel="prev" aria-label={t.prevMonth}>←</a>}
     {!isThisMonth && <a href={`${prefix(lang)}/${today.year}/${pad2(today.month)}`}>{t.thisMonth}</a>}
+    {prev && <a href={prev} rel="prev" aria-label={t.prevMonth}>←</a>}
     {next && <a href={next} rel="next" aria-label={t.nextMonth}>→</a>}
     {print && <button type="button" onclick="print()">{t.print}</button>}
   </nav>
@@ -84,6 +84,26 @@ const name = lang === "en" ? info.nameEn : info.nameNe;
     border-radius: 999px;
     padding: 0.2rem 0.9rem;
     cursor: pointer;
+  }
+  /* One line on a phone, with "this month" or without it: otherwise the grid
+     moves down as soon as another month is opened. */
+  @media (max-width: 40rem) {
+    .bar {
+      flex-wrap: nowrap;
+    }
+    .title {
+      font-size: var(--step-1);
+    }
+    .nav {
+      gap: 0.25rem;
+      font-size: var(--step-0);
+    }
+    .nav a[rel] {
+      font-size: var(--step-1);
+    }
+    button {
+      display: none;
+    }
   }
   .provisional {
     margin: 0 0 1rem;
