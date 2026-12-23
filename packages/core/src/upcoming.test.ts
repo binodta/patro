@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import type { EventsFile, RangeFile } from "./calendar";
-import { upcomingFestivals } from "./upcoming";
+import { nextHoliday, upcomingFestivals } from "./upcoming";
 
 const data = path.join(__dirname, "../../../../data");
 const range = JSON.parse(readFileSync(path.join(data, "range.json"), "utf8")) as RangeFile;
@@ -32,4 +32,31 @@ test("a festival on the day itself counts as zero days", () => {
 test("the list stops where the festival data ends", () => {
   const all = upcomingFestivals(range, eventsFor, "2027-04-01", 1000);
   assert.ok(all.every((f) => f.bs.year === 2083));
+});
+
+test("the next public holiday is a full one, after today", () => {
+  // From Christmas Day itself: not Christmas again.
+  const next = nextHoliday(range, eventsFor, "2026-12-25");
+  assert.ok(next && next.inDays > 0);
+  assert.equal(next.event.holiday, true);
+  assert.equal(next.event.holiday_scope, undefined);
+  assert.equal(nextHoliday(range, eventsFor, "2026-12-24")?.ad, "2026-12-25");
+});
+
+test("a year with no official list does not count its Saturdays", () => {
+  // The same year, its list's mark taken off: every Saturday is red then.
+  const unofficial = (year: number) => {
+    const file = eventsFor(year);
+    return file && { ...file, official_holidays: undefined };
+  };
+  for (let day = "2026-12-22"; ; ) {
+    const next = nextHoliday(range, unofficial, day);
+    if (!next) break;
+    assert.notEqual(new Date(next.ad).getUTCDay(), 6, next.ad);
+    day = next.ad;
+  }
+});
+
+test("no next holiday past the last year with data", () => {
+  assert.equal(nextHoliday(range, eventsFor, "2030-01-01"), null);
 });

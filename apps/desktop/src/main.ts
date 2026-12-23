@@ -1,0 +1,277 @@
+/**
+ * The desktop widget (.arch/0013): the day, and its month, from the data
+ * bundled in the program. It never uses the network. "Today" is the Nepal
+ * day, and turns over at Nepal's midnight.
+ */
+import {
+  bsPath,
+  dayView,
+  dictionary,
+  eventFor,
+  formatADDate,
+  holidayNote,
+  monthInfo,
+  nepalDay,
+  nextHoliday,
+  nextNepalMidnight,
+  numeral,
+  toBS,
+  weekdayName,
+  weekdayOf,
+  type BSDate,
+  type EventsFile,
+  type RangeFile,
+} from "@patro/core";
+import rangeFile from "../../../data/range.json";
+import { loadSettings, saveSettings, type Settings } from "./settings";
+import * as shell from "./shell";
+
+const range = rangeFile as RangeFile;
+const files = import.meta.glob<EventsFile>("../../../data/events/*.json", { eager: true, import: "default" });
+const events = new Map(Object.values(files).map((file) => [file.year, file]));
+const eventsFor = (year: number) => events.get(year);
+
+const words = {
+  ne: {
+    menu: "सेटिङ", back: "फर्कनुहोस्", noDate: "आजको मिति यो संस्करणमा छैन। नयाँ संस्करण राख्नुहोस्।",
+    lang: "भाषा", ne: "नेपाली", en: "English",
+    size: "आकार", day: "दिन मात्र", month: "महिनासहित",
+    place: "ठाउँ", desktop: "डेस्कटपमा", top: "सधैँ माथि",
+    theme: "रङ", system: "सिस्टम", light: "उज्यालो", dark: "गाढा",
+    startup: "कम्प्युटर खुल्दा आफैँ खोल्ने", open: "पात्रो खोल्नुहोस्", quit: "बन्द गर्नुहोस्",
+  },
+  en: {
+    menu: "Settings", back: "Back", noDate: "This version does not hold today's date. Install a newer one.",
+    lang: "Language", ne: "नेपाली", en: "English",
+    size: "Size", day: "Day only", month: "With month",
+    place: "Position", desktop: "On desktop", top: "Always on top",
+    theme: "Theme", system: "System", light: "Light", dark: "Dark",
+    startup: "Start with the computer", open: "Open the calendar", quit: "Quit",
+  },
+};
+
+const settings = loadSettings();
+const card = document.querySelector<HTMLElement>("#card")!;
+let today = toBS(range, nepalDay(Date.now()));
+/** The day shown large, and the month in the grid. */
+let selected = today;
+let shown = today && { year: today.year, month: today.month };
+let menuOpen = false;
+
+const same = (a: BSDate | null, b: BSDate | null) => !!a && !!b && a.year === b.year && a.month === b.month && a.day === b.day;
+
+type Child = Node | string | null | false;
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: Child[]) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith("on")) el.addEventListener(key.slice(2), value as EventListener);
+    else if (value === true) el.setAttribute(key, "");
+    else if (value !== false && value != null) el.setAttribute(key, String(value));
+  }
+  el.append(...children.filter((c): c is Node | string => c !== null && c !== false));
+  return el;
+}
+
+function dayPart(day: BSDate) {
+  const { lang } = settings;
+  const t = dictionary[lang];
+  const view = dayView(range, eventsFor, day)!;
+  const info = monthInfo(range, day.year, day.month)!;
+  const weekday = weekdayOf(view.ad);
+  const red = view.event.holiday === true || weekday === 6;
+  const note = holidayNote(view.event, weekday, eventsFor(day.year), lang);
+  const next = same(day, today) ? nextHoliday(range, eventsFor, view.ad) : null;
+  return h(
+    "section",
+    { class: "day" },
+    h("p", { class: red ? "numeral red" : "numeral" }, numeral(day.day, lang)),
+    h(
+      "div",
+      { class: "facts" },
+      h("h1", {}, `${lang === "en" ? info.nameEn : info.nameNe} ${numeral(day.year, lang)}`),
+      h("p", {}, weekdayName(weekday, lang)),
+      h("p", { class: "muted" }, formatADDate(view.ad, lang)),
+      !!view.event.tithi && h("p", { lang: "ne" }, view.event.tithi),
+    ),
+    !!view.event.festival && h("p", { class: view.event.holiday ? "festival red" : "festival", lang: "ne" }, view.event.festival),
+    !!note && h("p", { class: "wide muted" }, note),
+    info.provisional
+      ? h("p", { class: "wide muted" }, t.provisional)
+      : !eventsFor(day.year) && h("p", { class: "wide muted" }, t.noEvents),
+    !!next &&
+      h(
+        "p",
+        { class: "next" },
+        h("span", { lang: "ne" }, next.event.festival!),
+        h("b", {}, next.inDays === 1 ? t.tomorrow : t.inDays(numeral(next.inDays, lang))),
+      ),
+  );
+}
+
+function monthPart(year: number, month: number) {
+  const { lang } = settings;
+  const t = dictionary[lang];
+  const info = monthInfo(range, year, month)!;
+  const step = (by: number) => {
+    const at = year * 12 + month - 1 + by;
+    return monthInfo(range, Math.floor(at / 12), (at % 12) + 1) && { year: Math.floor(at / 12), month: (at % 12) + 1 };
+  };
+  const arrow = (by: number, label: string, sign: string) => {
+    const to = step(by);
+    return h("button", { type: "button", "aria-label": label, title: label, disabled: !to, "data-key": label, onclick: () => to && ((shown = to), render()) }, sign);
+  };
+  const cells: Node[] = [];
+  for (let d = 0; d < 7; d++) cells.push(h("span", { class: d === 6 ? "head red" : "head", "aria-hidden": "true" }, weekdayName(d, lang, true)));
+  for (let i = 0; i < info.firstWeekday; i++) cells.push(h("span"));
+  for (let day = 1; day <= info.days; day++) {
+    const date = { year, month, day };
+    const event = eventFor(eventsFor(year), date);
+    const weekday = (info.firstWeekday + day - 1) % 7;
+    const red = event.holiday === true || weekday === 6;
+    const label = [numeral(day, lang), weekdayName(weekday, lang), red && t.redDay, event.festival].filter(Boolean).join(", ");
+    cells.push(
+      h(
+        "button",
+        {
+          type: "button",
+          class: ["cell", red && "red", event.festival && "marked"].filter(Boolean).join(" "),
+          "aria-label": label,
+          "aria-current": same(date, today) && "date",
+          "aria-pressed": same(date, selected) ? "true" : "false",
+          "data-key": `day-${day}`,
+          onclick: () => ((selected = date), render()),
+        },
+        numeral(day, lang),
+      ),
+    );
+  }
+  const away = !same(selected, today) || year !== today!.year || month !== today!.month;
+  return h(
+    "section",
+    { class: "month" },
+    h(
+      "header",
+      {},
+      h("h2", {}, `${lang === "en" ? info.nameEn : info.nameNe} ${numeral(year, lang)}`),
+      away && h("button", { type: "button", class: "back", "data-key": "today", onclick: goToday }, t.today),
+      arrow(-1, t.prevMonth, "‹"),
+      arrow(1, t.nextMonth, "›"),
+    ),
+    h("div", { class: "grid" }, ...cells),
+  );
+}
+
+function menuPart() {
+  const w = words[settings.lang];
+  const choice = <K extends keyof Settings>(key: K, label: string, options: [Settings[K], string][]) =>
+    h(
+      "fieldset",
+      {},
+      h("legend", {}, label),
+      ...options.map(([value, name]) =>
+        h("label", {}, h("input", { type: "radio", name: key, "data-key": `${key}-${value}`, checked: settings[key] === value, onchange: () => change(key, value) }), h("span", {}, name)),
+      ),
+    );
+  const startup = h("input", { type: "checkbox", onchange: () => shell.startWithComputer(startup.checked).catch(report) });
+  shell.startsWithComputer().then((on) => (startup.checked = on), report);
+  return h(
+    "section",
+    { class: "menu" },
+    choice("size", w.size, [["day", w.day], ["month", w.month]]),
+    choice("place", w.place, [["desktop", w.desktop], ["top", w.top]]),
+    choice("lang", w.lang, [["ne", w.ne], ["en", w.en]]),
+    choice("theme", w.theme, [["system", w.system], ["light", w.light], ["dark", w.dark]]),
+    h("label", { class: "startup" }, startup, w.startup),
+    h(
+      "div",
+      { class: "actions" },
+      h("button", { type: "button", class: "main", onclick: openCalendar }, w.open),
+      h("button", { type: "button", onclick: () => shell.quit() }, w.quit),
+    ),
+  );
+}
+
+const report = (error: unknown) => console.error(error);
+
+function openCalendar() {
+  const base = `https://400bc.com/calendar${settings.lang === "en" ? "/en" : ""}`;
+  // Only days with a page of their own (.arch/0001): the years with events.
+  const page = selected && !same(selected, today) && eventsFor(selected.year) ? bsPath(selected) : "";
+  shell.open(base + page).catch(report);
+}
+
+function change<K extends keyof Settings>(key: K, value: Settings[K]) {
+  settings[key] = value;
+  saveSettings(settings);
+  if (key === "place") shell.place(settings.place).catch(report);
+  if (key === "size") goToday();
+  else render();
+}
+
+function goToday() {
+  selected = today;
+  shown = today && { year: today.year, month: today.month };
+  render();
+}
+
+function render() {
+  const w = words[settings.lang];
+  const root = document.documentElement;
+  root.lang = settings.lang;
+  if (settings.theme === "system") delete root.dataset.theme;
+  else root.dataset.theme = settings.theme;
+  // The keyboard stays where it was, though every element is new.
+  const key = (document.activeElement as HTMLElement | null)?.dataset.key;
+  const label = menuOpen ? w.back : w.menu;
+  card.replaceChildren(
+    h(
+      "button",
+      { type: "button", class: "gear", "aria-label": label, title: label, "aria-expanded": String(menuOpen), "data-key": "menu", onclick: () => ((menuOpen = !menuOpen), render()) },
+      menuOpen ? "×" : "⋯",
+    ),
+    ...(menuOpen
+      ? [menuPart()]
+      : selected && shown
+        ? [dayPart(selected), ...(settings.size === "month" ? [monthPart(shown.year, shown.month)] : [])]
+        : [h("p", { class: "nodate" }, w.noDate)]),
+  );
+  if (key) card.querySelector<HTMLElement>(`[data-key="${key}"]`)?.focus();
+}
+
+/** A new day: move to it, unless another day is being read. */
+function checkDay() {
+  const now = toBS(range, nepalDay(Date.now()));
+  if (now ? same(now, today) : !today) return;
+  const reading = selected && !same(selected, today);
+  today = now;
+  if (reading) render();
+  else goToday();
+}
+// At Nepal's midnight, and each minute: a computer that slept through it
+// does not run the timer on time.
+const atMidnight = () => setTimeout(() => (checkDay(), atMidnight()), nextNepalMidnight(Date.now()) - Date.now() + 500);
+atMidnight();
+setInterval(checkDay, 60_000);
+document.addEventListener("visibilitychange", () => document.hidden || checkDay());
+
+// Dragged by anything that is not a control.
+card.addEventListener("mousedown", (event) => {
+  if (event.button === 0 && !(event.target as Element).closest("button, label, input")) shell.drag().catch(report);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuOpen) {
+    menuOpen = false;
+    render();
+  }
+});
+if (import.meta.env.PROD) document.addEventListener("contextmenu", (event) => event.preventDefault());
+
+new ResizeObserver(() => shell.fit(card.offsetHeight).catch(report)).observe(card);
+render();
+shell
+  .place(settings.place)
+  .catch(report)
+  .then(() => shell.fit(card.offsetHeight))
+  .catch(report)
+  .then(() => shell.show())
+  .catch(report);

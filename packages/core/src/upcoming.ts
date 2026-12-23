@@ -4,6 +4,7 @@
  * reads them from disk at build time and the app has them bundled.
  */
 import { daysBetween, eventFor, monthInfo, toAD, toBS, type BSDate, type CalendarDay, type EventsFile, type RangeFile } from "./calendar";
+import { weekdayOf } from "./format";
 
 export interface DayView {
   bs: BSDate;
@@ -51,4 +52,19 @@ export function upcomingFestivals(
     }
   }
   return out;
+}
+
+/**
+ * The next public holiday for everyone after the AD day `from`, or null when
+ * the bundled years name none. In a year with no official list a Saturday's
+ * red flag says nothing (.arch/0002), so it is passed over.
+ */
+export function nextHoliday(
+  range: RangeFile,
+  eventsFor: (year: number) => EventsFile | undefined,
+  from: string,
+): UpcomingFestival | null {
+  const isHoliday = (f: UpcomingFestival) =>
+    f.inDays > 0 && f.event.holiday === true && (weekdayOf(f.ad) !== 6 || eventsFor(f.bs.year)?.official_holidays === true);
+  return upcomingFestivals(range, eventsFor, from, Infinity).find(isHoliday) ?? null;
 }

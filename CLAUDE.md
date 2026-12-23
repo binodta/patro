@@ -39,6 +39,8 @@ npm run android --workspace @patro/mobile   # build, install and run on a USB ph
 (cd apps/mobile && npx expo prebuild -p android && cd android && ./gradlew :app:testDebugUnitTest)  # widget lookup vs golden
 (cd apps/mobile && npx expo prebuild -p android --clean && cd android && ./gradlew assembleRelease)  # standalone APK (debug-signed)
 CHROME=<headless chrome> node apps/mobile/scripts/store.mjs <web export dir>   # redraw the Play images and widget preview (.arch/0012)
+npm run desktop:preview    # the desktop widget's page in a browser, at localhost:4323 (.arch/0013)
+(cd apps/desktop && npm run tauri build)   # its installers for this system (needs Rust; desktop.yml builds all three)
 gradle -p apps/mobile/widget-test test   # the widget's lookup vs golden, no Android needed (CI runs it)
 node apps/tools/scripts/check-rates.mjs  # are the yearly tax rates about to run out? (rates.yml asks weekly)
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
@@ -129,6 +131,9 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   it and the language where the widget reads them too (`.arch/0004`);
   `modules/patro-widget` is the local Expo module that tells the widget to
   redraw.
+- `apps/desktop/`: the desktop widget for Linux, Windows and macOS
+  (`.arch/0013`): one page over `@patro/core` with the data bundled, in a
+  Tauri window (`src-tauri/`). `src/shell.ts` holds all it asks of the window.
 - `apps/tools/`: 400bc.com's root: the home page and every tool (`.arch/0008`),
   Astro, built into the same image; tools listed in `src/lib/tools.ts`, each
   with its group: a card on the home page (`/`, `/en`) and the footer's links.

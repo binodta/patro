@@ -1,0 +1,302 @@
+/* The site's paper, ink and red, on the desktop (design/references.md). */
+@font-face {
+  font-family: "Patro Display";
+  src: url("../../web/public/fonts/patro-display-deva.woff2") format("woff2");
+  unicode-range: U+0900-097F;
+}
+@font-face {
+  font-family: "Patro Display";
+  src: url("../../web/public/fonts/patro-display-latin.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}
+:root {
+  --card: #fafaf8;
+  --ink: #22223b;
+  --muted: #6b6a7a;
+  --rule: #e3e2dc;
+  --sindoor: #d0201a;
+  --focus: #2f5bd3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --card: #16172a;
+    --ink: #edebe4;
+    --muted: #a3a1b3;
+    --rule: #2f3048;
+    --sindoor: #ff5a4e;
+    --focus: #8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --card: #16172a;
+  --ink: #edebe4;
+  --muted: #a3a1b3;
+  --rule: #2f3048;
+  --sindoor: #ff5a4e;
+  --focus: #8fb0ff;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+body {
+  color: var(--ink);
+  font: 14px/1.4 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+#card {
+  position: relative;
+  width: 320px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+p,
+h1,
+h2 {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.red {
+  color: var(--sindoor);
+}
+.muted {
+  color: var(--muted);
+}
+.gear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+.gear:hover,
+.month header button:hover:enabled {
+  background: var(--rule);
+}
+
+.day {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+}
+/* Over a month, room for a festival and a line more, so that the grid stays
+   put under the pointer when a day is picked. */
+.day:has(+ .month) {
+  min-height: 188px;
+  align-content: start;
+}
+.numeral {
+  min-width: 72px;
+  font: 400 96px/1 "Patro Display", "Noto Serif Devanagari", serif;
+}
+.facts {
+  padding-right: 20px;
+}
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.festival,
+.wide,
+.next {
+  grid-column: 1 / -1;
+}
+.festival {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.next span {
+  color: var(--sindoor);
+}
+.next b {
+  flex-shrink: 0;
+}
+
+.month {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+.month header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+h2 {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 700;
+}
+.month header button {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+.month header button:disabled {
+  opacity: 0.35;
+}
+.month header .back {
+  padding-inline: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-top: 4px;
+  text-align: center;
+}
+.head {
+  padding-block: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.head.red {
+  color: var(--sindoor);
+}
+.cell {
+  position: relative;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cell:hover,
+.cell[aria-pressed="true"] {
+  background: var(--rule);
+}
+.cell[aria-current="date"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.cell[aria-current="date"].red {
+  background: var(--sindoor);
+}
+/* A festival that day. */
+.marked::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.menu {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+fieldset {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+fieldset label {
+  position: relative;
+  flex: 1;
+}
+fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+fieldset span {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+fieldset input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+  font-weight: 600;
+}
+fieldset input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.startup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.startup input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  flex: 1;
+  min-height: 38px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.actions .main {
+  flex: 2;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+  font-weight: 600;
+}
+.nodate {
+  padding: 24px 28px 24px 0;
+}

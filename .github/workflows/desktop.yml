@@ -1,0 +1,95 @@
+# The desktop widget's installers for Linux, Windows and macOS (.arch/0013).
+# Tauri cannot build for another system, so each is built on its own machine.
+# A tag desktop-v<version> also makes a draft release for the owner to publish.
+name: desktop
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/desktop/**", ".github/workflows/desktop.yml"]
+    tags: ["desktop-v*"]
+  pull_request:
+    paths: ["apps/desktop/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Linux it should run on: a program built on a newer one
+          # does not start there.
+          - { os: ubuntu-24.04, name: linux, args: "--bundles deb,appimage" }
+          - { os: windows-latest, name: windows, args: "--bundles nsis" }
+          - { os: macos-latest, name: macos, args: "--bundles app,dmg --target universal-apple-darwin" }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            apps/desktop/src-tauri/target
+          key: desktop-${{ matrix.name }}-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}
+      - name: Linux libraries
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev xvfb
+      - name: both kinds of Mac
+        if: matrix.name == 'macos'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: npm ci
+      - name: build
+        working-directory: apps/desktop
+        run: npm run tauri -- build ${{ matrix.args }}
+      - name: it starts, and stays up
+        working-directory: apps/desktop/src-tauri/target
+        run: |
+          case "${{ matrix.name }}" in
+            linux) xvfb-run -a release/patro-widget & ;;
+            windows) release/patro-widget.exe & ;;
+            macos) universal-apple-darwin/release/bundle/macos/Patro.app/Contents/MacOS/patro-widget & ;;
+          esac
+          pid=$!
+          sleep 15
+          kill -0 $pid
+          kill $pid
+      - name: gather the installers
+        run: |
+          mkdir installers
+          find apps/desktop/src-tauri/target -path '*/bundle/*' \( -name '*.deb' -o -name '*.AppImage' -o -name '*-setup.exe' -o -name '*.dmg' \) -exec cp {} installers/ \;
+          ls -l installers
+          test -n "$(ls installers)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patro-${{ matrix.name }}
+          path: installers/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/desktop-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: installers
+          merge-multiple: true
+      - name: a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" installers/* --draft --title "Patro for the desktop ${GITHUB_REF_NAME#desktop-v}" --repo "$GITHUB_REPOSITORY"

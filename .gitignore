@@ -38,3 +38,8 @@ __pycache__/
 apps/mobile/widget-test/build/
 apps/mobile/widget-test/.gradle/
 apps/mobile/widget-test/.kotlin/
+
+# The desktop widget
+apps/desktop/dist/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
