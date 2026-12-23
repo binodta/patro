@@ -1,8 +1,11 @@
 /**
  * The printed-patro palette, the same tokens as the web
- * (design/references.md): ink on paper, sindoor only for red days.
+ * (design/references.md): ink on paper, sindoor only for red days. It is
+ * light or dark as the phone is, or as the reader chose in the masthead.
  */
+import { useSyncExternalStore } from "react";
 import { useColorScheme } from "react-native";
+import { savedTheme, saveTheme, type Theme } from "./storage";
 
 const palettes = {
   light: { paper: "#fafaf8", ink: "#22223b", muted: "#6b6a7a", rule: "#e3e2dc", sindoor: "#d0201a", focus: "#2f5bd3" },
@@ -11,8 +14,31 @@ const palettes = {
 
 export type Palette = typeof palettes.light;
 
+let chosen = savedTheme();
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+};
+
+/**
+ * The theme on screen, and its switch. As on the web, choosing what the phone
+ * already shows forgets the choice, so the app follows the phone again.
+ */
+export function useTheme(): { theme: Theme; switchTheme: () => void } {
+  const phone: Theme = useColorScheme() === "dark" ? "dark" : "light";
+  const theme = useSyncExternalStore(subscribe, () => chosen, () => chosen) ?? phone;
+  const switchTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    chosen = next === phone ? null : next;
+    saveTheme(chosen);
+    for (const listener of listeners) listener();
+  };
+  return { theme, switchTheme };
+}
+
 export function usePalette(): Palette {
-  return useColorScheme() === "dark" ? palettes.dark : palettes.light;
+  return palettes[useTheme().theme];
 }
 
 /** Eczar ExtraBold, subset to numerals and पात्रो (tools/fonts/subset.sh). */

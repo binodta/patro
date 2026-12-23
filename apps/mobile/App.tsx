@@ -1,6 +1,6 @@
 /**
- * patro's app shell: the पात्रो masthead with the language switch (kept on
- * the device, and followed by the widget), three tabs (today, festivals,
+ * patro's app shell: the पात्रो masthead with the language switch (followed
+ * by the widget) and the light/dark switch, both kept on the device, three tabs (today, festivals,
  * convert), and the shared state between them: the live Nepal day, the day
  * shown in the hero and the month in the grid. It also starts the daily
  * data-update check (src/update.ts).
@@ -9,7 +9,7 @@ import { dictionary, toBS, type BSDate, type Locale } from "@patro/core";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { AppState, Pressable, StyleSheet, Text, View, useColorScheme } from "react-native";
+import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { reloadWidget } from "./modules/patro-widget";
 import { range, useNepalToday } from "./src/data";
@@ -17,7 +17,7 @@ import { ConvertScreen } from "./src/screens/ConvertScreen";
 import { FestivalsScreen } from "./src/screens/FestivalsScreen";
 import { TodayScreen } from "./src/screens/TodayScreen";
 import { saveLang, savedLang } from "./src/storage";
-import { DISPLAY, usePalette } from "./src/theme";
+import { DISPLAY, usePalette, useTheme } from "./src/theme";
 import { checkForUpdate } from "./src/update";
 
 type Tab = "today" | "festivals" | "convert";
@@ -25,7 +25,7 @@ type Tab = "today" | "festivals" | "convert";
 export default function App() {
   const [fontsLoaded] = useFonts({ [DISPLAY]: require("./assets/fonts/PatroDisplay.ttf") });
   const p = usePalette();
-  const scheme = useColorScheme();
+  const { theme, switchTheme } = useTheme();
   const todayAD = useNepalToday();
   const today = toBS(range, todayAD) as BSDate;
   const [lang, setLang] = useState<Locale>(savedLang);
@@ -76,7 +76,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      <StatusBar style={theme === "dark" ? "light" : "dark"} />
       <SafeAreaView style={[styles.app, { backgroundColor: p.paper }]} edges={["top", "bottom"]}>
         <View style={styles.masthead}>
           <Pressable onPress={() => open(today)} accessibilityRole="button" accessibilityLabel="पात्रो" accessibilityLanguage="ne">
@@ -84,14 +84,27 @@ export default function App() {
               पात्रो
             </Text>
           </Pressable>
-          <Pressable
-            onPress={switchLang}
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLanguage={lang === "ne" ? "en" : "ne"}
-          >
-            <Text style={[styles.switch, { color: p.ink }]}>{t.switchLang}</Text>
-          </Pressable>
+          <View style={styles.switches}>
+            <Pressable
+              onPress={switchLang}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLanguage={lang === "ne" ? "en" : "ne"}
+            >
+              <Text style={[styles.switch, { color: p.ink }]}>{t.switchLang}</Text>
+            </Pressable>
+            <Pressable
+              onPress={switchTheme}
+              style={styles.themeSwitch}
+              accessibilityRole="switch"
+              accessibilityLabel={t.darkTheme}
+              accessibilityState={{ checked: theme === "dark" }}
+            >
+              <View style={[styles.disc, { borderColor: p.ink }]}>
+                <View style={[styles.halfDisc, { backgroundColor: p.ink }]} />
+              </View>
+            </Pressable>
+          </View>
         </View>
         <View style={styles.body}>
           {tab === "today" ? (
@@ -148,6 +161,11 @@ const styles = StyleSheet.create({
   },
   wordmark: { fontFamily: DISPLAY, fontSize: 30, includeFontPadding: false },
   switch: { fontSize: 16, textDecorationLine: "underline" },
+  switches: { flexDirection: "row", alignItems: "center", gap: 8 },
+  // 44 to touch; pulled right so the disc lines up with the page's edge.
+  themeSwitch: { width: 44, height: 44, marginRight: -12, alignItems: "center", justifyContent: "center" },
+  disc: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, overflow: "hidden" },
+  halfDisc: { position: "absolute", top: 0, bottom: 0, right: 0, width: "50%" },
   body: { flex: 1 },
   tabs: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth },
   tab: { flex: 1, minHeight: 56, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },

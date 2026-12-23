@@ -2,7 +2,7 @@
  * What the app keeps on the device, under <document>/patro/ (on Android the
  * app's filesDir, which the widget reads too; .arch/0004):
  *
- *   settings.json            {"lang": "ne" | "en"}
+ *   settings.json            {"lang": "ne" | "en", "theme"?: "light" | "dark"}
  *   data/current.json        {"version", "base"}: the downloaded set in use
  *   data/<version>/          a verified copy of manifest.json, range.json, events/
  *   data/checked.json        {"at"}: when the last update check finished
@@ -41,15 +41,39 @@ export function writeJSONAtomic(file: File, value: unknown): void {
   part.moveSync(file, { overwrite: true });
 }
 
-export function savedLang(): Locale {
-  const settings = readJSON<{ lang?: string }>(patroFile("settings.json"));
-  return settings?.lang === "en" ? "en" : "ne";
+export type Theme = "light" | "dark";
+
+interface Settings {
+  lang?: string;
+  /** Only when the reader chose other than the phone's. */
+  theme?: string;
 }
 
-export function saveLang(lang: Locale): void {
+const readSettings = (): Settings => readJSON<Settings>(patroFile("settings.json")) ?? {};
+
+/** Changes one setting and keeps the rest. */
+function saveSetting(change: Settings): void {
   try {
-    writeJSONAtomic(patroFile("settings.json"), { lang });
+    writeJSONAtomic(patroFile("settings.json"), { ...readSettings(), ...change });
   } catch {
     // The choice then lasts until the app closes.
   }
+}
+
+export function savedLang(): Locale {
+  return readSettings().lang === "en" ? "en" : "ne";
+}
+
+export function saveLang(lang: Locale): void {
+  saveSetting({ lang });
+}
+
+/** The theme the reader chose, or null to follow the phone. */
+export function savedTheme(): Theme | null {
+  const { theme } = readSettings();
+  return theme === "light" || theme === "dark" ? theme : null;
+}
+
+export function saveTheme(theme: Theme | null): void {
+  saveSetting({ theme: theme ?? undefined });
 }

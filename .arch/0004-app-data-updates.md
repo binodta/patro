@@ -60,7 +60,7 @@ document directory is the app's `filesDir`, which the widget (same package)
 reads directly:
 
 ```
-patro/settings.json          {"lang": "ne" | "en"}
+patro/settings.json          {"lang": "ne" | "en", "theme"?: "light" | "dark"}
 patro/data/current.json      {"version", "base"}
 patro/data/<version>/        manifest.json, range.json, events/<year>.json
 patro/data/checked.json      {"at"}: the last finished check
@@ -78,6 +78,11 @@ prebuild.
 **The widget follows the app's language.** It reads `settings.json` on each
 redraw: English month and weekday names and Latin digits, or Nepali. Tithi
 and festival names stay as published, in Nepali, as on the English site.
+
+**The app's theme is the phone's until the reader switches it.** The masthead's
+switch works as the web's: choosing what the phone already shows forgets the
+choice. The widget always follows the phone, as it sits on the phone's own
+home screen.
 
 **Network policy (§7):**
 - Each GET has a 10 s timeout covering the body.
