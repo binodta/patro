@@ -27,6 +27,7 @@ const t = en
       description: "Make a kundali from a Nepali birth date, time and district: lagna, rashi, nakshatra, navamsa and dasha dates. Worked out on your phone; nothing is sent.",
       h1: "Kundali",
       intro: "Your lagna, rashi, nakshatra and dasha dates from a birth in Nepal. It is worked out on your phone: the birth details are never sent or saved.",
+      trial: "Trial version. No jyotishi has checked this tool yet. Its dasha dates can differ by months from a handwritten china, so do not rely on it for marriage or other big decisions.",
       calendar: "Birth date in",
       bs: "BS (Nepali)",
       ad: "AD (English)",
@@ -66,6 +67,7 @@ const t = en
       description: "वि.सं. वा ई.सं. जन्म मिति, समय र जिल्लाबाट कुण्डली: लग्न, राशि, नक्षत्र, नवांश र दशाका मिति। तपाईंकै फोनमा गणना हुन्छ, केही पठाइँदैन।",
       h1: "जन्मकुण्डली",
       intro: "नेपालमा जन्मेको मिति, समय र जिल्लाबाट लग्न, राशि, नक्षत्र र दशाका मिति। गणना तपाईंकै फोनमा हुन्छ: जन्म विवरण कतै पठाइँदैन, राखिँदैन।",
+      trial: "परीक्षण संस्करण। यो औजार अझै कुनै ज्योतिषीले जाँचेका छैनन्। दशाका मिति हातले लेखेको चिनाभन्दा महिनौँ फरक पर्न सक्छन्, त्यसैले विवाह वा अरू ठूला निर्णयमा यसको भर नपर्नुहोस्।",
       calendar: "जन्म मिति",
       bs: "वि.सं.",
       ad: "ई.सं.",
@@ -105,6 +107,7 @@ const t = en
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, t.faq)}>
   <h1>{t.h1}</h1>
   <p class="intro">{t.intro}</p>
+  <p class="trial">{t.trial}</p>
   <form class="form" data-kundali data-lang={lang} data-errors={JSON.stringify(t.errors)} autocomplete="off" onsubmit="return false">
     <label class="field">{t.calendar}<select id="k-cal"><option value="bs">{t.bs}</option><option value="ad">{t.ad}</option></select></label>
     <label class="field" data-bs>{t.year}<input id="k-year" inputmode="numeric" maxlength="4" placeholder={en ? "2055" : "२०५५"} /></label>
@@ -191,6 +194,12 @@ const t = en
 </script>
 
 <style>
+  .trial {
+    margin: 1rem 0 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--sindoor);
+    border-radius: 8px;
+  }
   .form .button {
     align-self: end;
   }

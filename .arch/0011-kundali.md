@@ -1,8 +1,9 @@
 # 0011: Kundali (जन्मकुण्डली), worked out on the reader's phone
 
-Status: **Phase 1 built, not launched** (2026-12-23). The owner approved the
-design the same day. It stays on the `kundali` branch until a jyotishi has
-compared real chinas with it (the open questions below).
+Status: **Phase 1 launched as a trial version** (2026-12-23). The owner has
+no real chinas to compare, and chose to launch it marked as a trial rather
+than wait for a jyotishi. The notice stands over the form and over every
+result, and stays until a jyotishi has answered the open questions below.
 
 It amends `.arch/0001` §2 ("does NOT compute the panchanga") and
 CLAUDE.md's "Nothing is computed from an ephemeris", for this one tool.
@@ -166,10 +167,10 @@ a jyotishi has confirmed them.
       nothing is stored: checked in a browser on 2026-12-23. The fields have
       no `name`, so a form sent without script is empty too.
 - [x] Page script 3.9 KB before the form is used (budget 30).
-- [ ] **About 10 real chinas, at least 3 from before 1986, compared by a
-      jyotishi.** Lagna, rashi, nakshatra and dasha agree, or each difference
-      is explained. The page does not launch before this. The birth details
-      stay out of the public repo.
+- [ ] **A jyotishi has checked it**: about 10 births, made up or real, at
+      least 3 from before 1986, worked out their own way. Lagna, rashi,
+      nakshatra and dasha agree, or each difference is explained. The trial
+      notice goes only then. No real person's birth details go in the repo.
 
 ## Open questions for the jyotishi
 
@@ -183,4 +184,4 @@ a jyotishi has confirmed them.
 ## The way back
 
 The tool is one folder, one library and one entry in `tools.ts`. If the
-answers do not settle, it is not launched, and nothing else has changed.
+answers do not settle, it is taken down, and nothing else has changed.

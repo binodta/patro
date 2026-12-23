@@ -64,6 +64,7 @@ check /land/ropani-to-square-feet 200 "$html" "text/html" "५,४७६"
 check /land/en/ropani-to-square-feet 200 "$html" "text/html" "5,476"
 check /land/en/bigha-to-kattha    200 "$html" "text/html" "20 kattha"
 check /land/nope            404 "$html" "text/html" "404"
+check /kundali/en           200 "$html" "text/html" "Trial version"
 check /privacy              200 "$html" "text/html" 'lang="ne"'
 check /privacy/en           200 "$html" "text/html" "no cookies of its own"
 # Every tool answers in both languages (.arch/0008).

@@ -21,6 +21,7 @@ const text = {
     legend: "The numbers are signs: 1 is Mesh, 12 is Meen. The top middle house is the lagna.",
     positions: "Positions", graha: "Graha", sign: "Sign", degree: "Degree", house: "House",
     dasha: "Vimshottari dasha", from: "From", to: "To", birth: "Birth", provisional: "provisional",
+    trial: "Trial version: not yet checked by a jyotishi.",
     other: "Many apps differ",
     same: "Apps that take the Moon from modern astronomy give the same rashi, nakshatra and pada.",
     differs: "Apps that take the Moon from modern astronomy give rashi {r}, nakshatra {n}, pada {p}.",
@@ -39,6 +40,7 @@ const text = {
     legend: "अङ्कले राशि जनाउँछ: १ मेष, १२ मीन। माथि बीचको घर लग्न हो।",
     positions: "ग्रहको स्थिति", graha: "ग्रह", sign: "राशि", degree: "अंश", house: "भाव",
     dasha: "विंशोत्तरी दशा", from: "देखि", to: "सम्म", birth: "जन्म", provisional: "अनुमानित",
+    trial: "परीक्षण संस्करण: ज्योतिषीले अझै जाँचेका छैनन्।",
     other: "धेरै एपमा फरक",
     same: "आधुनिक गणितबाट चन्द्रमा निकाल्ने एपमा पनि राशि, नक्षत्र र पाउ यही हुन्छ।",
     differs: "आधुनिक गणितबाट चन्द्रमा निकाल्ने एपमा राशि {r}, नक्षत्र {n}, पाउ {p} देखिन्छ।",
@@ -102,6 +104,7 @@ export function render(birth: Birth, range: RangeFile, lang: Locale): string | n
   const day = k.beforeSunrise ? `<p>${t.weekday.replace("{d}", weekdayName(weekday, lang)).replace("{p}", weekdayName((weekday + 6) % 7, lang))}</p>` : "";
 
   return `
+<p class="warn">${t.trial}</p>
 <dl class="facts">
 <div><dt>${t.lagna}</dt><dd>${w.signs[k.facts.lagna]}</dd></div>
 <div><dt>${t.rashi}</dt><dd>${w.signs[k.facts.rashi]}</dd></div>
