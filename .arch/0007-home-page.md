@@ -65,4 +65,5 @@ draws it inline (outlines, so no font to load); on the home page the eyes
 look round once, by CSS alone, and glance again on hover or focus, as in
 every tool's header. They stay still under reduced motion. The tab
 icon is the eyes on red. `brand/` holds both as files for other uses. The
-Patro app keeps its own icon.
+Patro app's icon is the same eyes, by the owner's decision of 2026-12-23
+(`apps/mobile/scripts/icons.sh` draws its files; it was a cream प before).
