@@ -39,7 +39,21 @@ if (document.documentElement.dataset.builtDay !== day) {
   // Text that names the build day (the home page's first question) would be
   // wrong now; the hero is corrected, the rest is hidden.
   for (const el of document.querySelectorAll<HTMLElement>("[data-built-day-only]")) el.hidden = true;
-  void correctHero();
+  correctHero().catch(hideStaleDate);
+}
+
+/** With no data to correct it, another day's date must not stand as today's. */
+function hideStaleDate(): void {
+  const hero = document.querySelector<HTMLElement>("[data-live]");
+  if (!hero) return;
+  for (const el of hero.querySelectorAll<HTMLElement>("[data-field]")) el.textContent = "";
+  const set = (field: string, text: string) => ((hero.querySelector(`[data-field="${field}"]`) as HTMLElement).textContent = text);
+  set("weekday", weekdayName(weekdayOf(day), lang));
+  set("ad", formatADDate(day, lang));
+  set("label", t.todayFailed);
+  set("festival", t.todayFailed);
+  document.querySelector('[aria-current="date"]')?.classList.remove("today");
+  document.querySelector('[aria-current="date"]')?.removeAttribute("aria-current");
 }
 
 async function correctHero(): Promise<void> {
