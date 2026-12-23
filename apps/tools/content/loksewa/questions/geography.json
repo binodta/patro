@@ -1,0 +1,1014 @@
+[
+ {
+  "n": 4001,
+  "slug": "planet-closest-to-the-sun",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सूर्यको सबैभन्दा नजिकको ग्रह कुन हो?",
+   "en": "Which planet is closest to the Sun?"
+  },
+  "options": [
+   {
+    "ne": "शुक्र",
+    "en": "Venus"
+   },
+   {
+    "ne": "मङ्गल",
+    "en": "Mars"
+   },
+   {
+    "ne": "बुध",
+    "en": "Mercury"
+   },
+   {
+    "ne": "पृथ्वी",
+    "en": "Earth"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सूर्यबाट क्रमशः बुध, शुक्र, पृथ्वी र मङ्गल पर्छन्। बुध आठ ग्रहमध्ये सबैभन्दा सानो पनि हो।",
+   "en": "In order from the Sun come Mercury, Venus, Earth and Mars. Mercury is also the smallest of the eight planets."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=101",
+   "page": 101
+  }
+ },
+ {
+  "n": 4002,
+  "slug": "largest-planet-in-the-solar-system",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सौर्यमण्डलको सबैभन्दा ठुलो ग्रह कुन हो?",
+   "en": "Which is the largest planet in the solar system?"
+  },
+  "options": [
+   {
+    "ne": "बृहस्पति",
+    "en": "Jupiter"
+   },
+   {
+    "ne": "शनि",
+    "en": "Saturn"
+   },
+   {
+    "ne": "अरुण (युरेनस)",
+    "en": "Uranus"
+   },
+   {
+    "ne": "वरुण (नेप्च्युन)",
+    "en": "Neptune"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "बृहस्पति सबैभन्दा ठुलो र शनि दोस्रो ठुलो ग्रह हो। दुवै मुख्यतः हाइड्रोजन र हिलियमले बनेका छन्।",
+   "en": "Jupiter is the largest and Saturn the second largest. Both are made mainly of hydrogen and helium."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=384",
+   "page": 384
+  }
+ },
+ {
+  "n": 4003,
+  "slug": "asteroid-belt-between-which-planets",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्षुद्रग्रह पट्टी (asteroid belt) कुन दुई ग्रहका कक्षबिच पर्छ?",
+   "en": "The asteroid belt lies between the orbits of which two planets?"
+  },
+  "options": [
+   {
+    "ne": "पृथ्वी र मङ्गल",
+    "en": "Earth and Mars"
+   },
+   {
+    "ne": "बृहस्पति र शनि",
+    "en": "Jupiter and Saturn"
+   },
+   {
+    "ne": "शुक्र र पृथ्वी",
+    "en": "Venus and Earth"
+   },
+   {
+    "ne": "मङ्गल र बृहस्पति",
+    "en": "Mars and Jupiter"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "अधिकांश क्षुद्रग्रह मङ्गल र बृहस्पतिका कक्षबिच सूर्यलाई परिक्रमा गर्छन्। यसैले यो पट्टी भित्री चट्टानी ग्रह र बाहिरी विशाल ग्रहको बिचमा पर्छ।",
+   "en": "Most asteroids orbit the Sun between Mars and Jupiter, so the belt separates the inner rocky planets from the outer giant planets."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=110",
+   "page": 110
+  }
+ },
+ {
+  "n": 4004,
+  "slug": "time-for-sunlight-to-reach-earth",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सूर्यको प्रकाश पृथ्वीमा आइपुग्न करिब कति समय लाग्छ?",
+   "en": "About how long does sunlight take to reach the Earth?"
+  },
+  "options": [
+   {
+    "ne": "८ सेकेन्ड",
+    "en": "8 seconds"
+   },
+   {
+    "ne": "८ मिनेट",
+    "en": "8 minutes"
+   },
+   {
+    "ne": "८ घण्टा",
+    "en": "8 hours"
+   },
+   {
+    "ne": "८ दिन",
+    "en": "8 days"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पृथ्वी र सूर्यबिचको औसत दुरी करिब १५ करोड किलोमिटर छ। प्रकाशले यो दुरी ८ मिनेटभन्दा अलि बढीमा पार गर्छ।",
+   "en": "The Earth is on average about 150 million kilometres from the Sun. Light covers that distance in slightly more than 8 minutes."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=37",
+   "page": 37
+  }
+ },
+ {
+  "n": 4005,
+  "slug": "cause-of-the-seasons",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पृथ्वीमा ऋतु परिवर्तन हुनुको मुख्य कारण के हो?",
+   "en": "What is the main cause of the change of seasons on the Earth?"
+  },
+  "options": [
+   {
+    "ne": "सूर्यबाट पृथ्वीको दुरी घटबढ हुनु",
+    "en": "The Earth moving nearer to and farther from the Sun"
+   },
+   {
+    "ne": "पृथ्वी आफ्नो अक्षमा दैनिक घुम्नु",
+    "en": "The Earth spinning daily on its axis"
+   },
+   {
+    "ne": "चन्द्रमाले पृथ्वीलाई परिक्रमा गर्नु",
+    "en": "The Moon revolving around the Earth"
+   },
+   {
+    "ne": "ढल्किएको अक्षसहित पृथ्वीले सूर्यलाई परिक्रमा गर्नु",
+    "en": "The Earth revolving around the Sun with its axis tilted"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पृथ्वीको अक्ष कक्षको सतहसँग ६६.५ डिग्री कोणमा, अर्थात् ठाडो रेखाबाट २३.५ डिग्री, ढल्किएको छ। त्यसैले परिक्रमा गर्दा सूर्यको किरण कहिले उत्तरी र कहिले दक्षिणी गोलार्धमा सिधा पर्छ। दैनिक घुमाइले भने दिन र रात हुन्छ।",
+   "en": "The axis makes an angle of 66.5 degrees with the plane of the orbit, that is, 23.5 degrees from the vertical. So as the Earth revolves, the direct rays fall on the northern hemisphere for part of the year and the southern for the other. The daily spin causes day and night."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=130",
+   "page": 130
+  }
+ },
+ {
+  "n": 4006,
+  "slug": "longest-day-in-the-northern-hemisphere",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "उत्तरी गोलार्धमा वर्षको सबैभन्दा लामो दिन कहिले पर्छ?",
+   "en": "When is the longest day of the year in the northern hemisphere?"
+  },
+  "options": [
+   {
+    "ne": "मार्च २१",
+    "en": "21 March"
+   },
+   {
+    "ne": "जुन २१",
+    "en": "21 June"
+   },
+   {
+    "ne": "सेप्टेम्बर २३",
+    "en": "23 September"
+   },
+   {
+    "ne": "डिसेम्बर २२",
+    "en": "22 December"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "जुन २१ मा सूर्यको किरण कर्कट रेखामा सिधा पर्छ, त्यसैले उत्तरी गोलार्धमा दिन सबैभन्दा लामो हुन्छ। मार्च २१ र सेप्टेम्बर २३ मा दिन र रात बराबर हुन्छन्।",
+   "en": "On 21 June the Sun is directly over the Tropic of Cancer, so the day is longest in the northern hemisphere. On 21 March and 23 September day and night are equal."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=130",
+   "page": 130
+  }
+ },
+ {
+  "n": 4007,
+  "slug": "when-a-lunar-eclipse-happens",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "चन्द्रग्रहण कहिले लाग्छ?",
+   "en": "When does a lunar eclipse happen?"
+  },
+  "options": [
+   {
+    "ne": "चन्द्रमा पृथ्वीको छायाँमा पर्दा",
+    "en": "When the Moon passes into the Earth's shadow"
+   },
+   {
+    "ne": "चन्द्रमा सूर्य र पृथ्वीको बिचमा पर्दा",
+    "en": "When the Moon comes between the Sun and the Earth"
+   },
+   {
+    "ne": "सूर्य पृथ्वी र चन्द्रमाको बिचमा पर्दा",
+    "en": "When the Sun comes between the Earth and the Moon"
+   },
+   {
+    "ne": "पृथ्वी चन्द्रमाको छायाँमा पर्दा",
+    "en": "When the Earth passes into the Moon's shadow"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "पृथ्वी सूर्य र चन्द्रमाको बिचमा पर्दा चन्द्रमामा पृथ्वीको छायाँ पर्छ, त्यसैले चन्द्रग्रहण पूर्णिमामा मात्र लाग्न सक्छ। चन्द्रमा बिचमा पर्दा भने सूर्यग्रहण लाग्छ।",
+   "en": "When the Earth is between the Sun and the Moon, its shadow falls on the Moon, so a lunar eclipse can happen only at full moon. When the Moon is in between, it is a solar eclipse."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=144",
+   "page": 144
+  }
+ },
+ {
+  "n": 4008,
+  "slug": "why-we-see-one-side-of-the-moon",
+  "topic": "geo/solar",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पृथ्वीबाट सधैँ चन्द्रमाको एउटै पाटो देखिनुको कारण के हो?",
+   "en": "Why do we always see the same side of the Moon from the Earth?"
+  },
+  "options": [
+   {
+    "ne": "चन्द्रमा आफ्नो अक्षमा नघुम्नु",
+    "en": "The Moon does not spin on its axis"
+   },
+   {
+    "ne": "चन्द्रमाको अर्को पाटोमा कहिल्यै घाम नपर्नु",
+    "en": "The Sun never shines on the other side"
+   },
+   {
+    "ne": "चन्द्रमाको परिभ्रमण र परिक्रमाको समय बराबर हुनु",
+    "en": "The Moon spins once in the time it takes to go round the Earth"
+   },
+   {
+    "ne": "पृथ्वी र चन्द्रमाको आकार बराबर हुनु",
+    "en": "The Earth and the Moon are the same size"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "चन्द्रमाले पृथ्वीलाई एक फन्को लगाउँदा आफ्नो अक्षमा पनि ठिक एक फन्को घुम्छ। त्यसैले एउटै पाटो पृथ्वीतिर फर्किरहन्छ। अर्को पाटोमा पनि घाम भने लाग्छ।",
+   "en": "The Moon turns once on its axis in exactly the time it takes to go once around the Earth, so the same side keeps facing us. The other side still gets sunlight."
+  },
+  "source": {
+   "doc": "astro",
+   "title": {
+    "ne": "Astronomy 2e, OpenStax (PDF)",
+    "en": "Astronomy 2e, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/astronomy-2e_-_WEB.pdf#page=136",
+   "page": 136
+  }
+ },
+ {
+  "n": 4009,
+  "slug": "time-for-one-degree-of-longitude",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "एक डिग्री देशान्तर बराबर कति समयको फरक पर्छ?",
+   "en": "How much time difference is there for one degree of longitude?"
+  },
+  "options": [
+   {
+    "ne": "१ मिनेट",
+    "en": "1 minute"
+   },
+   {
+    "ne": "४ मिनेट",
+    "en": "4 minutes"
+   },
+   {
+    "ne": "१५ मिनेट",
+    "en": "15 minutes"
+   },
+   {
+    "ne": "६० मिनेट",
+    "en": "60 minutes"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "पृथ्वी २४ घण्टामा ३६० डिग्री घुम्छ, अर्थात् एक घण्टामा १५ डिग्री। त्यसैले एक डिग्रीलाई ६० ÷ १५ = ४ मिनेट लाग्छ।",
+   "en": "The Earth turns 360 degrees in 24 hours, which is 15 degrees an hour. One degree therefore takes 60 ÷ 15 = 4 minutes."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=143",
+   "page": 143
+  }
+ },
+ {
+  "n": 4010,
+  "slug": "international-date-line-longitude",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अन्तर्राष्ट्रिय तिथि रेखा सामान्यतः कति डिग्री देशान्तरमा मानिन्छ?",
+   "en": "Along which longitude does the International Date Line generally run?"
+  },
+  "options": [
+   {
+    "ne": "०°",
+    "en": "0°"
+   },
+   {
+    "ne": "९०°",
+    "en": "90°"
+   },
+   {
+    "ne": "१२०°",
+    "en": "120°"
+   },
+   {
+    "ne": "१८०°",
+    "en": "180°"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "१८० डिग्री देशान्तर पार गर्दा मिति एक दिन फरक पर्छ। एउटै देशभित्र मिति फरक नपरोस् भनेर यो रेखा केही ठाउँमा बाङ्गोटिङ्गो पारिएको छ।",
+   "en": "Crossing the 180-degree meridian changes the date by one day. The line bends in places so that one country does not have two dates."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=129",
+   "page": 129
+  }
+ },
+ {
+  "n": 4011,
+  "slug": "ocean-of-the-mariana-trench",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मरियाना ट्रेन्च कुन महासागरमा पर्छ?",
+   "en": "In which ocean is the Mariana Trench?"
+  },
+  "options": [
+   {
+    "ne": "प्रशान्त महासागर",
+    "en": "Pacific Ocean"
+   },
+   {
+    "ne": "आन्ध्र महासागर",
+    "en": "Atlantic Ocean"
+   },
+   {
+    "ne": "हिन्द महासागर",
+    "en": "Indian Ocean"
+   },
+   {
+    "ne": "सुमेरु महासागर",
+    "en": "Arctic Ocean"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "मरियाना ट्रेन्च विश्वकै सबैभन्दा गहिरो भाग हो र प्रशान्त महासागरमा पर्छ। प्रशान्त महासागर सबैभन्दा ठुलो महासागर पनि हो।",
+   "en": "The Mariana Trench is the deepest part of any ocean and lies in the Pacific, which is also the largest ocean."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=150",
+   "page": 150
+  }
+ },
+ {
+  "n": 4012,
+  "slug": "longest-mountain-range-on-land",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "विश्वको जमिनमाथिको सबैभन्दा लामो पर्वतमाला कुन हो?",
+   "en": "Which is the longest mountain range on land in the world?"
+  },
+  "options": [
+   {
+    "ne": "हिमालय",
+    "en": "Himalaya"
+   },
+   {
+    "ne": "रक्की",
+    "en": "Rocky Mountains"
+   },
+   {
+    "ne": "एन्डिज",
+    "en": "Andes"
+   },
+   {
+    "ne": "आल्प्स",
+    "en": "Alps"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "दक्षिण अमेरिकाको पश्चिमी किनारमा रहेको एन्डिज करिब ७,००० किलोमिटर लामो छ। हिमालय सबैभन्दा अग्लो हो तर लम्बाइ करिब २,५०० किलोमिटर मात्र छ।",
+   "en": "The Andes run about 7,000 kilometres along the west of South America. The Himalaya is the highest range but only about 2,500 kilometres long."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=163",
+   "page": 163
+  }
+ },
+ {
+  "n": 4013,
+  "slug": "second-largest-continent",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "क्षेत्रफलका हिसाबले विश्वको दोस्रो ठुलो महादेश कुन हो?",
+   "en": "Which is the second largest continent by area?"
+  },
+  "options": [
+   {
+    "ne": "एसिया",
+    "en": "Asia"
+   },
+   {
+    "ne": "उत्तर अमेरिका",
+    "en": "North America"
+   },
+   {
+    "ne": "युरोप",
+    "en": "Europe"
+   },
+   {
+    "ne": "अफ्रिका",
+    "en": "Africa"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "एसिया पहिलो, अफ्रिका दोस्रो र उत्तर अमेरिका तेस्रो ठुलो महादेश हुन्। अफ्रिकालाई भूमध्यरेखाले झन्डै बिचबाट काटेको छ।",
+   "en": "Asia is the largest, Africa second and North America third. The Equator crosses Africa almost through its middle."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=145",
+   "page": 145
+  }
+ },
+ {
+  "n": 4014,
+  "slug": "instrument-that-records-earthquakes",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "भूकम्प मापन गर्न कुन उपकरण प्रयोग गरिन्छ?",
+   "en": "Which instrument is used to record earthquakes?"
+  },
+  "options": [
+   {
+    "ne": "ब्यारोमिटर",
+    "en": "Barometer"
+   },
+   {
+    "ne": "हाइग्रोमिटर",
+    "en": "Hygrometer"
+   },
+   {
+    "ne": "सिस्मोग्राफ",
+    "en": "Seismograph"
+   },
+   {
+    "ne": "एनिमोमिटर",
+    "en": "Anemometer"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सिस्मोग्राफले जमिनको कम्पन रेकर्ड गर्छ। ब्यारोमिटरले वायुको चाप, हाइग्रोमिटरले आर्द्रता र एनिमोमिटरले हावाको वेग नाप्छ।",
+   "en": "A seismograph records the shaking of the ground. A barometer measures air pressure, a hygrometer humidity and an anemometer wind speed."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=172",
+   "page": 172
+  }
+ },
+ {
+  "n": 4015,
+  "slug": "point-above-the-focus-of-an-earthquake",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "भूकम्पको उद्गमविन्दुको ठिक माथि पृथ्वीको सतहमा पर्ने स्थानलाई के भनिन्छ?",
+   "en": "What is the point on the Earth's surface directly above the focus of an earthquake called?"
+  },
+  "options": [
+   {
+    "ne": "पराकम्पन (aftershock)",
+    "en": "Aftershock"
+   },
+   {
+    "ne": "केन्द्रविन्दु (epicentre)",
+    "en": "Epicentre"
+   },
+   {
+    "ne": "क्रेटर (crater)",
+    "en": "Crater"
+   },
+   {
+    "ne": "भूगर्भीय प्लेट (plate)",
+    "en": "Plate"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "भूकम्प जमिनमुनि जहाँ उत्पन्न हुन्छ त्यो उद्गमविन्दु (focus) हो, र त्यसको ठिक माथिको सतह केन्द्रविन्दु हो। पराकम्पन मुख्य भूकम्पपछि आउने साना भूकम्प हुन्।",
+   "en": "The place underground where an earthquake starts is the focus, and the surface directly above it is the epicentre. Aftershocks are the smaller quakes that follow the main one."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=172",
+   "page": 172
+  }
+ },
+ {
+  "n": 4016,
+  "slug": "example-of-a-block-mountain",
+  "topic": "geo/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलकामध्ये कुन ढिक्के पहाड (block mountain) को उदाहरण हो?",
+   "en": "Which of these is an example of a block mountain?"
+  },
+  "options": [
+   {
+    "ne": "सतपुरा",
+    "en": "Satpura"
+   },
+   {
+    "ne": "हिमालय",
+    "en": "Himalaya"
+   },
+   {
+    "ne": "आल्प्स",
+    "en": "Alps"
+   },
+   {
+    "ne": "रक्की",
+    "en": "Rocky Mountains"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "भारतको नर्मदा नदी आसपासको सतपुरा ढिक्के पहाड हो। जमिन एक्कासि माथि उठ्दा वा छेउको जमिन भासिँदा यस्ता पहाड बन्छन्। हिमालय, आल्प्स र रक्की मोडदार (fold) पहाड हुन्।",
+   "en": "The Satpura, by India's Narmada river, is a block mountain, formed when land is pushed up or the land beside it sinks. The Himalaya, Alps and Rockies are fold mountains."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=134",
+   "page": 134
+  }
+ },
+ {
+  "n": 4017,
+  "slug": "nepal-standard-time-meridian",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको प्रामाणिक समय कुन देशान्तरका आधारमा निर्धारण गरिएको छ?",
+   "en": "Nepal's standard time is based on which longitude?"
+  },
+  "options": [
+   {
+    "ne": "८२° १५' पूर्व",
+    "en": "82° 15' East"
+   },
+   {
+    "ne": "८४° १५' पूर्व",
+    "en": "84° 15' East"
+   },
+   {
+    "ne": "८६° १५' पूर्व",
+    "en": "86° 15' East"
+   },
+   {
+    "ne": "८८° १५' पूर्व",
+    "en": "88° 15' East"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "गौरीशङ्कर हिमाल भएर जाने ८६ डिग्री १५ मिनेट पूर्वी देशान्तर आधार हो। ८६.२५ × ४ मिनेट = ३४५ मिनेट हुने हुनाले नेपालको समय ग्रिनविचभन्दा ५ घण्टा ४५ मिनेट अगाडि छ।",
+   "en": "It is based on 86 degrees 15 minutes East, through Mount Gaurishankar. As 86.25 × 4 minutes = 345 minutes, Nepal is 5 hours 45 minutes ahead of Greenwich."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=129",
+   "page": 129
+  }
+ },
+ {
+  "n": 4018,
+  "slug": "share-of-nepal-that-is-hills",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको कुल भूभागको करिब कति प्रतिशत पहाडी प्रदेशले ओगटेको छ?",
+   "en": "About what percentage of Nepal's land is in the Hill region?"
+  },
+  "options": [
+   {
+    "ne": "१५%",
+    "en": "15%"
+   },
+   {
+    "ne": "१७%",
+    "en": "17%"
+   },
+   {
+    "ne": "५०%",
+    "en": "50%"
+   },
+   {
+    "ne": "६८%",
+    "en": "68%"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "पहाडी प्रदेशले करिब ६८ प्रतिशत, तराईले १७ प्रतिशत र हिमाली प्रदेशले १५ प्रतिशत भूभाग ओगटेको छ।",
+   "en": "The Hills cover about 68 percent, the Terai 17 percent and the Mountains 15 percent."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=155",
+   "page": 155
+  }
+ },
+ {
+  "n": 4019,
+  "slug": "longest-river-of-nepal",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको सबैभन्दा लामो नदी कुन हो?",
+   "en": "Which is the longest river of Nepal?"
+  },
+  "options": [
+   {
+    "ne": "कर्णाली",
+    "en": "Karnali"
+   },
+   {
+    "ne": "कोसी",
+    "en": "Koshi"
+   },
+   {
+    "ne": "गण्डकी",
+    "en": "Gandaki"
+   },
+   {
+    "ne": "मेची",
+    "en": "Mechi"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "कर्णाली सबैभन्दा लामो, कोसी सबैभन्दा ठुलो र गण्डकी सबैभन्दा गहिरो नदी मानिन्छ। भारतमा पुगेपछि कर्णालीलाई घाँघरा भनिन्छ।",
+   "en": "The Karnali is counted as the longest river, the Koshi the largest and the Gandaki the deepest. In India the Karnali is called the Ghaghara."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=162",
+   "page": 162
+  }
+ },
+ {
+  "n": 4020,
+  "slug": "river-that-rises-in-the-himalaya",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "तलकामध्ये कुन नदी हिमालय क्षेत्रबाट उत्पत्ति भएको हो?",
+   "en": "Which of these rivers rises in the Himalaya?"
+  },
+  "options": [
+   {
+    "ne": "बागमती",
+    "en": "Bagmati"
+   },
+   {
+    "ne": "सप्तकोसी",
+    "en": "Saptakoshi"
+   },
+   {
+    "ne": "रातु",
+    "en": "Ratu"
+   },
+   {
+    "ne": "कमला",
+    "en": "Kamala"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सप्तकोसी, सप्तगण्डकी र कर्णाली हिमालयबाट निस्कने पहिलो स्तरका नदी हुन्। पाठ्यपुस्तकअनुसार बागमती र कमला मध्य पहाडी तथा महाभारत क्षेत्रबाट र रातु चुरेबाट निस्कन्छन्।",
+   "en": "The Saptakoshi, Saptagandaki and Karnali are first-grade rivers that rise in the Himalaya. According to the textbook, the Bagmati and Kamala rise in the mid-hills and Mahabharat area and the Ratu in the Chure."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=161",
+   "page": 161
+  }
+ },
+ {
+  "n": 4021,
+  "slug": "where-inner-madhesh-lies",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "भित्री मधेस कुन दुई पर्वत शृङ्खलाको बिचमा पर्छ?",
+   "en": "Inner Madhesh lies between which two ranges?"
+  },
+  "options": [
+   {
+    "ne": "महाभारत र मुख्य हिमाल",
+    "en": "Mahabharat and the main Himalaya"
+   },
+   {
+    "ne": "मुख्य हिमाल र सीमान्त हिमाल",
+    "en": "The main and the bordering Himalaya"
+   },
+   {
+    "ne": "चुरे र महाभारत",
+    "en": "Chure and Mahabharat"
+   },
+   {
+    "ne": "भावर र चुरे",
+    "en": "Bhabar and Chure"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "भित्री मधेस उत्तरमा महाभारत र दक्षिणमा चुरे पर्वतका बिचका समथर उपत्यका हुन्। भावर भने चुरेको दक्षिणमा पर्छ।",
+   "en": "Inner Madhesh is the flat valleys between the Mahabharat to the north and the Chure to the south. The Bhabar lies south of the Chure."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=132",
+   "page": 132
+  }
+ },
+ {
+  "n": 4022,
+  "slug": "sea-that-was-where-the-himalaya-is",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अहिले हिमालय भएको ठाउँमा पहिले कुन सागर थियो?",
+   "en": "Which sea once lay where the Himalaya now stands?"
+  },
+  "options": [
+   {
+    "ne": "अरब सागर",
+    "en": "Arabian Sea"
+   },
+   {
+    "ne": "टेथिस सागर",
+    "en": "Tethys Sea"
+   },
+   {
+    "ne": "क्यास्पियन सागर",
+    "en": "Caspian Sea"
+   },
+   {
+    "ne": "मृत सागर",
+    "en": "Dead Sea"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "टेथिस सागरको पिँधमा जम्मा भएका चट्टान पृथ्वीको आन्तरिक हलचलले माथि उठेर हिमालय बनेको हो।",
+   "en": "Rocks laid down on the bed of the Tethys Sea were pushed up by movements inside the Earth to form the Himalaya."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=131",
+   "page": 131
+  }
+ },
+ {
+  "n": 4023,
+  "slug": "eight-thousanders-in-nepal",
+  "topic": "geo/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "विश्वका ८,००० मिटरभन्दा अग्ला १४ हिमशिखरमध्ये कतिओटा नेपालमा पर्छन्?",
+   "en": "Of the world's 14 peaks above 8,000 metres, how many are in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "६",
+    "en": "6"
+   },
+   {
+    "ne": "७",
+    "en": "7"
+   },
+   {
+    "ne": "८",
+    "en": "8"
+   },
+   {
+    "ne": "१०",
+    "en": "10"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सगरमाथा, कञ्चनजङ्घा, ल्होत्से, मकालु, चोयु, धौलागिरि, मनास्लु र अन्नपूर्ण गरी आठओटा पर्छन्। नेपालले सन् २०२५ मा छओटा सहायक शिखर थपी आफ्नो सूचीमा १४ पुर्‍याएको छ, तर तिनले अन्तर्राष्ट्रिय मान्यता पाइसकेका छैनन्।",
+   "en": "There are eight: Sagarmatha (Everest), Kanchenjunga, Lhotse, Makalu, Cho Oyu, Dhaulagiri, Manaslu and Annapurna. In 2025 Nepal added six subsidiary peaks, making 14 on its own list, but these are not yet recognised internationally."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=155",
+   "page": 155
+  }
+ }
+]

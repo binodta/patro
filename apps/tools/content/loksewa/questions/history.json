@@ -1,0 +1,1190 @@
+[
+ {
+  "n": 5001,
+  "slug": "who-improved-the-steam-engine",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "औद्योगिक क्रान्तिका बेला कारखानामा प्रयोग भएको सुधारिएको बाफ इन्जिन कसले बनाएका थिए?",
+   "en": "Who designed the improved steam engine that factories used in the Industrial Revolution?"
+  },
+  "options": [
+   {
+    "ne": "एडम स्मिथ",
+    "en": "Adam Smith"
+   },
+   {
+    "ne": "रोबर्ट फुल्टन",
+    "en": "Robert Fulton"
+   },
+   {
+    "ne": "जेम्स वाट",
+    "en": "James Watt"
+   },
+   {
+    "ne": "थोमस सेभरी",
+    "en": "Thomas Savery"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सेभरीले १६९८ मा खानीको पानी तान्ने बाफ इन्जिन बनाएका थिए। जेम्स वाटले त्यसपछिका इन्जिनलाई धेरै सुधारे, र १७७६ सम्ममा बेलायती कारखानामा तिनको प्रयोग हुन थाल्यो।",
+   "en": "Savery built a steam engine to pump water from mines in 1698. James Watt later made the engine far better, and by 1776 British factories were using his design."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=246",
+   "page": 246
+  }
+ },
+ {
+  "n": 5002,
+  "slug": "first-country-to-industrialise",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "औद्योगिक क्रान्ति सबैभन्दा पहिले कुन देशमा सुरु भयो?",
+   "en": "In which country did the Industrial Revolution begin?"
+  },
+  "options": [
+   {
+    "ne": "बेलायत",
+    "en": "Britain"
+   },
+   {
+    "ne": "फ्रान्स",
+    "en": "France"
+   },
+   {
+    "ne": "जर्मनी",
+    "en": "Germany"
+   },
+   {
+    "ne": "अमेरिका",
+    "en": "United States"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "अठारौँ शताब्दीको उत्तरार्धमा बेलायतमा हातले गर्ने कामको ठाउँ मेसिन र कारखानाले लिए। त्यसको परिणामस्वरूप उत्पादन र सहरको जनसङ्ख्या बढ्यो।",
+   "en": "In Britain in the late 18th century, machines and factories took over from work done by hand. As a result, both output and the population of cities grew."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=339",
+   "page": 339
+  }
+ },
+ {
+  "n": 5003,
+  "slug": "year-of-american-declaration-of-independence",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "अमेरिकाले बेलायतबाट स्वतन्त्रताको घोषणा कहिले गरेको थियो?",
+   "en": "In which year did America declare its independence from Britain?"
+  },
+  "options": [
+   {
+    "ne": "सन् १७६५",
+    "en": "1765 AD"
+   },
+   {
+    "ne": "सन् १७७६",
+    "en": "1776 AD"
+   },
+   {
+    "ne": "सन् १७८३",
+    "en": "1783 AD"
+   },
+   {
+    "ne": "सन् १७८९",
+    "en": "1789 AD"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "सन् १७७६ मा स्वतन्त्रताको घोषणा भयो। युद्ध सन् १७८३ को पेरिस सन्धिपछि मात्र औपचारिक रूपमा सकियो। सन् १७६५ को स्ट्याम्प एक्टजस्ता कर विद्रोहका कारण थिए।",
+   "en": "Independence was declared in 1776, but the war formally ended only with the Treaty of Paris in 1783. Taxes such as the Stamp Act of 1765 were among its causes."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=274",
+   "page": 274
+  }
+ },
+ {
+  "n": 5004,
+  "slug": "event-marked-on-14-july-1789",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "फ्रान्सेली क्रान्तिका क्रममा सन् १७८९ जुलाई १४ मा के भएको थियो?",
+   "en": "What happened on 14 July 1789 in the French Revolution?"
+  },
+  "options": [
+   {
+    "ne": "राजा लुई सोह्रौँलाई मृत्युदण्ड दिइयो",
+    "en": "King Louis XVI was executed"
+   },
+   {
+    "ne": "नेपोलियन सम्राट् बने",
+    "en": "Napoleon became emperor"
+   },
+   {
+    "ne": "वाटर्लुको युद्ध भयो",
+    "en": "The Battle of Waterloo was fought"
+   },
+   {
+    "ne": "जनताले बास्टिल किल्ला कब्जा गरे",
+    "en": "The people stormed the Bastille"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "बास्टिल राजाको निरङ्कुशताको प्रतीक थियो, त्यसैले जुलाई १४ फ्रान्सको राष्ट्रिय दिवस हो। लुईलाई १७९३ मा मृत्युदण्ड दिइयो र नेपोलियन १८०४ मा सम्राट् बने।",
+   "en": "The Bastille stood for the king's absolute power, and 14 July is France's national day. Louis was executed in 1793 and Napoleon became emperor in 1804."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=272",
+   "page": 272
+  }
+ },
+ {
+  "n": 5005,
+  "slug": "leader-of-the-october-revolution",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९१७ को रुसको अक्टोबर क्रान्तिको नेतृत्व कसले गरेका थिए?",
+   "en": "Who led the October Revolution of 1917 in Russia?"
+  },
+  "options": [
+   {
+    "ne": "जोसेफ स्टालिन",
+    "en": "Joseph Stalin"
+   },
+   {
+    "ne": "भ्लादिमिर लेनिन",
+    "en": "Vladimir Lenin"
+   },
+   {
+    "ne": "अलेक्जेन्डर केरेन्स्की",
+    "en": "Alexander Kerensky"
+   },
+   {
+    "ne": "निकोलस द्वितीय",
+    "en": "Nicholas II"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "लेनिनको नेतृत्वमा बोल्सेभिकहरूले केरेन्स्कीको अन्तरिम सरकारबाट सत्ता लिए। त्यसअघि त्यही वर्ष जार निकोलस द्वितीयले गद्दी छोडेका थिए।",
+   "en": "Led by Lenin, the Bolsheviks took power from Kerensky's provisional government. Tsar Nicholas II had given up the throne earlier that year."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=473",
+   "page": 473
+  }
+ },
+ {
+  "n": 5006,
+  "slug": "assassination-that-started-world-war-one",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रथम विश्वयुद्धको तत्कालीन कारण के थियो?",
+   "en": "What was the immediate cause of the First World War?"
+  },
+  "options": [
+   {
+    "ne": "अस्ट्रिया-हङ्गेरीका युवराजको साराजेभोमा हत्या",
+    "en": "The assassination of Austria-Hungary's heir to the throne in Sarajevo"
+   },
+   {
+    "ne": "जर्मनीद्वारा पोल्यान्डमाथि आक्रमण",
+    "en": "Germany's attack on Poland"
+   },
+   {
+    "ne": "जापानद्वारा पर्ल हार्बरमाथि आक्रमण",
+    "en": "Japan's attack on Pearl Harbor"
+   },
+   {
+    "ne": "रुसको अक्टोबर क्रान्ति",
+    "en": "Russia's October Revolution"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "सन् १९१४ जुन २८ मा आर्कड्युक फ्रान्ज फर्डिनान्डको हत्या भएको एक महिनापछि अस्ट्रिया-हङ्गेरीले सर्बियामाथि आक्रमण गर्‍यो। पोल्यान्ड र पर्ल हार्बर दोस्रो विश्वयुद्धका घटना हुन्।",
+   "en": "A month after Archduke Franz Ferdinand was killed on 28 June 1914, Austria-Hungary attacked Serbia. Poland and Pearl Harbor belong to the Second World War."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=204",
+   "page": 204
+  }
+ },
+ {
+  "n": 5007,
+  "slug": "year-league-of-nations-was-founded",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रथम विश्वयुद्धपछि राष्ट्रसङ्घ (League of Nations) को स्थापना कहिले भयो?",
+   "en": "When was the League of Nations founded after the First World War?"
+  },
+  "options": [
+   {
+    "ne": "सन् १९१४",
+    "en": "1914 AD"
+   },
+   {
+    "ne": "सन् १९२०",
+    "en": "1920 AD"
+   },
+   {
+    "ne": "सन् १९३९",
+    "en": "1939 AD"
+   },
+   {
+    "ne": "सन् १९४५",
+    "en": "1945 AD"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "विश्व शान्ति कायम गर्न अमेरिकी राष्ट्रपति वुड्रो विल्सनको पहलमा सन् १९२० जनवरी १० मा राष्ट्रसङ्घ बन्यो। संयुक्त राष्ट्रसङ्घ भने सन् १९४५ मा स्थापना भएको हो।",
+   "en": "The League was formed on 10 January 1920, on the initiative of US President Woodrow Wilson, to keep world peace. The United Nations was founded in 1945."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=207",
+   "page": 207
+  }
+ },
+ {
+  "n": 5008,
+  "slug": "country-blamed-by-treaty-of-versailles",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "सन् १९१९ को भर्साइल सन्धिले कुन देशलाई युद्धको दोषी ठहराई क्षतिपूर्ति तिराएको थियो?",
+   "en": "Which country did the 1919 Treaty of Versailles hold guilty of the war and make pay reparations?"
+  },
+  "options": [
+   {
+    "ne": "अस्ट्रिया-हङ्गेरी",
+    "en": "Austria-Hungary"
+   },
+   {
+    "ne": "टर्की",
+    "en": "Turkey"
+   },
+   {
+    "ne": "जर्मनी",
+    "en": "Germany"
+   },
+   {
+    "ne": "इटाली",
+    "en": "Italy"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "सन्धिको धारा २३१ ले जर्मनीलाई जिम्मेवार ठहरायो र उसको भूभाग र सेना पनि घटायो। यसबाट जन्मेको अपमान र बदलाको भावना दोस्रो विश्वयुद्धको एउटा कारण बन्यो।",
+   "en": "Article 231 held Germany responsible, and the treaty also cut its land and army. The resulting humiliation and wish for revenge became one cause of the Second World War."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=207",
+   "page": 207
+  }
+ },
+ {
+  "n": 5009,
+  "slug": "event-that-started-world-war-two",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "दोस्रो विश्वयुद्ध कुन घटनाबाट सुरु भएको मानिन्छ?",
+   "en": "Which event is taken as the start of the Second World War?"
+  },
+  "options": [
+   {
+    "ne": "जापानद्वारा पर्ल हार्बरमाथि आक्रमण",
+    "en": "Japan's attack on Pearl Harbor"
+   },
+   {
+    "ne": "जर्मनीद्वारा रुसमाथि आक्रमण",
+    "en": "Germany's attack on Russia"
+   },
+   {
+    "ne": "इटालीद्वारा ग्रिसमाथि आक्रमण",
+    "en": "Italy's attack on Greece"
+   },
+   {
+    "ne": "जर्मनीद्वारा पोल्यान्डमाथि आक्रमण",
+    "en": "Germany's attack on Poland"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "सन् १९३९ सेप्टेम्बर १ मा जर्मनीले पोल्यान्डमाथि आक्रमण गरेपछि युद्ध सुरु भयो। ग्रिसमाथिको आक्रमण १९४० मा, रुस र पर्ल हार्बरमाथिको १९४१ मा भएको हो।",
+   "en": "The war began when Germany attacked Poland on 1 September 1939. The attack on Greece came in 1940, and those on Russia and Pearl Harbor in 1941."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=212",
+   "page": 212
+  }
+ },
+ {
+  "n": 5010,
+  "slug": "first-city-hit-by-an-atomic-bomb",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "युद्धमा पहिलो पटक एटम बम कुन सहरमा खसालिएको थियो?",
+   "en": "On which city was an atomic bomb first used in war?"
+  },
+  "options": [
+   {
+    "ne": "हिरोसिमा",
+    "en": "Hiroshima"
+   },
+   {
+    "ne": "नागासाकी",
+    "en": "Nagasaki"
+   },
+   {
+    "ne": "टोकियो",
+    "en": "Tokyo"
+   },
+   {
+    "ne": "बर्लिन",
+    "en": "Berlin"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "अमेरिकाले सन् १९४५ अगस्ट ६ मा हिरोसिमामा र अगस्ट ९ मा नागासाकीमा एटम बम खसाल्यो। त्यसको केही दिनपछि जापानले आत्मसमर्पण गर्‍यो।",
+   "en": "The United States dropped atomic bombs on Hiroshima on 6 August 1945 and Nagasaki on 9 August. Japan surrendered days later."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=213",
+   "page": 213
+  }
+ },
+ {
+  "n": 5011,
+  "slug": "indian-protest-against-the-salt-tax",
+  "topic": "history/world",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "महात्मा गान्धीले सन् १९३० मा २४ दिन पैदल हिँडेर समुद्र किनार पुगी कुन आन्दोलन सुरु गरेका थिए?",
+   "en": "Which movement did Mahatma Gandhi begin in 1930 by walking for 24 days to the sea?"
+  },
+  "options": [
+   {
+    "ne": "भारत छोडो आन्दोलन",
+    "en": "Quit India Movement"
+   },
+   {
+    "ne": "सिपाही विद्रोह",
+    "en": "Sepoy Mutiny"
+   },
+   {
+    "ne": "नुन सत्याग्रह",
+    "en": "Salt Satyagraha"
+   },
+   {
+    "ne": "स्वदेशी आन्दोलन",
+    "en": "Swadeshi Movement"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "नुनमाथिको बेलायती करको विरोधमा गान्धी र उनका अनुयायीले कानुन तोडेर नुन बनाए। यसलाई दाण्डी यात्रा पनि भनिन्छ। भारत छोडो आन्दोलन सन् १९४२ मा भएको हो, र भारत सन् १९४७ मा स्वतन्त्र भयो।",
+   "en": "Gandhi and his followers gathered salt in defiance of the law, to protest against the British salt tax. It is also called the Dandi March. Quit India came in 1942, and India became independent in 1947."
+  },
+  "source": {
+   "doc": "wh2",
+   "title": {
+    "ne": "World History, Volume 2, OpenStax (PDF)",
+    "en": "World History, Volume 2, OpenStax (PDF)"
+   },
+   "url": "https://assets.openstax.org/oscms-prodcms/media/documents/World_History_Volume_2-WEB.pdf#page=514",
+   "page": 514
+  }
+ },
+ {
+  "n": 5012,
+  "slug": "first-kirat-king",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "किरात वंशका पहिला राजा को थिए?",
+   "en": "Who was the first king of the Kirat dynasty?"
+  },
+  "options": [
+   {
+    "ne": "गस्ती",
+    "en": "Gasti"
+   },
+   {
+    "ne": "यलम्बर",
+    "en": "Yalambar"
+   },
+   {
+    "ne": "जितेदास्ती",
+    "en": "Jitedasti"
+   },
+   {
+    "ne": "स्थुङ्को",
+    "en": "Sthunko"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "यलम्बर पहिला र गस्ती अन्तिम किरात राजा हुन्। चौधौँ राजा स्थुङ्कोको पालामा सम्राट् अशोक नेपाल आएको मानिन्छ।",
+   "en": "Yalambar was the first Kirat king and Gasti the last. Emperor Ashoka is believed to have visited Nepal in the time of the fourteenth king, Sthunko."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=102",
+   "page": 102
+  }
+ },
+ {
+  "n": 5013,
+  "slug": "lichhavi-king-of-the-changunarayan-inscription",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "चाँगुनारायणको शिलालेख कुन लिच्छवि राजाले राख्न लगाएका हुन्?",
+   "en": "Which Lichhavi king set up the Changunarayan inscription?"
+  },
+  "options": [
+   {
+    "ne": "जयवर्मा",
+    "en": "Jayavarma"
+   },
+   {
+    "ne": "अंशुवर्मा",
+    "en": "Amshuverma"
+   },
+   {
+    "ne": "नरेन्द्रदेव",
+    "en": "Narendradeva"
+   },
+   {
+    "ne": "मानदेव",
+    "en": "Manadeva"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "यस अभिलेखले गर्दा मानदेवलाई नेपालको पहिलो प्रामाणिक राजा मानिन्छ। नेपालमा मुद्रा (मानाङ्क) को चलन पनि उनकै पालादेखि सुरु भयो।",
+   "en": "Because of this record, Manadeva is regarded as the first king of Nepal proved by evidence. Coins, called Mananka, also began in his reign."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=105",
+   "page": 105
+  }
+ },
+ {
+  "n": 5014,
+  "slug": "word-that-guthi-comes-from",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "गुठी शब्द लिच्छविकालको कुन शब्दबाट बनेको मानिन्छ?",
+   "en": "The word guthi is believed to come from which Lichhavi-period word?"
+  },
+  "options": [
+   {
+    "ne": "गोष्ठी",
+    "en": "Goshthi"
+   },
+   {
+    "ne": "गोपाल",
+    "en": "Gopala"
+   },
+   {
+    "ne": "गण",
+    "en": "Gana"
+   },
+   {
+    "ne": "ग्राम",
+    "en": "Grama"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "लिच्छविकालमा समाजका मानिसले मिलेर सामाजिक काम गर्ने प्रणालीलाई गोष्ठी भनिन्थ्यो। त्यही परम्परा अहिले गुठीका रूपमा चलिरहेको छ।",
+   "en": "In the Lichhavi period, people working together on community tasks was called goshthi. The custom lives on today as the guthi."
+  },
+  "source": {
+   "doc": "cdc8",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ८, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 8, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Class%208%20Social%20study%20final_nl4c3bh.pdf#page=106",
+   "page": 106
+  }
+ },
+ {
+  "n": 5015,
+  "slug": "nepali-artist-who-led-artisans-to-china",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मध्यकालमा ८० जना कलाकारको टोली लिएर चीन जाने नेपाली कलाकार को हुन्?",
+   "en": "Which Nepali artist led a team of 80 artisans to China in the medieval period?"
+  },
+  "options": [
+   {
+    "ne": "अमरसिंह थापा",
+    "en": "Amar Singh Thapa"
+   },
+   {
+    "ne": "कालु पाँडे",
+    "en": "Kalu Pande"
+   },
+   {
+    "ne": "अरनिको",
+    "en": "Araniko"
+   },
+   {
+    "ne": "भानुभक्त आचार्य",
+    "en": "Bhanubhakta Acharya"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "पाठ्यपुस्तकअनुसार अरनिकोको वास्तविक नाम बलबाहु थियो। उनले चीनमा बौद्ध चैत्य बनाई नेपाली कला फैलाए, त्यसैले उनी नेपालका राष्ट्रिय विभूति हुन्।",
+   "en": "The textbook gives Araniko's real name as Balabahu. He built a Buddhist stupa in China and spread Nepali art there, and he is honoured as a national hero of Nepal."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=103",
+   "page": 103
+  }
+ },
+ {
+  "n": 5016,
+  "slug": "region-of-the-baisi-states",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "मध्यकालका बाइसी राज्य कुन क्षेत्रमा थिए?",
+   "en": "In which region were the medieval Baisi (twenty-two) states?"
+  },
+  "options": [
+   {
+    "ne": "कोसी क्षेत्र",
+    "en": "Koshi region"
+   },
+   {
+    "ne": "गण्डकी क्षेत्र",
+    "en": "Gandaki region"
+   },
+   {
+    "ne": "काठमाडौँ उपत्यका",
+    "en": "Kathmandu Valley"
+   },
+   {
+    "ne": "कर्णाली क्षेत्र",
+    "en": "Karnali region"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "कर्णाली क्षेत्रका बाइस राज्यलाई बाइसी र गण्डकी क्षेत्रका चौबिस राज्यलाई चौबिसी भनिन्थ्यो। गोरखा गण्डकी क्षेत्रतिर पर्थ्यो।",
+   "en": "The twenty-two states of the Karnali region were the Baisi and the twenty-four of the Gandaki region the Chaubisi. Gorkha lay on the Gandaki side."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=95",
+   "page": 95
+  }
+ },
+ {
+  "n": 5017,
+  "slug": "first-target-of-gorkhas-unification",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "पृथ्वीनारायण शाहले एकीकरण अभियानमा सबैभन्दा पहिले कुन ठाउँमाथि आक्रमण गरेका थिए?",
+   "en": "Which place did Prithvi Narayan Shah attack first in his unification campaign?"
+  },
+  "options": [
+   {
+    "ne": "नुवाकोट",
+    "en": "Nuwakot"
+   },
+   {
+    "ne": "कीर्तिपुर",
+    "en": "Kirtipur"
+   },
+   {
+    "ne": "मकवानपुर",
+    "en": "Makwanpur"
+   },
+   {
+    "ne": "कान्तिपुर",
+    "en": "Kantipur"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "नुवाकोट काठमाडौँ उपत्यकाको पश्चिमी द्वार थियो। वि.सं. १८०० को पहिलो आक्रमण असफल भयो र १८०१ मा विजय भयो। मकवानपुर १८१९, कीर्तिपुर १८२२ र कान्तिपुर १८२५ मा जितिए।",
+   "en": "Nuwakot was the western gateway to the Kathmandu Valley. The first attack in 1800 BS failed and it was won in 1801. Makwanpur fell in 1819, Kirtipur in 1822 and Kantipur in 1825."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=98",
+   "page": 98
+  }
+ },
+ {
+  "n": 5018,
+  "slug": "last-malla-king-of-kantipur",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "कान्तिपुरका अन्तिम मल्ल राजा को थिए?",
+   "en": "Who was the last Malla king of Kantipur?"
+  },
+  "options": [
+   {
+    "ne": "रणजित मल्ल",
+    "en": "Ranajit Malla"
+   },
+   {
+    "ne": "तेजनरसिंह मल्ल",
+    "en": "Tej Narsingh Malla"
+   },
+   {
+    "ne": "जयप्रकाश मल्ल",
+    "en": "Jaya Prakash Malla"
+   },
+   {
+    "ne": "रत्न मल्ल",
+    "en": "Ratna Malla"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "वि.सं. १८२५ को इन्द्रजात्रामा गोर्खालीले कान्तिपुर जित्दा जयप्रकाश मल्ल राजा थिए। त्यसबेला तेजनरसिंह पाटनका र रणजित भक्तपुरका राजा थिए। रत्न मल्ल कान्तिपुरका पहिला राजा हुन्।",
+   "en": "Jaya Prakash Malla was king when Gorkha took Kantipur during Indra Jatra in 1825 BS. Tej Narsingh then ruled Patan and Ranajit Bhaktapur. Ratna Malla was Kantipur's first king."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=92",
+   "page": 92
+  }
+ },
+ {
+  "n": 5019,
+  "slug": "who-called-nepal-a-yam-between-two-boulders",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाललाई दुई ढुङ्गाबिचको तरुलसँग तुलना कसले गरेका थिए?",
+   "en": "Who compared Nepal to a yam between two boulders?"
+  },
+  "options": [
+   {
+    "ne": "भीमसेन थापा",
+    "en": "Bhimsen Thapa"
+   },
+   {
+    "ne": "पृथ्वीनारायण शाह",
+    "en": "Prithvi Narayan Shah"
+   },
+   {
+    "ne": "जङ्गबहादुर राणा",
+    "en": "Jung Bahadur Rana"
+   },
+   {
+    "ne": "बहादुर शाह",
+    "en": "Bahadur Shah"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "यो भनाइ पृथ्वीनारायण शाहको दिव्य उपदेशमा छ। दुई ढुङ्गाले उत्तरको चीन र दक्षिणको भारत (त्यसबेला अङ्ग्रेजको प्रभाव बढ्दै गएको) लाई जनाउँछन्, र यसको आशय दुवैसँग होसियारीपूर्वक सम्बन्ध राख्नु हो।",
+   "en": "The saying is in Prithvi Narayan Shah's Divya Upadesh. The boulders are China to the north and India, where British power was then growing, to the south, and the point is to handle relations with both carefully."
+  },
+  "source": {
+   "doc": "cdc7",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ७, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 7, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/8.Reduced-class%207%20samajik%20Final_zq04sfi.pdf#page=106",
+   "page": 106
+  }
+ },
+ {
+  "n": 5020,
+  "slug": "year-of-the-sugauli-treaty",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल र इस्ट इन्डिया कम्पनीबिच सुगौली सन्धि कुन सालमा भएको थियो?",
+   "en": "In which year (BS) was the Sugauli Treaty made between Nepal and the East India Company?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. १८२५",
+    "en": "1825 BS"
+   },
+   {
+    "ne": "वि.सं. १८७२",
+    "en": "1872 BS"
+   },
+   {
+    "ne": "वि.सं. १९०३",
+    "en": "1903 BS"
+   },
+   {
+    "ne": "वि.सं. १९८०",
+    "en": "1980 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "वि.सं. १८७२ (सन् १८१६ मार्च ४) को यो सन्धिले नेपाल-अङ्ग्रेज युद्ध अन्त्य गर्‍यो। नेपालले सतलजदेखि टिस्टासम्म फैलिएको भूभागको करिब एक तिहाइ गुमायो।",
+   "en": "The treaty of 1872 BS (4 March 1816) ended the Anglo-Nepal War. Nepal lost about a third of its territory, which had stretched from the Sutlej to the Teesta."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=191",
+   "page": 191
+  }
+ },
+ {
+  "n": 5021,
+  "slug": "murder-that-led-to-the-kot-massacre",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "वि.सं. १९०३ को कोतपर्व कसको हत्यापछि भएको थियो?",
+   "en": "The Kot Massacre of 1903 BS followed whose murder?"
+  },
+  "options": [
+   {
+    "ne": "माथवरसिंह थापा",
+    "en": "Mathabar Singh Thapa"
+   },
+   {
+    "ne": "वीरध्वज बस्नेत",
+    "en": "Birdhwaj Basnet"
+   },
+   {
+    "ne": "रणोद्दीप सिंह",
+    "en": "Ranodip Singh"
+   },
+   {
+    "ne": "गगनसिंह खवास",
+    "en": "Gagan Singh Khawas"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "गगनसिंहको हत्यारा पत्ता लगाउन रानी राज्यलक्ष्मीले कोतमा भारदार बोलाइन् र त्यहीँ धेरैको हत्या भयो। यसपछि जङ्गबहादुरको उदय भई राणा शासन सुरु भयो।",
+   "en": "Queen Rajya Laxmi called the courtiers to the Kot to find Gagan Singh's killer, and many were killed there. Jung Bahadur rose to power and Rana rule began."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=198",
+   "page": 198
+  }
+ },
+ {
+  "n": 5022,
+  "slug": "year-of-the-first-muluki-ain",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालको पहिलो लिखित मुलुकी ऐन कहिले जारी भयो?",
+   "en": "When was Nepal's first written Muluki Ain (national code) issued?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. १९१०",
+    "en": "1910 BS"
+   },
+   {
+    "ne": "वि.सं. १९७७",
+    "en": "1977 BS"
+   },
+   {
+    "ne": "वि.सं. २००४",
+    "en": "2004 BS"
+   },
+   {
+    "ne": "वि.सं. २०२०",
+    "en": "2020 BS"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "जङ्गबहादुर राणाले बेलायत यात्रापछि वि.सं. १९१० मा यो ऐन जारी गराए। वि.सं. २०२० मा नयाँ मुलुकी ऐन आयो, जसले कानुनमा जातका आधारमा गरिने भेदभाव हटायो।",
+   "en": "Jung Bahadur Rana had it issued in 1910 BS after his visit to Britain. A new Muluki Ain in 2020 BS ended caste-based distinctions in the law."
+  },
+  "source": {
+   "doc": "cdc9",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा ९, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 9, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%20-%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%209_hmtostp.pdf#page=202",
+   "page": 202
+  }
+ },
+ {
+  "n": 5023,
+  "slug": "rana-who-abolished-sati-and-slavery",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा सती प्रथा र दास प्रथा अन्त्य गर्ने राणा प्रधानमन्त्री को हुन्?",
+   "en": "Which Rana prime minister abolished sati and slavery in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "वीरशमशेर",
+    "en": "Bir Shamsher"
+   },
+   {
+    "ne": "देवशमशेर",
+    "en": "Dev Shamsher"
+   },
+   {
+    "ne": "चन्द्रशमशेर",
+    "en": "Chandra Shamsher"
+   },
+   {
+    "ne": "जुद्धशमशेर",
+    "en": "Juddha Shamsher"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "चन्द्रशमशेरले वि.सं. १९७७ मा सती प्रथा र १९८१ मा दास प्रथा अन्त्य गरे। त्रिचन्द्र कलेज पनि उनले नै स्थापना गरेका हुन्। गोरखापत्र भने देवशमशेरले सुरु गरेका हुन्।",
+   "en": "Chandra Shamsher ended sati in 1977 BS and slavery in 1981 BS, and founded Tri-Chandra College. Dev Shamsher started the Gorkhapatra."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=108",
+   "page": 108
+  }
+ },
+ {
+  "n": 5024,
+  "slug": "praja-parishad-leader-jailed-in-1997",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "प्रजा परिषद्का कुन नेतालाई वि.सं. १९९७ मा मृत्युदण्ड नदिई जेलमा राखिएको थियो?",
+   "en": "Which Praja Parishad leader was jailed, not executed, in 1997 BS?"
+  },
+  "options": [
+   {
+    "ne": "दशरथ चन्द",
+    "en": "Dashrath Chand"
+   },
+   {
+    "ne": "धर्मभक्त माथेमा",
+    "en": "Dharma Bhakta Mathema"
+   },
+   {
+    "ne": "गङ्गालाल श्रेष्ठ",
+    "en": "Ganga Lal Shrestha"
+   },
+   {
+    "ne": "टङ्कप्रसाद आचार्य",
+    "en": "Tanka Prasad Acharya"
+   }
+  ],
+  "answer": 3,
+  "why": {
+   "ne": "शुक्रराज शास्त्री, धर्मभक्त माथेमा, दशरथ चन्द र गङ्गालाल श्रेष्ठलाई मृत्युदण्ड दिइयो। प्रजा परिषद्का सभापति टङ्कप्रसाद आचार्यलाई जिउँदो सहिद पनि भनिन्छ।",
+   "en": "Shukraraj Shastri, Dharma Bhakta Mathema, Dashrath Chand and Ganga Lal Shrestha were executed. Tanka Prasad Acharya, the party's president, is called the living martyr."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=183",
+   "page": 183
+  }
+ },
+ {
+  "n": 5025,
+  "slug": "date-rana-rule-ended",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालमा राणा शासन अन्त्य भई प्रजातन्त्रको घोषणा कहिले भयो?",
+   "en": "When did Rana rule end and democracy get declared in Nepal?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २००७ फागुन ७",
+    "en": "7 Falgun 2007 BS"
+   },
+   {
+    "ne": "वि.सं. २००७ कात्तिक २६",
+    "en": "26 Kartik 2007 BS"
+   },
+   {
+    "ne": "वि.सं. २०१५ फागुन ७",
+    "en": "7 Falgun 2015 BS"
+   },
+   {
+    "ne": "वि.सं. २०१७ पुस १",
+    "en": "1 Poush 2017 BS"
+   }
+  ],
+  "answer": 0,
+  "why": {
+   "ne": "वि.सं. २००७ कात्तिकमा राजा त्रिभुवन दिल्ली गएपछि दिल्ली सम्झौता भयो र फागुन ७ मा १०४ वर्षको राणा शासन सकियो। वि.सं. २०१५ फागुन ७ मा पहिलो आम निर्वाचन र २०१७ पुस १ मा त्यो प्रजातन्त्रको अन्त्य भयो।",
+   "en": "After King Tribhuvan went to Delhi in Kartik 2007 BS, the Delhi Agreement was made, and 104 years of Rana rule ended on 7 Falgun. The first general election began on 7 Falgun 2015, and that democracy was ended on 1 Poush 2017."
+  },
+  "source": {
+   "doc": "cdc10",
+   "title": {
+    "ne": "सामाजिक अध्ययन, कक्षा १०, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies, Class 10, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-class%2010%20Samajik%20Final%202082.5.5_uymulzg.pdf#page=185",
+   "page": 185
+  }
+ },
+ {
+  "n": 5026,
+  "slug": "first-elected-prime-minister-of-nepal",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपालका प्रथम जननिर्वाचित प्रधानमन्त्री को हुन्?",
+   "en": "Who was Nepal's first elected prime minister?"
+  },
+  "options": [
+   {
+    "ne": "मातृकाप्रसाद कोइराला",
+    "en": "Matrika Prasad Koirala"
+   },
+   {
+    "ne": "टङ्कप्रसाद आचार्य",
+    "en": "Tanka Prasad Acharya"
+   },
+   {
+    "ne": "विश्वेश्वरप्रसाद कोइराला",
+    "en": "Bishweshwar Prasad (B.P.) Koirala"
+   },
+   {
+    "ne": "कृष्णप्रसाद भट्टराई",
+    "en": "Krishna Prasad Bhattarai"
+   }
+  ],
+  "answer": 2,
+  "why": {
+   "ne": "वि.सं. २०१५ को पहिलो आम निर्वाचनपछि बी.पी. कोइराला २०१६ जेठ १३ मा प्रधानमन्त्री भए। मातृकाप्रसाद र टङ्कप्रसाद त्यसअघि राजाबाट नियुक्त प्रधानमन्त्री थिए।",
+   "en": "After the first general election in 2015 BS, B.P. Koirala became prime minister on 13 Jestha 2016. Matrika Prasad and Tanka Prasad had earlier been appointed by the king."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=110",
+   "page": 110
+  }
+ },
+ {
+  "n": 5027,
+  "slug": "date-nepal-became-a-republic",
+  "topic": "history/nepal",
+  "kind": "fact",
+  "lang": "both",
+  "format": "choice",
+  "q": {
+   "ne": "नेपाल गणतन्त्रात्मक मुलुक भएको घोषणा कहिले भयो?",
+   "en": "When was Nepal declared a republic?"
+  },
+  "options": [
+   {
+    "ne": "वि.सं. २०६३ मङ्सिर ५",
+    "en": "5 Mangsir 2063 BS"
+   },
+   {
+    "ne": "वि.सं. २०६५ जेठ १५",
+    "en": "15 Jestha 2065 BS"
+   },
+   {
+    "ne": "वि.सं. २०६४ चैत २८",
+    "en": "28 Chaitra 2064 BS"
+   },
+   {
+    "ne": "वि.सं. २०७२ असोज ३",
+    "en": "3 Ashwin 2072 BS"
+   }
+  ],
+  "answer": 1,
+  "why": {
+   "ne": "संविधानसभाको पहिलो बैठकले वि.सं. २०६५ जेठ १५ मा राजतन्त्र अन्त्य गरी गणतन्त्र घोषणा गर्‍यो। २०६३ मङ्सिर ५ मा विस्तृत शान्ति सम्झौता, २०६४ चैत २८ मा संविधानसभाको निर्वाचन र २०७२ असोज ३ मा नयाँ संविधान जारी भएको हो।",
+   "en": "The first meeting of the Constituent Assembly ended the monarchy and declared a republic on 15 Jestha 2065 BS. The Comprehensive Peace Accord was signed on 5 Mangsir 2063, the Assembly was elected on 28 Chaitra 2064, and the new constitution was issued on 3 Ashwin 2072."
+  },
+  "source": {
+   "doc": "cdc6",
+   "title": {
+    "ne": "सामाजिक अध्ययन तथा मानवमूल्य शिक्षा, कक्षा ६, पाठ्यक्रम विकास केन्द्र (PDF)",
+    "en": "Social Studies and Human Values Education, Class 6, Curriculum Development Centre (PDF)"
+   },
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/5.Reduced-Class%206%20Social%20Final_l9n6lkg.pdf#page=111",
+   "page": 111
+  }
+ }
+]

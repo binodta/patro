@@ -242,7 +242,7 @@ English pages sit under `/loksewa/en/…`, as with `/license/en/…`.
 | | **Source rule for each topic family:** | |
 | | • **Constitution and laws:** the current official text. Exam pages state the syllabus's rule that law counts as it stood 3 months before the exam. The quote is checked by machine. | |
 | | • **Economy and statistics:** the Economic Survey or the National Statistics Office, with year and page, plus a `validUntil` date. | |
-| | • **Geography, history, society, science:** a government or Curriculum Development Centre publication, with page. | |
+| | • **Geography, history, society, science:** a government or Curriculum Development Centre publication, with page. World history and astronomy those do not cover cite a free textbook a reader can open, such as OpenStax, with its PDF page. | |
 | | • **Current affairs:** a dated official source, plus `validUntil`. | |
 | | • **Health and nursing:** Ministry of Health and Population or Department of Health Services protocols, or Nepal Nursing Council standards, with page. | |
 | | • **Office skills and mental ability:** no outside source; a full worked solution instead. | |
