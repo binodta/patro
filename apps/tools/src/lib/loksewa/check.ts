@@ -90,6 +90,8 @@ export interface LoksewaQuestion {
     /** The page of the Nepali edition the Nepali was compared with. */
     nePage?: number;
     page?: number;
+    /** A web page has no page number: the day (AD) it was read instead. */
+    readOn?: string;
     url?: string;
     /** The publication's name, for a source other than the constitution. */
     title?: Localized;
@@ -172,7 +174,7 @@ export function checkQuestions(questions: readonly LoksewaQuestion[], topics: re
       if (!isPage(s.article) || !s.quote) bad("a constitution question needs its article and a quote");
       if (s.clause !== undefined && !isPage(s.clause)) bad("the clause is not a number");
       if (q.lang !== "en" && !isPage(s.nePage)) bad("the Nepali has not been compared with a page (nePage)");
-    } else if (s && !(/^https:\/\//.test(s.url ?? "") && isPage(s.page) && s.title?.ne && s.title.en)) bad("the source needs a title in both languages, a url and a page");
+    } else if (s && !(/^https:\/\//.test(s.url ?? "") && (isPage(s.page) || isDay(s.readOn ?? "")) && s.title?.ne && s.title.en)) bad("the source needs a title in both languages, a url and a page (or, for a web page, readOn)");
     if (q.kind === "reasoning") {
       for (const l of langs) if ((q.why[l] ?? "").split(/[।.?!]\s+|\n/).filter((x) => x.trim()).length < 2) bad(`the ${l} solution has fewer than two steps`);
       continue;

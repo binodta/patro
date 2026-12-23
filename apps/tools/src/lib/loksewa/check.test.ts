@@ -80,6 +80,10 @@ test("a question that breaks a rule is named", () => {
   assert.match(broken((q) => (q.lang = "np" as "ne")), /unknown lang np/);
   // A worked answer's source is shown too, so half of one is refused.
   assert.match(broken((q) => { q.kind = "reasoning"; q.source = { doc: "survey", url: "https://x.gov.np/a.pdf", page: 2 }; }), /a title in both languages/);
+  // A web page has no page number, but must say when it was read.
+  const web = { doc: "un", url: "https://www.un.org/en/about-us", title: { ne: "रा", en: "UN" } };
+  assert.match(broken((q) => { q.kind = "fact"; q.source = { ...web }; }), /readOn/);
+  assert.doesNotMatch(broken((q) => { q.kind = "fact"; q.source = { ...web, readOn: "2026-12-23" }; }), /readOn/);
   assert.match(broken((q) => (q.validUntil = "2027-13-45")), /not a date/);
   assert.match(broken((q) => (q.validUntil = "2027-02-30")), /not a date/);
   assert.equal(broken((q) => (q.validUntil = "2027-07-16")), "");

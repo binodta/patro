@@ -243,7 +243,9 @@ English pages sit under `/loksewa/en/…`, as with `/license/en/…`.
 | | • **Constitution and laws:** the current official text. Exam pages state the syllabus's rule that law counts as it stood 3 months before the exam. The quote is checked by machine. | |
 | | • **Economy and statistics:** the Economic Survey or the National Statistics Office, with year and page, plus a `validUntil` date. A figure whose question names its census or survey needs no date, because it does not change. | |
 | | • **Geography, history, society, science:** a government or Curriculum Development Centre publication, with page. World history and astronomy those do not cover cite a free textbook a reader can open, such as OpenStax, with its PDF page. | |
-| | • **Current affairs:** a dated official source, plus `validUntil`. | |
+| | • **International organisations:** the organisation's own charter or website, or a government publication. | |
+| | • **Current affairs:** a dated official source, plus `validUntil` where the answer can change. | |
+| | • A web page has no page number, so the question records the day it was read (`readOn`). | |
 | | • **Health and nursing:** Ministry of Health and Population or Department of Health Services protocols, or Nepal Nursing Council standards, with page. | |
 | | • **Office skills and mental ability:** no outside source; a full worked solution instead. | |
 | | **Expiry:** the daily build drops a question once its `validUntil` has passed. | |

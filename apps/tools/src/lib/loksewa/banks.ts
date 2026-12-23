@@ -33,6 +33,7 @@ export function cite(q: LoksewaQuestion, lang: Locale): { text: string; url: str
     const clause = s.clause ? `(${d(s.clause)})` : "";
     return { text: lang === "en" ? `Constitution of Nepal, Article ${s.article}${clause}` : `नेपालको संविधान, धारा ${d(s.article!)}${clause}`, url: CONSTITUTION };
   }
+  if (!s.page) return { text: s.title![lang], url: s.url! };
   return { text: lang === "en" ? `${s.title!.en}, page ${s.page}` : `${s.title!.ne}, पृष्ठ ${d(s.page!)}`, url: s.url! };
 }
 

@@ -28,6 +28,8 @@ test("the bank carries the paper's rules, and each question its source", () => {
   const bank = bankOf(exam("psc-kharidar"), [make(1, "governance/constitution", 16)], "ne");
   assert.deepEqual(bank.exam, { minutes: 45, marks: 2, pass: 45, negative: 0.2 });
   assert.equal(bank.questions[0].source!.text, "नेपालको संविधान, धारा १६(२)");
+  const web = make(2, "geo/nepal", undefined, { source: { doc: "un", url: "https://www.un.org/", readOn: "2026-12-23", title: text("UN") } });
+  assert.deepEqual(cite(web, "en"), { text: "UN", url: "https://www.un.org/" });
   assert.equal(bank.questions[0].page, "/loksewa/q/1-q-1");
   assert.equal(cite(make(1, "geo/nepal"), "en"), undefined);
 });
