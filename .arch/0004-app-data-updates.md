@@ -81,8 +81,9 @@ and festival names stay as published, in Nepali, as on the English site.
 
 **The app's theme is the phone's until the reader switches it.** The masthead's
 switch works as the web's: choosing what the phone already shows forgets the
-choice. The widget always follows the phone, as it sits on the phone's own
-home screen.
+choice. The widget follows the same choice, and the phone's theme while there
+is none (changed 2026-12-23: it followed only the phone, which read as a
+fault beside an app in the other theme). Its paper is see-through.
 
 **Network policy (§7):**
 - Each GET has a 10 s timeout covering the body.

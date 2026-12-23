@@ -5,6 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { useColorScheme } from "react-native";
+import { reloadWidget } from "../modules/patro-widget";
 import { savedTheme, saveTheme, type Theme } from "./storage";
 
 const palettes = {
@@ -32,6 +33,7 @@ export function useTheme(): { theme: Theme; switchTheme: () => void } {
     const next: Theme = theme === "dark" ? "light" : "dark";
     chosen = next === phone ? null : next;
     saveTheme(chosen);
+    reloadWidget();
     for (const listener of listeners) listener();
   };
   return { theme, switchTheme };

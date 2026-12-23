@@ -42,6 +42,9 @@ const next = nextHoliday();
 
 const LIGHT = { paper: "#fafaf8", ink: "#22223b", muted: "#6b6a7a", sindoor: "#d0201a" };
 const DARK = { paper: "#16172a", ink: "#edebe4", muted: "#a3a1b3", sindoor: "#ff5a4e" };
+// PatroWidget.kt's Colors: the widget itself, on see-through paper.
+const GLASS_LIGHT = { paper: "#fafaf8a6", ink: "#22223b", muted: "#3c3b4f", sindoor: "#a81410" };
+const GLASS_DARK = { paper: "#16172aa6", ink: "#edebe4", muted: "#d2d0da", sindoor: "#ff8f85" };
 const SANS = "font-family:Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif";
 const FACE = `@font-face{font-family:P;src:url(data:font/ttf;base64,${font})}*{box-sizing:border-box;margin:0;text-wrap:balance}`;
 
@@ -188,7 +191,7 @@ for (const lang of ["ne", "en"]) {
 
 // The widget list's previews, for a light and a dark phone.
 const PREVIEWS = [["patro_widget_preview", 160, 160, widget], ["patro_widget_strip_preview", 350, 84, strip], ["patro_widget_wide_preview", 300, 160, widget]];
-for (const [folder, colours] of [["drawable-nodpi", LIGHT], ["drawable-night-nodpi", DARK]]) {
+for (const [folder, colours] of [["drawable-nodpi", GLASS_LIGHT], ["drawable-night-nodpi", GLASS_DARK]]) {
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
   mkdirSync(join(RES, folder), { recursive: true });
   for (const [name, width, height, layout] of PREVIEWS) {

@@ -28,6 +28,7 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
+import androidx.glance.unit.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
@@ -66,12 +67,6 @@ class PatroWidget : GlanceAppWidget() {
         private val STRIP_COMPACT = 52.dp
         private val STRIP_ROOMY = 64.dp
         private val STRIPS = STRIP_WIDTHS.flatMap { listOf(STRIP_LOW, STRIP_COMPACT, STRIP_ROOMY).map { height -> DpSize(it, height) } }
-
-        // The printed-patro tokens (design/references.md), each light then dark.
-        val PAPER = ColorProvider(Color(0xFFFAFAF8), Color(0xFF16172A))
-        val INK = ColorProvider(Color(0xFF22223B), Color(0xFFEDEBE4))
-        val MUTED = ColorProvider(Color(0xFF6B6A7A), Color(0xFFA3A1B3))
-        val SINDOOR = ColorProvider(Color(0xFFD0201A), Color(0xFFFF5A4E))
     }
 
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE) + STRIPS)
@@ -86,13 +81,14 @@ class PatroWidget : GlanceAppWidget() {
         val context = LocalContext.current
         val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
         val size = LocalSize.current
+        val colors = today?.colors ?: Colors.PHONE
         val strip = size.height < SMALL.height
-        var root = GlanceModifier.fillMaxSize().appWidgetBackground().background(PAPER).cornerRadius(20.dp)
+        var root = GlanceModifier.fillMaxSize().appWidgetBackground().background(colors.paper).cornerRadius(20.dp)
             .padding(horizontal = 16.dp, vertical = if (strip) 2.dp else 16.dp)
         if (open != null) root = root.clickable(actionStartActivity(open))
         if (today == null) {
             Column(root, verticalAlignment = Alignment.CenterVertically) {
-                Text("पात्रो", style = TextStyle(color = SINDOOR, fontSize = 20.sp, fontWeight = FontWeight.Bold))
+                Text("पात्रो", style = TextStyle(color = colors.sindoor, fontSize = 20.sp, fontWeight = FontWeight.Bold))
             }
             return
         }
@@ -112,7 +108,7 @@ class PatroWidget : GlanceAppWidget() {
             Day(today)
             if (wide && today.next != null) {
                 Spacer(GlanceModifier.width(16.dp))
-                Next(today.next, today.en, GlanceModifier.defaultWeight())
+                Next(today.next, today.en, today.colors, GlanceModifier.defaultWeight())
             }
         }
     }
@@ -123,14 +119,14 @@ class PatroWidget : GlanceAppWidget() {
         Column(GlanceModifier.fillMaxHeight()) {
             Text(
                 "${today.monthName} ${digits(today.date.year)}",
-                style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = today.colors.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
             DayNumeral(today, height = 64.dp, textSize = 64f)
             Spacer(GlanceModifier.defaultWeight())
-            Text(weekdayName(today), style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text(weekdayName(today), style = TextStyle(color = today.colors.muted, fontSize = 13.sp), maxLines = 1)
             if (today.tithi != null) {
-                Text(today.tithi, style = TextStyle(color = INK, fontSize = 13.sp), maxLines = 1)
+                Text(today.tithi, style = TextStyle(color = today.colors.ink, fontSize = 13.sp), maxLines = 1)
             }
         }
     }
@@ -155,13 +151,13 @@ class PatroWidget : GlanceAppWidget() {
             Column {
                 Text(
                     if (!withNext) today.monthName else "${today.monthName} ${digits(today.date.year)}",
-                    style = TextStyle(color = INK, fontSize = top, fontWeight = FontWeight.Bold),
+                    style = TextStyle(color = today.colors.ink, fontSize = top, fontWeight = FontWeight.Bold),
                     maxLines = 1,
                 )
                 if (twoLines) {
                     Text(
                         if (withTithi && today.tithi != null) "$day, ${today.tithi}" else day,
-                        style = TextStyle(color = MUTED, fontSize = bottom),
+                        style = TextStyle(color = today.colors.muted, fontSize = bottom),
                         maxLines = 1,
                     )
                 }
@@ -169,8 +165,8 @@ class PatroWidget : GlanceAppWidget() {
             if (withNext && today.next != null) {
                 Spacer(GlanceModifier.width(20.dp))
                 Column(GlanceModifier.defaultWeight()) {
-                    Text(today.next.name, style = TextStyle(color = SINDOOR, fontSize = top, fontWeight = FontWeight.Bold), maxLines = 1)
-                    if (twoLines) Text(whenText(today.next, today.en), style = TextStyle(color = MUTED, fontSize = bottom), maxLines = 1)
+                    Text(today.next.name, style = TextStyle(color = today.colors.sindoor, fontSize = top, fontWeight = FontWeight.Bold), maxLines = 1)
+                    if (twoLines) Text(whenText(today.next, today.en), style = TextStyle(color = today.colors.muted, fontSize = bottom), maxLines = 1)
                 }
             }
         }
@@ -184,20 +180,45 @@ class PatroWidget : GlanceAppWidget() {
             provider = ImageProvider(Numeral.render(LocalContext.current, day, textSize)),
             contentDescription = "${today.monthName} $day",
             modifier = GlanceModifier.height(height),
-            colorFilter = ColorFilter.tint(if (today.red) SINDOOR else INK),
+            colorFilter = ColorFilter.tint(if (today.red) today.colors.sindoor else today.colors.ink),
         )
     }
 
     @Composable
-    private fun Next(next: WidgetData.NextHoliday, en: Boolean, modifier: GlanceModifier) {
+    private fun Next(next: WidgetData.NextHoliday, en: Boolean, colors: Colors, modifier: GlanceModifier) {
         val digits = digitsFor(en)
         Column(modifier.fillMaxHeight()) {
-            Text(if (en) "Next public holiday" else "अर्को सार्वजनिक बिदा", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text(if (en) "Next public holiday" else "अर्को सार्वजनिक बिदा", style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
             Spacer(GlanceModifier.height(4.dp))
-            Text(next.name, style = TextStyle(color = SINDOOR, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 2)
+            Text(next.name, style = TextStyle(color = colors.sindoor, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 2)
             Spacer(GlanceModifier.defaultWeight())
-            Text(whenText(next, en), style = TextStyle(color = INK, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-            Text("${next.monthName} ${digits(next.date.day)}", style = TextStyle(color = MUTED, fontSize = 13.sp), maxLines = 1)
+            Text(whenText(next, en), style = TextStyle(color = colors.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+            Text("${next.monthName} ${digits(next.date.day)}", style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
+        }
+    }
+}
+
+/**
+ * The printed-patro colours (design/references.md) on see-through paper, so the
+ * wallpaper shows. The quiet text is stronger and the red further from the
+ * paper than on the web, to stay readable over any wallpaper.
+ */
+class Colors private constructor(private val pick: (light: Color, dark: Color) -> ColorProvider) {
+    val paper = pick(Color(0xA6FAFAF8), Color(0xA616172A))
+    val ink = pick(Color(0xFF22223B), Color(0xFFEDEBE4))
+    val muted = pick(Color(0xFF3C3B4F), Color(0xFFD2D0DA))
+    val sindoor = pick(Color(0xFFA81410), Color(0xFFFF8F85))
+
+    companion object {
+        val PHONE = Colors { light, dark -> ColorProvider(light, dark) }
+        private val LIGHT = Colors { light, _ -> ColorProvider(light, light) }
+        private val DARK = Colors { _, dark -> ColorProvider(dark, dark) }
+
+        /** The theme chosen in the app, or the phone's while none is. */
+        fun of(theme: String?): Colors = when (theme) {
+            "light" -> LIGHT
+            "dark" -> DARK
+            else -> PHONE
         }
     }
 }
@@ -238,12 +259,13 @@ private object Numeral {
  * What the widget shows. The data is the set the app downloaded, when
  * data/current.json in the app's files names one verified for this build's
  * bundled data (.arch/0004), and otherwise the bundled copy in assets/patro.
- * The language is the app's, from settings.json. Any unreadable file means
+ * The language and theme are the app's, from settings.json. Any unreadable file means
  * the bundled data or Nepali, never an empty widget.
  */
 object WidgetData {
     data class Snapshot(
         val en: Boolean,
+        val colors: Colors,
         val date: BSDate,
         val monthName: String,
         val weekday: Int,
@@ -278,9 +300,9 @@ object WidgetData {
         }.getOrDefault(bundled)
     }
 
-    private fun english(context: Context): Boolean = runCatching {
-        JSONObject(File(context.filesDir, "patro/settings.json").readText()).optString("lang") == "en"
-    }.getOrDefault(false)
+    /** The app's settings.json, or an empty object: Nepali, in the phone's theme. */
+    private fun settings(context: Context): JSONObject =
+        runCatching { JSONObject(File(context.filesDir, "patro/settings.json").readText()) }.getOrDefault(JSONObject())
 
     /** Parses the set once per version; a new set clears what the old one cached. */
     private fun load(context: Context): Pair<Source, PatroCalendar.Range> {
@@ -303,7 +325,8 @@ object WidgetData {
     @Synchronized
     fun snapshot(context: Context, now: Long): Snapshot? {
         val (source, range) = load(context)
-        val en = english(context)
+        val settings = settings(context)
+        val en = settings.optString("lang") == "en"
         val todayDay = PatroCalendar.nepalEpochDay(now)
         val date = PatroCalendar.toBS(range, todayDay) ?: return null
         val events = events(source, date.year)
@@ -311,6 +334,7 @@ object WidgetData {
         val weekday = PatroCalendar.weekday(todayDay)
         return Snapshot(
             en = en,
+            colors = Colors.of(settings.optString("theme")),
             date = date,
             monthName = monthName(range, date, en),
             weekday = weekday,
