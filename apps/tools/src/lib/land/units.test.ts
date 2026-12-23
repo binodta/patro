@@ -33,6 +33,9 @@ test("an area splits into bigha-kattha-dhur", () => {
   assert.deepEqual(sqftToTerai(teraiToSqft({ bigha: 1, kattha: 7, dhur: 12.5 })), { bigha: 1, kattha: 7, dhur: 12.5 });
   // One ropani is about 1 kattha 10 dhur.
   assert.deepEqual(sqftToTerai(5476), { bigha: 0, kattha: 1, dhur: 10.05 });
+  // The same area in one unit alone: 1.5 kattha, 30.05 dhur.
+  assert.equal(fromSqft(5476, "kattha").toFixed(3), "1.502");
+  assert.equal(fromSqft(5476, "dhur").toFixed(2), "30.05");
 });
 
 test("typed amounts: either script's digits, commas, or nothing", () => {

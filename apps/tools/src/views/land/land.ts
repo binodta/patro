@@ -55,7 +55,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("[data-land]")) {
     }
     set("sqft", sqft);
     set("sqm", fromSqft(sqft, "sqm"));
-    (form.querySelector('[data-out="acre"]') as HTMLElement).textContent = amount(fromSqft(sqft, "acre"), lang);
-    (form.querySelector('[data-out="hectare"]') as HTMLElement).textContent = amount(fromSqft(sqft, "hectare"), lang);
+    // The whole area in one unit: "1.5 kattha", acres, hectares.
+    for (const out of form.querySelectorAll<HTMLElement>("[data-out]")) out.textContent = amount(fromSqft(sqft, out.dataset.out as Unit), lang);
   });
 }

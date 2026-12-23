@@ -3,6 +3,10 @@
  * The converter: every unit at once. Typing in any box rewrites the others
  * (scripts/land.ts). The first view is rendered with `sqft` already filled
  * in, so it reads correctly before, and without, the script.
+ *
+ * The boxes of a group add up: 1 ropani is 1 kattha AND 10.05 dhur. Under
+ * them stands the whole area in each unit alone (1.5 kattha), because one box
+ * read by itself looks like a wrong answer.
  */
 import { amount, decimalsFor, digits, plain } from "../../lib/format.ts";
 import { dictionary, unitNames, type Locale } from "../../lib/land/i18n.ts";
@@ -20,10 +24,12 @@ const u = unitNames[lang];
 const hill = sqftToHill(sqft);
 const terai = sqftToTerai(sqft);
 const value = (n: number) => digits(plain(n, decimalsFor(n)), lang);
-const groups: { id: string; legend: string; fields: { unit: Unit; value: number }[] }[] = [
+const whole = (unit: Unit) => amount(fromSqft(sqft, unit), lang);
+const groups: { id: string; whole?: Unit[]; legend: string; fields: { unit: Unit; value: number }[] }[] = [
   {
     id: "hill",
     legend: t.hill,
+    whole: ["ropani", "aana"],
     fields: [
       { unit: "ropani", value: hill.ropani },
       { unit: "aana", value: hill.aana },
@@ -34,6 +40,7 @@ const groups: { id: string; legend: string; fields: { unit: Unit; value: number 
   {
     id: "terai",
     legend: t.terai,
+    whole: ["bigha", "kattha", "dhur"],
     fields: [
       { unit: "bigha", value: terai.bigha },
       { unit: "kattha", value: terai.kattha },
@@ -57,8 +64,8 @@ const groups: { id: string; legend: string; fields: { unit: Unit; value: number 
       <fieldset data-group={g.id} class={g.id}>
         <legend>{g.legend}</legend>
         <div class="fields">
-          {g.fields.map((f) => (
-            <label>
+          {g.fields.map((f, i) => (
+            <label class:list={{ plus: g.whole && i > 0 }}>
               <span class="label">{u[f.unit]}</span>
               <input
                 name={f.unit}
@@ -71,6 +78,17 @@ const groups: { id: string; legend: string; fields: { unit: Unit; value: number 
             </label>
           ))}
         </div>
+        {g.whole && (
+          <p class="whole">
+            {t.whole}:{" "}
+            {g.whole.map((unit, i) => (
+              <>
+                {i > 0 && ` ${t.or} `}
+                <span class="nowrap"><b data-out={unit}>{whole(unit)}</b> {u[unit]}</span>
+              </>
+            ))}
+          </p>
+        )}
       </fieldset>
     ))
   }
@@ -107,8 +125,28 @@ const groups: { id: string; legend: string; fields: { unit: Unit; value: number 
   }
   .fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
     gap: 0.75rem;
+  }
+  .plus {
+    position: relative;
+  }
+  .plus::before {
+    content: "+";
+    position: absolute;
+    left: -0.62rem;
+    bottom: 0.75rem;
+    color: var(--muted);
+  }
+  .whole {
+    margin: 0.8rem 0 0;
+    color: var(--muted);
+  }
+  .whole b {
+    color: var(--ink);
+  }
+  .nowrap {
+    white-space: nowrap;
   }
   .metric .fields {
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
