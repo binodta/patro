@@ -15,6 +15,11 @@ Inspiration only: no layouts or assets are copied.
 | Interactive Calendar (onlinecalendar.site) | Nominee, 2025-09-16 | The closest functional match: a clean single-page calendar with holidays |
 | Design Calendar (designcalendar.io) | Honorable, 2020-10-09 | A counter-example: colourful and illustrative, which we deliberately don't do |
 
+Read again 2026-12-23 for the home page: Awwwards' own listing pages (search
+first, a few filters, then a grid of cards). Taken: the search, a few named
+groups, cards. Ours hold a group each, not one tool each, so there are eight
+things to scan and not 38. The date's card is the page's one dark block.
+
 Not taken: the GSAP, canvas and scroll-driven motion these sites use. It
 doesn't fit the §3b budget.
 
@@ -29,6 +34,7 @@ quiet.
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | paper | `#fafaf8` | `#16172a` | background |
+| card | `#ffffff` | `#1f2036` | a block that stands on its own: a form, a list, a group of tools |
 | ink | `#22223b` | `#edebe4` | text |
 | muted | `#6b6a7a` | `#a3a1b3` | secondary text |
 | rule | `#e3e2dc` | `#2c2d45` | grid lines |

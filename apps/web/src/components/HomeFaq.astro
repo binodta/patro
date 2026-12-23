@@ -15,7 +15,7 @@ const { title, faq } = Astro.props;
 
 <section class="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">{title}</h2>
-  <dl>
+  <dl class="card">
     {
       faq.map(({ q, a, today }) => (
         <div data-built-day-only={today ? "" : undefined}>
@@ -30,14 +30,16 @@ const { title, faq } = Astro.props;
 <style>
   .faq {
     margin-top: 3rem;
-    max-width: 48rem;
   }
   dl {
     margin: 1rem 0 0;
+    padding-block: 0.2rem;
   }
   dt {
     font-weight: 600;
     padding-top: 0.9rem;
+  }
+  div + div dt {
     border-top: 1px solid var(--rule);
   }
   dd {

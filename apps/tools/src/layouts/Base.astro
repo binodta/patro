@@ -2,12 +2,12 @@
 /**
  * Every tool page: head (canonical, hreflang, share card, structured data),
  * a slim header with the domain, the tool and the language switch, and a
- * footer with the tool's note and every other tool. The calendar's colours,
+ * footer with the tool's note and the tools of its group. The calendar's colours,
  * system fonts only (.arch/0008).
  */
 import Theme from "../components/Theme.astro";
 import Logo from "../components/Logo.astro";
-import { SITE, calendarHref, common, href, type Locale } from "../lib/site.ts";
+import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
 import { privacyPage, tools, type Tool } from "../lib/tools.ts";
 
 interface Props {
@@ -25,6 +25,7 @@ interface Props {
 
 const { lang, tool, path = "/", langs = ["ne", "en"], title, description, jsonLd = [], noindex = false } = Astro.props;
 const c = common[lang];
+const related = tool && tool !== privacyPage ? tools.filter((t) => t.group === tool.group && t !== tool) : [];
 const other: Locale = lang === "en" ? "ne" : "en";
 const nePath = tool ? href(tool.slug, "ne", path) : "/";
 const enPath = tool ? href(tool.slug, "en", path) : "/";
@@ -61,7 +62,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   </head>
   <body>
     <header class="top page">
-      <a class="domain" href="/"><Logo /></a>
+      <a class="domain" href={homeHref(lang)}><Logo /></a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
       {
         tool && both && (
@@ -75,9 +76,9 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <footer class="page">
       <slot name="note" />
       <nav aria-label={c.tools}>
-        <a href="/">{c.home}</a>
+        <a href={homeHref(lang)}>{c.home}</a>
         <a href={calendarHref(lang)}>{c.calendar}</a>
-        {tools.filter((t) => t !== tool).map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
+        {related.map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
     </footer>

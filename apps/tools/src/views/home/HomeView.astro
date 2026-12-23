@@ -1,0 +1,297 @@
+---
+/**
+ * 400bc.com's home page (.arch/0007): today's Nepali date and the calendar
+ * first, then every tool in a card per group, with a search over both
+ * languages' names. Nepali at /, English at /en. The date is corrected on the
+ * phone, from the months in the page (src/scripts/home.ts), because a saved
+ * copy can be from another day.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { dictionary, formatADDate, isProvisional, numeral, todayBS, toAD, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
+import Logo from "../../components/Logo.astro";
+import Theme from "../../components/Theme.astro";
+import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
+import { groups, privacyPage, tools } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const other: Locale = en ? "ne" : "en";
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as RangeFile;
+const day = todayBS(range, new Date());
+if (!day) throw new Error("today is outside data/range.json");
+const ad = toAD(range, day) as string;
+const names = en ? range.month_names.en : range.month_names.ne;
+// This year's months and the next's: enough for a page saved long ago.
+const years = Object.fromEntries([day.year, day.year + 1].filter((y) => range.years[y]).map((y) => [y, range.years[y]]));
+const near = { ...range, first_year: day.year, last_year: Math.max(...Object.keys(years).map(Number)), years };
+
+const t = en
+  ? {
+      title: "Nepali Patro and everyday tools for Nepal | 400bc.com",
+      description: "Free tools for Nepal, no ads and no sign-up: the Nepali calendar, date converter, gold price, exchange rates, income tax, land area, Preeti to Unicode, licence test, Loksewa practice and more.",
+      h1: "Everyday tools for Nepal",
+      pitch: "Free, no ads, no sign-up.",
+      switchLang: "नेपाली",
+      patro: "Nepali Patro",
+      open: "Open the calendar",
+      search: "Find a tool",
+      hint: "Gold, tax, PDF…",
+      none: "No tool matches that. Try a shorter word.",
+    }
+  : {
+      title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro – 400bc.com",
+      description: "नेपालका लागि निःशुल्क औजार, विज्ञापन र दर्ताबिना: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड, लाइसेन्स परीक्षा र लोक सेवा तयारी।",
+      h1: "नेपालका लागि दैनिक औजार",
+      pitch: "निःशुल्क, विज्ञापन र दर्ताबिना।",
+      switchLang: "English",
+      patro: "नेपाली पात्रो",
+      open: "पात्रो हेर्नुहोस्",
+      search: "औजार खोज्नुहोस्",
+      hint: "सुन, कर, PDF…",
+      none: "यस्तो औजार भेटिएन। छोटो शब्द लेख्नुहोस्।",
+    };
+
+interface Row {
+  href: string;
+  name: string;
+  note: string;
+  /** What the search looks through: both languages. */
+  find: string;
+}
+type Words = [path: string, ne: string, en: string, neNote: string, enNote: string];
+const calendar: Row[] = (
+  [
+    ["/converter", "मिति परिवर्तक", "Date converter", "बि.सं. ↔ ई.सं.", "BS to AD and back"],
+    ["/age", "उमेर गणना", "Age calculator", "वर्ष, महिना र दिनमा", "In BS years, months and days"],
+    ...(existsSync(join(data, `events/${day.year}.json`))
+      ? [[`/${day.year}/holidays`, `सार्वजनिक बिदा ${numeral(day.year, "ne")}`, `Public holidays ${day.year}`, "पूरा सूची", "The full list"] as Words]
+      : []),
+    ["/festivals", "चाडपर्व", "Festivals", "दशैं, तिहार, छठ…", "Dashain, Tihar, Chhath…"],
+    ["/subscribe", "आफ्नो क्यालेन्डरमा", "In your calendar app", "बिदा र चाडपर्व", "Holidays and festivals"],
+  ] as Words[]
+).map(([path, ne, enName, neNote, enNote]) => ({
+  href: calendarHref(lang, path),
+  name: en ? enName : ne,
+  note: en ? enNote : neNote,
+  find: [ne, enName, neNote, enNote].join(" ").toLowerCase(),
+}));
+const cards = groups.map((g) => ({
+  id: g.id,
+  name: g[lang],
+  rows: tools
+    .filter((tool) => tool.group === g.id)
+    .map((tool): Row => ({
+      href: href(tool.slug, lang),
+      name: tool[lang],
+      note: en ? tool.enNote : tool.neNote,
+      find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
+    })),
+}));
+const url = SITE + homeHref(lang);
+const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="ne" href={`${SITE}/`} />
+    <link rel="alternate" hreflang="en" href={`${SITE}/en`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="400bc.com" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content={`${SITE}/calendar/og-${lang}.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Theme />
+    <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={`/calendar/fonts/patro-display-${en ? "latin" : "deva"}.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <header class="page top">
+      <a class="logo-link" href={homeHref(lang)}><Logo /></a>
+      <a class="lang" href={homeHref(other)} hreflang={other} lang={other}>{t.switchLang}</a>
+    </header>
+    <main class="page">
+      <h1>{t.h1}</h1>
+      <p class="pitch">{t.pitch}</p>
+
+      <search class="find" hidden>
+        <label for="find">{t.search}</label>
+        <input id="find" type="search" autocomplete="off" placeholder={t.hint} />
+      </search>
+      <nav class="jump" aria-label={t.search}>
+        {cards.map((c) => <a href={`#${c.id}`}>{c.name}</a>)}
+      </nav>
+      <p class="none" role="status"></p>
+
+      <section class="patro" data-card aria-labelledby="patro">
+        <a class="today" href={calendarHref(lang)}>
+          <span class="numeral" data-today="day">{numeral(day.day, lang)}</span>
+          <span class="date">
+            <strong><span data-today="month">{names[day.month - 1]}</span> <span data-today="year">{numeral(day.year, lang)}</span></strong>
+            <span data-today="weekday">{weekdayName(weekdayOf(ad), lang)}</span>
+            <span data-today="ad">{formatADDate(ad, lang)}</span>
+            <span data-today="provisional" hidden={!isProvisional(range, day.year)}>{dictionary[lang].provisional}</span>
+          </span>
+          <span class="open">{t.open}</span>
+        </a>
+        <div class="also">
+          <h2 id="patro">{t.patro}</h2>
+          <ul role="list">
+            {calendar.map((r) => <li data-find={r.find}><a href={r.href}><b>{r.name}</b> <span>{r.note}</span></a></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <div class="cards">
+        {
+          cards.map((c) => (
+            <section class="card" id={c.id} data-card aria-labelledby={`${c.id}-name`}>
+              <h2 id={`${c.id}-name`}>{c.name}</h2>
+              <ul role="list">
+                {c.rows.map((r) => <li data-find={r.find}><a href={r.href}><b>{r.name}</b> <span>{r.note}</span></a></li>)}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </main>
+    <footer class="page">
+      <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
+    </footer>
+    <script is:inline type="application/json" id="near" data-lang={lang} data-none={t.none} set:html={JSON.stringify(near)} />
+    <script>
+      import "../../scripts/home.ts";
+    </script>
+  </body>
+</html>
+
+<style>
+  @font-face {
+    font-family: "Patro Display";
+    src: url(/calendar/fonts/patro-display-deva.woff2) format("woff2");
+    font-display: swap;
+    unicode-range: U+0900-097F;
+  }
+  @font-face {
+    font-family: "Patro Display";
+    src: url(/calendar/fonts/patro-display-latin.woff2) format("woff2");
+    font-display: swap;
+    unicode-range: U+0030-0039;
+  }
+  :root {
+    --paper: #fafaf8; --card: #fff; --ink: #22223b; --muted: #6b6a7a; --rule: #e3e2dc; --line: #8b8a99; --sindoor: #d0201a; --focus: #2f5bd3;
+    /* The date's card is ink in the light theme, and lifted paper in the dark. */
+    --night: #22223b; --on-night: #fafaf8; --soft: #c3c1d0;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #16172a; --card: #1f2036; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --line: #77768a; --sindoor: #ff5a4e; --focus: #8fb0ff; --night: #2f3152; }
+  }
+  :root[data-theme="dark"] { --paper: #16172a; --card: #1f2036; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --line: #77768a; --sindoor: #ff5a4e; --focus: #8fb0ff; --night: #2f3152; color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .page { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+  .logo-link :global(.logo) { display: block; width: auto; height: 2.75rem; }
+  .lang { padding-block: 0.6rem; text-underline-offset: 0.2em; }
+
+  /* The eyes look round once, blink, and settle; a glance on hover goes on top
+     of the finished look, or the look would start again when the pointer leaves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-link :global(.look) { animation: look 3.6s ease-in-out; }
+    .logo-link :global(.lid) { animation: blink 3.6s linear; }
+    .logo-link:is(:hover, :focus-visible) :global(.look) { animation: look 3.6s ease-in-out, glance 1.8s ease-in-out; }
+    .logo-link:is(:hover, :focus-visible) :global(.lid) { animation: blink 3.6s linear, wink 1.8s linear; }
+  }
+  @keyframes look { 0%, 100% { transform: none; } 12%, 30% { transform: translate(-16px, 0); } 42%, 60% { transform: translate(0, -11px); } 72%, 84% { transform: translate(-8px, 2px); } }
+  @keyframes blink { 0%, 33%, 39%, 100% { transform: none; } 36% { transform: scaleY(0.08); } }
+
+  h1 { margin: 1rem 0 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; text-wrap: balance; }
+  .pitch { margin: 0.35rem 0 0; color: var(--muted); }
+  .find { display: block; max-width: 34rem; margin-top: 1.5rem; }
+  .find label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+  .find input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .find input::placeholder { color: var(--muted); opacity: 1; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .jump a { padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.9rem; text-decoration: none; }
+  .jump a:hover { border-color: var(--ink); }
+  /* While searching, only what matches: no date, no jump links. */
+  :root[data-searching] .jump, :root[data-searching] .today { display: none; }
+  :root[data-searching] .patro { grid-template-columns: 1fr; }
+  .none { margin: 1.5rem 0 0; }
+  .none:empty { display: none; }
+
+  .patro { display: grid; margin-top: 1.75rem; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+  .today {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.5rem;
+    background: var(--night);
+    color: var(--on-night);
+    text-decoration: none;
+  }
+  .today:focus-visible { outline-color: var(--on-night); outline-offset: -5px; }
+  .numeral { min-width: 1ch; font-family: "Patro Display", "Noto Serif Devanagari", serif; font-size: clamp(6rem, 26vw, 9.5rem); line-height: 1; }
+  .date { display: grid; gap: 0.1rem; color: var(--soft); }
+  .date strong { font-size: 1.5rem; line-height: 1.3; color: var(--on-night); }
+  .open { grid-column: 1 / -1; justify-self: start; padding: 0.6rem 1.3rem; border-radius: 999px; background: var(--on-night); color: #22223b; font-weight: 600; }
+  .today:hover .open { text-decoration: underline; text-underline-offset: 0.2em; }
+  .also { padding: 1.1rem 0.6rem 0.6rem; }
+
+  /* Columns, so cards of different lengths pack without holes. */
+  .cards { columns: 3 19rem; column-gap: 1rem; margin-top: 1rem; }
+  .card { break-inside: avoid; margin-bottom: 1rem; padding: 1.1rem 0.6rem 0.6rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; scroll-margin-top: 1rem; }
+  .card:target { border-color: var(--ink); }
+  h2 { margin: 0 0 0.35rem; padding-inline: 0.65rem; font-size: 1.2rem; line-height: 1.3; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li a { display: block; padding: 0.5rem 0.65rem; border-radius: 8px; text-decoration: none; }
+  li a:hover { background: var(--paper); }
+  li b { display: block; font-weight: 600; }
+  li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+  li span { display: block; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+  @media (min-width: 48rem) {
+    .patro { grid-template-columns: 5fr 6fr; }
+    .patro:has(.today[hidden]) { grid-template-columns: 1fr; }
+    .today { padding: 2rem; }
+    .also { padding: 1.5rem 1rem 1rem; }
+    .also ul { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  footer { margin-top: 2rem; padding-block: 1.5rem 2.5rem; font-size: 0.875rem; color: var(--muted); }
+  footer a { display: inline-block; padding-block: 0.6rem; }
+</style>

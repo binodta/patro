@@ -20,6 +20,7 @@ const extra: Record<string, string[]> = {
 export const GET: APIRoute = () => {
   const urls = [
     `${SITE}/`,
+    `${SITE}/en`,
     `${SITE}/privacy`,
     `${SITE}/privacy/en`,
     ...tools.flatMap((t) =>

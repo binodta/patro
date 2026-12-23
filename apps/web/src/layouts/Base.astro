@@ -74,7 +74,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
   <body>
     <header class="masthead page no-print">
       <div class="brand">
-        <a class="home" href="/" aria-label={t.navHome} title={t.navHome}>
+        <a class="home" href={lang === "en" ? "/en" : "/"} aria-label={t.navHome} title={t.navHome}>
           <img src={`${BASE}/favicon.svg`} width="28" height="28" alt="" />
         </a>
         <a class="wordmark" href={prefix(lang)} lang="ne">पात्रो</a>
@@ -83,6 +83,8 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
         <a href={`${prefix(lang)}/converter`}>{t.navConvert}</a>
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
         <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
+      </nav>
+      <div class="switches">
         <a href={lang === "en" ? nePath : enPath} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
           {t.switchLang}
         </a>
@@ -92,7 +94,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
             <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
           </svg>
         </button>
-      </nav>
+      </div>
     </header>
     <main class="page">
       <slot />
@@ -107,7 +109,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
           )
         }
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
-        <a href="/">{t.navHome}</a>
+        <a href={lang === "en" ? "/en" : "/"}>{t.navHome}</a>
         <a href={lang === "en" ? "/privacy/en" : "/privacy"}>{t.navPrivacy}</a>
       </nav>
       <p>{t.credit}</p>
@@ -210,6 +212,32 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.25rem 1.25rem;
+    margin-left: auto;
+  }
+  .switches {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  /* On a phone the pages get a row of their own, under the wordmark. */
+  @media (max-width: 40rem) {
+    .masthead {
+      flex-wrap: wrap;
+    }
+    .switches {
+      margin-left: auto;
+    }
+    .site-nav {
+      order: 1;
+      width: 100%;
+      margin: 0;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    .site-nav a {
+      padding-block: 0.4rem;
+    }
   }
   .colophon {
     flex: 0;

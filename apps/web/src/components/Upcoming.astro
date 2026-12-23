@@ -39,7 +39,7 @@ const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.i
       {groups.map((list) => (
         <>
           {grouped && <h2 class="group">{monthTitle(list[0])}</h2>}
-          <ol role="list">
+          <ol class="card" role="list">
             {list.map((f) => (
               <li class:list={{ red: f.event.holiday }}>
                 <span class="when" data-countdown={f.ad}>
@@ -71,14 +71,15 @@ const countdown = (n: number) => (n === 0 ? t.today : n === 1 ? t.tomorrow : t.i
   ol {
     list-style: none;
     margin: 1rem 0 0;
-    padding: 0;
-    max-width: 48rem;
+    padding-block: 0.4rem;
   }
   li {
     display: grid;
     grid-template-columns: 7.5rem 1fr;
     column-gap: 1rem;
     padding-block: 0.7rem;
+  }
+  li + li {
     border-top: 1px solid var(--rule);
   }
   .when {

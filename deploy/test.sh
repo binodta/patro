@@ -87,6 +87,7 @@ check /loksewa/en/koshi-staff-nurse 200 "$html" "text/html" "Mental Health Nursi
 check /loksewa/psc-kharidar.ne.json 200 "$html" "application/json" '"negative":0.2'
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
+check /en                   200 "$html" "text/html" "Income tax"
 check /index.html           404 "$html" "text/html"
 
 # The price proxies: today's JSON, or a gateway error if the publisher is

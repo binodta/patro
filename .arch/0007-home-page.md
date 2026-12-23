@@ -3,6 +3,18 @@
 Status: **accepted** (2026-12-22), built and deployed. Supersedes the root
 redirect in `.arch/0005`.
 
+## Changed 2026-12-23: cards, a search, one language at a time
+
+The page had grown to 33 tools in one ungrouped list, each written twice.
+Now `/` is Nepali and `/en` English, like every tool. Today's date and the
+calendar's pages come first, then a card per group of tools (`groups` in
+`apps/tools/src/lib/tools.ts`; a tool names its group). A search looks
+through both languages' names and notes, on the phone; nothing is sent. A
+tool page's footer lists its own group, no longer every tool. So "no script"
+below no longer holds: `src/scripts/home.ts` runs the search, and corrects the
+date from this BS year's and the next's months, held in the page. A copy older
+than those shows no date.
+
 ## Goal
 
 `https://400bc.com/` shows what the domain offers instead of redirecting:

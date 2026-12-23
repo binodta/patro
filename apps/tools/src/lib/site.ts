@@ -14,8 +14,11 @@ export const href = (tool: string, lang: Locale, path = "/") =>
 /** The calendar is its own app (apps/web), at /calendar. */
 export const calendarHref = (lang: Locale, path = "") => (lang === "en" ? "/calendar/en" : "/calendar") + path;
 
+/** 400bc.com's own home page, in each language. */
+export const homeHref = (lang: Locale) => (lang === "en" ? "/en" : "/");
+
 /** The strings of the frame around every tool. */
 export const common = {
-  ne: { switchLang: "English", calendar: "नेपाली पात्रो", tools: "अरू औजार", home: "400bc.com गृहपृष्ठ" },
-  en: { switchLang: "नेपाली", calendar: "Nepali Patro (calendar)", tools: "More tools", home: "400bc.com home" },
+  ne: { switchLang: "English", calendar: "नेपाली पात्रो", tools: "अरू औजार", home: "सबै औजार" },
+  en: { switchLang: "नेपाली", calendar: "Nepali Patro (calendar)", tools: "More tools", home: "All tools" },
 } satisfies Record<Locale, Record<string, string>>;
