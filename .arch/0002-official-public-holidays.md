@@ -1,6 +1,7 @@
 # 0002: Public holidays come from the government's list
 
-Status: accepted, 2026-12-22. Amends `.arch/0001` §3 (the holiday flag) and
+Status: accepted, 2026-12-22. Corrected 2026-12-23 against the Gazette:
+Women's Day (11-24) is a holiday for everyone, as the seed had it. Amends `.arch/0001` §3 (the holiday flag) and
 the §8 data check.
 
 ## Problem
@@ -12,12 +13,10 @@ ways:
 1. **It is a red-day flag.** It is set on every Saturday, so a Saturday
    public holiday (Constitution Day, Maha Shivaratri in 2083) cannot be told
    from a Saturday festival. `holidays.ics` had to leave every Saturday out.
-2. **It disagrees with the list** on four BS 2083 days:
+2. **It disagrees with the list** on three BS 2083 days:
    - **Prithvi Jayanti** (9-27): a national holiday, not flagged.
    - **Bakra Eid** (2-14): missing entirely; it was declared later.
    - **Gen-Z Martyrs' Day** (5-23): declared later, not flagged.
-   - **International Women's Day** (11-24): flagged for everyone, though it
-     is a holiday for women employees only.
 
    The seed also has no notion of partial holidays: those for the valley,
    for women, for a community, for some districts, for schools, or for
@@ -60,7 +59,7 @@ A Nepali calendar that is wrong about days off fails at its main job.
 | 9-27 Prithvi Jayanti (Monday) | none | red, in `holidays.ics` |
 | 6-3 Constitution Day (Saturday) | red day | red, in `holidays.ics` |
 | 1-5 Machhindranath Rath (Saturday) | red day | red (Saturday), not in `holidays.ics` |
-| 11-24 Women's Day | holiday | not red, "महिलाका लागि मात्र बिदा" |
+| 5-29 Teej | holiday | not red, "महिलाका लागि मात्र बिदा" |
 | 2-14 | प्रदोषव्रत | "बकर ईद, प्रदोषव्रत", red |
 
 ## Consequences

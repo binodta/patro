@@ -1,5 +1,5 @@
 {
-  "source": "Ministry of Home Affairs, list of public holidays for BS 2083, Nepal Gazette, published 2082-11-18 (2026-03-02); read from the Pradhan & Associates reproduction of 2026-03-10. Days marked added were declared later by the Cabinet.",
+  "source": "Ministry of Home Affairs, list of public holidays for BS 2083, Nepal Gazette, published 2082-11-18 (2026-03-02); vol. 75, no. 67, part 5, read from the Ministry's own copy (daorasuwa.moha.gov.np). Days marked added were declared later by the Cabinet.",
   "days": {
     "1-1": { "scope": "national" },
     "1-18": { "scope": "national" },
@@ -38,7 +38,7 @@
     "10-28": { "scope": "education" },
     "11-7": { "scope": "national" },
     "11-22": { "scope": "national" },
-    "11-24": { "scope": "women" },
+    "11-24": { "scope": "national" },
     "11-25": { "scope": "national" },
     "12-7": { "scope": "region" },
     "12-8": { "scope": "region" },

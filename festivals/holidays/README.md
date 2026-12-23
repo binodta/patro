@@ -38,6 +38,18 @@ out day by day.
 
 Every row of the notice was compared with `festivals/seed/2083.json`. The
 seed differed on Prithvi Jayanti (9-27, a national holiday the seed did not
-flag), Bakra Eid (2-14, missing), Gen-Z Martyrs' Day (5-23, not flagged) and
-International Women's Day (11-24, flagged for everyone though it is for women
-employees only). `festivals_test.go` pins those four days.
+flag), Bakra Eid (2-14, missing) and Gen-Z Martyrs' Day (5-23, not flagged).
+`festivals_test.go` pins those days.
+
+Checked again on 2026-12-23 against the Gazette itself (vol. 75, no. 67, part
+5, on daorasuwa.moha.gov.np): every dated row matches but one. Women's Day
+(11-24) is under 6.1, holidays for everyone nationwide. The law firm's
+reproduction read before had it as women only.
+
+## Sundays
+
+A second notice (Gazette vol. 75, extra issue 47, part 5, 2082-12-22) gives
+government offices, public bodies and schools both Saturday and Sunday off
+from 2082-12-23. Private workplaces and some local governments still open on
+Sundays, so a Sunday is not red; the holidays page says so in words
+(`SUNDAYS_OFF_FROM` in `HolidaysView.astro`).

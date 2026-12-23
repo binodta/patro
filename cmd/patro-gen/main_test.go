@@ -95,11 +95,11 @@ func TestHolidaysFeedSaturdays(t *testing.T) {
 	}
 	// BS 2083 has the official list: Constitution Day falls on Saturday
 	// 2026-09-19 and is in; a plain Saturday (2083-01-05) and a partial
-	// holiday (Women's Day, 2083-11-24) are not.
+	// holiday (Teej, 2083-05-29) are not.
 	if !strings.Contains(ics, "UID:2083-06-03-holiday@400bc.com") {
 		t.Error("Constitution Day (BS 2083-06-03, a Saturday) is missing from the holiday feed")
 	}
-	for _, uid := range []string{"2083-01-05", "2083-11-24"} {
+	for _, uid := range []string{"2083-01-05", "2083-05-29"} {
 		if strings.Contains(ics, "UID:"+uid+"-holiday@400bc.com") {
 			t.Errorf("BS %s is in the holiday feed but is not a national holiday", uid)
 		}

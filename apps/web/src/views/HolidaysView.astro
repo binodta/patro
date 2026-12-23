@@ -54,6 +54,9 @@ for (let month = 1; month <= 12; month++) {
   }
 }
 
+/** The first whole year of the two-day weekend (festivals/holidays/README.md). */
+const SUNDAYS_OFF_FROM = 2083;
+
 const first = (monthInfo(range, year, 1) as MonthInfo).startAD.slice(0, 4);
 const last = toAD(range, { year, month: 12, day: (monthInfo(range, year, 12) as MonthInfo).days })!.slice(0, 4);
 const adYears = `${numeral(Number(first), lang)}–${numeral(Number(last.slice(2)), lang)}`;
@@ -74,6 +77,7 @@ const dayHref = (m: number, d: number) =>
   <p class="intro">
     <strong>{t.holidayCount(numeral(rows.length, lang))}.</strong>
     {events?.official_holidays ? t.holidaysOfficial : t.holidaysFallback}
+    {year >= SUNDAYS_OFF_FROM && t.holidaysSunday}
   </p>
   <ShareLinks lang={lang} path={`/${year}/holidays`} text={meta.title.split(" | ")[0]} />
   <table>

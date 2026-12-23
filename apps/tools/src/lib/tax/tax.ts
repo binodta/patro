@@ -1,8 +1,10 @@
 /**
  * Income tax on a resident person's employment income in Nepal, at the
  * rates for fiscal year 2083/84 (from Shrawan 2083, mid-July 2026), from
- * the Finance Act 2083 as tax publishers summarise it (.arch/0008). The
- * same slabs apply to single people and couples this year.
+ * the Inland Revenue Department's notice for the year (.arch/0008,
+ * ird.gov.np/content/13609, read 2026-12-23), the 10% rebate for women
+ * included (its item 10). The same slabs apply to single people and couples
+ * this year.
  */
 
 export const FISCAL_YEAR = "2083/84";
