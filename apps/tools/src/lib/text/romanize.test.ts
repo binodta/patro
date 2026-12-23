@@ -16,3 +16,10 @@ test("names as passports write them", () => {
   assert.equal(romanize("स्वर", false), "swar");
   assert.equal(romanize("वडा नं. ५", false), "bada nan. 5");
 });
+
+test("ज्ञ is written gy", () => {
+  assert.equal(romanize("ज्ञवाली"), "Gyavali");
+  assert.equal(romanize("ज्ञान"), "Gyan");
+  assert.equal(romanize("विज्ञान"), "Bigyan");
+  assert.equal(romanize("प्रज्ञा"), "Pragya");
+});

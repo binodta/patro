@@ -158,11 +158,11 @@ own publication; third-party calculators served only as a cross-check.
 
 | Tool | Figures | Source |
 |---|---|---|
-| /share | Broker commission slabs; SEBON fee 0.015%; DP Rs 25; capital gains tax 5% / 3.75% for a resident person | SEBON's revision of Jestha 1, 2081; the Gazette notice of 22 September 2026 (31 Bhadra 2083) |
+| /share | Broker commission slabs, at least Rs 10; SEBON fee 0.015%; DP Rs 25; capital gains tax 5% / 3.75% for a resident person | SEBON's revision of Jestha 1, 2081; the Gazette notice of 22 September 2026 (31 Bhadra 2083) |
 | /ipo | Bonus and right price adjustment; 10-unit IPO lots | NEPSE practice; no published formula for both at once, so the right is applied first |
 | /gpa | NEB grades A+ 4.0 to D 1.6, NG below 35% | NEB's grading system. No GPA-to-percentage formula exists, so none is given |
 | /cgpa | Credit-weighted semester GPAs | The method TU, KU and PU share. No percentage scale, each university has its own |
-| /nea | Household single-phase tariff, 5 A to 60 A | The Electricity Regulatory Commission's tariff order of 2078 Kartik 08, in force from Poush 2078 (erc.gov.np) |
+| /nea | Household single-phase tariff, 5 A to 60 A | The Electricity Regulatory Commission's tariff order of 2078 Kartik 08, in force from Poush 2078 (erc.gov.np); VAT of 1% above 150 units by the Cabinet's decision of Poush 1, 2083, counted as in the Inland Revenue Department's electricity VAT directive, 2083 |
 | /vehicle-tax | Private vehicle tax by cc and by EV power or price, 7 provinces | Schedule 2 of each province's Finance Act, 2083, from the province's own site |
 | /bus-fare | 280 inter-province routes; Rs 3.52 / 3.61 / 3.89 per km | DoTM's notice of 2083/03/18; route data from its fare search page, every row checked against the notice's PDF by `tools/fares/build.py` |
 

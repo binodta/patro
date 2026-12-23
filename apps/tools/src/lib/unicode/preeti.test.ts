@@ -46,3 +46,8 @@ test("common words of notices and forms", () => {
   ];
   for (const [preeti, unicode] of cases) assert.equal(p(preeti), unicode, preeti);
 });
+
+test("the ¥ key is the r before y that is not a reph", () => {
+  assert.equal(p("k'¥ofpg]"), "पुर्\u200dयाउने");
+  assert.equal(p("u¥of]"), "गर्\u200dयो");
+});

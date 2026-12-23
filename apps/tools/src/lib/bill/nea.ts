@@ -4,6 +4,12 @@
  * the Poush 2078 bill (.arch/0008). Each month has a minimum (service)
  * charge set by the band the month's units fall in, and an energy charge
  * by band: each unit is charged at its own band's rate.
+ *
+ * VAT from Poush 1, 2083 (16 December 2026): none on a household's first
+ * 150 units a month and 1% above them, by the Cabinet's decision that day. It
+ * was 5% above 50 units from Shrawan 1. As in the Inland Revenue Department's
+ * directive for that rule (example 2), it is counted on the energy charge of
+ * the units above the limit, not on the whole bill.
  */
 
 export type Meter = 5 | 15 | 30 | 60;
@@ -22,6 +28,9 @@ export const TARIFF: Record<Meter, { minimum: number[]; rate: number[] }> = {
 /** A 5 A meter over 20 units pays Rs 3 a unit for its first 20. */
 export const FIVE_AMP_FIRST_20 = 3;
 
+export const VAT_FREE_UNITS = 150;
+export const VAT_RATE = 0.01;
+
 export interface BandRow {
   from: number;
   to: number;
@@ -34,6 +43,7 @@ export interface Bill {
   minimum: number;
   rows: BandRow[];
   energy: number;
+  vat: number;
   total: number;
 }
 
@@ -50,5 +60,7 @@ export function neaBill(units: number, meter: Meter): Bill {
     from = to;
   }
   const energy = rows.reduce((sum, r) => sum + r.charge, 0);
-  return { minimum: t.minimum[band], rows, energy, total: t.minimum[band] + energy };
+  const taxable = rows.reduce((sum, r) => sum + Math.max(0, r.from - 1 + r.units - Math.max(r.from - 1, VAT_FREE_UNITS)) * r.rate, 0);
+  const vat = taxable * VAT_RATE;
+  return { minimum: t.minimum[band], rows, energy, vat, total: t.minimum[band] + energy + vat };
 }

@@ -22,10 +22,19 @@ test("over 250 units, and no units", () => {
   const b = neaBill(300, 30); // 100 + 65 + 160 + 475 + 1425 + 550
   assert.equal(b.energy, 2775);
   assert.equal(b.minimum, 200);
-  assert.deepEqual(neaBill(0, 15), { minimum: 50, rows: [], energy: 0, total: 50 });
+  assert.deepEqual(neaBill(0, 15), { minimum: 50, rows: [], energy: 0, vat: 0, total: 50 });
 });
 
 test("a band row ends at the units used", () => {
   assert.deepEqual(neaBill(25, 5).rows.map((r) => [r.from, r.to]), [[1, 20], [21, 25]]);
   assert.equal(neaBill(300, 15).rows.at(-1)!.to, 300);
+});
+
+test("VAT: none to 150 units, then 1% of the energy charge above them", () => {
+  assert.equal(neaBill(150, 15).vat, 0);
+  // 50 units above 150 at Rs 9.50 = 475, 1% = 4.75.
+  assert.ok(Math.abs(neaBill(200, 15).vat - 4.75) < 1e-9);
+  assert.ok(Math.abs(neaBill(200, 15).total - (80 + 65 + 160 + 475 + 950 + 125 + 4.75)) < 1e-9);
+  // 100 x 9.50 + 50 x 11 = 1,500.
+  assert.ok(Math.abs(neaBill(300, 5).vat - 15) < 1e-9);
 });

@@ -31,7 +31,15 @@ function word(w: string): string {
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i];
     const next = chars[i + 1];
-    if (c in CONSONANTS) {
+    if (c === "ज" && next === HALANT && chars[i + 2] === "ञ") {
+      // ज्ञ is said, and written in names, gy: ज्ञान Gyan.
+      if (pending) out += "a";
+      out += "gy";
+      lastJoined = pending = true;
+      joined = false;
+      letters++;
+      i += 2;
+    } else if (c in CONSONANTS) {
       if (pending) out += "a";
       // व: b at a word's start (विष्णु Bishnu), w after a joined letter (स्वर swar).
       // ष before ट or ठ is written s (श्रेष्ठ Shrestha).

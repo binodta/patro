@@ -22,11 +22,12 @@ const KEYS: Record<string, string> = {
   // Keys typed with Alt codes.
   "÷": "/", "×": "×", "ç": "ॐ", "ß": "द्म", "Û": "!", "Ë": "ङ्ग", "¿": "रू", "§": "ट्ट", "£": "घ्", "•": "ड्ड",
   "«": "्र", "„": "ध्र", "æ": "“", "Æ": "”", "Ö": "=", "Ú": "’", "ˆ": "फ्", "Î": "ङ्ख", "¶": "ठ्ठ", "¢": "द्घ",
-  "ª": "ङ", "å": "द्व", "Ý": "ट्ठ", "Ù": ";", "Å": "हृ", "Í": "ङ्क", "±": "+", "¥": "र्", "¡": "ज्ञ्", "©": "र",
+  "ª": "ङ", "å": "द्व", "Ý": "ट्ठ", "Ù": ";", "Å": "हृ", "Í": "ङ्क", "±": "+", "¥": "र्\u200d", "¡": "ज्ञ्", "©": "र",
   "‘": "ॅ", "‰": "झ्", "˜": "ऽ", "Ø": "्य", "Ì": "न्न", "´": "झ", "°": "ङ्ढ", "¤": "झ्", "…": "‘", "Ü": "%",
 };
 
 const C = "[क-ह]"; // a consonant
+const H = "्\u200d?"; // a halant, and the joiner that keeps र्‍ (पुर्‍याउनु) from becoming a reph
 const SIGNS = "[ािीुूृेैोौंँः]"; // vowel signs and nasals that follow a consonant
 
 const HOOKED: Record<string, string> = { "त्र": "क्र", "त्त": "क्त", "प्": "फ्", "भ्": "झ्", "प": "फ", "भ": "झ", "उ": "ऊ" };
@@ -39,9 +40,9 @@ const RULES: [RegExp, string | ((...m: string[]) => string)][] = [
   [/्ा/g, ""],
   [new RegExp(`इ${REPH}`, "g"), "ई"],
   // ि moves after the consonant cluster that follows it.
-  [new RegExp(`ि((?:${C}्)*${C})`, "g"), "$1ि"],
+  [new RegExp(`ि((?:${C}${H})*${C})`, "g"), "$1ि"],
   // The reph moves before the syllable (cluster and signs) it was typed after.
-  [new RegExp(`((?:${C}्)*${C}${SIGNS}*)${REPH}`, "g"), "र्$1"],
+  [new RegExp(`((?:${C}${H})*${C}${SIGNS}*)${REPH}`, "g"), "र्$1"],
   [new RegExp(REPH, "g"), "र्"],
   // Nasals typed before a vowel sign go after it.
   [/([ंँ])([ािीुूृेैोौः]+)/g, "$2$1"],

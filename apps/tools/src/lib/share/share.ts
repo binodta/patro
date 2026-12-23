@@ -13,6 +13,8 @@ export const COMMISSION: [number, number][] = [
   [10_000_000, 0.0027],
   [Infinity, 0.0024],
 ];
+/** The least a broker charges for a trade, in rupees. */
+export const MIN_COMMISSION = 10;
 export const SEBON_FEE = 0.00015;
 export const DP_CHARGE = 25;
 /** Capital gains tax for a resident person: held 365 days or less, and longer. */
@@ -23,6 +25,8 @@ export const CGT_LONG = 0.0375;
 export function commissionRate(amount: number): number {
   return COMMISSION.find(([upTo]) => amount <= upTo)![1];
 }
+
+export const commissionOn = (amount: number) => Math.max(MIN_COMMISSION, amount * commissionRate(amount));
 
 export interface Side {
   amount: number;
@@ -35,7 +39,7 @@ export interface Side {
 
 export function buy(units: number, price: number): Side {
   const amount = units * price;
-  const commission = amount * commissionRate(amount);
+  const commission = commissionOn(amount);
   const sebon = amount * SEBON_FEE;
   return { amount, commission, sebon, dp: DP_CHARGE, total: amount + commission + sebon + DP_CHARGE };
 }
@@ -50,7 +54,7 @@ export interface Sale extends Side {
 /** A sale, its profit over `cost` (what buying cost in all) and the tax on it. */
 export function sell(units: number, price: number, cost: number, long: boolean): Sale {
   const amount = units * price;
-  const commission = amount * commissionRate(amount);
+  const commission = commissionOn(amount);
   const sebon = amount * SEBON_FEE;
   const total = amount - commission - sebon - DP_CHARGE;
   const profit = total - cost;

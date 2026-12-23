@@ -14,7 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const tool = toolBySlug("nea");
 const en = lang === "en";
-const first = neaBill(150, 15);
+const first = neaBill(200, 15);
 const t = en
   ? {
       title: "NEA Bill Calculator: Electricity Bill by Units, 5 A to 60 A | 400bc.com",
@@ -28,6 +28,7 @@ const t = en
       charge: "Rs",
       energy: "Energy charge",
       minimum: "Minimum charge",
+      vat: "VAT (1% above 150 units)",
       total: "Bill",
       invalid: "Type the units used.",
       faqTitle: "Questions",
@@ -44,6 +45,7 @@ const t = en
       charge: "रु.",
       energy: "इनर्जी शुल्क",
       minimum: "न्यूनतम शुल्क",
+      vat: "भ्याट (१५० युनिटमाथि १%)",
       total: "बिल",
       invalid: "खपत युनिट लेख्नुहोस्।",
       faqTitle: "प्रश्नहरू",
@@ -51,11 +53,13 @@ const t = en
 const faq: [string, string][] = en
   ? [
       ["How is the bill worked out?", "Each band of units is charged at its own rate: on a 15 A meter, the first 20 units at Rs 4, units 21 to 30 at Rs 6.50, 31 to 50 at Rs 8, 51 to 250 at Rs 9.50 and the rest at Rs 11. A minimum charge is added, set by the band the month's units reach."],
+      ["Is there VAT on household electricity?", "From Poush 1, 2083 (16 December 2026), none on the first 150 units a month and 1% above that. It is counted here on the energy charge of the units above 150. From Shrawan to Mangsir 2083 it was 5% above 50 units, so an older bill differs."],
       ["Is electricity free on a 5 A meter?", "Up to 20 units a month there is no energy charge, only the Rs 30 minimum. Above 20 units, the first 20 cost Rs 3 each."],
       ["Which tariff does this use?", "The Electricity Regulatory Commission's order of 2078 Kartik 08, in force from Poush 2078, for single-phase household meters. Paying early or late can change the bill: NEA's rebate and late fee are not counted here."],
     ]
   : [
       ["बिल कसरी निकालिन्छ?", "हरेक तहका युनिटमा आफ्नै दर लाग्छ: १५ एम्पियरमा पहिलो २० युनिट रु. ४, २१ देखि ३० रु. ६.५०, ३१ देखि ५० रु. ८, ५१ देखि २५० रु. ९.५० र बाँकी रु. ११। महिनाको खपत पुगेको तहअनुसार न्यूनतम शुल्क जोडिन्छ।"],
+      ["घरायसी बिजुलीमा भ्याट लाग्छ?", "२०८३ पुस १ देखि महिनाको पहिलो १५० युनिटमा भ्याट लाग्दैन, त्यसभन्दा माथि १% लाग्छ। यहाँ १५० भन्दा माथिका युनिटको इनर्जी शुल्कमा मात्र हिसाब गरिएको छ। २०८३ साउनदेखि मङ्सिरसम्म ५० युनिटभन्दा माथि ५% थियो, त्यसैले पुरानो बिल फरक हुन्छ।"],
       ["५ एम्पियरमा बिजुली निःशुल्क हो?", "महिनामा २० युनिटसम्म इनर्जी शुल्क लाग्दैन, रु. ३० न्यूनतम शुल्क मात्र। २० युनिटभन्दा बढी भए पहिलो २० युनिटको रु. ३ का दरले लाग्छ।"],
       ["कुन महसुल दर प्रयोग गरिएको छ?", "विद्युत नियमन आयोगको २०७८ कात्तिक ०८ को निर्णय, २०७८ पुसदेखि लागू, सिङ्गल फेज घरायसी मिटरका लागि। चाँडो वा ढिलो तिर्दा बिल फरक पर्न सक्छ: प्राधिकरणको छुट र जरिवाना यहाँ जोडिएको छैन।"],
     ];
@@ -67,7 +71,7 @@ const span = (from: number, to: number) => (to === Infinity ? `${n(from)}+` : `$
   <h1>{t.h1}</h1>
   <p class="intro">{t.intro}</p>
   <form class="form" data-nea data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
-    <label class="field">{t.units}<input name="units" inputmode="decimal" autocomplete="off" value={n(150)} /></label>
+    <label class="field">{t.units}<input name="units" inputmode="decimal" autocomplete="off" value={n(200)} /></label>
     <label class="field">{t.meter}
       <select name="meter">{METERS.map((m) => <option value={m} selected={m === 15}>{n(m)} {en ? "A" : "एम्पियर"}</option>)}</select>
     </label>
@@ -83,6 +87,7 @@ const span = (from: number, to: number) => (to === Infinity ? `${n(from)}+` : `$
     <dl class="rows">
       <div><dt>{t.energy}</dt><dd>Rs <span data-out="energy">{money(first.energy, lang)}</span></dd></div>
       <div><dt>{t.minimum}</dt><dd>Rs <span data-out="minimum">{money(first.minimum, lang)}</span></dd></div>
+      <div><dt>{t.vat}</dt><dd>Rs <span data-out="vat">{money(first.vat, lang)}</span></dd></div>
       <div class="total"><dt>{t.total}</dt><dd>Rs <span data-out="total">{money(first.total, lang)}</span></dd></div>
     </dl>
   </div>
@@ -116,7 +121,7 @@ const span = (from: number, to: number) => (to === Infinity ? `${n(from)}+` : `$
         }
         return tr;
       }));
-      for (const k of ["energy", "minimum", "total"] as const) (document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = money(bill[k], lang);
+      for (const k of ["energy", "minimum", "vat", "total"] as const) (document.querySelector(`[data-out="${k}"]`) as HTMLElement).textContent = money(bill[k], lang);
     };
     form.addEventListener("input", update);
     form.addEventListener("change", update);

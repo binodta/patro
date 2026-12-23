@@ -42,3 +42,9 @@ test("an IPO's chance of allotment", () => {
   near(allotmentChance(1_000_000, 500_000), 0.2);
   assert.equal(allotmentChance(1_000_000, 50_000), 1);
 });
+
+test("a broker charges at least Rs 10 for a trade", () => {
+  near(buy(10, 100).commission, 10); // 0.36% of 1,000 is 3.60
+  near(sell(10, 100, 0, false).commission, 10);
+  near(buy(100, 500).commission, 180);
+});
