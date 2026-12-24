@@ -143,6 +143,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `src/components/Quiz.astro`. `/loksewa` uses both, over
   `content/loksewa/` (exams, topics, questions; `.arch/0010`). `/pdf-form` is the only
   page with libraries (pdf.js, pdf-lib), loaded when a PDF is opened.
+- `brand/`: the logo's files, and `mascot/`: the yeti (`Yeti.astro`, `yeti.ts`),
+  on both sites' 404 pages and the app's About tab (`Yeti.tsx`); `web.py` makes its web pictures (`.arch/0007`).
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;
   `src/scripts/today.ts` keeps countdowns current and rewrites the hero when
   a cached page is from another day; `scripts/copy-data.mjs`

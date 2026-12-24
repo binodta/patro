@@ -1,0 +1,142 @@
+---
+/**
+ * 400bc's mascot: a yeti in the logo's red-ringed eyes, looking for something.
+ * His eyes follow the pointer, and a tap makes him hop into the next pose with
+ * something to say. Used by both sites' 404 pages. Only the first pose's
+ * picture loads with the page; yeti.ts fetches the others at the first sign of
+ * interest. Without JS he stands still. web.py makes the pictures.
+ */
+import { POSES, PUPIL } from "./poses";
+import celebrate from "./web/celebrate.webp";
+import confused from "./web/confused.webp";
+import point from "./web/point.webp";
+import wave from "./web/wave.webp";
+
+interface Props {
+  lang: "ne" | "en";
+}
+
+const { lang } = Astro.props;
+const poses = [
+  { ...POSES.confused, src: confused.src, ne: "यो पेज कता गयो?", en: "Where did that page go?" },
+  { ...POSES.point, src: point.src, ne: "फर्किऔँ?", en: "Shall we go back?" },
+  { ...POSES.wave, src: wave.src, ne: "नमस्ते! म खोज्दै छु।", en: "Namaste! I'm still looking." },
+  { ...POSES.celebrate, src: celebrate.src, ne: "चिन्ता नगर्नुहोस्!", en: "Don't worry!" },
+];
+---
+
+<div class="yeti" data-yeti>
+  <p class="says" aria-live="polite">{poses[0][lang]}</p>
+  <button type="button" aria-label={lang === "en" ? "Yeti: tap to talk" : "यती: बोलाउन थिच्नुहोस्"}>
+    <svg viewBox="0 0 800 985" width="800" height="985" aria-hidden="true">
+      {
+        poses.map((p, i) => (
+          <g data-pose data-says={p[lang]} class:list={{ on: i === 0 }} transform={`translate(${p.x} ${980 - p.h})`}>
+            <image width={p.w} height={p.h} href={i === 0 ? p.src : undefined} data-src={p.src} />
+            <g class="eyes">
+              {p.eyes.map(([cx, cy, rx, ry]) => (
+                <>
+                  <ellipse cx={cx} cy={cy} rx={rx - 4} ry={ry - 4} fill="#fff" stroke="#0f1430" stroke-width="8" />
+                  <g class="pupil">
+                    <circle cx={cx} cy={cy} r={PUPIL} fill="#0f1430" />
+                    <circle cx={cx + 11} cy={cy - 13} r="10" fill="#fff" />
+                  </g>
+                </>
+              ))}
+            </g>
+          </g>
+        ))
+      }
+    </svg>
+  </button>
+</div>
+
+<script>
+  import "./yeti";
+</script>
+
+<style>
+  .yeti {
+    width: 15rem;
+    max-width: 100%;
+  }
+  .yeti[hidden] {
+    display: none;
+  }
+  .says {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 0.9rem;
+    padding: 0.4rem 0.9rem;
+    color: var(--ink);
+    border: 2px solid currentColor;
+    border-radius: 1.2rem;
+    text-align: center;
+  }
+  .says::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 0.4rem);
+    bottom: calc(-0.4rem - 1px);
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--paper);
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--sindoor);
+    outline-offset: 4px;
+    border-radius: 1rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  [data-pose]:not(.on) {
+    display: none;
+  }
+  .pupil {
+    transform: translate(var(--look-x, 14px), var(--look-y, 10px));
+  }
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pupil {
+      transition: transform 0.12s ease-out;
+    }
+    .eyes {
+      animation: blink 5s linear infinite;
+    }
+    .hop {
+      animation: hop 0.45s ease-out;
+    }
+  }
+  @keyframes blink {
+    0%, 96%, 100% { transform: none; }
+    98% { transform: scaleY(0.06); }
+  }
+  @keyframes hop {
+    0% { transform: scale(1.06, 0.92); }
+    45% { transform: translateY(-1.4rem) scale(0.97, 1.04); }
+    85% { transform: scale(1.03, 0.97); }
+    100% { transform: none; }
+  }
+  button {
+    transform-origin: bottom;
+  }
+</style>

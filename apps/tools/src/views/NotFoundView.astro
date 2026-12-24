@@ -1,10 +1,29 @@
 ---
 /** 404 for every path outside the calendar, in both languages. */
+import Yeti from "../../../../brand/mascot/Yeti.astro";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base lang="ne" title="404 | 400bc.com" description="यो पेज भेटिएन। This page was not found." noindex>
-  <h1>404</h1>
-  <p>यो पेज भेटिएन। <span lang="en">This page was not found.</span></p>
-  <p><a href="/">400bc.com</a> · <a href="/calendar">नेपाली पात्रो</a></p>
+  <div class="lost">
+    <Yeti lang="ne" />
+    <div>
+      <h1>404</h1>
+      <p>यो पेज भेटिएन। <span lang="en">This page was not found.</span></p>
+      <p><a href="/">400bc.com</a> · <a href="/calendar">नेपाली पात्रो</a></p>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .lost {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 3rem;
+    padding: 2rem 0;
+  }
+  .lost > :last-child {
+    flex: 1 1 16rem;
+  }
+</style>

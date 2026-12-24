@@ -79,3 +79,17 @@ every tool's header. They stay still under reduced motion. The tab
 icon is the eyes on red. `brand/` holds both as files for other uses. The
 Patro app's icon is the same eyes, by the owner's decision of 2026-12-23
 (`apps/mobile/scripts/icons.sh` draws its files; it was a cream प before).
+
+## The mascot
+
+A yeti in the logo's red-ringed eyes, as glasses, looking for something
+(the owner's choice, 2026-12-24; the pictures were made with AI). The logo
+stays as it is. `brand/mascot/` holds five poses, and `Yeti.astro` with
+`yeti.ts`, which both sites' 404 pages use: his eyes are drawn over the picture
+so that they follow the pointer and blink, and a tap brings the next pose. One
+picture (24 KB) loads with the page, the others only when he is pointed at,
+focused or tapped. He stays off a day the calendar's 404 page renders itself,
+stands still under reduced motion, and stores nothing. Keep him off pages in
+the byte budget unless the owner asks. In the app he greets readers on the
+About tab (`apps/mobile/src/components/Yeti.tsx`), from the same pictures and
+`poses.ts`; the calendar screens stay without him.

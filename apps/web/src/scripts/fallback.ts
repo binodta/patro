@@ -20,7 +20,14 @@ import {
 import { BASE, dictionary } from "../lib/i18n";
 
 const match = /^\/calendar(\/en)?\/(\d{4})\/(\d{1,2})(?:\/(\d{1,2}))?\/?$/.exec(location.pathname);
-if (match) void render(match);
+if (match) {
+  // The mascot is for pages that do not exist, not for a day rendered here.
+  const yeti = document.querySelector<HTMLElement>("[data-yeti]")!;
+  yeti.hidden = true;
+  void render(match).finally(() => {
+    yeti.hidden = !document.querySelector<HTMLElement>('[data-field="details"]')!.hidden;
+  });
+}
 
 async function render([, en, y, m, d]: RegExpExecArray): Promise<void> {
   const root = document.querySelector<HTMLElement>("[data-fallback]");

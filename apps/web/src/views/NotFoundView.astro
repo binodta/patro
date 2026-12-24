@@ -7,6 +7,7 @@
  * and every path with JS off, gets the plain not-found text.
  */
 import type { Locale } from "@patro/core";
+import Yeti from "../../../../brand/mascot/Yeti.astro";
 import Base from "../layouts/Base.astro";
 import { DAY_PAGES } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
@@ -22,12 +23,15 @@ const t = dictionary[lang];
 
 <Base lang={lang} path="/404" title={`${t.notFoundTitle}${suffix(lang)}`} description={t.notFoundBody} noindex>
   <div class="fallback" data-fallback data-day-from={DAY_PAGES.from} data-day-to={DAY_PAGES.to}>
-    <h1 data-field="title">{t.notFoundTitle}</h1>
-    <p data-field="body">{t.notFoundBody}</p>
-    <dl hidden data-field="details">
-      <div><dt class="visually-hidden">AD</dt><dd data-field="ad"></dd></div>
-    </dl>
-    <p><a data-field="link" href={prefix(lang)}>{t.backToToday}</a></p>
+    <Yeti lang={lang} />
+    <div>
+      <h1 data-field="title">{t.notFoundTitle}</h1>
+      <p data-field="body">{t.notFoundBody}</p>
+      <dl hidden data-field="details">
+        <div><dt class="visually-hidden">AD</dt><dd data-field="ad"></dd></div>
+      </dl>
+      <p><a data-field="link" href={prefix(lang)}>{t.backToToday}</a></p>
+    </div>
   </div>
 </Base>
 
@@ -37,8 +41,15 @@ const t = dictionary[lang];
 
 <style>
   .fallback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 3rem;
     padding-top: 2rem;
     max-width: 40rem;
+  }
+  .fallback > :last-child {
+    flex: 1 1 16rem;
   }
   h1 {
     font-size: var(--step-3);
