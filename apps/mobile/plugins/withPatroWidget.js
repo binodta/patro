@@ -11,12 +11,14 @@
  *   downloads (.arch/0004) is read from app storage instead.
  * - Adds Glance and the Compose compiler plugin at React Native's Kotlin
  *   version, the receiver, and the alarm and boot permissions it needs.
+ * - Gives the launch screen the app's paper, not Expo's placeholder drawing.
  */
 const fs = require("node:fs");
 const path = require("node:path");
 const {
   AndroidConfig,
   withAndroidManifest,
+  withAndroidStyles,
   withAppBuildGradle,
   withDangerousMod,
   withGradleProperties,
@@ -110,6 +112,19 @@ const withGlanceDependencies = (config) =>
   });
 
 /**
+ * The launch screen: plain paper, light or dark. Android 12 and later draws the
+ * app's icon on it. Expo's template shows its icon-design grid here instead.
+ */
+const withLaunchScreen = (config) =>
+  withAndroidStyles(config, (config) => {
+    const style = config.modResults.resources.style.find((s) => s.$.name === "Theme.App.SplashScreen");
+    const background = style?.item.find((i) => i.$.name === "android:windowBackground");
+    if (!background) throw new Error("withPatroWidget: the styles.xml template changed; the launch screen was not set");
+    background._ = "@color/patro_launch";
+    return config;
+  });
+
+/**
  * Signs release builds with the Play upload key when the owner's
  * ~/.gradle/gradle.properties names one (.arch/0012, scripts/upload-key.sh),
  * and otherwise with the debug key, for a phone at the desk. No secret is
@@ -189,4 +204,4 @@ const withReceiver = (config) =>
   });
 
 module.exports = (config) =>
-  withReceiver(withUploadSigning(withGlanceDependencies(withComposeClasspath(withKotlinVersion(withFiles(config))))));
+  withReceiver(withLaunchScreen(withUploadSigning(withGlanceDependencies(withComposeClasspath(withKotlinVersion(withFiles(config)))))));
