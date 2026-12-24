@@ -135,11 +135,17 @@ export function parseFuel(json: unknown): FuelGroup[] {
   return out.sort((a, b) => rank(a) - rank(b));
 }
 
-/** Where each source is read from, at build time. */
+/**
+ * Where each source is read from, at build time; deploy/nginx.conf's /api/*
+ * read the same addresses. BIPAD's two (/alerts, .arch/0014) ask only for the
+ * fields the page shows: 100 warnings come to about 20 KB, not 300.
+ */
 export const SOURCES = {
   gold: "https://api.fenegosida.org/api/website/v1/Dashboard/today",
   forex: "https://www.nrb.org.np/api/forex/v1/app-rate",
   fuel: "https://noc.org.np/api/fuel-prices",
+  alerts: "https://bipadportal.gov.np/api/v1/alert/?limit=100&ordering=-created_on&public=true&fields=id,title,title_ne,description,reference_type,started_on,expire_on,created_on",
+  incidents: "https://bipadportal.gov.np/api/v1/incident/?limit=20&ordering=-incident_on&fields=id,title,title_ne,incident_on,reported_on",
 } as const;
 
 /**

@@ -1,0 +1,9 @@
+---
+import AlertsView from "../../views/alerts/AlertsView.astro";
+import { parseAlerts, parseIncidents } from "../../lib/alerts/alerts.ts";
+import { fetchAtBuild } from "../../lib/prices/prices.ts";
+
+const [alerts, incidents] = await Promise.all([fetchAtBuild("alerts", parseAlerts), fetchAtBuild("incidents", parseIncidents)]);
+---
+
+<AlertsView lang="ne" alerts={alerts} incidents={incidents} read={Date.now()} />

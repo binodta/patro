@@ -72,7 +72,7 @@ check /kundali/en           200 "$html" "text/html" "Trial version"
 check /privacy              200 "$html" "text/html" 'lang="ne"'
 check /privacy/en           200 "$html" "text/html" "no cookies of its own"
 # Every tool answers in both languages (.arch/0008).
-for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license kundali loksewa; do
+for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license kundali loksewa alerts; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
   check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
 done
@@ -98,7 +98,7 @@ check /index.html           404 "$html" "text/html"
 
 # The price proxies: today's JSON, or a gateway error if the publisher is
 # down and nothing is cached yet. Never a 404, an HTML page or a POST.
-for api in gold forex fuel; do
+for api in gold forex fuel alerts incidents; do
   got=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 30 "http://127.0.0.1:$port/api/$api")
   case $got in
     "200 application/json"*) echo "ok   /api/$api" ;;
