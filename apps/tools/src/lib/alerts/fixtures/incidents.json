@@ -1,0 +1,167 @@
+{
+ "count": 9223372036854775807,
+ "next": "https://bipadportal.gov.np/api/v1/incident/?fields=id%2Ctitle%2Ctitle_ne%2Chazard%2Cincident_on%2Creported_on&limit=20&offset=20&ordering=-incident_on",
+ "previous": null,
+ "results": [
+  {
+   "id": 97207,
+   "title": "Animal Incidents at Haripur Municipality-8",
+   "titleNe": "मधेश, सर्लाही, हरिपुर-८ मा जनावर आक्रमण",
+   "incidentOn": "2026-12-24T00:00:00+05:45",
+   "reportedOn": "2026-12-24T10:36:06+05:45",
+   "hazard": 2
+  },
+  {
+   "id": 97231,
+   "title": "Fire at Kathmandu Metropolitan City-10",
+   "titleNe": "बाग्मती, काठमाण्डौ, काठमाडौँ-१० मा आगलागी",
+   "incidentOn": "2026-12-24T00:00:00+05:45",
+   "reportedOn": "2026-12-24T16:24:32+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97234,
+   "title": "Fire at Nepalgunj Submetropolitan City-5",
+   "titleNe": "लुम्बिनी, बाँके, नेपालगञ्ज-५ मा आगलागी",
+   "incidentOn": "2026-12-24T00:00:00+05:45",
+   "reportedOn": "2026-12-24T16:16:50+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97212,
+   "title": "Fire at Belbari Municipality-8",
+   "titleNe": "कोशी, मोरङ्ग, बेलबारी-८ मा आगलागी",
+   "incidentOn": "2026-12-24T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:23:51+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97235,
+   "title": "Fire at Ilam Municipality-12",
+   "titleNe": "कोशी, इलाम, इलाम-१२ मा आगलागी",
+   "incidentOn": "2026-12-24T00:00:00+05:45",
+   "reportedOn": "2026-12-24T16:15:14+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97222,
+   "title": "Fire at Barhadashi Rural Municipality-7",
+   "titleNe": "कोशी, झापा, बाह्रदशी-७ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:50:43+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97219,
+   "title": "Fire at Barhadashi Rural Municipality-7",
+   "titleNe": "कोशी, झापा, बाह्रदशी-७ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:35:21+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97223,
+   "title": "Fire at Jitpur Simara Submetropolitan City-17",
+   "titleNe": "मधेश, बारा, जीतपुर सिमरा-१७ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:49:47+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97215,
+   "title": "Fire at Dharan Submetropolitan City-8",
+   "titleNe": "कोशी, सुनसरी, धरान-८ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:19:54+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97214,
+   "title": "Fire at Belbari Municipality-8",
+   "titleNe": "कोशी, मोरङ्ग, बेलबारी-८ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:22:29+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97202,
+   "title": "Fire at Mechinagar Municipality-11",
+   "titleNe": "कोशी, झापा, मेचिनगर-११ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-23T09:36:41+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97218,
+   "title": "Fire at Belbari Municipality-8",
+   "titleNe": "कोशी, मोरङ्ग, बेलबारी-८ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:38:17+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97220,
+   "title": "Fire at Chandragiri Municipality-11",
+   "titleNe": "बाग्मती, काठमाण्डौ, चन्द्रागिरि-११ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:33:42+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97221,
+   "title": "Fire at Khandbari Municipality-7",
+   "titleNe": "कोशी, संखुवासभा, खाँदवारी-७ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:32:36+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97216,
+   "title": "Fire at Belbari Municipality-8",
+   "titleNe": "कोशी, मोरङ्ग, बेलबारी-८ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:40:04+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97210,
+   "title": "Fire at Siraha Municipality-12",
+   "titleNe": "मधेश, सिराहा, सिरहा-१२ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:06:18+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97209,
+   "title": "Fire at Birtamode Municipality-5",
+   "titleNe": "कोशी, झापा, बिर्तामोड-५ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:07:58+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97211,
+   "title": "Fire at Dhorpatan Municipality-7",
+   "titleNe": "गण्डकी, बागलुङ, ढोरपाटन-७ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:25:18+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97213,
+   "title": "Fire at Dhankuta Municipality-2",
+   "titleNe": "कोशी, धनकुटा, धनकुटा-२ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-24T11:23:46+05:45",
+   "hazard": 10
+  },
+  {
+   "id": 97203,
+   "title": "Fire at Belbari Municipality-8",
+   "titleNe": "कोशी, मोरङ्ग, बेलबारी-८ मा आगलागी",
+   "incidentOn": "2026-12-23T00:00:00+05:45",
+   "reportedOn": "2026-12-23T09:34:34+05:45",
+   "hazard": 10
+  }
+ ]
+}

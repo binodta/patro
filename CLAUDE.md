@@ -137,7 +137,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 - `apps/tools/`: 400bc.com's root: the home page and every tool (`.arch/0008`),
   Astro, built into the same image; tools listed in `src/lib/tools.ts`, each
   with its group: a card on the home page (`/`, `/en`) and the footer's links.
-  Price tools read nginx's cached `/api/*` proxies. `/license` practises DoTM's
+  Price tools and `/alerts` (BIPAD's disaster warnings, `.arch/0014`) read
+  nginx's cached `/api/*` proxies. `/license` practises DoTM's
   written test over `public/license/*.json` (`tools/license/`), through
   the shared quiz engine `src/lib/quiz/quiz.ts` and its player
   `src/components/Quiz.astro`. `/loksewa` uses both, over

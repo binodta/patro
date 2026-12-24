@@ -1,0 +1,171 @@
+---
+/**
+ * /alerts: BIPAD's warnings in force and its recent disaster record
+ * (.arch/0014). Drawn at build time, then from /api/alerts and
+ * /api/incidents in the browser, every 10 minutes while the page is open.
+ * The build's copy is a day old by evening, so it never says "no warning
+ * now", only "none when last read", with the time it was read.
+ */
+import { todayBS, type RangeFile } from "@patro/core";
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import range from "../../../../../data/range.json";
+import { sortAlerts, type Alert, type Incident } from "../../lib/alerts/alerts.ts";
+import { fmt, near } from "../../lib/alerts/days.ts";
+import { readAt, renderAlerts, renderIncidents } from "../../lib/alerts/render.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+  /** Read once for both languages by the page; null when BIPAD did not answer. */
+  alerts: Alert[] | null;
+  incidents: Incident[] | null;
+  /** When the build read them. */
+  read: number;
+}
+const { lang, alerts, incidents, read } = Astro.props;
+const tool = toolBySlug("alerts");
+const en = lang === "en";
+const full = range as unknown as RangeFile;
+const months = near(full, todayBS(full, read)?.year ?? full.last_year);
+const f = fmt(months, lang);
+const sorted = alerts && sortAlerts(alerts, read);
+// The page carries only what it lists; the browser sorts again by its own clock.
+const carried = sorted && [...sorted.now, ...sorted.air, ...sorted.ended];
+const t = en
+  ? {
+      title: "Disaster Alerts in Nepal Today: Flood, Rain and Road Warnings | 400bc.com",
+      description: "Flood, heavy rain, road closure, fire and air pollution warnings in force in Nepal now, and the latest disaster incidents, from the government's BIPAD portal.",
+      h1: "Disaster alerts",
+      intro: "Warnings in force and recent incidents, as the government's disaster portal (BIPAD) publishes them.",
+      emergency: "In an emergency call Police 100, Fire 101 or Ambulance 102.",
+      stale: "Could not reach the disaster portal just now: this is what it said when last read.",
+      warnings: "Warnings",
+      incidents: "Recent incidents",
+      official: "This page repeats BIPAD's own words and times. For decisions, follow bipadportal.gov.np and your local administration.",
+      source: "Warnings and incidents from the Nepal government's Building Information Platform Against Disaster (bipadportal.gov.np), read through 400bc.com and refreshed every 10 minutes. Titles and details are BIPAD's.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "विपद् सूचना: आजको बाढी, वर्षा र सडक चेतावनी | 400bc.com",
+      description: "नेपालमा अहिले लागू बाढी, भारी वर्षा, सडक अवरोध, आगलागी र वायु प्रदूषणका चेतावनी, र हालका विपद् घटना, नेपाल सरकारको विपद् पोर्टल (BIPAD) बाट।",
+      h1: "विपद् सूचना",
+      intro: "नेपाल सरकारको विपद् पोर्टल (BIPAD) ले प्रकाशित गरेका लागू चेतावनी र हालका घटना।",
+      emergency: "आपत्कालमा प्रहरी १००, दमकल १०१ वा एम्बुलेन्स १०२ मा फोन गर्नुहोस्।",
+      stale: "अहिले विपद् पोर्टलमा पुग्न सकिएन: यो पछिल्लो पटक पढ्दा भएको सूचना हो।",
+      warnings: "चेतावनी",
+      incidents: "हालका घटना",
+      official: "यो पृष्ठले BIPAD कै शब्द र समय दोहोर्‍याउँछ। निर्णयका लागि bipadportal.gov.np र स्थानीय प्रशासनको सूचना मान्नुहोस्।",
+      source: "नेपाल सरकारको विपद् सूचना पोर्टल (bipadportal.gov.np) का चेतावनी र घटना, 400bc.com मार्फत, हरेक १० मिनेटमा ताजा। शीर्षक र विवरण BIPAD कै हुन्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Where do these warnings come from?", "From BIPAD, the Nepal government's disaster information portal. Flood warnings there come from the Department of Hydrology and Meteorology's river gauges, and air pollution alerts from the Department of Environment's stations."],
+      ["When is a warning in force?", "Until the end time BIPAD gives it. A warning with no end time is shown as in force for its first 24 hours, then as ended."],
+      ["Why is the same place not listed many times?", "BIPAD often repeats a warning for a place as a river rises and falls. The page lists each place once, with its newest warning."],
+    ]
+  : [
+      ["यी चेतावनी कहाँबाट आउँछन्?", "नेपाल सरकारको विपद् सूचना पोर्टल BIPAD बाट। त्यहाँ बाढीको चेतावनी जल तथा मौसम विज्ञान विभागका नदी मापन केन्द्रबाट, र वायु प्रदूषणको सूचना वातावरण विभागका केन्द्रबाट आउँछ।"],
+      ["चेतावनी कहिलेसम्म लागू हुन्छ?", "BIPAD ले दिएको अन्त्य समयसम्म। अन्त्य समय नदिइएको चेतावनी पहिलो २४ घण्टा लागू देखाइन्छ, त्यसपछि सकिएको।"],
+      ["एउटै ठाउँ किन धेरै पटक देखिँदैन?", "नदी बढ्दा र घट्दा BIPAD ले एउटै ठाउँको चेतावनी बारम्बार दोहोर्‍याउँछ। यो पृष्ठले हरेक ठाउँ एक पटक, सबैभन्दा नयाँ चेतावनीसहित देखाउँछ।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <p class="sos">{t.emergency}</p>
+  <p class="error" data-stale hidden>{t.stale}</p>
+  <p class="note" data-read>{readAt(read, f)}</p>
+
+  <h2>{t.warnings}</h2>
+  <div class="feed" data-alerts aria-live="polite" set:html={renderAlerts(sorted, f, read, true)} />
+
+  <h2>{t.incidents}</h2>
+  <div class="feed" data-incidents set:html={renderIncidents(incidents, f)} />
+
+  <p class="note">{t.official}</p>
+  <script is:inline type="application/json" id="alerts-data" data-lang={lang} set:html={JSON.stringify({ alerts: carried, incidents, read, range: months })} />
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.source}</p>
+</Base>
+
+<script>
+  import "./alerts.ts";
+</script>
+
+<style>
+  .sos {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+  }
+  .feed {
+    margin-top: 0.75rem;
+  }
+  .feed :global(.band) {
+    margin: 0 0 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+  /* A warning in force is the one thing on the page given a colour (.arch/0014). */
+  .feed :global(.band.warn) {
+    border-color: var(--sindoor);
+    color: var(--sindoor);
+    font-weight: 700;
+  }
+  .feed :global(.band.none) {
+    border-style: dashed;
+    color: var(--muted);
+  }
+  .feed :global(ul) {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .feed :global(.alerts li) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .feed :global(.kind) {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .feed :global(.meta),
+  .feed :global(.facts) {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .feed :global(details) {
+    margin: 0 0 0.75rem;
+  }
+  .feed :global(summary) {
+    cursor: pointer;
+    padding: 0.4rem 0;
+    font-weight: 600;
+  }
+  .feed :global(h3) {
+    margin: 1rem 0 0.25rem;
+    font-size: 1rem;
+  }
+  .feed :global(.count) {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .feed :global(.incidents li) {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

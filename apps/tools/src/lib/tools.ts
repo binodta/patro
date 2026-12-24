@@ -58,6 +58,7 @@ export const tools: Tool[] = [
   { slug: "time", group: "daily", ne: "नेपाल र विदेशको समय", en: "Nepal time abroad", neNote: "खाडी, मलेसिया, कोरिया, जापान, अस्ट्रेलिया, अमेरिका", enNote: "Gulf, Malaysia, Korea, Japan, Australia, US" },
   { slug: "units", group: "daily", ne: "तोला, धार्नी, पाथी", en: "Tola, dharni, pathi", neNote: "पुराना नापतौल ग्राम र लिटरमा", enNote: "Old weights and measures in grams and litres" },
   { slug: "bmi", group: "daily", ne: "बीएमआई", en: "BMI calculator", neNote: "किलो र फिट-इन्चमा", enNote: "In kg, and feet and inches" },
+  { slug: "alerts", group: "daily", ne: "विपद् सूचना", en: "Disaster alerts", neNote: "बाढी, वर्षा र सडकका चेतावनी, विपद् पोर्टलबाट", enNote: "Flood, rain and road warnings, from BIPAD" },
   { slug: "kundali", group: "daily", ne: "जन्मकुण्डली", en: "Kundali", neNote: "लग्न, राशि, नक्षत्र र दशा (परीक्षण)", enNote: "Lagna, rashi, nakshatra and dasha (trial)" },
 ];
 
@@ -96,6 +97,7 @@ export const related: Record<string, string[]> = {
   "fuel-cost": ["fuel", "bus-fare"],
   "bus-fare": ["fuel-cost", "time"],
   kundali: ["nepali-date-words", "time"],
+  alerts: ["bus-fare", "time"],
 };
 for (const [slug, next] of Object.entries(related)) {
   for (const s of [slug, ...next]) if (!tools.some((t) => t.slug === s)) throw new Error(`related: no tool "${s}"`);
