@@ -1,6 +1,8 @@
 /**
  * The printed-patro palette, the same tokens as the web
- * (design/references.md): ink on paper, sindoor only for red days. It is
+ * (design/references.md, apps/web/src/styles/global.css): ink on paper,
+ * sindoor only for red days. The dark one is a near-neutral dark gray with
+ * off-white text and a softer red, every text colour at least 4.5:1. It is
  * light or dark as the phone is, or as the reader chose in the masthead.
  */
 import { useSyncExternalStore } from "react";
@@ -10,7 +12,7 @@ import { savedTheme, saveTheme, type Theme } from "./storage";
 
 const palettes = {
   light: { paper: "#fafaf8", ink: "#22223b", muted: "#6b6a7a", rule: "#e3e2dc", sindoor: "#d0201a", focus: "#2f5bd3" },
-  dark: { paper: "#16172a", ink: "#edebe4", muted: "#a3a1b3", rule: "#2c2d45", sindoor: "#ff5a4e", focus: "#8fb0ff" },
+  dark: { paper: "#121212", ink: "#e6e3dc", muted: "#a3a09a", rule: "#33322f", sindoor: "#f0776b", focus: "#94b3f5" },
 };
 
 export type Palette = typeof palettes.light;

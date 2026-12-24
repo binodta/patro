@@ -1,7 +1,7 @@
 /**
  * patro's app shell: the पात्रो masthead with the language switch (followed
- * by the widget) and the light/dark switch, both kept on the device, three tabs (today, festivals,
- * convert), and the shared state between them: the live Nepal day, the day
+ * by the widget) and the light/dark switch, both kept on the device, four tabs (today, festivals,
+ * convert, about), and the shared state between them: the live Nepal day, the day
  * shown in the hero and the month in the grid. It also starts the daily
  * data-update check (src/update.ts).
  */
@@ -13,6 +13,7 @@ import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { reloadWidget } from "./modules/patro-widget";
 import { range, useNepalToday } from "./src/data";
+import { AboutScreen } from "./src/screens/AboutScreen";
 import { ConvertScreen } from "./src/screens/ConvertScreen";
 import { FestivalsScreen } from "./src/screens/FestivalsScreen";
 import { TodayScreen } from "./src/screens/TodayScreen";
@@ -20,7 +21,7 @@ import { saveLang, savedLang } from "./src/storage";
 import { DISPLAY, usePalette, useTheme } from "./src/theme";
 import { checkForUpdate } from "./src/update";
 
-type Tab = "today" | "festivals" | "convert";
+type Tab = "today" | "festivals" | "convert" | "about";
 
 export default function App() {
   const [fontsLoaded] = useFonts({ [DISPLAY]: require("./assets/fonts/PatroDisplay.ttf") });
@@ -72,6 +73,7 @@ export default function App() {
     { key: "today", label: t.today },
     { key: "festivals", label: t.navFestivals },
     { key: "convert", label: t.convertTitle },
+    { key: "about", label: lang === "en" ? "About" : "बारेमा" },
   ];
 
   return (
@@ -122,8 +124,10 @@ export default function App() {
             />
           ) : tab === "festivals" ? (
             <FestivalsScreen lang={lang} todayAD={todayAD} onOpen={open} />
-          ) : (
+          ) : tab === "convert" ? (
             <ConvertScreen lang={lang} today={today} todayAD={todayAD} onOpen={open} />
+          ) : (
+            <AboutScreen lang={lang} />
           )}
         </View>
         <View style={[styles.tabs, { borderColor: p.rule }]} accessibilityRole="tablist">

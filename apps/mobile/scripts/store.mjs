@@ -41,10 +41,10 @@ function nextHoliday() {
 const next = nextHoliday();
 
 const LIGHT = { paper: "#fafaf8", ink: "#22223b", muted: "#6b6a7a", sindoor: "#d0201a" };
-const DARK = { paper: "#16172a", ink: "#edebe4", muted: "#a3a1b3", sindoor: "#ff5a4e" };
+const DARK = { paper: "#121212", ink: "#e6e3dc", muted: "#a3a09a", sindoor: "#f0776b" };
 // PatroWidget.kt's Colors: the widget itself, on see-through paper.
 const GLASS_LIGHT = { paper: "#fafaf8a6", ink: "#22223b", muted: "#3c3b4f", sindoor: "#a81410" };
-const GLASS_DARK = { paper: "#16172aa6", ink: "#edebe4", muted: "#d2d0da", sindoor: "#ff8f85" };
+const GLASS_DARK = { paper: "#121212a6", ink: "#e6e3dc", muted: "#d4d1ca", sindoor: "#f59a90" };
 const SANS = "font-family:Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif";
 const FACE = `@font-face{font-family:P;src:url(data:font/ttf;base64,${font})}*{box-sizing:border-box;margin:0;text-wrap:balance}`;
 
