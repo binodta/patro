@@ -10,7 +10,7 @@ import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { privacyPage, tools, type Tool } from "../lib/tools.ts";
+import { privacyPage, related as relatedSlugs, tools, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -28,11 +28,16 @@ interface Props {
 const { lang, tool, path = "/", langs = ["ne", "en"], title, description, jsonLd = [], noindex = false } = Astro.props;
 const c = common[lang];
 const related = tool && tool !== privacyPage ? tools.filter((t) => t.group === tool.group && t !== tool) : [];
+const also = tool ? (relatedSlugs[tool.slug] ?? []).map((s) => tools.find((t) => t.slug === s) as Tool) : [];
 const other: Locale = lang === "en" ? "ne" : "en";
 const nePath = tool ? href(tool.slug, "ne", path) : "/";
 const enPath = tool ? href(tool.slug, "en", path) : "/";
 const both = langs.length === 2;
 const canonical = SITE + (lang === "en" ? enPath : nePath);
+// A Nepali page's title ends in the tool's English name, the words many
+// readers type (.arch/0006): "आयकर गणना … | Income tax". Pages that already
+// carry English words in their title end otherwise.
+const pageTitle = lang === "ne" && tool && title.endsWith(" | 400bc.com") ? `${title.slice(0, -" | 400bc.com".length)} | ${tool.en}` : title;
 const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${lang}.png`;
 ---
 
@@ -41,7 +46,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -51,7 +56,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     {!noindex && both && <link rel="alternate" hreflang="x-default" href={SITE + nePath} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="400bc.com" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
@@ -78,6 +83,20 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
       </div>
     </header>
     <main class="page"><slot /></main>
+    {
+      also.length > 0 && (
+        <nav class="page also" aria-label={c.related}>
+          <h2>{c.related}</h2>
+          <ul role="list">
+            {also.map((t) => (
+              <li>
+                <a href={href(t.slug, lang)}>{t[lang]}</a> <span>{lang === "en" ? t.enNote : t.neNote}</span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     <footer class="page">
       <slot name="note" />
       <nav aria-label={c.tools}>
@@ -362,6 +381,28 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   }
   main {
     min-height: 60vh;
+  }
+  .also {
+    margin-top: 3rem;
+  }
+  .also h2 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .also ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .also a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .also span {
+    color: var(--muted);
   }
   footer {
     margin-top: 3.5rem;

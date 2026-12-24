@@ -14,7 +14,7 @@ export function homeMeta(lang: Locale) {
           "Convert land area in Nepal: ropani-aana-paisa-daam, bigha-kattha-dhur, square feet and metres at once. 1 ropani = 5,476 sq ft, 1 bigha = 72,900 sq ft.",
       }
     : {
-        title: "जग्गा नाप परिवर्तक: रोपनी, आना, बिघा, कट्ठा, वर्ग फिट | 400bc.com",
+        title: "Ropani, Aana, Bigha to Sq Ft Converter | जग्गा नाप",
         description:
           "रोपनी–आना–पैसा–दाम, बिघा–कट्ठा–धुर, वर्ग फिट र वर्ग मिटर एकैपटक बदल्नुहोस्। १ रोपनी = ५,४७६ वर्ग फिट, १ बिघा = २० कट्ठा = ७२,९०० वर्ग फिट।",
       };
@@ -39,7 +39,7 @@ export function pairMeta(pair: Pair, lang: Locale) {
         description: `Convert ${u[pair.from]} to ${u[pair.to]}: ${oneIs(pair, lang)}. A table from 1 to 100 ${u[pair.from]}, and a converter for every Nepali land unit.`,
       }
     : {
-        title: `${pairTitle(pair, lang)}: ${oneIs(pair, lang)} | 400bc.com`,
+        title: `${pairTitle(pair, lang)}: ${oneIs(pair, lang)} | ${pairTitle(pair, "en")}`,
         description: `${u[pair.from]} लाई ${u[pair.to]} मा बदल्नुहोस्: ${oneIs(pair, lang)}। १ देखि १०० ${u[pair.from]} सम्मको तालिका, र सबै जग्गा नापको परिवर्तक।`,
       };
 }

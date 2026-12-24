@@ -45,7 +45,7 @@ const t = en
       none: "No tool matches that. Try a shorter word.",
     }
   : {
-      title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro – 400bc.com",
+      title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro, Gold, Forex – 400bc",
       description: "नेपालका लागि निःशुल्क औजार, विज्ञापन र दर्ताबिना: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड र अरू धेरै।",
       h1: "नेपालका लागि दैनिक औजार",
       pitch: "निःशुल्क, विज्ञापन र दर्ताबिना।",
@@ -104,7 +104,11 @@ const cards = groups.map((g) => ({
   ],
 }));
 const url = SITE + homeHref(lang);
-const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] };
+// The site's name in search results (WebSite), and who stands behind it.
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "400bc", alternateName: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] },
+  { "@context": "https://schema.org", "@type": "Organization", name: "400bc", url: `${SITE}/`, logo: `${SITE}/calendar/favicon.svg` },
+];
 ---
 
 <!doctype html>

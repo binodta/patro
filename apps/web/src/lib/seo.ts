@@ -52,7 +52,7 @@ export function homeMeta(range: RangeFile, today: BSDate, ad: string, tithi: str
     };
   }
   return {
-    title: `आजको मिति ${bs} | नेपाली पात्रो ${year} – Nepali Patro`,
+    title: `आजको मिति ${bs} | Nepali Patro ${today.year} – Today's Nepali Date`,
     description:
       `आजको नेपाली मिति ${bs}, ${weekday} (${adText})${tithi ? `, तिथि ${tithi}` : ""}। ` +
       `नेपाली पात्रो ${year}: तिथि, चाडपर्व, सार्वजनिक बिदा र मिति परिवर्तक (BS to AD)।`,
@@ -70,7 +70,7 @@ export function monthMeta(info: MonthInfo, lang: Locale): Meta {
     };
   }
   return {
-    title: `${info.nameNe} ${year} को पात्रो (${span}) | ${brand.ne}`,
+    title: `${info.nameNe} ${year} को पात्रो (${span}) | ${info.nameEn} ${info.year}`,
     description: `${info.nameNe} ${year} (${span}) को नेपाली पात्रो: हरेक दिनको तिथि, चाडपर्व र सार्वजनिक बिदा।`,
   };
 }
@@ -87,7 +87,7 @@ export function dayMeta(range: RangeFile, bs: BSDate, ad: string, extra: string,
     };
   }
   return {
-    title: `${bsText} को अंग्रेजी मिति: ${adText} | ${brand.ne}`,
+    title: `${bsText} को अंग्रेजी मिति: ${adText} | ${bs.year}/${pad2(bs.month)}/${pad2(bs.day)} in English`,
     description: `बि.सं. ${bsText}, ${weekday}, ई.सं. ${adText} हो।${extra ? ` ${extra}।` : ""}`,
   };
 }
@@ -102,7 +102,7 @@ export function yearMeta(year: number, lang: Locale): Meta {
     };
   }
   return {
-    title: `नेपाली पात्रो ${y} – सबै महिना, चाडपर्व र बिदा | Nepali Patro`,
+    title: `नेपाली पात्रो ${y} | Nepali Calendar ${year} with Tithi and Holidays`,
     description: `बि.सं. ${y} को नेपाली पात्रो: बाह्रै महिना, चाडपर्व र सार्वजनिक बिदा।`,
   };
 }
@@ -118,7 +118,7 @@ export function converterMeta(range: RangeFile, lang: Locale): Meta {
     };
   }
   return {
-    title: "मिति परिवर्तक: बि.सं. बाट ई.सं. र ई.सं. बाट बि.सं. | नेपाली पात्रो",
+    title: "मिति परिवर्तक: बि.सं. ↔ ई.सं. | Nepali Date Converter BS to AD",
     description: `नेपाली मिति (बि.सं.) लाई अंग्रेजी मिति (ई.सं.) मा, वा उल्टो, बदल्नुहोस्: बि.सं. ${first} देखि ${last} सम्म। हरेक उत्तरले त्यो दिनको तिथि र चाडपर्व देखाउँछ।`,
   };
 }
@@ -133,7 +133,7 @@ export function ageMeta(lang: Locale): Meta {
     };
   }
   return {
-    title: "उमेर गणना (बि.सं.): वर्ष, महिना र दिनमा उमेर | नेपाली पात्रो",
+    title: "उमेर गणना (बि.सं.): वर्ष, महिना र दिनमा | Nepali Age Calculator",
     description: "बि.सं. जन्म मितिबाट आजसम्मको उमेर वर्ष, महिना र दिनमा, ई.सं. जन्म मिति र अर्को जन्मदिनसम्मका दिन। दुई मितिबीचको फरक पनि।",
   };
 }
@@ -149,7 +149,7 @@ export function holidaysMeta(year: number, count: number, adYears: string, lang:
     };
   }
   return {
-    title: `सार्वजनिक बिदा ${y}: पूरा सूची (${adYears}) | नेपाली पात्रो`,
+    title: `सार्वजनिक बिदा ${y} | Public Holidays in Nepal ${year}/${String((year + 1) % 100).padStart(2, "0")}`,
     description: `बि.सं. ${y} (${adYears}) का सबै ${n} सार्वजनिक बिदा: बि.सं. र ई.सं. मिति, बार, र कसका लागि बिदा।`,
   };
 }
@@ -163,6 +163,8 @@ export function festivalMeta(
   adText: string,
   weekday: string,
   lang: Locale,
+  /** The festival's English name, for the Nepali page's title. */
+  nameEn = name,
 ): Meta {
   const y = numeral(year, lang);
   const adYear = adText.slice(-4);
@@ -173,7 +175,7 @@ export function festivalMeta(
     };
   }
   return {
-    title: `${name} ${y} कहिले? ${part}: ${bsText} (${adText}) | नेपाली पात्रो`,
+    title: `${name} ${y} कहिले? ${part}: ${bsText} | ${nameEn} ${year} Date`,
     description: `${name} ${y}: ${part} ${bsText}, ${weekday} (ई.सं. ${adText}) मा। चाडका सबै दिनका बि.सं. र ई.सं. मिति, र अरू वर्षका मिति।`,
   };
 }

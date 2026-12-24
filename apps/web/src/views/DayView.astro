@@ -6,7 +6,7 @@ import DayHero from "../components/DayHero.astro";
 import MonthBar from "../components/MonthBar.astro";
 import MonthGrid from "../components/MonthGrid.astro";
 import ShareLinks from "../components/ShareLinks.astro";
-import { dayView, festivalsOn, pad2, range, today, type DayView } from "../lib/data";
+import { dayView, festivalsOn, indexedDay, pad2, range, today, type DayView } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 import { breadcrumbs, dayMeta } from "../lib/seo";
 
@@ -33,6 +33,7 @@ const meta = dayMeta(range, view.bs, view.ad, extra, lang);
   path={`/${year}/${pad2(month)}/${pad2(day)}`}
   title={meta.title}
   description={meta.description}
+  noindex={!indexedDay(year)}
   jsonLd={[breadcrumbs(lang, range, { year, month, day })]}
 >
   <DayHero view={view} lang={lang} />

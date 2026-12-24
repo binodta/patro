@@ -28,10 +28,10 @@ const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lan
 ---
 
 <section class="hero" data-live={live ? "" : undefined}>
-  <h1 class="numeral-line">
+  <div class="numeral-line">
     <span class:list={["numeral", { red }]} data-field="day" aria-hidden="true">{numeral(view.bs.day, lang)}</span>
-    <span class="visually-hidden" data-field="label">{label}</span>
-  </h1>
+    <h1 class="visually-hidden" data-field="label">{label}</h1>
+  </div>
   <div class="details">
     <p class="month" aria-hidden="true">
       <span data-field="month">{monthName} {numeral(view.bs.year, lang)}</span>
