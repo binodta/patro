@@ -54,10 +54,14 @@ check /calendar/data/range.json    200 "$hour" "application/json"
 check /calendar/festivals.ics      200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
 check /calendar/holidays.ics       200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
 check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
-check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
+check /calendar/sitemap.xml 200 "$html" "text/xml" "<loc>https://400bc.com/calendar/2083/09</loc>"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/sitemap.xml"
+check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/sitemap-index.xml"
 check /sitemap.xml          200 "$html" "text/xml" "https://400bc.com/land/en/ropani-to-square-feet"
+check /sitemap.xml          200 "$html" "text/xml" "<lastmod>"
+check /sitemap-index.xml    200 "$html" "text/xml" "<sitemap><loc>https://400bc.com/calendar/sitemap.xml</loc><lastmod>"
+check /calendar/sitemap.xml 200 "$html" "text/xml" "<lastmod>"
 check /land                 200 "$html" "text/html" 'lang="ne"'
 check /land/en              200 "$html" "text/html" 'lang="en"'
 check /land/ropani-to-square-feet 200 "$html" "text/html" "५,४७६"
@@ -87,6 +91,8 @@ check /loksewa/en/koshi-staff-nurse 200 "$html" "text/html" "Mental Health Nursi
 check /loksewa/psc-kharidar.ne.json 200 "$html" "application/json" '"negative":0.2'
 check /nope                 404 "$html" "text/html"
 check /                     200 "$html" "text/html" "Nepali Patro"
+check /en                   200 "$html" "text/html" "theme-switch"
+check /gold/en              200 "$html" "text/html" "theme-switch"
 check /en                   200 "$html" "text/html" "Income tax"
 check /index.html           404 "$html" "text/html"
 
@@ -113,6 +119,23 @@ redirect() {
 }
 redirect /patro             301 /calendar
 redirect /patro/2083/09     301 /calendar/2083/09
+# The earlier site's addresses, still in search engines (.arch/0006).
+redirect /ne                301 /
+redirect /ne/about          301 /
+redirect /ne/status         301 /
+redirect /ne/crawler        301 /
+redirect "/ne/search?q=x"   301 /
+redirect /ne/privacy        301 /privacy
+redirect /en/privacy        301 /privacy/en
+redirect /en/about          301 /en
+redirect /en/status         301 /en
+redirect /en/crawler        301 /en
+redirect "/en/search?q=x"   301 /en
+# One address per page: no trailing slash (the canonical form).
+redirect /calendar/         301 /calendar
+redirect /calendar/2083/09/ 301 /calendar/2083/09
+redirect /gold/en/          301 /gold/en
+redirect /en/               301 /en
 
 # No redirect to a trailing slash, and gzip from the prebuilt files.
 loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/calendar/2083/09")

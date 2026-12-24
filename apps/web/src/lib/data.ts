@@ -56,6 +56,16 @@ export const builtDay = nepalDay(Date.now());
 /** Today's BS date at build time. The range covers decades either side. */
 export const today = toBS(range, builtDay) as BSDate;
 
+/**
+ * What search engines are asked to index (.arch/0006). Day pages only for
+ * this year and next: tens of thousands of pages that differ only by date
+ * would take up a new site's crawl. Older days stay for readers, marked
+ * noindex and left out of the sitemap. Year and month pages are indexed
+ * throughout, and listed in the sitemap from SITEMAP_FROM.
+ */
+export const indexedDay = (year: number) => year >= today.year && year <= today.year + 1;
+export const SITEMAP_FROM = 2070;
+
 export type { DayView, UpcomingFestival } from "@patro/core";
 
 /** Everything a page shows about one BS day, or null for a day that does not exist. */
@@ -96,6 +106,20 @@ export function featuredYear(f: MajorFestival): number {
     if ((toAD(range, { year, month, day }) as string) >= builtDay) return year;
   }
   return years[years.length - 1];
+}
+
+/** The major festival whose main day comes next from the build day, if any. */
+export function nextMajorFestival(): MajorFestival | undefined {
+  let best: { f: MajorFestival; ad: string } | undefined;
+  for (const f of majorFestivals) {
+    for (const [year, days] of Object.entries(f.years)) {
+      const d = days[f.main];
+      if (!d) continue;
+      const ad = toAD(range, { year: Number(year), month: d[0], day: d[1] }) as string;
+      if (ad >= builtDay && (!best || ad < best.ad)) best = { f, ad };
+    }
+  }
+  return best?.f;
 }
 
 /** The major festivals a BS day belongs to, for the link on its day page. */

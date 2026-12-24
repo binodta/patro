@@ -65,3 +65,38 @@ export const tools: Tool[] = [
 export const privacyPage: Tool = { slug: "privacy", group: "daily", ne: "गोपनीयता", en: "Privacy", neNote: "", enNote: "" };
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;
+
+/**
+ * Tools that people often need next, across groups (.arch/0006): a row under
+ * each tool, beside the footer's list of its own group. Every slug is a tool
+ * above; the build fails on one that is not.
+ */
+export const related: Record<string, string[]> = {
+  gold: ["forex", "emi"],
+  forex: ["remit", "gold"],
+  fuel: ["fuel-cost", "vehicle-tax"],
+  tax: ["fd", "emi"],
+  emi: ["fd", "land"],
+  fd: ["tax", "emi"],
+  remit: ["forex", "time"],
+  share: ["ipo", "tax"],
+  ipo: ["share", "fd"],
+  preeti: ["unicode", "romanize"],
+  unicode: ["preeti", "romanize"],
+  romanize: ["unicode", "preeti"],
+  words: ["nepali-numbers", "nepali-date-words"],
+  photo: ["compress", "pdf"],
+  pdf: ["photo", "pdf-form"],
+  compress: ["photo", "pdf"],
+  "pdf-form": ["pdf", "unicode"],
+  loksewa: ["license", "gpa"],
+  license: ["loksewa", "vehicle-tax"],
+  land: ["emi", "vehicle-tax"],
+  "vehicle-tax": ["fuel", "license"],
+  "fuel-cost": ["fuel", "bus-fare"],
+  "bus-fare": ["fuel-cost", "time"],
+  kundali: ["nepali-date-words", "time"],
+};
+for (const [slug, next] of Object.entries(related)) {
+  for (const s of [slug, ...next]) if (!tools.some((t) => t.slug === s)) throw new Error(`related: no tool "${s}"`);
+}

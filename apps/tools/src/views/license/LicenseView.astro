@@ -28,7 +28,7 @@ const d = (x: number | string) => digits(String(x), lang);
 const t = en
   ? {
       title: "Driving Licence Written Test Nepal: Practice DoTM's Questions, Mock Test | 400bc.com",
-      description: `Practise for Nepal's driving licence written exam with the Department of Transport Management's ${source.year} question collections: a timed mock test of ${size} questions, today's 10, practice by subject and your mistakes.`,
+      description: `Practise for Nepal's driving licence exam with DoTM's ${source.year} question collections: a timed ${size}-question mock test, today's 10, subjects and your mistakes.`,
       h1: "Licence written test",
       intro: `Every question comes from the Department of Transport Management's ${source.year} collection, which the exam is drawn from. The test is ${size} questions in ${exam.minutes} minutes, and ${exam.pass} of 100 marks passes.`,
       category: "Licence",
@@ -46,8 +46,8 @@ const t = en
       faqTitle: "Questions",
     }
   : {
-      title: "लाइसेन्स लिखित परीक्षा अभ्यास: यातायात व्यवस्था विभागका प्रश्न, नमुना परीक्षा | 400bc.com",
-      description: `यातायात व्यवस्था विभागको ${d(source.year)} को प्रश्न सङ्ग्रहबाट सवारी चालक अनुमतिपत्रको लिखित परीक्षाको अभ्यास: ${d(size)} प्रश्नको समयसहितको नमुना परीक्षा, आजका १०, विषयअनुसार अभ्यास र आफ्ना गल्ती।`,
+      title: "सवारी लाइसेन्स परीक्षा प्रश्न | Driving License Exam Nepal",
+      description: `यातायात व्यवस्था विभागको ${d(source.year)} को प्रश्नबाट सवारी चालक अनुमतिपत्रको लिखित परीक्षाको अभ्यास: ${d(size)} प्रश्नको नमुना परीक्षा, आजका १०, विषय र गल्तीअनुसार अभ्यास।`,
       h1: "लाइसेन्स लिखित परीक्षा",
       intro: `सबै प्रश्न यातायात व्यवस्था विभागको ${d(source.year)} को प्रश्न सङ्ग्रहबाट, जसबाट परीक्षा लिइन्छ। परीक्षामा ${d(exam.minutes)} मिनेटमा ${d(size)} प्रश्न आउँछन्, र १०० मा ${d(exam.pass)} अङ्क ल्याए उत्तीर्ण। प्रश्नहरू विभागकै अङ्ग्रेजी संस्करणबाट, किनकि नेपाली संस्करणको अक्षर कम्प्युटरले शुद्ध पढ्न सक्दैन।`,
       category: "लाइसेन्स",

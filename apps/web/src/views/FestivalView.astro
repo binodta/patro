@@ -52,7 +52,7 @@ const mainAD = formatADDate(main.ad, lang);
 const mainWeekday = weekdayName(weekdayOf(main.ad), lang);
 const inDays = daysBetween(builtDay, main.ad);
 const countdown = inDays === 0 ? t.today : inDays === 1 ? t.tomorrow : t.inDays(numeral(inDays, lang));
-const meta = festivalMeta(name, mainPart, year, mainBS, mainAD, mainWeekday, lang);
+const meta = festivalMeta(name, mainPart, year, mainBS, mainAD, mainWeekday, lang, festival.en);
 const others = Object.keys(festival.years)
   .map(Number)
   .sort((a, b) => b - a)

@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { dictionary, formatADDate, isProvisional, numeral, todayBS, toAD, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
 import Logo from "../../components/Logo.astro";
 import Theme from "../../components/Theme.astro";
+import ThemeSwitch from "../../components/ThemeSwitch.astro";
 import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
 import { groups, privacyPage, tools } from "../../lib/tools.ts";
 
@@ -33,7 +34,7 @@ const near = { ...range, first_year: day.year, last_year: Math.max(...Object.key
 const t = en
   ? {
       title: "Nepali Patro and everyday tools for Nepal | 400bc.com",
-      description: "Free tools for Nepal, no ads and no sign-up: the Nepali calendar, date converter, gold price, exchange rates, income tax, land area, Preeti to Unicode, licence test, Loksewa practice and more.",
+      description: "Free tools for Nepal, with no ads or sign-up: Nepali calendar, date converter, gold price, exchange rates, income tax, land area, Preeti to Unicode and more.",
       h1: "Everyday tools for Nepal",
       pitch: "Free, no ads, no sign-up.",
       switchLang: "नेपाली",
@@ -44,8 +45,8 @@ const t = en
       none: "No tool matches that. Try a shorter word.",
     }
   : {
-      title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro – 400bc.com",
-      description: "नेपालका लागि निःशुल्क औजार, विज्ञापन र दर्ताबिना: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड, लाइसेन्स परीक्षा र लोक सेवा तयारी।",
+      title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro, Gold, Forex – 400bc",
+      description: "नेपालका लागि निःशुल्क औजार, विज्ञापन र दर्ताबिना: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड र अरू धेरै।",
       h1: "नेपालका लागि दैनिक औजार",
       pitch: "निःशुल्क, विज्ञापन र दर्ताबिना।",
       switchLang: "English",
@@ -103,7 +104,11 @@ const cards = groups.map((g) => ({
   ],
 }));
 const url = SITE + homeHref(lang);
-const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] };
+// The site's name in search results (WebSite), and who stands behind it.
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "400bc", alternateName: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] },
+  { "@context": "https://schema.org", "@type": "Organization", name: "400bc", url: `${SITE}/`, logo: `${SITE}/calendar/favicon.svg` },
+];
 ---
 
 <!doctype html>
@@ -133,7 +138,10 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
   <body>
     <header class="page top">
       <a class="logo-link" href={homeHref(lang)}><Logo /></a>
-      <a class="lang" href={homeHref(other)} hreflang={other} lang={other}>{t.switchLang}</a>
+      <div class="switches">
+        <a class="lang" href={homeHref(other)} hreflang={other} lang={other}>{t.switchLang}</a>
+        <ThemeSwitch lang={lang} />
+      </div>
     </header>
     <main class="page">
       <h1>{t.h1}</h1>
@@ -211,9 +219,9 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --paper: #16172a; --card: #1f2036; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --line: #77768a; --sindoor: #ff5a4e; --focus: #8fb0ff; --night: #2f3152; }
+    :root:not([data-theme="light"]) { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; --night: #2b2a28; }
   }
-  :root[data-theme="dark"] { --paper: #16172a; --card: #1f2036; --ink: #edebe4; --muted: #a3a1b3; --rule: #2f3048; --line: #77768a; --sindoor: #ff5a4e; --focus: #8fb0ff; --night: #2f3152; color-scheme: dark; }
+  :root[data-theme="dark"] { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; --night: #2b2a28; color-scheme: dark; }
   :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   body {
@@ -228,6 +236,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
   .page { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
   .logo-link :global(.logo) { display: block; width: auto; height: 2.75rem; }
+  .switches { display: flex; align-items: center; gap: 0.5rem; }
   .lang { padding-block: 0.6rem; text-underline-offset: 0.2em; }
 
   /* The eyes look round once, blink, and settle; a glance on hover goes on top

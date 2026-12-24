@@ -1,0 +1,76 @@
+---
+/**
+ * The light/dark switch, the same as the calendar's header switch
+ * (apps/web/src/layouts/Base.astro): the same storage key ("patro-theme"),
+ * so a choice made here holds on the calendar and every tool, and the other
+ * way round. Theme.astro applies the choice before first paint.
+ *
+ * Shown only with JavaScript; without it the page follows the system.
+ * Choosing what the system already shows forgets the choice, so the page
+ * follows the system again.
+ */
+import { dictionary } from "@patro/core";
+import type { Locale } from "../lib/site.ts";
+
+interface Props {
+  lang: Locale;
+}
+const label = dictionary[Astro.props.lang].darkTheme;
+---
+
+<button class="theme-switch" type="button" aria-pressed="false" aria-label={label} title={label} hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script is:inline>
+  (function () {
+    var button = document.querySelector(".theme-switch");
+    var root = document.documentElement;
+    var system = matchMedia("(prefers-color-scheme: dark)");
+    if (!button) return;
+    function isDark() {
+      return root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+    }
+    function show() {
+      button.setAttribute("aria-pressed", String(isDark()));
+    }
+    button.addEventListener("click", function () {
+      var want = isDark() ? "light" : "dark";
+      try {
+        if ((want === "dark") === system.matches) {
+          delete root.dataset.theme;
+          localStorage.removeItem("patro-theme");
+        } else {
+          root.dataset.theme = want;
+          localStorage.setItem("patro-theme", want);
+        }
+      } catch (e) {
+        root.dataset.theme = want;
+      }
+      show();
+    });
+    system.addEventListener("change", show);
+    button.hidden = false;
+    show();
+  })();
+</script>
+
+<style>
+  .theme-switch {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .theme-switch[hidden] {
+    display: none;
+  }
+</style>

@@ -60,7 +60,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
     <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       try {
         var theme = localStorage.getItem("patro-theme");
@@ -130,7 +130,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
           var dark = isDark();
           button.setAttribute("aria-pressed", String(dark));
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-            meta.content = dark ? "#16172a" : "#fafaf8";
+            meta.content = dark ? "#121212" : "#fafaf8";
           });
         }
         button.addEventListener("click", function () {

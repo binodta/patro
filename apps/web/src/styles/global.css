@@ -42,26 +42,32 @@
 }
 
 /* Dark follows the system unless the reader chose with the header switch,
-   which sets data-theme on <html> before first paint (Base.astro). */
+   which sets data-theme on <html> before first paint (Base.astro).
+   The dark palette follows the usual dark-theme guidance (Material Design,
+   Apple's HIG, WCAG): a dark gray rather than black or a coloured navy, a
+   touch warm like the light theme's paper; raised surfaces a step lighter;
+   off-white text; the red and the accents lighter and less saturated than
+   in the light theme, so they stay clear without glaring. Every text colour
+   is at least 4.5:1 on every surface (WCAG AA). Keep apps/tools in step. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #16172a;
-    --card: #1f2036;
-    --ink: #edebe4;
-    --muted: #a3a1b3;
-    --rule: #2c2d45;
-    --sindoor: #ff5a4e;
-    --focus: #8fb0ff;
+    --paper: #121212;
+    --card: #1e1e1d;
+    --ink: #e6e3dc;
+    --muted: #a3a09a;
+    --rule: #33322f;
+    --sindoor: #f0776b;
+    --focus: #94b3f5;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #16172a;
-  --card: #1f2036;
-  --ink: #edebe4;
-  --muted: #a3a1b3;
-  --rule: #2c2d45;
-  --sindoor: #ff5a4e;
-  --focus: #8fb0ff;
+  --paper: #121212;
+  --card: #1e1e1d;
+  --ink: #e6e3dc;
+  --muted: #a3a09a;
+  --rule: #33322f;
+  --sindoor: #f0776b;
+  --focus: #94b3f5;
   color-scheme: dark;
 }
 :root[data-theme="light"] {

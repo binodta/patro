@@ -1,14 +1,16 @@
 ---
 /**
  * Every tool page: head (canonical, hreflang, share card, structured data),
- * a slim header with the domain, the tool and the language switch, and a
+ * a slim header with the domain, the tool, the language switch and the
+ * light/dark switch, and a
  * footer with the tool's note and the tools of its group. The calendar's colours,
  * system fonts only (.arch/0008).
  */
 import Theme from "../components/Theme.astro";
+import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { privacyPage, tools, type Tool } from "../lib/tools.ts";
+import { privacyPage, related as relatedSlugs, tools, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -26,11 +28,16 @@ interface Props {
 const { lang, tool, path = "/", langs = ["ne", "en"], title, description, jsonLd = [], noindex = false } = Astro.props;
 const c = common[lang];
 const related = tool && tool !== privacyPage ? tools.filter((t) => t.group === tool.group && t !== tool) : [];
+const also = tool ? (relatedSlugs[tool.slug] ?? []).map((s) => tools.find((t) => t.slug === s) as Tool) : [];
 const other: Locale = lang === "en" ? "ne" : "en";
 const nePath = tool ? href(tool.slug, "ne", path) : "/";
 const enPath = tool ? href(tool.slug, "en", path) : "/";
 const both = langs.length === 2;
 const canonical = SITE + (lang === "en" ? enPath : nePath);
+// A Nepali page's title ends in the tool's English name, the words many
+// readers type (.arch/0006): "आयकर गणना … | Income tax". Pages that already
+// carry English words in their title end otherwise.
+const pageTitle = lang === "ne" && tool && title.endsWith(" | 400bc.com") ? `${title.slice(0, -" | 400bc.com".length)} | ${tool.en}` : title;
 const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${lang}.png`;
 ---
 
@@ -39,7 +46,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -49,7 +56,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     {!noindex && both && <link rel="alternate" hreflang="x-default" href={SITE + nePath} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="400bc.com" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
@@ -64,15 +71,32 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <header class="top page">
       <a class="domain" href={homeHref(lang)}><Logo /></a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
-      {
-        tool && both && (
-          <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
-            {c.switchLang}
-          </a>
-        )
-      }
+      <div class="switches">
+        {
+          tool && both && (
+            <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
+              {c.switchLang}
+            </a>
+          )
+        }
+        <ThemeSwitch lang={lang} />
+      </div>
     </header>
     <main class="page"><slot /></main>
+    {
+      also.length > 0 && (
+        <nav class="page also" aria-label={c.related}>
+          <h2>{c.related}</h2>
+          <ul role="list">
+            {also.map((t) => (
+              <li>
+                <a href={href(t.slug, lang)}>{t[lang]}</a> <span>{lang === "en" ? t.enNote : t.neNote}</span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     <footer class="page">
       <slot name="note" />
       <nav aria-label={c.tools}>
@@ -97,28 +121,29 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     --focus: #2f5bd3;
     color-scheme: light dark;
   }
-  /* Dark follows the system unless the reader chose on the calendar. */
+  /* Dark follows the system unless the reader chose otherwise (ThemeSwitch).
+     The calendar's dark palette (apps/web/src/styles/global.css says why). */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #16172a;
-      --ink: #edebe4;
-      --muted: #a3a1b3;
-      --rule: #2c2d45;
-      --field: #1f2036;
-      --accent: #5fd4bd;
-      --sindoor: #ff5a4e;
-      --focus: #8fb0ff;
+      --paper: #121212;
+      --ink: #e6e3dc;
+      --muted: #a3a09a;
+      --rule: #33322f;
+      --field: #1e1e1d;
+      --accent: #72c8b4;
+      --sindoor: #f0776b;
+      --focus: #94b3f5;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #16172a;
-    --ink: #edebe4;
-    --muted: #a3a1b3;
-    --rule: #2c2d45;
-    --field: #1f2036;
-    --accent: #5fd4bd;
-    --sindoor: #ff5a4e;
-    --focus: #8fb0ff;
+    --paper: #121212;
+    --ink: #e6e3dc;
+    --muted: #a3a09a;
+    --rule: #33322f;
+    --field: #1e1e1d;
+    --accent: #72c8b4;
+    --sindoor: #f0776b;
+    --focus: #94b3f5;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
@@ -316,12 +341,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     color: var(--muted);
   }
   .error {
-    color: #d0201a;
-  }
-  @media (prefers-color-scheme: dark) {
-    .error {
-      color: #ff5a4e;
-    }
+    color: var(--sindoor);
   }
   [hidden] {
     display: none !important;
@@ -349,12 +369,40 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     font-weight: 600;
     text-decoration: none;
   }
-  .lang {
+  .switches {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-left: auto;
+    margin-block: -10px;
+  }
+  .lang {
     padding-block: 0.3rem;
   }
   main {
     min-height: 60vh;
+  }
+  .also {
+    margin-top: 3rem;
+  }
+  .also h2 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .also ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .also a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .also span {
+    color: var(--muted);
   }
   footer {
     margin-top: 3.5rem;
