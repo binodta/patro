@@ -1,12 +1,12 @@
 /**
- * About पात्रो: what the app is, where its days come from, the privacy
- * policy and the website, and the app's version (from app.json, through
- * scripts/bundle-data.mjs) with the calendar data in use.
+ * About पात्रो: what the app is, where its days come from, 400bc.com and a
+ * few of its free tools, the privacy policy, and the app's version (from
+ * app.json, through scripts/bundle-data.mjs) with the calendar data in use.
  */
 import { dictionary, type Locale } from "@patro/core";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { dataVersion } from "../data";
-import { appVersion, versionCode } from "../generated/app";
+import { appVersion, tools, versionCode } from "../generated/app";
 import { usePalette } from "../theme";
 
 interface Props {
@@ -24,9 +24,12 @@ const copy = {
       "सार्वजनिक बिदा नेपाल सरकारको सूचीअनुसार छन्।",
       "आज भनेको सधैँ नेपालको आज हो, विदेशमा पनि।",
     ],
+    site: "400bc.com मा थप निःशुल्क औजार",
+    siteIntro: "पात्रो 400bc.com को हिस्सा हो: नेपालका लागि दैनिक औजार, विज्ञापन र दर्ताबिना।",
+    allTools: "सबै औजार हेर्नुहोस्",
     more: "थप",
     privacy: "गोपनीयता नीति",
-    website: "वेबसाइट: 400bc.com",
+    website: "पात्रो वेबसाइटमा",
     version: "एप संस्करण",
     data: "पात्रोको डेटा",
   },
@@ -40,13 +43,24 @@ const copy = {
       "Public holidays follow the Government of Nepal's list.",
       "Today is always Nepal's today, abroad too.",
     ],
+    site: "More free tools on 400bc.com",
+    siteIntro: "Patro is part of 400bc.com: everyday tools for Nepal, with no ads or sign-up.",
+    allTools: "See all tools",
     more: "More",
     privacy: "Privacy policy",
-    website: "Website: 400bc.com",
+    website: "Patro on the web",
     version: "App version",
     data: "Calendar data",
   },
 } satisfies Record<Locale, unknown>;
+
+/** The tools shown here, most asked for first; every one is in apps/tools' list. */
+const FEATURED = ["gold", "forex", "fuel", "preeti", "unicode", "land", "tax", "loksewa", "license", "kundali"];
+const featured = FEATURED.map((slug) => {
+  const tool = tools.find((t) => t.slug === slug);
+  if (!tool) throw new Error(`About: no tool "${slug}" on 400bc.com`);
+  return tool;
+});
 
 export function AboutScreen({ lang }: Props) {
   const p = usePalette();
@@ -72,6 +86,34 @@ export function AboutScreen({ lang }: Props) {
         ))}
       </View>
       <Text style={[styles.body, { color: p.muted }]}>{dictionary[lang].credit}</Text>
+
+      <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
+        {c.site}
+      </Text>
+      <Text style={[styles.body, { color: p.ink }]}>{c.siteIntro}</Text>
+      <View style={styles.tools}>
+        {featured.map((tool) => (
+          <Pressable
+            key={tool.slug}
+            onPress={() => Linking.openURL(`https://400bc.com/${tool.slug}${lang === "en" ? "/en" : ""}`)}
+            style={[styles.tool, { borderColor: p.rule }]}
+            accessibilityRole="link"
+          >
+            <Text style={[styles.toolName, { color: p.ink }]}>{lang === "en" ? tool.en : tool.ne}</Text>
+            <Text style={[styles.toolNote, { color: p.muted }]}>{lang === "en" ? tool.enNote : tool.neNote}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Pressable
+        onPress={() => Linking.openURL(lang === "en" ? "https://400bc.com/en" : "https://400bc.com/")}
+        style={[styles.link, { borderColor: p.rule }]}
+        accessibilityRole="link"
+      >
+        <Text style={[styles.linkText, { color: p.sindoor }]}>{c.allTools}</Text>
+        <Text style={[styles.arrow, { color: p.muted }]} aria-hidden>
+          ›
+        </Text>
+      </Pressable>
 
       <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
         {c.more}
@@ -112,6 +154,10 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 6, borderRadius: 3, marginTop: 15 },
   pointText: { flex: 1 },
   heading: { fontSize: 20, fontWeight: "700", marginTop: 28, marginBottom: 4 },
+  tools: { marginTop: 8 },
+  tool: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
+  toolName: { fontSize: 17, fontWeight: "600" },
+  toolNote: { fontSize: 14, lineHeight: 20, marginTop: 2 },
   link: {
     flexDirection: "row",
     alignItems: "center",
