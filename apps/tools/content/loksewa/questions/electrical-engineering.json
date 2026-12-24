@@ -1,0 +1,352 @@
+[
+  {
+    "n": 15001,
+    "slug": "ohms-law-current",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "२२० V को आपूर्तिमा ४४ Ω को प्रतिरोध जोड्दा कति करेन्ट बग्छ?",
+      "en": "How much current flows when a 44 Ω resistance is connected to a 220 V supply?"
+    },
+    "options": [
+      {
+        "ne": "०.२ A",
+        "en": "0.2 A"
+      },
+      {
+        "ne": "४ A",
+        "en": "4 A"
+      },
+      {
+        "ne": "५ A",
+        "en": "5 A"
+      },
+      {
+        "ne": "९६८० A",
+        "en": "9680 A"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "ओमको नियमअनुसार I = V ÷ R हुन्छ। २२० ÷ ४४ = ५ A हुन्छ।",
+      "en": "By Ohm's law, I = V ÷ R. 220 ÷ 44 gives 5 A."
+    }
+  },
+  {
+    "n": 15002,
+    "slug": "series-resistance",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "४ Ω, ६ Ω र १० Ω का तीन प्रतिरोध सिरिजमा जोड्दा जम्मा प्रतिरोध कति हुन्छ?",
+      "en": "What is the total resistance of 4 Ω, 6 Ω and 10 Ω connected in series?"
+    },
+    "options": [
+      {
+        "ne": "१.९ Ω",
+        "en": "1.9 Ω"
+      },
+      {
+        "ne": "६.७ Ω",
+        "en": "6.7 Ω"
+      },
+      {
+        "ne": "१० Ω",
+        "en": "10 Ω"
+      },
+      {
+        "ne": "२० Ω",
+        "en": "20 Ω"
+      }
+    ],
+    "answer": 3,
+    "why": {
+      "ne": "सिरिजमा एउटै करेन्ट सबैमा बग्ने भएकाले प्रतिरोधहरू सिधै जोडिन्छन्। ४ + ६ + १० = २० Ω हुन्छ।",
+      "en": "In series the same current passes through each, so the resistances simply add. 4 + 6 + 10 = 20 Ω."
+    }
+  },
+  {
+    "n": 15003,
+    "slug": "parallel-resistance",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "६ Ω र ३ Ω का दुई प्रतिरोध प्याराललमा जोड्दा जम्मा प्रतिरोध कति हुन्छ?",
+      "en": "What is the total resistance of 6 Ω and 3 Ω connected in parallel?"
+    },
+    "options": [
+      {
+        "ne": "२ Ω",
+        "en": "2 Ω"
+      },
+      {
+        "ne": "३ Ω",
+        "en": "3 Ω"
+      },
+      {
+        "ne": "४.५ Ω",
+        "en": "4.5 Ω"
+      },
+      {
+        "ne": "९ Ω",
+        "en": "9 Ω"
+      }
+    ],
+    "answer": 0,
+    "why": {
+      "ne": "दुई प्रतिरोध प्याराललमा हुँदा R = (R₁ × R₂) ÷ (R₁ + R₂) हुन्छ। (६ × ३) ÷ (६ + ३) = १८ ÷ ९ = २ Ω हुन्छ।",
+      "en": "For two resistances in parallel, R = (R₁ × R₂) ÷ (R₁ + R₂). (6 × 3) ÷ (6 + 3) = 18 ÷ 9 = 2 Ω."
+    }
+  },
+  {
+    "n": 15004,
+    "slug": "power-from-voltage-current",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "२३० V मा ५ A करेन्ट लिने हिटरको शक्ति कति हुन्छ?",
+      "en": "What is the power of a heater that draws 5 A at 230 V?"
+    },
+    "options": [
+      {
+        "ne": "४६ W",
+        "en": "46 W"
+      },
+      {
+        "ne": "२३५ W",
+        "en": "235 W"
+      },
+      {
+        "ne": "११५० W",
+        "en": "1150 W"
+      },
+      {
+        "ne": "२३०० W",
+        "en": "2300 W"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "शक्ति P = V × I हुन्छ। २३० × ५ = ११५० W हुन्छ।",
+      "en": "Power is P = V × I. 230 × 5 gives 1150 W."
+    }
+  },
+  {
+    "n": 15005,
+    "slug": "monthly-energy-kwh",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१.५ kW को गिजर दिनको ४ घण्टा चलाउँदा ३० दिनमा कति युनिट (kWh) बिजुली खर्च हुन्छ?",
+      "en": "A 1.5 kW water heater runs 4 hours a day. How many units (kWh) does it use in 30 days?"
+    },
+    "options": [
+      {
+        "ne": "६ kWh",
+        "en": "6 kWh"
+      },
+      {
+        "ne": "४५ kWh",
+        "en": "45 kWh"
+      },
+      {
+        "ne": "१२० kWh",
+        "en": "120 kWh"
+      },
+      {
+        "ne": "१८० kWh",
+        "en": "180 kWh"
+      }
+    ],
+    "answer": 3,
+    "why": {
+      "ne": "एक दिनमा १.५ × ४ = ६ kWh खर्च हुन्छ। ३० दिनमा ६ × ३० = १८० kWh हुन्छ।",
+      "en": "Each day it uses 1.5 × 4 = 6 kWh. Over 30 days that is 6 × 30 = 180 kWh."
+    }
+  },
+  {
+    "n": 15006,
+    "slug": "star-phase-voltage",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "११ kV लाइन भोल्टेज भएको स्टार (Y) जडानमा फेज भोल्टेज लगभग कति हुन्छ?",
+      "en": "In a star (Y) connection with a line voltage of 11 kV, what is the phase voltage, roughly?"
+    },
+    "options": [
+      {
+        "ne": "३.६७ kV",
+        "en": "3.67 kV"
+      },
+      {
+        "ne": "६.३५ kV",
+        "en": "6.35 kV"
+      },
+      {
+        "ne": "११ kV",
+        "en": "11 kV"
+      },
+      {
+        "ne": "१९.०५ kV",
+        "en": "19.05 kV"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "स्टार जडानमा लाइन भोल्टेज फेज भोल्टेजको √३ गुणा हुन्छ। फेज भोल्टेज = ११ ÷ १.७३२ = ६.३५ kV हुन्छ।",
+      "en": "In a star connection the line voltage is √3 times the phase voltage. The phase voltage is 11 ÷ 1.732 = 6.35 kV."
+    }
+  },
+  {
+    "n": 15007,
+    "slug": "transformer-turns-ratio",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "प्राइमरीमा ५००० र सेकेन्डरीमा १०० फेरा भएको ट्रान्सफर्मरको प्राइमरीमा ११००० V दिइयो। सेकेन्डरी भोल्टेज कति हुन्छ?",
+      "en": "A transformer has 5000 turns on its primary and 100 on its secondary, and 11000 V is applied to the primary. What is the secondary voltage?"
+    },
+    "options": [
+      {
+        "ne": "२२ V",
+        "en": "22 V"
+      },
+      {
+        "ne": "११० V",
+        "en": "110 V"
+      },
+      {
+        "ne": "२२० V",
+        "en": "220 V"
+      },
+      {
+        "ne": "५५०००० V",
+        "en": "550000 V"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "आदर्श ट्रान्सफर्मरमा भोल्टेज फेराको अनुपातमा हुन्छ: V₂ = V₁ × N₂ ÷ N₁। ११००० × १०० ÷ ५००० = २२० V हुन्छ।",
+      "en": "In an ideal transformer voltage follows the turns ratio: V₂ = V₁ × N₂ ÷ N₁. 11000 × 100 ÷ 5000 = 220 V."
+    }
+  },
+  {
+    "n": 15008,
+    "slug": "synchronous-speed",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "५० Hz आपूर्तिमा चल्ने ४ पोलको इन्डक्सन मोटरको सिन्क्रोनस गति कति हुन्छ?",
+      "en": "What is the synchronous speed of a 4-pole induction motor on a 50 Hz supply?"
+    },
+    "options": [
+      {
+        "ne": "७५० rpm",
+        "en": "750 rpm"
+      },
+      {
+        "ne": "१००० rpm",
+        "en": "1000 rpm"
+      },
+      {
+        "ne": "१५०० rpm",
+        "en": "1500 rpm"
+      },
+      {
+        "ne": "३००० rpm",
+        "en": "3000 rpm"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "सिन्क्रोनस गति Ns = १२० × f ÷ P हुन्छ। १२० × ५० ÷ ४ = १५०० rpm हुन्छ।",
+      "en": "Synchronous speed is Ns = 120 × f ÷ P. 120 × 50 ÷ 4 = 1500 rpm."
+    }
+  },
+  {
+    "n": 15009,
+    "slug": "induction-motor-slip",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "सिन्क्रोनस गति १५०० rpm भएको इन्डक्सन मोटर १४४० rpm मा घुम्छ। त्यसको स्लिप कति प्रतिशत हो?",
+      "en": "An induction motor with a synchronous speed of 1500 rpm runs at 1440 rpm. What is its slip?"
+    },
+    "options": [
+      {
+        "ne": "२%",
+        "en": "2%"
+      },
+      {
+        "ne": "४%",
+        "en": "4%"
+      },
+      {
+        "ne": "६%",
+        "en": "6%"
+      },
+      {
+        "ne": "९६%",
+        "en": "96%"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "स्लिप = (Ns − N) ÷ Ns हुन्छ। (१५०० − १४४०) ÷ १५०० = ६० ÷ १५०० = ०.०४, अर्थात् ४% हुन्छ।",
+      "en": "Slip is (Ns − N) ÷ Ns. (1500 − 1440) ÷ 1500 = 60 ÷ 1500 = 0.04, which is 4%."
+    }
+  },
+  {
+    "n": 15010,
+    "slug": "real-power-from-power-factor",
+    "topic": "engineering/electrical",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "२ kVA भार ०.८ पावर फ्याक्टरमा चल्छ। त्यसले कति वास्तविक शक्ति (kW) लिन्छ?",
+      "en": "A 2 kVA load runs at a power factor of 0.8. How much real power does it take?"
+    },
+    "options": [
+      {
+        "ne": "०.४ kW",
+        "en": "0.4 kW"
+      },
+      {
+        "ne": "१.२ kW",
+        "en": "1.2 kW"
+      },
+      {
+        "ne": "१.६ kW",
+        "en": "1.6 kW"
+      },
+      {
+        "ne": "२.५ kW",
+        "en": "2.5 kW"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "वास्तविक शक्ति = आभासी शक्ति × पावर फ्याक्टर हुन्छ। २ × ०.८ = १.६ kW हुन्छ।",
+      "en": "Real power is apparent power times power factor. 2 × 0.8 gives 1.6 kW."
+    }
+  }
+]

@@ -11,6 +11,18 @@
     "ne": "नेपालको अर्थतन्त्र",
     "en": "Nepal's economy"
   },
+  "engineering/civil": {
+    "ne": "सिभिल इन्जिनियरिङ",
+    "en": "Civil engineering"
+  },
+  "engineering/computer": {
+    "ne": "कम्प्युटर इन्जिनियरिङ",
+    "en": "Computer engineering"
+  },
+  "engineering/electrical": {
+    "ne": "इलेक्ट्रिकल इन्जिनियरिङ",
+    "en": "Electrical engineering"
+  },
   "environment": {
     "ne": "वातावरण र जनसंख्या",
     "en": "Environment and population"

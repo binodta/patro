@@ -1,0 +1,457 @@
+[
+  {
+    "n": 14001,
+    "slug": "udl-beam-max-moment",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "६ m लामो साधारण आधारित (simply supported) बिममा १० kN/m को समान वितरित भार छ। अधिकतम बेन्डिङ मोमेन्ट कति हुन्छ?",
+      "en": "A simply supported beam of 6 m span carries a uniformly distributed load of 10 kN/m. What is the greatest bending moment?"
+    },
+    "options": [
+      {
+        "ne": "३० kN·m",
+        "en": "30 kN·m"
+      },
+      {
+        "ne": "४५ kN·m",
+        "en": "45 kN·m"
+      },
+      {
+        "ne": "६० kN·m",
+        "en": "60 kN·m"
+      },
+      {
+        "ne": "९० kN·m",
+        "en": "90 kN·m"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "यस्तो बिमको अधिकतम मोमेन्ट बीचमा पर्छ र त्यो wL²/8 हुन्छ। १० × ६² ÷ ८ = ३६० ÷ ८ = ४५ kN·m हुन्छ।",
+      "en": "For such a beam the greatest moment is at mid-span and equals wL²/8. 10 × 6² ÷ 8 = 360 ÷ 8 = 45 kN·m."
+    }
+  },
+  {
+    "n": 14002,
+    "slug": "udl-beam-reaction",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "६ m लामो साधारण आधारित (simply supported) बिममा १० kN/m को समान वितरित भार छ। प्रत्येक सपोर्टको प्रतिक्रिया (reaction) कति हुन्छ?",
+      "en": "A simply supported beam of 6 m span carries a uniformly distributed load of 10 kN/m. What is the reaction at each support?"
+    },
+    "options": [
+      {
+        "ne": "१० kN",
+        "en": "10 kN"
+      },
+      {
+        "ne": "२० kN",
+        "en": "20 kN"
+      },
+      {
+        "ne": "३० kN",
+        "en": "30 kN"
+      },
+      {
+        "ne": "६० kN",
+        "en": "60 kN"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "जम्मा भार १० × ६ = ६० kN हुन्छ। भार सममित भएकाले दुवै सपोर्टले आधा-आधा, अर्थात् ३० kN लिन्छन्।",
+      "en": "The total load is 10 × 6 = 60 kN. The load is symmetric, so each support takes half of it, 30 kN."
+    }
+  },
+  {
+    "n": 14003,
+    "slug": "central-point-load-moment",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "४ m लामो साधारण आधारित (simply supported) बिमको बीचमा २० kN को बिन्दु भार छ। अधिकतम बेन्डिङ मोमेन्ट कति हुन्छ?",
+      "en": "A simply supported beam of 4 m span carries a point load of 20 kN at mid-span. What is the greatest bending moment?"
+    },
+    "options": [
+      {
+        "ne": "१० kN·m",
+        "en": "10 kN·m"
+      },
+      {
+        "ne": "२० kN·m",
+        "en": "20 kN·m"
+      },
+      {
+        "ne": "४० kN·m",
+        "en": "40 kN·m"
+      },
+      {
+        "ne": "८० kN·m",
+        "en": "80 kN·m"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "प्रत्येक सपोर्टको प्रतिक्रिया २० ÷ २ = १० kN हुन्छ। बीचमा मोमेन्ट = १० × २ = २० kN·m हुन्छ, जुन PL/4 सँग मिल्छ।",
+      "en": "Each support carries 20 ÷ 2 = 10 kN. The moment at mid-span is 10 × 2 = 20 kN·m, which matches PL/4."
+    }
+  },
+  {
+    "n": 14004,
+    "slug": "cantilever-fixed-end-moment",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "३ m लामो क्यान्टिलिभरको खुला छेउमा १० kN को बिन्दु भार छ। स्थिर छेउ (fixed end) मा मोमेन्ट कति हुन्छ?",
+      "en": "A cantilever 3 m long carries a point load of 10 kN at its free end. What is the moment at the fixed end?"
+    },
+    "options": [
+      {
+        "ne": "३.३ kN·m",
+        "en": "3.3 kN·m"
+      },
+      {
+        "ne": "१० kN·m",
+        "en": "10 kN·m"
+      },
+      {
+        "ne": "१५ kN·m",
+        "en": "15 kN·m"
+      },
+      {
+        "ne": "३० kN·m",
+        "en": "30 kN·m"
+      }
+    ],
+    "answer": 3,
+    "why": {
+      "ne": "मोमेन्ट = भार × दूरी हुन्छ। स्थिर छेउबाट भार ३ m टाढा भएकाले १० × ३ = ३० kN·m हुन्छ।",
+      "en": "Moment is load times distance. The load is 3 m from the fixed end, so it is 10 × 3 = 30 kN·m."
+    }
+  },
+  {
+    "n": 14005,
+    "slug": "cement-bags-1-2-4",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१:२:४ अनुपातको १ m³ कंक्रिटका लागि सुक्खा सामग्रीको आयतन १.५४ m³ मान्दा कति बोरा सिमेन्ट चाहिन्छ? सिमेन्टको घनत्व १४४० kg/m³ र एक बोरा ५० kg मान्नुहोस्।",
+      "en": "For 1 m³ of 1:2:4 concrete, taking the dry volume as 1.54 m³, how many bags of cement are needed? Take cement as 1440 kg/m³ and a bag as 50 kg."
+    },
+    "options": [
+      {
+        "ne": "४.४ बोरा",
+        "en": "4.4 bags"
+      },
+      {
+        "ne": "५.२ बोरा",
+        "en": "5.2 bags"
+      },
+      {
+        "ne": "६.३ बोरा",
+        "en": "6.3 bags"
+      },
+      {
+        "ne": "७.७ बोरा",
+        "en": "7.7 bags"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "अनुपातका भाग १ + २ + ४ = ७ भएकाले सिमेन्टको आयतन १.५४ ÷ ७ = ०.२२ m³ हुन्छ। त्यसको तौल ०.२२ × १४४० = ३१६.८ kg, अर्थात् ३१६.८ ÷ ५० = ६.३ बोरा हुन्छ।",
+      "en": "The parts add to 1 + 2 + 4 = 7, so the cement takes 1.54 ÷ 7 = 0.22 m³. That weighs 0.22 × 1440 = 316.8 kg, which is 316.8 ÷ 50 = 6.3 bags."
+    }
+  },
+  {
+    "n": 14006,
+    "slug": "axial-stress",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "५० mm × ४० mm को छड्मा १०० kN को अक्षीय भार छ। त्यसमा कति स्ट्रेस पर्छ?",
+      "en": "A 50 mm × 40 mm bar carries an axial load of 100 kN. What stress does it take?"
+    },
+    "options": [
+      {
+        "ne": "२० MPa",
+        "en": "20 MPa"
+      },
+      {
+        "ne": "२५ MPa",
+        "en": "25 MPa"
+      },
+      {
+        "ne": "५० MPa",
+        "en": "50 MPa"
+      },
+      {
+        "ne": "२०० MPa",
+        "en": "200 MPa"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "क्षेत्रफल ५० × ४० = २००० mm² र भार १००००० N हुन्छ। स्ट्रेस = १००००० ÷ २००० = ५० N/mm², अर्थात् ५० MPa हुन्छ।",
+      "en": "The area is 50 × 40 = 2000 mm² and the load is 100000 N. Stress is 100000 ÷ 2000 = 50 N/mm², which is 50 MPa."
+    }
+  },
+  {
+    "n": 14007,
+    "slug": "strain-of-bar",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "२ m लामो छड् भार पर्दा १ mm लामो हुन्छ। त्यसको स्ट्रेन कति हुन्छ?",
+      "en": "A bar 2 m long stretches by 1 mm under load. What is its strain?"
+    },
+    "options": [
+      {
+        "ne": "०.०००५",
+        "en": "0.0005"
+      },
+      {
+        "ne": "०.००२",
+        "en": "0.002"
+      },
+      {
+        "ne": "०.५",
+        "en": "0.5"
+      },
+      {
+        "ne": "२",
+        "en": "2"
+      }
+    ],
+    "answer": 0,
+    "why": {
+      "ne": "दुवै लम्बाइ एउटै एकाइमा लेख्दा मूल लम्बाइ २००० mm हुन्छ। स्ट्रेन = १ ÷ २००० = ०.०००५ हुन्छ, जसको एकाइ हुँदैन।",
+      "en": "In the same units the original length is 2000 mm. Strain is 1 ÷ 2000 = 0.0005, and it has no unit."
+    }
+  },
+  {
+    "n": 14008,
+    "slug": "youngs-modulus",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "कुनै धातुमा २०० MPa स्ट्रेस पर्दा ०.००१ स्ट्रेन हुन्छ। त्यसको यङ्स मोड्युलस कति हो?",
+      "en": "A metal under 200 MPa of stress shows a strain of 0.001. What is its Young's modulus?"
+    },
+    "options": [
+      {
+        "ne": "०.२ GPa",
+        "en": "0.2 GPa"
+      },
+      {
+        "ne": "२० GPa",
+        "en": "20 GPa"
+      },
+      {
+        "ne": "२०० GPa",
+        "en": "200 GPa"
+      },
+      {
+        "ne": "२००० GPa",
+        "en": "2000 GPa"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "यङ्स मोड्युलस = स्ट्रेस ÷ स्ट्रेन = २०० ÷ ०.००१ = २००००० MPa हुन्छ। १००० MPa = १ GPa भएकाले यो २०० GPa हो।",
+      "en": "Young's modulus is stress ÷ strain = 200 ÷ 0.001 = 200000 MPa. Since 1000 MPa is 1 GPa, it is 200 GPa."
+    }
+  },
+  {
+    "n": 14009,
+    "slug": "levelling-reduced-level",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१००.००० m RL भएको बेन्चमार्कमा ब्याकसाइट १.५०० m र अर्को बिन्दुमा फोरसाइट २.२५० m पढियो। त्यो बिन्दुको RL कति हो?",
+      "en": "A backsight of 1.500 m is read on a benchmark at RL 100.000 m, and a foresight of 2.250 m on another point. What is that point's RL?"
+    },
+    "options": [
+      {
+        "ne": "९८.५०० m",
+        "en": "98.500 m"
+      },
+      {
+        "ne": "९९.२५० m",
+        "en": "99.250 m"
+      },
+      {
+        "ne": "१००.७५० m",
+        "en": "100.750 m"
+      },
+      {
+        "ne": "१०१.५०० m",
+        "en": "101.500 m"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "उपकरणको उचाइ (HI) = १००.००० + १.५०० = १०१.५०० m हुन्छ। बिन्दुको RL = १०१.५०० − २.२५० = ९९.२५० m हुन्छ।",
+      "en": "The height of instrument is 100.000 + 1.500 = 101.500 m. The point's RL is 101.500 − 2.250 = 99.250 m."
+    }
+  },
+  {
+    "n": 14010,
+    "slug": "fall-at-gradient",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१ मा २०० को ढलान भएको ५०० m लामो नालीको एक छेउबाट अर्को छेउसम्म कति उचाइ घट्छ?",
+      "en": "A drain 500 m long falls at a gradient of 1 in 200. How much does it drop from end to end?"
+    },
+    "options": [
+      {
+        "ne": "०.४ m",
+        "en": "0.4 m"
+      },
+      {
+        "ne": "१ m",
+        "en": "1 m"
+      },
+      {
+        "ne": "२.५ m",
+        "en": "2.5 m"
+      },
+      {
+        "ne": "४ m",
+        "en": "4 m"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "१ मा २०० भनेको हरेक २०० m मा १ m घट्नु हो। ५०० ÷ २०० = २.५ भएकाले २.५ m घट्छ।",
+      "en": "1 in 200 means a drop of 1 m for every 200 m. Since 500 ÷ 200 = 2.5, it drops 2.5 m."
+    }
+  },
+  {
+    "n": 14011,
+    "slug": "pipe-discharge",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "०.२ m व्यास भएको पाइपमा पानी २ m/s को वेगमा बग्छ। डिस्चार्ज लगभग कति हुन्छ?",
+      "en": "Water flows at 2 m/s in a pipe of 0.2 m diameter. What is the discharge, roughly?"
+    },
+    "options": [
+      {
+        "ne": "०.०३१ m³/s",
+        "en": "0.031 m³/s"
+      },
+      {
+        "ne": "०.०६३ m³/s",
+        "en": "0.063 m³/s"
+      },
+      {
+        "ne": "०.१२६ m³/s",
+        "en": "0.126 m³/s"
+      },
+      {
+        "ne": "०.४ m³/s",
+        "en": "0.4 m³/s"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "पाइपको क्षेत्रफल = π × ०.१² = ०.०३१४ m² हुन्छ। डिस्चार्ज Q = A × V = ०.०३१४ × २ = ०.०६३ m³/s हुन्छ।",
+      "en": "The pipe's area is π × 0.1² = 0.0314 m². Discharge is Q = A × V = 0.0314 × 2 = 0.063 m³/s."
+    }
+  },
+  {
+    "n": 14012,
+    "slug": "hydrostatic-pressure-5m",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "पानीको एकाइ तौल ९.८१ kN/m³ मान्दा ५ m गहिराइमा पानीको दबाब कति हुन्छ?",
+      "en": "Taking water as 9.81 kN/m³, what is the water pressure at a depth of 5 m?"
+    },
+    "options": [
+      {
+        "ne": "१.९६ kPa",
+        "en": "1.96 kPa"
+      },
+      {
+        "ne": "९.८१ kPa",
+        "en": "9.81 kPa"
+      },
+      {
+        "ne": "४९.०५ kPa",
+        "en": "49.05 kPa"
+      },
+      {
+        "ne": "९८.१ kPa",
+        "en": "98.1 kPa"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "पानीको दबाब = एकाइ तौल × गहिराइ हुन्छ। ९.८१ × ५ = ४९.०५ kN/m², अर्थात् ४९.०५ kPa हुन्छ।",
+      "en": "Water pressure is unit weight times depth. 9.81 × 5 = 49.05 kN/m², which is 49.05 kPa."
+    }
+  },
+  {
+    "n": 14013,
+    "slug": "map-scale-distance",
+    "topic": "engineering/civil",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१:५०० स्केलको नक्सामा ४ cm दूरीले जमिनमा कति दूरी जनाउँछ?",
+      "en": "On a map at 1:500, what ground distance does 4 cm stand for?"
+    },
+    "options": [
+      {
+        "ne": "२ m",
+        "en": "2 m"
+      },
+      {
+        "ne": "५ m",
+        "en": "5 m"
+      },
+      {
+        "ne": "२० m",
+        "en": "20 m"
+      },
+      {
+        "ne": "२०० m",
+        "en": "200 m"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "१:५०० मा नक्साको १ cm जमिनको ५०० cm हो। ४ × ५०० = २००० cm, अर्थात् २० m हुन्छ।",
+      "en": "At 1:500, 1 cm on the map is 500 cm on the ground. 4 × 500 = 2000 cm, which is 20 m."
+    }
+  }
+]

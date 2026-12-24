@@ -1,6 +1,7 @@
 // Checks Loksewa's questions (src/lib/loksewa/check.ts), and that each
 // subject file keeps to its own block of numbers (constitution.json 1001-1999,
-// office-skills.json 2001-2999, …; content/loksewa/README.md). With another
+// office-skills.json 2001-2999, …, electrical-engineering.json 15001-15999;
+// content/loksewa/README.md). With another
 // checkout's path, it also checks that no question published there has been
 // removed or given another address:
 //   node apps/tools/scripts/check-loksewa.mjs [path-to-main-checkout]

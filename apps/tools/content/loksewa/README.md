@@ -31,8 +31,11 @@ on a number outside its file's block.
 | `environment.json` | 10001–10999 | `environment` |
 | `world.json` | 11001–11999 | `world/organisations` |
 | `current.json` | 12001–12999 | `current` |
+| `computer-engineering.json` | 13001–13999 | `engineering/computer` (worked solutions) |
+| `civil-engineering.json` | 14001–14999 | `engineering/civil` (worked solutions) |
+| `electrical-engineering.json` | 15001–15999 | `engineering/electrical` (worked solutions) |
 
-A new subject takes the next free block, such as 3001 or 13001, in a new file.
+A new subject takes the next free block, such as 3001 or 16001, in a new file.
 
 ## Adding a question, step by step
 
@@ -135,6 +138,16 @@ For a constitution question, copy one from `constitution.json`: it needs
 content pull requests) and `source.nePage`.
 
 ## Adding an exam
+
+`tools/loksewa/psc-syllabi.tsv` lists every syllabus the Public Service
+Commission published at psc.gov.np/front/course (442 when it was read):
+its id, service, group, level, post and kind of competition. Pick the next
+exam from it, then open that syllabus's PDF.
+
+The engineering subject files hold calculation questions whose worked
+solution is their proof, so they need no syllabus. Their topics wait for the
+exams whose units list them (civil, computer and electrical engineering
+posts); until then they are practised on their topic pages.
 
 An exam file is transcribed by hand from its commission's syllabus PDF, with
 a cite for every figure; see `.arch/0010`, D1, and `exams/psc-kharidar.json`
