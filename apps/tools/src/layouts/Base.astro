@@ -1,11 +1,13 @@
 ---
 /**
  * Every tool page: head (canonical, hreflang, share card, structured data),
- * a slim header with the domain, the tool and the language switch, and a
+ * a slim header with the domain, the tool, the language switch and the
+ * light/dark switch, and a
  * footer with the tool's note and the tools of its group. The calendar's colours,
  * system fonts only (.arch/0008).
  */
 import Theme from "../components/Theme.astro";
+import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
 import { privacyPage, tools, type Tool } from "../lib/tools.ts";
@@ -64,13 +66,16 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <header class="top page">
       <a class="domain" href={homeHref(lang)}><Logo /></a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
-      {
-        tool && both && (
-          <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
-            {c.switchLang}
-          </a>
-        )
-      }
+      <div class="switches">
+        {
+          tool && both && (
+            <a class="lang" href={lang === "en" ? nePath : enPath} hreflang={other} lang={other}>
+              {c.switchLang}
+            </a>
+          )
+        }
+        <ThemeSwitch lang={lang} />
+      </div>
     </header>
     <main class="page"><slot /></main>
     <footer class="page">
@@ -97,7 +102,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     --focus: #2f5bd3;
     color-scheme: light dark;
   }
-  /* Dark follows the system unless the reader chose on the calendar. */
+  /* Dark follows the system unless the reader chose otherwise (ThemeSwitch). */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --paper: #16172a;
@@ -349,8 +354,14 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     font-weight: 600;
     text-decoration: none;
   }
-  .lang {
+  .switches {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-left: auto;
+    margin-block: -10px;
+  }
+  .lang {
     padding-block: 0.3rem;
   }
   main {
