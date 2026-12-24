@@ -2,29 +2,48 @@
  * Every indexable page, in both languages. Built from the same lists as the
  * pages themselves (lib/paths.ts), so the two cannot disagree. The 404 page
  * and the browser-rendered old days are left out.
+ *
+ * lastmod (.arch/0006): the home page shows today, so it changes every Nepal
+ * day. Every other page is dated by the newest commit to what renders it:
+ * the site's code, and the data its year or list is built from.
  */
 import type { APIRoute } from "astro";
+import { nepalDay } from "@patro/core";
 import { pagePath } from "../lib/i18n";
+import { lastChanged, latest, urlEntry } from "../lib/lastmod";
 import { dayPaths, festivalPaths, holidayPaths, monthPaths, yearPaths } from "../lib/paths";
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = [
-    "/",
-    "/converter",
-    "/age",
-    "/festivals",
-    ...festivalPaths().map(({ params }) => `/festivals/${params.slug}`),
-    "/subscribe",
-    ...yearPaths().map(({ params }) => `/${params.year}`),
-    ...holidayPaths().map(({ params }) => `/${params.year}/holidays`),
-    ...monthPaths().map(({ params }) => `/${params.year}/${params.month}`),
-    ...dayPaths().map(({ params }) => `/${params.year}/${params.month}/${params.day}`),
+  const code = lastChanged("apps/web/src/", "packages/core/src/");
+  const withCode = (...data: string[]) => latest(code, lastChanged(...data));
+  // A year's pages read its events and its official holiday list.
+  const yearDate = new Map<string, string | undefined>();
+  const ofYear = (year: string) => {
+    if (!yearDate.has(year)) {
+      yearDate.set(year, withCode(`data/events/${year}.json`, `festivals/holidays/${year}.json`, "data/range.json"));
+    }
+    return yearDate.get(year);
+  };
+  const festivals = withCode("data/festivals.json");
+  const range = withCode("data/range.json");
+
+  const pages: [string, string | undefined][] = [
+    ["/", nepalDay(Date.now())],
+    ["/converter", range],
+    ["/age", range],
+    ["/festivals", festivals],
+    ...festivalPaths().map(({ params }): [string, string | undefined] => [`/festivals/${params.slug}`, festivals]),
+    ["/subscribe", withCode("data/ics/")],
+    ...yearPaths().map(({ params }): [string, string | undefined] => [`/${params.year}`, ofYear(params.year)]),
+    ...holidayPaths().map(({ params }): [string, string | undefined] => [`/${params.year}/holidays`, ofYear(params.year)]),
+    ...monthPaths().map(({ params }): [string, string | undefined] => [`/${params.year}/${params.month}`, ofYear(params.year)]),
+    ...dayPaths().map(({ params }): [string, string | undefined] => [`/${params.year}/${params.month}/${params.day}`, ofYear(params.year)]),
   ];
   const origin = String(site).replace(/\/$/, "");
-  const urls = paths.flatMap((p) => [origin + pagePath("ne", p), origin + pagePath("en", p)]);
+  const urls = pages.flatMap(([p, date]) => [urlEntry(origin + pagePath("ne", p), date), urlEntry(origin + pagePath("en", p), date)]);
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) => `<url><loc>${u}</loc></url>`).join("\n") +
+    urls.join("\n") +
     "\n</urlset>\n";
   return new Response(body, { headers: { "Content-Type": "application/xml" } });
 };

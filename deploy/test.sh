@@ -57,7 +57,11 @@ check /calendar/fonts/patro-display-deva.woff2 200 "$year" "font/woff2"
 check /calendar/sitemap.xml 200 "$html" "text/xml" "https://400bc.com/calendar/2083/09/07"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/calendar/sitemap.xml"
 check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/sitemap.xml"
+check /robots.txt           200 "$html" "text/plain" "Sitemap: https://400bc.com/sitemap-index.xml"
 check /sitemap.xml          200 "$html" "text/xml" "https://400bc.com/land/en/ropani-to-square-feet"
+check /sitemap.xml          200 "$html" "text/xml" "<lastmod>"
+check /sitemap-index.xml    200 "$html" "text/xml" "<sitemap><loc>https://400bc.com/calendar/sitemap.xml</loc><lastmod>"
+check /calendar/sitemap.xml 200 "$html" "text/xml" "<lastmod>"
 check /land                 200 "$html" "text/html" 'lang="ne"'
 check /land/en              200 "$html" "text/html" 'lang="en"'
 check /land/ropani-to-square-feet 200 "$html" "text/html" "५,४७६"
@@ -113,6 +117,18 @@ redirect() {
 }
 redirect /patro             301 /calendar
 redirect /patro/2083/09     301 /calendar/2083/09
+# The earlier site's addresses, still in search engines (.arch/0006).
+redirect /ne                301 /
+redirect /ne/about          301 /
+redirect /ne/status         301 /
+redirect /ne/crawler        301 /
+redirect "/ne/search?q=x"   301 /
+redirect /ne/privacy        301 /privacy
+redirect /en/privacy        301 /privacy/en
+redirect /en/about          301 /en
+redirect /en/status         301 /en
+redirect /en/crawler        301 /en
+redirect "/en/search?q=x"   301 /en
 
 # No redirect to a trailing slash, and gzip from the prebuilt files.
 loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/calendar/2083/09")
