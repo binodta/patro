@@ -3,7 +3,10 @@
 //! a second copy from starting.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use tauri::Manager;
+#[cfg(target_os = "linux")]
+mod bar;
+
+use tauri::Emitter;
 use tauri_plugin_window_state::StateFlags;
 
 /// Wayland lets no program place its window, keep it under the others or leave
@@ -24,13 +27,16 @@ fn main() {
     #[cfg(target_os = "linux")]
     prefer_x11();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "linux")]
+    let builder = builder
+        .manage(bar::Bar::default())
+        .invoke_handler(tauri::generate_handler![bar::set_bar, bar::bar_shown]);
+
+    builder
         // Opened again: bring the one that runs to the front.
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
+            let _ = app.emit("bar", "show");
         }))
         // The place only: the page sets the size, and shows the window.
         .plugin(

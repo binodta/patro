@@ -1,6 +1,6 @@
 {
   "name": "@patro/desktop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Patro's desktop widget for Linux, Windows and macOS (.arch/0013).",

@@ -1,6 +1,6 @@
 [package]
 name = "patro-widget"
-version = "0.1.0"
+version = "0.2.0"
 description = "Patro: the Nepali calendar on the desktop"
 edition = "2021"
 publish = false
@@ -14,6 +14,12 @@ tauri-plugin-autostart = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
+
+# The icon in the bar. Tauri's own needs a GTK library on the system, and
+# cannot tell a click from the menu.
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+serde = { version = "1", features = ["derive"] }
 
 # Small rather than fast: it draws one card.
 [profile.release]

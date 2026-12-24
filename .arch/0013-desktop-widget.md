@@ -30,8 +30,17 @@ so the `.deb` is 2 MB. Electron carries a browser of about 100 MB for one card.
 `shell.ts` holds every call to the window, and does nothing in a plain browser,
 so the page can be worked on without Rust.
 
-**Settings are in the card, not in a tray icon.** GNOME shows no tray icons.
-Opening the program again brings the widget to the front.
+**On Linux it sits in the system's bar** (added 2026-12-23, by the owner's wish).
+An icon shows today's number, red on a day off. A click opens the card
+beside the bar, and a click elsewhere closes it. This is the default there; the
+card can also stay on the desktop or on top. The protocol is StatusNotifierItem,
+through the `ksni` crate: Tauri's own tray icon needs a GTK library and gives
+no click events on Linux. The page draws the icon, so Rust holds no date.
+A stock GNOME shows no such icons (Ubuntu's does). There the card opens by
+itself, 10 seconds after the program. Windows and macOS have no icon yet.
+
+**Settings are in the card, not in the icon's menu,** because not every desktop
+has the icon. Opening the program again opens the card.
 
 **On Linux it runs as an X11 program.** Wayland lets no program place its
 window, keep it below others or stay out of the taskbar. The layer-shell protocol
@@ -75,7 +84,9 @@ release, which the owner checks and publishes.
   provisional year, a day past the data, broken saved settings.
 - 400bc.com's month grid was made to stay put in the same way (all 365 days of
   BS 2083 measured at four widths).
-- The program itself on Linux: size, level, one copy only, remembered place.
+- The program itself on Linux: size, level, one copy only, remembered place. The
+  icon in Xfce's panel: click, click elsewhere, Escape, the menu, no panel at all,
+  and the number at Nepal's midnight with the card closed.
 
 ## Next
 

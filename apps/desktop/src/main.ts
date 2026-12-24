@@ -9,6 +9,7 @@ import {
   dictionary,
   eventFor,
   formatADDate,
+  formatBSDate,
   holidayNote,
   monthInfo,
   nepalDay,
@@ -23,7 +24,8 @@ import {
   type RangeFile,
 } from "@patro/core";
 import rangeFile from "../../../data/range.json";
-import { loadSettings, saveSettings, type Settings } from "./settings";
+import { barIcon } from "./icon";
+import { firstRun, loadSettings, saveSettings, type Settings } from "./settings";
 import * as shell from "./shell";
 
 const range = rangeFile as RangeFile;
@@ -36,7 +38,7 @@ const words = {
     menu: "सेटिङ", back: "फर्कनुहोस्", noDate: "आजको मिति यो संस्करणमा छैन। नयाँ संस्करण राख्नुहोस्।",
     lang: "भाषा", ne: "नेपाली", en: "English",
     size: "आकार", day: "दिन मात्र", month: "महिनासहित",
-    place: "ठाउँ", desktop: "डेस्कटपमा", top: "सधैँ माथि",
+    place: "ठाउँ", bar: "माथिको बारमा", show: "महिना हेर्नुहोस्", desktop: "डेस्कटपमा", top: "सधैँ माथि",
     theme: "रङ", system: "सिस्टम", light: "उज्यालो", dark: "गाढा",
     startup: "कम्प्युटर खुल्दा आफैँ खोल्ने", open: "पात्रो खोल्नुहोस्", quit: "बन्द गर्नुहोस्",
   },
@@ -44,12 +46,13 @@ const words = {
     menu: "Settings", back: "Back", noDate: "This version does not hold today's date. Install a newer one.",
     lang: "Language", ne: "नेपाली", en: "English",
     size: "Size", day: "Day only", month: "With month",
-    place: "Position", desktop: "On desktop", top: "Always on top",
+    place: "Position", bar: "In the top bar", show: "Show the month", desktop: "On desktop", top: "Always on top",
     theme: "Theme", system: "System", light: "Light", dark: "Dark",
     startup: "Start with the computer", open: "Open the calendar", quit: "Quit",
   },
 };
 
+const isFirstRun = firstRun();
 const settings = loadSettings();
 const card = document.querySelector<HTMLElement>("#card")!;
 let today = toBS(range, nepalDay(Date.now()));
@@ -178,7 +181,7 @@ function menuPart() {
     "section",
     { class: "menu" },
     choice("size", w.size, [["day", w.day], ["month", w.month]]),
-    choice("place", w.place, [["desktop", w.desktop], ["top", w.top]]),
+    choice("place", w.place, [...(shell.hasBar ? [["bar", w.bar] as [Settings["place"], string]] : []), ["desktop", w.desktop], ["top", w.top]]),
     choice("lang", w.lang, [["ne", w.ne], ["en", w.en]]),
     choice("theme", w.theme, [["system", w.system], ["light", w.light], ["dark", w.dark]]),
     h("label", { class: "startup" }, startup, w.startup),
@@ -203,7 +206,8 @@ function openCalendar() {
 function change<K extends keyof Settings>(key: K, value: Settings[K]) {
   settings[key] = value;
   saveSettings(settings);
-  if (key === "place") shell.place(settings.place).catch(report);
+  if (key === "place") (settings.place === "bar" ? raise() : settle()).catch(report);
+  if (key === "lang") drawBar().catch(report);
   if (key === "size") goToday();
   else render();
 }
@@ -244,6 +248,7 @@ function checkDay() {
   if (now ? same(now, today) : !today) return;
   const reading = selected && !same(selected, today);
   today = now;
+  drawBar().catch(report);
   if (reading) render();
   else goToday();
 }
@@ -256,22 +261,84 @@ document.addEventListener("visibilitychange", () => document.hidden || checkDay(
 
 // Dragged by anything that is not a control.
 card.addEventListener("mousedown", (event) => {
-  if (event.button === 0 && !(event.target as Element).closest("button, label, input")) shell.drag().catch(report);
+  if (event.button === 0 && settings.place !== "bar" && !(event.target as Element).closest("button, label, input")) shell.drag().catch(report);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuOpen) {
+  if (event.key !== "Escape") return;
+  if (menuOpen) {
     menuOpen = false;
     render();
-  }
+  } else if (raised) settle().catch(report);
 });
 if (import.meta.env.PROD) document.addEventListener("contextmenu", (event) => event.preventDefault());
 
-new ResizeObserver(() => shell.fit(card.offsetHeight).catch(report)).observe(card);
+/** Over everything because the icon was clicked, until it loses the focus. */
+let raised = false;
+let settledAt = 0;
+
+async function fit() {
+  await shell.fit(card.offsetHeight);
+  if (settings.place === "bar") await shell.besideBar(card.offsetHeight);
+}
+async function raise() {
+  raised = true;
+  await shell.level("top");
+  await shell.show();
+  await fit();
+  await shell.focus();
+}
+/** Back to where the reader keeps it: away, on the desktop, or on top. */
+async function settle() {
+  raised = false;
+  settledAt = Date.now();
+  if (settings.place === "bar") {
+    menuOpen = false;
+    await shell.hide();
+    goToday();
+  } else {
+    await shell.level(settings.place);
+    await shell.show();
+  }
+}
+async function drawBar() {
+  if (!shell.hasBar) return;
+  const { lang } = settings;
+  const w = words[lang];
+  const view = today && dayView(range, eventsFor, today);
+  if (!today || !view) return shell.setBar({ icon: await barIcon("?", false), title: w.noDate, show: w.show, open: w.open, quit: w.quit });
+  const weekday = weekdayOf(view.ad);
+  await shell.setBar({
+    icon: await barIcon(numeral(today.day, lang), view.event.holiday === true || weekday === 6),
+    title: [`${formatBSDate(range, today, lang)}, ${weekdayName(weekday, lang)}`, view.event.tithi].filter(Boolean).join(" – "),
+    show: w.show,
+    open: w.open,
+    quit: w.quit,
+  });
+}
+shell.onBar((what) => {
+  if (what === "quit") shell.quit().catch(report);
+  else if (what === "open") openCalendar();
+  else if (what === "show") raise().catch(report);
+  // The click that took the focus away has already closed it.
+  else if (raised) settle().catch(report);
+  else if (Date.now() - settledAt > 400) raise().catch(report);
+});
+shell.onBlur(() => {
+  if (raised) settle().catch(report);
+});
+
+new ResizeObserver(() => fit().catch(report)).observe(card);
 render();
-shell
-  .place(settings.place)
-  .catch(report)
-  .then(() => shell.fit(card.offsetHeight))
-  .catch(report)
-  .then(() => shell.show())
-  .catch(report);
+async function start() {
+  await fit();
+  if (settings.place !== "bar") return settle();
+  // New here: show what the icon opens.
+  if (isFirstRun) {
+    saveSettings(settings);
+    return raise();
+  }
+  // A desktop with no place for icons: never leave the reader with nothing.
+  setTimeout(async () => (await shell.barShown()) || raise(), 10_000);
+}
+start().catch(report);
+drawBar().catch(report);
