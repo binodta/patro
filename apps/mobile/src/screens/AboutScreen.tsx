@@ -1,10 +1,12 @@
 /**
- * About पात्रो: what the app is, where its days come from, 400bc.com and a
+ * About पात्रो: the mascot, what the app is, where its days come from, 400bc.com and a
  * few of its free tools, our sister app KharchaPana, the privacy policy, and the app's version (from
  * app.json, through scripts/bundle-data.mjs) with the calendar data in use.
  */
 import { dictionary, type Locale } from "@patro/core";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRef } from "react";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
+import { Yeti, type YetiHandle } from "../components/Yeti";
 import { dataVersion } from "../data";
 import { appVersion, tools, versionCode } from "../generated/app";
 import { usePalette } from "../theme";
@@ -75,6 +77,8 @@ const featured = FEATURED.map((slug) => {
 export function AboutScreen({ lang }: Props) {
   const p = usePalette();
   const c = copy[lang];
+  const yeti = useRef<YetiHandle>(null);
+  const follow = ({ nativeEvent: { touches } }: GestureResponderEvent) => yeti.current?.look(touches[0].pageX, touches[0].pageY);
   const links = [
     { label: c.privacy, url: lang === "en" ? "https://400bc.com/privacy/en" : "https://400bc.com/privacy" },
     { label: c.website, url: lang === "en" ? "https://400bc.com/calendar/en" : "https://400bc.com/calendar" },
@@ -82,7 +86,12 @@ export function AboutScreen({ lang }: Props) {
   const build = versionCode === null ? appVersion : `${appVersion} (${versionCode})`;
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView
+      contentContainerStyle={styles.page}
+      onTouchStart={follow}
+      onTouchMove={follow}
+    >
+      <Yeti lang={lang} ref={yeti} />
       <Text style={[styles.title, { color: p.ink }]} accessibilityRole="header">
         {c.title}
       </Text>
