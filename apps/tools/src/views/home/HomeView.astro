@@ -88,6 +88,20 @@ const kharchapana: Row = {
   note: en ? "Track your spending and budget, at kharchapana.com" : "खर्च र बजेटको हिसाब, kharchapana.com मा",
   find: "kharchapana खर्चपाना खर्च बजेट हिसाब expense tracker spending budget money पैसा",
 };
+/** And another: digital wishes, for the birthdays and weddings of everyday life. Its site is in English only. */
+const wishparcel: Row = {
+  href: "https://wishparcel.com/",
+  name: "WishParcel",
+  note: en ? "Send digital wishes that open on the day, at wishparcel.com" : "जन्मदिन र विवाहमा डिजिटल शुभकामना पठाउनुहोस्, wishparcel.com मा",
+  find: "wishparcel विशपार्सल शुभकामना बधाई जन्मदिन विवाह wish wishes greeting birthday wedding message video voice",
+};
+/** And a guide to the country itself: treks, regions and seasons. In English only. */
+const landscapes: Row = {
+  href: "https://landscapesofnepal.com/",
+  name: "Landscapes of Nepal",
+  note: en ? "Trekking and travel guides: places, regions and seasons, at landscapesofnepal.com" : "ट्रेकिङ र घुमफिरका गन्तव्य, क्षेत्र र मौसमको जानकारी, landscapesofnepal.com मा",
+  find: "landscapes of nepal lon ट्रेकिङ घुमफिर यात्रा पर्यटन हिमाल गन्तव्य trek trekking travel tour himalaya places regions seasons guide",
+};
 const cards = groups.map((g) => ({
   id: g.id,
   name: g[lang],
@@ -101,6 +115,7 @@ const cards = groups.map((g) => ({
         find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
       })),
     ...(g.id === "money" ? [kharchapana] : []),
+    ...(g.id === "daily" ? [wishparcel, landscapes] : []),
   ],
 }));
 const url = SITE + homeHref(lang);
@@ -191,6 +206,8 @@ const jsonLd = [
     <footer class="page">
       <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
       <a href={kharchapana.href}>{kharchapana.name}</a>
+      <a href={wishparcel.href}>{wishparcel.name}</a>
+      <a href={landscapes.href}>{landscapes.name}</a>
     </footer>
     <script is:inline type="application/json" id="near" data-lang={lang} data-none={t.none} set:html={JSON.stringify(near)} />
     <script>
