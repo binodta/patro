@@ -1,6 +1,6 @@
 /**
  * About पात्रो: what the app is, where its days come from, 400bc.com and a
- * few of its free tools, the privacy policy, and the app's version (from
+ * few of its free tools, our sister app KharchaPana, the privacy policy, and the app's version (from
  * app.json, through scripts/bundle-data.mjs) with the calendar data in use.
  */
 import { dictionary, type Locale } from "@patro/core";
@@ -27,6 +27,9 @@ const copy = {
     site: "400bc.com मा थप निःशुल्क औजार",
     siteIntro: "पात्रो 400bc.com को हिस्सा हो: नेपालका लागि दैनिक औजार, विज्ञापन र दर्ताबिना।",
     allTools: "सबै औजार हेर्नुहोस्",
+    sister: "खर्चपाना",
+    sisterNote: "नेपालका लागि निःशुल्क खर्च र बजेटको हिसाब: खर्च लेख्नुहोस्, बिल बाँड्नुहोस्, बजेट बनाउनुहोस्।",
+    sisterOpen: "kharchapana.com खोल्नुहोस्",
     more: "थप",
     privacy: "गोपनीयता नीति",
     website: "पात्रो वेबसाइटमा",
@@ -46,6 +49,9 @@ const copy = {
     site: "More free tools on 400bc.com",
     siteIntro: "Patro is part of 400bc.com: everyday tools for Nepal, with no ads or sign-up.",
     allTools: "See all tools",
+    sister: "KharchaPana",
+    sisterNote: "The free expense tracker for Nepal: track your spending, split bills and set budgets.",
+    sisterOpen: "Open kharchapana.com",
     more: "More",
     privacy: "Privacy policy",
     website: "Patro on the web",
@@ -119,6 +125,17 @@ export function AboutScreen({ lang }: Props) {
         </Text>
       </Pressable>
 
+      {/* Our sister app: spending, the one money job 400bc.com leaves to it. */}
+      <Pressable
+        onPress={() => Linking.openURL(lang === "en" ? "https://kharchapana.com/" : "https://kharchapana.com/ne/")}
+        style={[styles.card, { borderColor: p.rule }]}
+        accessibilityRole="link"
+      >
+        <Text style={[styles.cardTitle, { color: p.ink }]}>{c.sister}</Text>
+        <Text style={[styles.body, { color: p.ink }]}>{c.sisterNote}</Text>
+        <Text style={[styles.cardAction, { color: p.sindoor }]}>{c.sisterOpen} ›</Text>
+      </Pressable>
+
       <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
         {c.more}
       </Text>
@@ -159,6 +176,9 @@ const styles = StyleSheet.create({
   pointText: { flex: 1 },
   heading: { fontSize: 20, fontWeight: "700", marginTop: 28, marginBottom: 4 },
   tools: { marginTop: 8 },
+  card: { marginTop: 24, padding: 16, borderWidth: 1, borderRadius: 12 },
+  cardTitle: { fontSize: 18, fontWeight: "700" },
+  cardAction: { fontSize: 16, fontWeight: "600", marginTop: 10 },
   tool: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   toolName: { fontSize: 17, fontWeight: "600" },
   toolNote: { fontSize: 14, lineHeight: 20, marginTop: 2 },
