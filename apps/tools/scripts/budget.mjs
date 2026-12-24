@@ -2,7 +2,7 @@
 // HTML with its scripts and stylesheets (Astro inlines small ones). Same
 // limits as the calendar's tool pages (.arch/0001 §3b): 30 KB of JS, 150 KB
 // for the first view.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
@@ -39,5 +39,20 @@ for (const page of pages) {
   const ok = js <= 30 * KB && first <= 150 * KB;
   if (!ok) fail = true;
   console.log(`${ok ? "ok  " : "FAIL"}  /${page.replace(/index\.html$/, "")}  js ${(js / KB).toFixed(1)} KB (max 30), first view ${(first / KB).toFixed(1)} KB (max 150)`);
+}
+
+// Every page's meta description fits a search result (.arch/0006): Google
+// cuts one at about 160 characters, mid-sentence. The home page is built
+// here too, so this covers it.
+const MAX_DESCRIPTION = 160;
+const unescape = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+for (const entry of readdirSync(dist, { recursive: true })) {
+  if (!String(entry).endsWith(".html")) continue;
+  const m = readFileSync(dist + entry, "utf8").match(/<meta name="description" content="([^"]*)"/);
+  const text = m ? unescape(m[1]) : "";
+  if (!m || [...text].length > MAX_DESCRIPTION) {
+    fail = true;
+    console.log(`FAIL  /${String(entry).replace(/index\.html$/, "")}  description ${m ? `${[...text].length} characters (max ${MAX_DESCRIPTION})` : "missing"}`);
+  }
 }
 process.exit(fail ? 1 : 0);

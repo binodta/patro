@@ -11,7 +11,7 @@ export function homeMeta(lang: Locale) {
     ? {
         title: "Land Area Converter Nepal: Ropani, Aana, Bigha, Kattha to Sq Ft | 400bc.com",
         description:
-          "Convert land area in Nepal: ropani-aana-paisa-daam, bigha-kattha-dhur, square feet and square metres, all at once. 1 ropani = 5,476 sq ft, 1 bigha = 20 kattha = 72,900 sq ft.",
+          "Convert land area in Nepal: ropani-aana-paisa-daam, bigha-kattha-dhur, square feet and metres at once. 1 ropani = 5,476 sq ft, 1 bigha = 72,900 sq ft.",
       }
     : {
         title: "जग्गा नाप परिवर्तक: रोपनी, आना, बिघा, कट्ठा, वर्ग फिट | 400bc.com",

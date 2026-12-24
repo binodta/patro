@@ -131,6 +131,11 @@ redirect /en/about          301 /en
 redirect /en/status         301 /en
 redirect /en/crawler        301 /en
 redirect "/en/search?q=x"   301 /en
+# One address per page: no trailing slash (the canonical form).
+redirect /calendar/         301 /calendar
+redirect /calendar/2083/09/ 301 /calendar/2083/09
+redirect /gold/en/          301 /gold/en
+redirect /en/               301 /en
 
 # No redirect to a trailing slash, and gzip from the prebuilt files.
 loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/calendar/2083/09")

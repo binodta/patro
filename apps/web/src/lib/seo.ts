@@ -48,7 +48,7 @@ export function homeMeta(range: RangeFile, today: BSDate, ad: string, tithi: str
       title: `Nepali Calendar ${year} – Today's Date ${bs} | Nepali Patro`,
       description:
         `Today's Nepali date is ${bs}, ${weekday} (${adText})${tithi ? `, tithi ${tithi}` : ""}. ` +
-        `Nepali calendar (patro) ${year} with tithi, festivals, public holidays and a BS to AD date converter.`,
+        `Nepali patro ${year}: festivals, holidays and a BS to AD converter.`,
     };
   }
   return {
@@ -129,7 +129,7 @@ export function ageMeta(lang: Locale): Meta {
     return {
       title: "Nepali Age Calculator (BS): Age in Years, Months and Days | Nepali Patro",
       description:
-        "Find an age from a Bikram Sambat date of birth, in BS years, months and days, with the AD date of birth and the days to the next birthday. Also counts the days between two dates.",
+        "Your age from a Bikram Sambat date of birth in years, months and days, the AD birth date, days to your next birthday, and days between two dates.",
     };
   }
   return {
@@ -169,7 +169,7 @@ export function festivalMeta(
   if (lang === "en") {
     return {
       title: `${name} ${y} (${adYear}) Date: ${bsText}, ${adText} | Nepali Patro`,
-      description: `${name} ${y} BS: ${part} is on ${weekday}, ${adText} (${bsText}). Every day of the festival in BS and AD, and its dates in other years.`,
+      description: `${name} ${y} BS: ${part} is on ${weekday}, ${adText} (${bsText}). All its days in BS and AD, and other years.`,
     };
   }
   return {
