@@ -204,10 +204,10 @@ class PatroWidget : GlanceAppWidget() {
  * paper than on the web, to stay readable over any wallpaper.
  */
 class Colors private constructor(private val pick: (light: Color, dark: Color) -> ColorProvider) {
-    val paper = pick(Color(0xA6FAFAF8), Color(0xA616172A))
-    val ink = pick(Color(0xFF22223B), Color(0xFFEDEBE4))
-    val muted = pick(Color(0xFF3C3B4F), Color(0xFFD2D0DA))
-    val sindoor = pick(Color(0xFFA81410), Color(0xFFFF8F85))
+    val paper = pick(Color(0xA6FAFAF8), Color(0xA6121212))
+    val ink = pick(Color(0xFF22223B), Color(0xFFE6E3DC))
+    val muted = pick(Color(0xFF3C3B4F), Color(0xFFD4D1CA))
+    val sindoor = pick(Color(0xFFA81410), Color(0xFFF59A90))
 
     companion object {
         val PHONE = Colors { light, dark -> ColorProvider(light, dark) }
