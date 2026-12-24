@@ -285,7 +285,7 @@ English pages sit under `/loksewa/en/…`, as with `/license/en/…`.
 | Concern | Place |
 |---|---|
 | Exams | `apps/tools/content/loksewa/exams/*.json` |
-| Questions, topics | `apps/tools/content/loksewa/questions/*.json`, `topics.json` |
+| Questions, topics | `apps/tools/content/loksewa/questions/*.json` (one file per subject, each with its own block of numbers), `topics.json`; how to add one: `content/loksewa/README.md` |
 | Checks | `apps/tools/src/lib/loksewa/check.ts` + test (a failing fixture per rule); `scripts/check-loksewa.mjs` runs them |
 | Exam + questions → a Bank per language; daily ranking | `apps/tools/src/lib/loksewa/banks.ts`, `content.ts`; JSON from `src/pages/loksewa/[bank].json.ts` |
 | Engine, player | `apps/tools/src/lib/quiz/quiz.ts`, `src/components/Quiz.astro` |
