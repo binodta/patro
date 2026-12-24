@@ -35,6 +35,32 @@ TRANS = str.maketrans(DEV, ASCII)
 CORRECTIONS = {(2083, 4, 8): ("नवमी", "दशमी")}
 
 
+# Some of the source's text was saved as UTF-8 read back as Windows-1252
+# ("à¤¦à¤°" for "दर"): BS 2077 and 2078 have such days. The bytes are all
+# there, so undoing it gives back the published text unchanged. Bytes that
+# Windows-1252 leaves undefined came through as their Latin-1 characters, and
+# a no-break space (the last byte of ठ, ठा) sometimes as a plain space.
+GARBLED = ("à¤", "à¥")
+
+
+def repair(text):
+    if not any(g in text for g in GARBLED):
+        return text
+    out = bytearray()
+    for ch in text.replace("à¤ ", "à¤\xa0"):
+        if ord(ch) < 0x80:
+            out.append(ord(ch))
+            continue
+        try:
+            out += ch.encode("cp1252")
+        except UnicodeEncodeError:
+            out += bytes([ord(ch)]) if ord(ch) < 0x100 else ch.encode("utf-8")
+    fixed = out.decode("utf-8")
+    if any(g in fixed for g in GARBLED):
+        sys.exit(f"could not repair {text!r}")
+    return fixed
+
+
 def to_ascii_digits(s):
     return s.translate(TRANS)
 
@@ -76,13 +102,13 @@ def read_year(src, year):
             ad_day = to_ascii_digits(str(row.get("e", "")).strip())
             if not ad_day.isdigit() or int(ad_day) != ad.day:
                 sys.exit(f"BS {year}/{month}/{day}: source says AD day {row.get('e')!r}, engine says {ad}")
-            tithi = (row.get("t") or "").strip()
+            tithi = repair((row.get("t") or "").strip())
             if (year, month, day) in CORRECTIONS:
                 wrong, right = CORRECTIONS[year, month, day]
                 if tithi not in (wrong, right):
                     sys.exit(f"BS {year}/{month}/{day}: source now says {tithi!r}; look at CORRECTIONS again")
                 tithi = right
-            festival = (row.get("f") or "").strip()
+            festival = repair((row.get("f") or "").strip())
             holiday = bool(row.get("h"))
             if not tithi and not festival and not holiday:
                 continue
