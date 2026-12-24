@@ -54,8 +54,12 @@ const copy = {
   },
 } satisfies Record<Locale, unknown>;
 
-/** The tools shown here, most asked for first; every one is in apps/tools' list. */
-const FEATURED = ["gold", "forex", "fuel", "preeti", "unicode", "land", "tax", "loksewa", "license", "kundali"];
+/**
+ * The tools shown here, most asked for first: the photo and PDF tools lead,
+ * as the ones most used in Nepal for online forms. Every one is in
+ * apps/tools' list.
+ */
+const FEATURED = ["compress", "pdf", "photo", "pdf-form", "gold", "forex", "fuel", "preeti", "unicode", "land", "tax", "loksewa", "license", "kundali"];
 const featured = FEATURED.map((slug) => {
   const tool = tools.find((t) => t.slug === slug);
   if (!tool) throw new Error(`About: no tool "${slug}" on 400bc.com`);
