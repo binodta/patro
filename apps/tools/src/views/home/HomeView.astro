@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { dictionary, formatADDate, isProvisional, numeral, todayBS, toAD, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
 import Logo from "../../components/Logo.astro";
 import Theme from "../../components/Theme.astro";
+import ThemeSwitch from "../../components/ThemeSwitch.astro";
 import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
 import { groups, privacyPage, tools } from "../../lib/tools.ts";
 
@@ -133,7 +134,10 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
   <body>
     <header class="page top">
       <a class="logo-link" href={homeHref(lang)}><Logo /></a>
-      <a class="lang" href={homeHref(other)} hreflang={other} lang={other}>{t.switchLang}</a>
+      <div class="switches">
+        <a class="lang" href={homeHref(other)} hreflang={other} lang={other}>{t.switchLang}</a>
+        <ThemeSwitch lang={lang} />
+      </div>
     </header>
     <main class="page">
       <h1>{t.h1}</h1>
@@ -228,6 +232,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "40
   .page { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
   .logo-link :global(.logo) { display: block; width: auto; height: 2.75rem; }
+  .switches { display: flex; align-items: center; gap: 0.5rem; }
   .lang { padding-block: 0.6rem; text-underline-offset: 0.2em; }
 
   /* The eyes look round once, blink, and settle; a glance on hover goes on top
