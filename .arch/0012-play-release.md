@@ -28,7 +28,9 @@ back:* if the app ever gains event reminders, it qualifies.
 **The upload key lives outside the repo.** `scripts/upload-key.sh` makes it and
 writes its place to `~/.gradle/gradle.properties`; the config plugin signs a
 release with it when it is named there, and with the debug key otherwise. Play
-App Signing holds the real signing key.
+App Signing holds the real signing key. A copy of the key and its
+properties, with the hh-ktm deploy key, is kept in `.cred/` at the repo root,
+which git and the image build both ignore; it is never committed.
 
 **The app says it is not from the government,** because it shows the official
 holiday list.

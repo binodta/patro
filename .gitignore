@@ -43,3 +43,6 @@ apps/mobile/widget-test/.kotlin/
 apps/desktop/dist/
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/
+
+# Signing keys and credentials, never committed (.arch/0012)
+.cred/
