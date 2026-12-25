@@ -79,8 +79,8 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
           {name}
         </Text>
         <View style={styles.nav}>
-          <NavButton label="←" hint={t.prevMonth} onPress={onPrev} color={p.ink} />
-          <NavButton label="→" hint={t.nextMonth} onPress={onNext} color={p.ink} />
+          <NavButton back hint={t.prevMonth} onPress={onPrev} color={p.ink} />
+          <NavButton hint={t.nextMonth} onPress={onNext} color={p.ink} />
         </View>
       </View>
       {info.provisional ? <Text style={[styles.provisional, { color: p.muted }]}>{t.provisional}</Text> : null}
@@ -102,7 +102,12 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
   );
 }
 
-function NavButton({ label, hint, onPress, color }: { label: string; hint: string; onPress: (() => void) | null; color: string }) {
+/**
+ * A chevron drawn from two borders, not "←"/"→": Android draws arrow
+ * characters from whichever font the phone has, at sizes and heights that
+ * differ from one arrow to the other.
+ */
+function NavButton({ back = false, hint, onPress, color }: { back?: boolean; hint: string; onPress: (() => void) | null; color: string }) {
   return (
     <Pressable
       onPress={onPress ?? undefined}
@@ -112,7 +117,7 @@ function NavButton({ label, hint, onPress, color }: { label: string; hint: strin
       accessibilityRole="button"
       accessibilityLabel={hint}
     >
-      <Text style={[styles.navText, { color }]}>{label}</Text>
+      <View style={[styles.chevron, { borderColor: color, transform: [{ translateX: back ? 2 : -2 }, { rotate: back ? "-135deg" : "45deg" }] }]} />
     </Pressable>
   );
 }
@@ -124,7 +129,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: "700" },
   nav: { flexDirection: "row", gap: 4 },
   navButton: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
-  navText: { fontSize: 22 },
+  chevron: { width: 12, height: 12, borderTopWidth: 2.5, borderRightWidth: 2.5 },
   provisional: { fontSize: 13, marginBottom: 8 },
   grid: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: StyleSheet.hairlineWidth, borderLeftWidth: StyleSheet.hairlineWidth },
   head: {
