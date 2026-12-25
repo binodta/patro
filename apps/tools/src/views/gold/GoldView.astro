@@ -2,6 +2,7 @@
 /** /gold: today's gold and silver rates from FENEGOSIDA, and what a weight costs. */
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
+import Guide from "../../components/Guide.astro";
 import { adDate, digits, money } from "../../lib/format.ts";
 import type { GoldDay } from "../../lib/prices/prices.ts";
 import { toolLd } from "../../lib/seo.ts";
@@ -82,10 +83,63 @@ const faq: [string, string][] = en
   ? [
       ["What is the gold price per tola today?", fineTola && day ? `Fine gold is Rs ${money(fineTola.today, "en")} per tola on ${adDate(day.date, "en")}, by the Federation's rate.` : "See the rates above: they are the Federation's for today."],
       ["What is chhapawal gold?", "Chhapawal is fine (hallmarked, 24 carat) gold. Tejabi gold, sold by some dealers, has its own rate."],
+      ["How many tola is 10 grams of gold?", "About 0.857 tola, since 1 tola is 11.664 grams (10 ÷ 11.664). One tola is about 1.17 times 10 grams."],
+      ["Do these rates include making charges and tax?", "No. They are the Federation's rates for the metal alone. A jeweller adds making charges (jyala) and tax on the bill."],
+      ["How often do the rates change?", "The Federation publishes rates every day. This page reads them again every hour, and says so when it could only show an earlier day's rates."],
     ]
   : [
       ["आज सुन प्रति तोला कति छ?", fineTola && day ? `${adDate(day.date, "ne")} मा महासंघको दरअनुसार छापावाल सुन प्रति तोला रु. ${money(fineTola.today, "ne")} छ।` : "माथिको दर हेर्नुहोस्: त्यो महासंघको आजको दर हो।"],
       ["छापावाल सुन भनेको के हो?", "छापावाल भनेको छाप लागेको, २४ क्यारेटको सुन हो। तेजाबी सुनको दर बेग्लै हुन्छ।"],
+      ["१० ग्राम सुन कति तोला हो?", "करिब ०.८५७ तोला, किनभने १ तोला ११.६६४ ग्राम हो (१० ÷ ११.६६४)। एक तोला १० ग्रामको करिब १.१७ गुणा हो।"],
+      ["यो दरमा ज्याला र कर जोडिएको छ?", "छैन। यो महासंघले तोकेको धातुको मात्र दर हो। गहनाको बिलमा पसलले बनाउने ज्याला र कर छुट्टै जोड्छ।"],
+      ["दर कति पटक बदलिन्छ?", "महासंघले दिनहुँ दर प्रकाशित गर्छ। यो पेजले हरेक घण्टा फेरि पढ्छ, र अघिल्लो दिनको दर मात्र देखाउन सकेमा त्यो पनि भन्छ।"],
+    ];
+const guide = en
+  ? [
+      {
+        h: "How to read today's rates",
+        p: [
+          "The four cards are the rates the Federation of Nepal Gold and Silver Dealers' Association sets for the day: fine (chhapawal) gold and silver, each per tola and per 10 grams. Under each rate is how much it rose or fell from the day before.",
+          "Gold is usually quoted per tola in Nepal, and per 10 grams beside it. The two are the same price in different weights: 10 grams is a little less than a tola, so its rate is lower.",
+        ],
+      },
+      {
+        h: "Tola, lal and grams",
+        p: [
+          "1 tola is 11.664 grams and is divided into 100 lal, so 1 lal is 0.11664 grams. A weight written as 2 tola 50 lal is 2.5 tola.",
+          "To price a weight, multiply it in tola by the rate per tola: 2 tola 50 lal of fine gold costs 2.5 times the tola rate. The calculator above does this as you type, for gold and silver at once. For grams, divide by 10 and multiply by the rate per 10 grams.",
+        ],
+      },
+      {
+        h: "Buying or selling jewellery",
+        p: [
+          "These are rates for fine, 24-carat gold. Jewellery is often of lower purity: 22 carat means 22 parts pure gold in 24, about 91.7%. A jeweller prices it by its purity, and adds making charges and tax, so a bill comes to more than this page's figure.",
+          "When you sell old jewellery, the shop checks its purity and weight before it offers a price, so what you receive can differ from these rates. Ask for the purity, the weight and each charge to be written on the bill.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "आजको दर कसरी पढ्ने",
+        p: [
+          "माथिका चार दर नेपाल सुनचाँदी व्यवसायी महासंघले आजका लागि तोकेका दर हुन्: छापावाल सुन र चाँदी, प्रति तोला र प्रति १० ग्राम। हरेक दरमुनि हिजोभन्दा कति बढ्यो वा घट्यो भन्ने देखिन्छ।",
+          "नेपालमा सुनको भाउ प्रायः तोलामा भनिन्छ, र सँगै १० ग्राममा पनि। दुवै एउटै भाउ हुन्, तौल मात्र फरक: १० ग्राम एक तोलाभन्दा अलि कम हुने भएकाले त्यसको दर कम देखिन्छ।",
+        ],
+      },
+      {
+        h: "तोला, लाल र ग्राम",
+        p: [
+          "१ तोला ११.६६४ ग्राम हो र त्यसमा १०० लाल हुन्छन्, त्यसैले १ लाल ०.११६६४ ग्राम हो। २ तोला ५० लाल भनेको २.५ तोला हो।",
+          "कुनै तौलको मूल्य निकाल्न तोलामा भएको तौललाई प्रति तोलाको दरले गुणा गर्नुहोस्: २ तोला ५० लाल छापावाल सुनको मूल्य तोलाको दरको २.५ गुणा हुन्छ। माथिको हिसाबले टाइप गर्दै जाँदा सुन र चाँदी दुवैको मूल्य निकाल्छ। ग्राममा भए १० ले भाग गरी प्रति १० ग्रामको दरले गुणा गर्नुहोस्।",
+        ],
+      },
+      {
+        h: "गहना किन्दा वा बेच्दा",
+        p: [
+          "यहाँको दर छापावाल, अर्थात् २४ क्यारेटको सुनको हो। गहनाको सुन प्रायः कम शुद्ध हुन्छ: २२ क्यारेट भनेको २४ भागमा २२ भाग शुद्ध सुन, अर्थात् करिब ९१.७% हो। पसलले शुद्धताअनुसार मूल्य तोक्छ र बनाउने ज्याला र कर जोड्छ, त्यसैले बिलको रकम यहाँको हिसाबभन्दा बढी हुन्छ।",
+          "पुरानो गहना बेच्दा पसलले शुद्धता र तौल जाँचेर मात्र मूल्य दिन्छ, त्यसैले पाउने रकम यहाँको दरभन्दा फरक हुन सक्छ। बिलमा शुद्धता, तौल र हरेक शुल्क छुट्टाछुट्टै लेखाउनुहोस्।",
+        ],
+      },
     ];
 ---
 
@@ -124,6 +178,7 @@ const faq: [string, string][] = en
   <p class="note">{t.calcNote}</p>
   <script type="application/json" data-gold-json set:html={JSON.stringify(day)} />
   <script type="application/json" data-gold-words set:html={JSON.stringify({ up: t.up, down: t.down, same: t.same, from: t.fromYesterday, ratesFor: t.ratesFor })} />
+  <Guide sections={guide} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>
 </Base>

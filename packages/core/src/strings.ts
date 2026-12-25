@@ -43,6 +43,8 @@ export const dictionary = {
     navSubscribe: "आफ्नो क्यालेन्डरमा",
     navHome: "400bc.com गृहपृष्ठ",
     navPrivacy: "गोपनीयता",
+    /** The Android app's closed test on Google Play (apps/web's footer). */
+    navApp: "एन्ड्रोइड एप (परीक्षण)",
     navConvert: "मिति परिवर्तक",
     share: "सेयर",
     copyPageLink: "लिङ्क कपी",
@@ -144,6 +146,8 @@ export const dictionary = {
     navSubscribe: "Add to your calendar",
     navHome: "400bc.com home",
     navPrivacy: "Privacy",
+    /** The Android app's closed test on Google Play (apps/web's footer). */
+    navApp: "Android app (test)",
     navConvert: "Date converter",
     share: "Share",
     copyPageLink: "Copy link",

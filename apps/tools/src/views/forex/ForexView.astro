@@ -2,6 +2,7 @@
 /** /forex: Nepal Rastra Bank's exchange rates today, and a converter at them. */
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
+import Guide from "../../components/Guide.astro";
 import { adDate, digits, money } from "../../lib/format.ts";
 import type { ForexDay } from "../../lib/prices/prices.ts";
 import { toolLd } from "../../lib/seo.ts";
@@ -64,6 +65,51 @@ const faq: [string, string][] = en
       ["आज डलरको भाउ कति छ?", usd && day ? `${adDate(day.date, "ne")} मा राष्ट्र बैंकले एक अमेरिकी डलर रु. ${money(usd.buy, "ne")} मा किन्छ र रु. ${money(usd.sell, "ne")} मा बेच्छ।` : "माथिको तालिका हेर्नुहोस्: त्यसमा राष्ट्र बैंकको आजको दर छ।"],
       ["भारु र येनको दर किन १०० र १० को हुन्छ?", "राष्ट्र बैंकले साना एकाइको दर थोकमा दिन्छ: भारतीय रुपैयाँ र कोरियन वन १०० को, जापानी येन १० को। रूपान्तरकले आफैं भाग गर्छ।"],
     ];
+const guide = en
+  ? [
+      {
+        h: "Buying and selling rates",
+        p: [
+          "Nepal Rastra Bank publishes two rates for each currency. The buying rate is what the bank pays for foreign money: close to what you get when you change dollars into rupees. The selling rate is what it charges: close to what you pay when you buy dollars with rupees.",
+          "These are the official rates. Banks, money changers and remittance companies set their own rates near them, so the figure on your receipt can differ a little.",
+        ],
+      },
+      {
+        h: "Using the converter",
+        p: [
+          "Enter an amount, pick its currency, and the converter shows it in rupees at both rates. Rates quoted for 100 or 10 units, such as the Indian rupee and the Japanese yen, are divided for you, so you can type the amount as it is.",
+          "To work it out by hand, divide the rate by its unit and multiply by your amount: with a rate quoted per 100, an amount of 500 is 5 times that rate.",
+        ],
+      },
+      {
+        h: "When the rates change",
+        p: [
+          "Nepal Rastra Bank publishes the rates every day. This page reads them again every hour, and says so when it could only show an earlier day's rates.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "खरिद दर र बिक्री दर",
+        p: [
+          "नेपाल राष्ट्र बैंकले हरेक मुद्राका दुई दर प्रकाशित गर्छ। खरिद दर बैंकले विदेशी मुद्रा किन्ने दर हो: डलर साटेर रुपैयाँ लिँदा पाउने रकम यसैको नजिक हुन्छ। बिक्री दर बैंकले बेच्ने दर हो: रुपैयाँ तिरेर डलर किन्दा लाग्ने रकम यसैको नजिक हुन्छ।",
+          "यी आधिकारिक दर हुन्। बैंक, मनी चेन्जर र रेमिट्यान्स कम्पनीले यसको नजिक आफ्नै दर तोक्छन्, त्यसैले तपाईंको रसिदको रकम अलिकति फरक हुन सक्छ।",
+        ],
+      },
+      {
+        h: "रूपान्तरक कसरी चलाउने",
+        p: [
+          "रकम लेख्नुहोस् र मुद्रा छान्नुहोस्, रूपान्तरकले दुवै दरमा रुपैयाँ देखाउँछ। भारतीय रुपैयाँ र जापानी येनजस्ता १०० वा १० एकाइको दर भएका मुद्रा आफैं भाग गरिन्छ, त्यसैले रकम जस्ताको तस्तै लेख्नुहोस्।",
+          "आफैं हिसाब गर्न दरलाई त्यसको एकाइले भाग गरी रकमले गुणा गर्नुहोस्: १०० एकाइको दर भए ५०० को रकम त्यो दरको ५ गुणा हुन्छ।",
+        ],
+      },
+      {
+        h: "दर कहिले बदलिन्छ?",
+        p: [
+          "राष्ट्र बैंकले दर दिनहुँ प्रकाशित गर्छ। यो पेजले हरेक घण्टा फेरि पढ्छ, र अघिल्लो दिनको दर मात्र देखाउन सकेमा त्यो पनि भन्छ।",
+        ],
+      },
+    ];
 const currencies = day?.currencies ?? [];
 ---
 
@@ -107,6 +153,7 @@ const currencies = day?.currencies ?? [];
     </table>
   </div>
   <script type="application/json" data-forex-json set:html={JSON.stringify(day)} />
+  <Guide sections={guide} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>
 </Base>

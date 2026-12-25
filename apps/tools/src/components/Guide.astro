@@ -1,0 +1,32 @@
+---
+/**
+ * A tool's longer explanation, under the tool and above its questions
+ * (.arch/0006): what the figures mean and how to use them, in a few short
+ * sections. Written from what the tool does, with no rate or figure that the
+ * page does not compute or its source does not publish.
+ */
+interface Props {
+  sections: { h: string; p: string[] }[];
+}
+const { sections } = Astro.props;
+---
+
+<section class="guide">
+  {
+    sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => (
+          <p>{p}</p>
+        ))}
+      </>
+    ))
+  }
+</section>
+
+<style>
+  .guide p {
+    margin: 0.5rem 0 0.9rem;
+    max-width: 42rem;
+  }
+</style>

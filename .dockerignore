@@ -4,3 +4,4 @@
 !apps/tools/dist
 !deploy/nginx.conf
 !deploy/resolver.sh
+!apps/tools/dist-nginx

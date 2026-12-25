@@ -2,6 +2,7 @@
 /** /preeti: text typed in the Preeti font, converted to Unicode as it is pasted. */
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
+import Guide from "../../components/Guide.astro";
 import { toolLd } from "../../lib/seo.ts";
 import type { Locale } from "../../lib/site.ts";
 import { toolBySlug } from "../../lib/tools.ts";
@@ -45,10 +46,61 @@ const faq: [string, string][] = en
   ? [
       ["Why does my Preeti text show as English letters?", "Preeti is a font, not a script: it draws Nepali shapes on English letter codes. Without the font installed, or when pasted somewhere that uses another font, the codes show as they are, like g]kfn for नेपाल. Unicode stores real Nepali letters, so it shows everywhere."],
       ["Does it work for Kantipur or other fonts?", "This page reads Preeti only. Text from fonts with another layout will come out wrong."],
+      ["Why did my numbers turn into letters?", "In Preeti, Nepali digits are typed with Shift: !@# gives १२३. The plain number keys hold letters instead, so 1, 2 and 3 typed without Shift come out as ज्ञ, द्द and घ, as the font drew them."],
+      ["Can it turn Unicode back into Preeti?", "No, this page converts one way, from Preeti to Unicode. To write new Nepali text, type it in Unicode from the start, for example on the Nepali Unicode typing page."],
     ]
   : [
       ["प्रीतिको पाठ किन अंग्रेजी अक्षरमा देखिन्छ?", "प्रीति लिपि होइन, फन्ट हो: यसले अंग्रेजी अक्षरको कोडमा नेपाली आकार देखाउँछ। फन्ट नभएको ठाउँमा कोड जस्ताको तस्तै देखिन्छ, जस्तै नेपाल को सट्टा g]kfn। युनिकोडमा साँच्चिकै नेपाली अक्षर हुन्छ, त्यसैले जहाँ पनि देखिन्छ।"],
       ["कान्तिपुर वा अरू फन्ट पनि चल्छ?", "यो पेजले प्रीति मात्र पढ्छ। अर्कै लेआउटका फन्टको पाठ गलत आउँछ।"],
+      ["मेरा अङ्क किन अक्षर बने?", "प्रीतिमा नेपाली अङ्क Shift थिचेर टाइप गरिन्छ: !@# ले १२३ दिन्छ। Shift बिनाका अङ्कका कुञ्जीमा अक्षर हुन्छन्, त्यसैले Shift नथिची टाइप गरेका 1, 2, 3 ज्ञ, द्द र घ बन्छन्, जसरी फन्टले देखाउँथ्यो।"],
+      ["युनिकोडबाट फेरि प्रीति बनाउन मिल्छ?", "मिल्दैन, यो पेजले प्रीतिबाट युनिकोड मात्र बनाउँछ। नयाँ नेपाली पाठ सुरुदेखि नै युनिकोडमा लेख्नुहोस्, जस्तै नेपाली युनिकोड टाइपिङ पेजमा।"],
+    ];
+const guide = en
+  ? [
+      {
+        h: "What the Preeti font is",
+        p: [
+          "Preeti is a Nepali font from before Unicode. It puts Nepali shapes on the keys of an English keyboard: typing g]kfn shows नेपाल in Preeti, but the file still holds the English letters g]kfn. Many older Word files and documents in Nepali were typed this way.",
+          "That is why such text breaks when it leaves the computer it was typed on. Where the Preeti font isn't installed, on a phone or a website, the letters show as they are stored.",
+        ],
+      },
+      {
+        h: "Why Unicode",
+        p: [
+          "Unicode gives every Nepali letter its own code, so the same text shows correctly in any font: on phones, Facebook, email, websites and government systems. Search engines read Unicode text too, while Preeti text looks to them like English letters.",
+        ],
+      },
+      {
+        h: "How to convert",
+        p: [
+          "Copy the Preeti text from your document, paste it in the left box, and the Unicode appears in the right box at once. Press Copy Unicode and paste it wherever you need it.",
+          "Everything in the box is read as Preeti, so English words typed in another font come out garbled: Nepal 2081 becomes ल्भउबि द्दण्डज्ञ. Convert the Preeti part on its own and add the English afterwards.",
+          "Check the result once, above all names and figures, before you use it in a form or a letter.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "प्रीति फन्ट के हो?",
+        p: [
+          "प्रीति युनिकोड आउनुअघिको नेपाली फन्ट हो। यसले अंग्रेजी किबोर्डका कुञ्जीमा नेपाली आकार राख्छ: g]kfn टाइप गर्दा प्रीतिमा नेपाल देखिन्छ, तर फाइलमा अंग्रेजी अक्षर g]kfn नै बस्छन्। धेरै पुराना वर्ड फाइल र नेपाली कागजात यसरी नै टाइप गरिएका छन्।",
+          "त्यसैले यस्तो पाठ टाइप गरेको कम्प्युटरबाहिर पुग्दा बिग्रन्छ। प्रीति फन्ट नभएको ठाउँमा, जस्तै फोन वा वेबसाइटमा, फाइलमा भएकै अंग्रेजी अक्षर देखिन्छन्।",
+        ],
+      },
+      {
+        h: "युनिकोड किन?",
+        p: [
+          "युनिकोडमा हरेक नेपाली अक्षरको आफ्नै कोड हुन्छ, त्यसैले जुनसुकै फन्टमा पनि उही पाठ ठीकसँग देखिन्छ: फोन, फेसबुक, इमेल, वेबसाइट र सरकारी प्रणालीमा। सर्च इन्जिनले पनि युनिकोड पाठ पढ्छन्, तर प्रीतिको पाठ तिनलाई अंग्रेजी अक्षर जस्तो लाग्छ।",
+        ],
+      },
+      {
+        h: "कसरी बदल्ने",
+        p: [
+          "कागजातबाट प्रीतिको पाठ कपी गरेर बायाँको बाकसमा टाँस्नुहोस्, दायाँको बाकसमा तुरुन्तै युनिकोड आउँछ। \"युनिकोड कपी गर्नुहोस्\" थिचेर चाहिएको ठाउँमा टाँस्नुहोस्।",
+          "बाकसमा भएको सबै पाठलाई प्रीति मानिन्छ, त्यसैले अर्कै फन्टमा लेखिएका अंग्रेजी शब्द बिग्रिन्छन्: Nepal 2081 चाहिँ ल्भउबि द्दण्डज्ञ बन्छ। प्रीतिको भाग मात्र छुट्याएर बदल्नुहोस् र अंग्रेजी पछि थप्नुहोस्।",
+          "फारम वा चिठीमा प्रयोग गर्नुअघि नतिजा एक पटक, विशेषगरी नाम र अङ्क, जाँच्नुहोस्।",
+        ],
+      },
     ];
 ---
 
@@ -70,6 +122,7 @@ const faq: [string, string][] = en
     <button class="button quiet" type="button" data-clear hidden>{t.clear}</button>
   </p>
   <p class="note">{t.privacy}</p>
+  <Guide sections={guide} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 
