@@ -26,6 +26,8 @@ class PatroCalendarTest {
             val got = PatroCalendar.toBS(range, day)
             assertEquals(ad, PatroCalendar.BSDate(want.getInt(0), want.getInt(1), want.getInt(2)), got)
             assertEquals(ad, day, PatroCalendar.toEpochDay(range, got!!))
+            val (y, m, d) = ad.split("-").map { it.toInt() }
+            assertEquals(ad, PatroCalendar.ADDate(y, m, d), PatroCalendar.toAD(day))
             checked++
         }
         assert(checked > 36_000) { "only $checked golden days" }

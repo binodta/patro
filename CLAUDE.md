@@ -130,7 +130,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `manifest.json`'s `revision`, `src/plan.ts`) and `src/storage.ts` keeps
   it and the language where the widget reads them too (`.arch/0004`);
   `modules/patro-widget` is the local Expo module that tells the widget to
-  redraw.
+  redraw. `DateNotification.kt` beside the widget is the opt-in, sticky
+  notification-bar date (`.arch/0015`), redrawn by the widget's receiver.
 - `apps/desktop/`: the desktop widget for Linux, Windows and macOS
   (`.arch/0013`): one page over `@patro/core` with the data bundled, in a
   Tauri window (`src-tauri/`). `src/shell.ts` holds all it asks of the window.

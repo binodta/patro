@@ -10,7 +10,8 @@
  *   data as every client and works with no network. A data update the app
  *   downloads (.arch/0004) is read from app storage instead.
  * - Adds Glance and the Compose compiler plugin at React Native's Kotlin
- *   version, the receiver, and the alarm and boot permissions it needs.
+ *   version, the receiver, and the alarm, boot and notification permissions
+ *   it and the notification-bar date (DateNotification.kt) need.
  * - Gives the launch screen the app's paper, not Expo's placeholder drawing.
  */
 const fs = require("node:fs");
@@ -189,6 +190,8 @@ const withReceiver = (config) =>
     // (.arch/0012).
     add("android.permission.SCHEDULE_EXACT_ALARM", { "android:maxSdkVersion": "32" });
     add("android.permission.RECEIVE_BOOT_COMPLETED");
+    // The date in the notification bar, only once the reader turns it on (.arch/0015).
+    add("android.permission.POST_NOTIFICATIONS");
 
     const application = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
     application.receiver = (application.receiver ?? []).filter((r) => !WIDGETS.some((w) => w.receiver === r.$["android:name"]));

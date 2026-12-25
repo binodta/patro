@@ -23,6 +23,9 @@ if (!process.env.CHROME || !site) throw new Error("usage: CHROME=<headless chrom
 const NOW = "2027-02-01T06:15:00Z"; // Magh 18, 2083
 const YEAR = 2083, MONTH = 10, DAY = 18;
 const WEEKDAY = { ne: "सोमबार", en: "Monday" };
+// PatroWidget.kt's adText for the day above, 2027-02-01.
+const AD_DAY = { ne: "१ फेब्रुअरी", en: "1 February" };
+const AD_FULL = { ne: "१ फेब्रुअरी २०२७", en: "1 February 2027" };
 
 const range = JSON.parse(readFileSync(join(DATA, "range.json"), "utf8"));
 const events = JSON.parse(readFileSync(join(DATA, `events/${YEAR}.json`), "utf8")).days;
@@ -57,10 +60,11 @@ function widget(lang, c, width = 300, height = 160) {
   return `<div style="width:${width}px;height:${height}px;border-radius:20px;background:${c.paper};color:${c.ink};padding:16px;display:flex;gap:16px;${SANS};font-size:13px">
     <div style="display:flex;flex-direction:column">
       <div style="${line};font-size:15px;font-weight:700">${months[lang][MONTH - 1]} ${n(YEAR)}</div>
-      <div class="numeral" style="height:64px">${n(DAY)}</div>
+      <div class="numeral" style="height:56px">${n(DAY)}</div>
       <div style="flex:1"></div>
       <div style="${line};color:${c.muted}">${WEEKDAY[lang]}</div>
       <div style="${line}">${events[`${MONTH}-${DAY}`].tithi}</div>
+      <div style="${line};color:${c.muted}">${width < 250 ? AD_DAY[lang] : AD_FULL[lang]}</div>
     </div>
     ${width < 250 ? "" : `<div style="flex:1;display:flex;flex-direction:column">
       <div style="${line};color:${c.muted}">${ne ? "अर्को सार्वजनिक बिदा" : "Next public holiday"}</div>
@@ -78,7 +82,7 @@ function strip(lang, c, width = 350, height = 84) {
   const pair = (top, colour, bottom, flex) => `<div style="${flex}"><div style="${line};font-size:15px;font-weight:700;color:${colour}">${top}</div><div style="${line};color:${c.muted}">${bottom}</div></div>`;
   return `<div style="width:${width}px;height:${height}px;border-radius:20px;background:${c.paper};color:${c.ink};padding:4px 16px;display:flex;align-items:center;gap:12px;${SANS};font-size:13px">
     <div class="numeral" data-height="40">${n(DAY)}</div>
-    ${pair(`${months[lang][MONTH - 1]} ${n(YEAR)}`, c.ink, `${WEEKDAY[lang]}, ${events[`${MONTH}-${DAY}`].tithi}`, "margin-right:8px")}
+    ${pair(`${months[lang][MONTH - 1]} <span style="font-weight:400;color:${c.muted}">&nbsp;${AD_DAY[lang]}</span>`, c.ink, `${WEEKDAY[lang]}, ${events[`${MONTH}-${DAY}`].tithi}`, "margin-right:8px")}
     ${pair(next.name, c.sindoor, lang === "ne" ? `${n(next.inDays)} दिनमा` : `In ${next.inDays} days`, "flex:1;min-width:0")}</div>`;
 }
 

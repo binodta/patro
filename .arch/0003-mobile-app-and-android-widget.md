@@ -55,9 +55,11 @@ and an app update also redraw it, and `updatePeriodMillis` of 30 minutes is
 the safety net.
 
 **What the widget shows:**
-- **Small:** the month and year, the day numeral, the weekday and the tithi.
+- **Small:** the month and year, the day numeral, the weekday, the tithi and
+  the AD date (`.arch/0015`).
 - **Wide:** the next public holiday as well, with its countdown.
-- **Strip,** when it is one row high: the numeral, the month over the weekday
+- **Strip,** when it is one row high: the numeral, the month (with the AD
+  day and month where there is width, `.arch/0015`) over the weekday
   and tithi, and the next holiday over its countdown, on one line. A narrow
   one drops the tithi, then the holiday and the year; a very low one keeps only
   the first line.
