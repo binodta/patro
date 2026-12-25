@@ -6,7 +6,7 @@
 import { dictionary, monthInfo, upcomingFestivals, type BSDate, type Locale, type MonthInfo } from "@patro/core";
 import { useMemo } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { DayHero } from "../components/DayHero";
+import { HeroShuttle } from "../components/HeroShuttle";
 import { FestivalRow } from "../components/FestivalRow";
 import { MonthGrid } from "../components/MonthGrid";
 import { eventsFor, range } from "../data";
@@ -39,7 +39,7 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
 
   return (
     <ScrollView contentContainerStyle={styles.page}>
-      {view ? <DayHero view={view} lang={lang} /> : null}
+      {view ? <HeroShuttle view={view} lang={lang} /> : null}
       <View style={styles.backRow}>
         {!isToday ? (
           <Pressable onPress={() => onSelect(today)} hitSlop={8} accessibilityRole="button">
