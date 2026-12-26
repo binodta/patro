@@ -54,6 +54,13 @@ reproduction read before had it as women only.
 
 A second notice (Gazette vol. 75, extra issue 47, part 5, 2082-12-22) gives
 government offices, public bodies and schools both Saturday and Sunday off
-from 2082-12-23. Private workplaces and some local governments still open on
-Sundays, so a Sunday is not red; the holidays page says so in words
-(`SUNDAYS_OFF_FROM` in `HolidaysView.astro`).
+from 2082-12-23. `weekly.json` records it, and the generator sets `day_off`
+on every Sunday from then on: printed red on every surface, with "Government
+offices and schools closed" in words, like a Saturday. A Sunday off is not a
+public holiday, so it is in no holiday list, in neither ICS feed, and never
+the widget's "next holiday" (`.arch/0016`). Private workplaces and some
+local governments still open on Sundays; the holidays page says so.
+
+Until Sunday 2082-12-29, the first one off, Sundays are not red. A rule that
+ends gets an `until` date; the two-day weekend of 2079-2080 is not recorded
+yet.

@@ -4,8 +4,8 @@
  * hero; "back to today" returns.
  */
 import { dictionary, monthInfo, upcomingFestivals, type BSDate, type Locale, type MonthInfo } from "@patro/core";
-import { useMemo } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useMemo, useRef } from "react";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { HeroShuttle } from "../components/HeroShuttle";
 import { FestivalRow } from "../components/FestivalRow";
 import { MonthGrid } from "../components/MonthGrid";
@@ -36,17 +36,12 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
     return monthInfo(range, next.year, next.month) ? () => onShow(next) : null;
   };
   const isToday = selected.year === today.year && selected.month === today.month && selected.day === today.day;
+  const showsToday = isToday && shown.year === today.year && shown.month === today.month;
+  const page = useRef<ScrollViewInstance>(null);
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <ScrollView ref={page} contentContainerStyle={styles.page}>
       {view ? <HeroShuttle view={view} lang={lang} /> : null}
-      <View style={styles.backRow}>
-        {!isToday ? (
-          <Pressable onPress={() => onSelect(today)} hitSlop={8} accessibilityRole="button">
-            <Text style={[styles.link, { color: p.ink }]}>{t.backToToday}</Text>
-          </Pressable>
-        ) : null}
-      </View>
       <MonthGrid
         info={info}
         lang={lang}
@@ -55,6 +50,7 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
         onSelect={onSelect}
         onPrev={neighbour(-1)}
         onNext={neighbour(1)}
+        onToday={showsToday ? null : () => onSelect(today)}
       />
       {upcoming.length > 0 ? (
         <View style={styles.upcoming}>
@@ -62,7 +58,16 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
             {t.upcoming}
           </Text>
           {upcoming.map((item) => (
-            <FestivalRow key={item.ad} item={item} lang={lang} onPress={() => onSelect(item.bs)} />
+            <FestivalRow
+              key={item.ad}
+              item={item}
+              lang={lang}
+              onPress={() => {
+                // The day shows in the hero, so the page goes up to it.
+                onSelect(item.bs);
+                page.current?.scrollTo({ y: 0, animated: true });
+              }}
+            />
           ))}
         </View>
       ) : null}
@@ -80,7 +85,6 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
 
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 20, paddingBottom: 32 },
-  backRow: { minHeight: 36, justifyContent: "center", marginBottom: 8 },
   link: { fontSize: 15, textDecorationLine: "underline" },
   upcoming: { marginTop: 32 },
   privacy: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 24 },

@@ -355,7 +355,8 @@ object WidgetData {
             weekday = weekday,
             tithi = event?.tithi,
             festival = event?.festival,
-            red = weekday == 6 || PatroCalendar.isPublicHoliday(event, events, weekday),
+            // A Sunday off (day_off) is red too, but it is not the "next holiday".
+            red = weekday == 6 || event?.dayOff == true || PatroCalendar.isPublicHoliday(event, events, weekday),
             next = nextHoliday(source, range, todayDay, en),
         )
     }

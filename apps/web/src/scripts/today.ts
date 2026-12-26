@@ -8,11 +8,15 @@
  * month grid's today mark moves if today is still in the shown month.
  */
 import {
+  isRedDay,
   daysBetween,
   eventFor,
   formatADDate,
   nepalDay,
+  nepalSambatLine,
   numeral,
+  tibetanLine,
+  tibetanNames,
   toBS,
   weekdayName,
   weekdayOf,
@@ -73,7 +77,7 @@ async function correctHero(): Promise<void> {
   };
   const names = lang === "en" ? range.month_names.en : range.month_names.ne;
   set("day", numeral(bs.day, lang));
-  hero.querySelector('[data-field="day"]')?.classList.toggle("red", event.holiday === true || weekday === 6);
+  hero.querySelector('[data-field="day"]')?.classList.toggle("red", isRedDay(event, weekday));
   set("month", `${names[bs.month - 1]} ${numeral(bs.year, lang)}`);
   set("weekday", weekdayName(weekday, lang));
   set("label", `${names[bs.month - 1]} ${numeral(bs.day, lang)}, ${numeral(bs.year, lang)}, ${weekdayName(weekday, lang)}`);
@@ -82,6 +86,8 @@ async function correctHero(): Promise<void> {
   set("festival", event.festival ?? "");
   set("holiday", holidayNote(event, weekday, events, lang));
   hero.querySelector('[data-field="holiday"]')?.classList.toggle("red", event.holiday === true);
+  set("ns", nepalSambatLine(event, lang));
+  set("tibetan", [tibetanLine(event, lang), tibetanNames(event, events, lang)].filter(Boolean).join(" · "));
 
   // Move the grid's today mark when today is still in the month on the page.
   const old = document.querySelector('[aria-current="date"]');

@@ -59,4 +59,13 @@ class PatroCalendarTest {
         assertEquals(false, PatroCalendar.isPublicHoliday(events.on(teej), events, 1))
         assertEquals("women", events.on(teej)?.scope)
     }
+
+    @Test
+    fun sundaysAreOffButAreNotHolidays() {
+        val events = PatroCalendar.parseEvents(File(data, "events/2083.json").readText())
+        val sunday = events.on(PatroCalendar.BSDate(2083, 9, 12)) // 2026-12-27
+        assertEquals(true, sunday?.dayOff)
+        assertEquals(false, PatroCalendar.isPublicHoliday(sunday, events, 0))
+        assertEquals(false, events.on(PatroCalendar.BSDate(2083, 9, 11))?.dayOff) // the Saturday
+    }
 }

@@ -1,6 +1,6 @@
 ---
 /** A BS year at a glance: twelve small months, red days marked, each linking to its month. */
-import { eventFor, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import { isRedDay, eventFor, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import { eventsFor, pad2, range, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
@@ -57,7 +57,7 @@ const INITIALS = {
             {Array.from({ length: m.days }, (_, i) => {
               const day = i + 1;
               const weekday = (m.firstWeekday + i) % 7;
-              const red = eventFor(events, { year, month: m.month, day }).holiday === true || weekday === 6;
+              const red = isRedDay(eventFor(events, { year, month: m.month, day }), weekday);
               const isToday = today.year === year && today.month === m.month && today.day === day;
               return <li class:list={{ red, today: isToday }}>{numeral(day, lang)}</li>;
             })}

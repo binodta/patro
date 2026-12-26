@@ -43,7 +43,9 @@ for (let month = 1; month <= 12; month++) {
     const weekday = weekdayOf(ad);
     const note = holidayNote(event, weekday, events, lang);
     // A Saturday is a day off anyway: listed only when the list names it.
+    // A Sunday off is not a public holiday: the note below the list says so.
     if (!note || (weekday === 6 && !events?.official_holidays)) continue;
+    if (event.day_off && !event.holiday && !event.holiday_scope) continue;
     rows.push({
       bs,
       ad,

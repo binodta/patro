@@ -4,6 +4,7 @@
  * day, and turns over at Nepal's midnight.
  */
 import {
+  isRedDay,
   bsPath,
   dayView,
   dictionary,
@@ -13,9 +14,12 @@ import {
   holidayNote,
   monthInfo,
   nepalDay,
+  nepalSambatLine,
   nextHoliday,
   nextNepalMidnight,
   numeral,
+  tibetanLine,
+  tibetanNames,
   toBS,
   weekdayName,
   weekdayOf,
@@ -81,7 +85,7 @@ function dayPart(day: BSDate) {
   const view = dayView(range, eventsFor, day)!;
   const info = monthInfo(range, day.year, day.month)!;
   const weekday = weekdayOf(view.ad);
-  const red = view.event.holiday === true || weekday === 6;
+  const red = isRedDay(view.event, weekday);
   const note = holidayNote(view.event, weekday, eventsFor(day.year), lang);
   const next = same(day, today) ? nextHoliday(range, eventsFor, view.ad) : null;
   return h(
@@ -98,6 +102,9 @@ function dayPart(day: BSDate) {
     ),
     !!view.event.festival && h("p", { class: view.event.holiday ? "festival red" : "festival", lang: "ne" }, view.event.festival),
     !!note && h("p", { class: "wide muted" }, note),
+    !!view.event.ns && h("p", { class: "wide muted" }, nepalSambatLine(view.event, lang)),
+    !!view.event.tibetan &&
+      h("p", { class: "wide muted" }, [tibetanLine(view.event, lang), tibetanNames(view.event, eventsFor(day.year), lang)].filter(Boolean).join(" · ")),
     info.provisional
       ? h("p", { class: "wide muted" }, t.provisional)
       : !eventsFor(day.year) && h("p", { class: "wide muted" }, t.noEvents),
@@ -130,7 +137,7 @@ function monthPart(year: number, month: number) {
     const date = { year, month, day };
     const event = eventFor(eventsFor(year), date);
     const weekday = (info.firstWeekday + day - 1) % 7;
-    const red = event.holiday === true || weekday === 6;
+    const red = isRedDay(event, weekday);
     const label = [numeral(day, lang), weekdayName(weekday, lang), red && t.redDay, event.festival].filter(Boolean).join(", ");
     cells.push(
       h(
@@ -308,7 +315,7 @@ async function drawBar() {
   if (!today || !view) return shell.setBar({ icon: await barIcon("?", false), title: w.noDate, show: w.show, open: w.open, quit: w.quit });
   const weekday = weekdayOf(view.ad);
   await shell.setBar({
-    icon: await barIcon(numeral(today.day, lang), view.event.holiday === true || weekday === 6),
+    icon: await barIcon(numeral(today.day, lang), isRedDay(view.event, weekday)),
     title: [`${formatBSDate(range, today, lang)}, ${weekdayName(weekday, lang)}`, view.event.tithi].filter(Boolean).join(" – "),
     show: w.show,
     open: w.open,

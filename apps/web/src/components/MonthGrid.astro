@@ -7,7 +7,7 @@
  * also says why in words for screen readers. A day with a festival carries its
  * text in the cell (clamped) and in full on its own page.
  */
-import { adMonthName, numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
+import { isRedDay, adMonthName, numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
 import { DAY_PAGES, dayView, pad2 } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 
@@ -30,7 +30,7 @@ const days = Array.from({ length: info.days }, (_, i) => {
   const view = dayView({ year: info.year, month: info.month, day })!;
   const weekday = (info.firstWeekday + i) % 7;
   const adDay = Number(view.ad.slice(8, 10));
-  return { day, view, weekday, adDay, red: view.event.holiday === true || weekday === 6 };
+  return { day, view, weekday, adDay, red: isRedDay(view.event, weekday) };
 });
 // The AD month name is shown on day 1 and wherever the AD month turns over.
 const adMonthStarts = new Set(days.filter((d) => d.day === 1 || d.adDay === 1).map((d) => d.day));

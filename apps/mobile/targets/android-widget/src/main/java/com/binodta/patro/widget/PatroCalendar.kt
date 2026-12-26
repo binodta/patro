@@ -26,7 +26,7 @@ object PatroCalendar {
         fun month(year: Int, month: Int): Month? = months.firstOrNull { it.year == year && it.month == month }
     }
 
-    data class Event(val tithi: String?, val festival: String?, val holiday: Boolean, val scope: String?)
+    data class Event(val tithi: String?, val festival: String?, val holiday: Boolean, val scope: String?, val dayOff: Boolean = false)
 
     class Events(val year: Int, val official: Boolean, val days: Map<String, Event>) {
         fun on(date: BSDate): Event? = if (date.year == year) days["${date.month}-${date.day}"] else null
@@ -60,6 +60,7 @@ object PatroCalendar {
                 d.optString("festival").ifEmpty { null },
                 d.optBoolean("holiday", false),
                 d.optString("holiday_scope").ifEmpty { null },
+                d.optBoolean("day_off", false),
             )
         }
         return Events(root.getInt("year"), root.optBoolean("official_holidays", false), out)

@@ -28,6 +28,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/binodta/patro/bsdate"
 )
@@ -65,6 +66,11 @@ type Day struct {
 	// Scope is set for a partial holiday in an official list: who the day is
 	// off for (ScopeValley, ScopeWomen, ...). Empty otherwise.
 	Scope string
+	// DayOff is a weekly day off besides Saturday (holidays/weekly.json):
+	// Sundays from 2082-12-23, when government offices, public bodies and
+	// schools close. It is printed red, but it is not a public holiday: it is
+	// in no holiday list or feed.
+	DayOff bool
 }
 
 // dataset is every bundled year: its months, then a day number to its events.
@@ -118,6 +124,9 @@ func read(seed, holidays fs.FS) (*dataset, error) {
 		return nil, err
 	}
 	for _, name := range names {
+		if name == weeklyFile {
+			continue
+		}
 		year, err := yearOf(name)
 		if err != nil {
 			return nil, err
@@ -131,7 +140,100 @@ func read(seed, holidays fs.FS) (*dataset, error) {
 		}
 		out.official[year] = true
 	}
+	if err := applyWeekly(holidays, out); err != nil {
+		return nil, fmt.Errorf("festivals: %s: %w", weeklyFile, err)
+	}
 	return out, nil
+}
+
+// weeklyFile holds the weekly days off besides Saturday.
+const weeklyFile = "holidays/weekly.json"
+
+var weekdays = map[string]time.Weekday{
+	"Sunday": time.Sunday, "Monday": time.Monday, "Tuesday": time.Tuesday,
+	"Wednesday": time.Wednesday, "Thursday": time.Thursday, "Friday": time.Friday,
+}
+
+// applyWeekly marks DayOff on every day of a weekly day off in weekly.json,
+// from its first day ("from") to its last ("until"), or on with no end.
+func applyWeekly(files fs.FS, d *dataset) error {
+	raw, err := fs.ReadFile(files, weeklyFile)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	var list struct {
+		DaysOff []struct {
+			Weekday string `json:"weekday"`
+			From    string `json:"from"`
+			Until   string `json:"until"`
+			For     string `json:"for"`
+			Source  string `json:"source"`
+		} `json:"days_off"`
+	}
+	if err := decode(raw, &list); err != nil {
+		return err
+	}
+	for i, o := range list.DaysOff {
+		weekday, ok := weekdays[o.Weekday]
+		if !ok {
+			return fmt.Errorf("day off %d: weekday %q is not Sunday to Friday", i+1, o.Weekday)
+		}
+		if o.Source == "" || o.For == "" {
+			return fmt.Errorf("day off %d: it needs a source and who it is for", i+1)
+		}
+		from, err := parseDate(o.From)
+		if err != nil {
+			return fmt.Errorf("day off %d: from: %w", i+1, err)
+		}
+		until := bsdate.Date{}
+		if o.Until != "" {
+			if until, err = parseDate(o.Until); err != nil {
+				return fmt.Errorf("day off %d: until: %w", i+1, err)
+			}
+			if bsdate.Compare(until, from) < 0 {
+				return fmt.Errorf("day off %d: until %s is before from %s", i+1, o.Until, o.From)
+			}
+		}
+		for year, months := range d.tables {
+			for month := 1; month <= 12; month++ {
+				for day := 1; day <= bsdate.DaysInMonth(year, month); day++ {
+					date := bsdate.Date{Year: year, Month: month, Day: day}
+					if bsdate.Compare(date, from) < 0 || (o.Until != "" && bsdate.Compare(date, until) > 0) {
+						continue
+					}
+					if t, ok := bsdate.ToGregorian(date); !ok || t.Weekday() != weekday {
+						continue
+					}
+					if months[month] == nil {
+						months[month] = map[int]Day{}
+					}
+					e := months[month][day]
+					e.DayOff = true
+					months[month][day] = e
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// parseDate reads a BS date written "2082-12-23".
+func parseDate(s string) (bsdate.Date, error) {
+	parts := strings.Split(s, "-")
+	if len(parts) == 3 {
+		y, e1 := strconv.Atoi(parts[0])
+		m, e2 := strconv.Atoi(parts[1])
+		n, e3 := strconv.Atoi(parts[2])
+		if e1 == nil && e2 == nil && e3 == nil {
+			if date, ok := bsdate.New(y, m, n); ok {
+				return date, nil
+			}
+		}
+	}
+	return bsdate.Date{}, fmt.Errorf("%q is not a BS date written YYYY-MM-DD", s)
 }
 
 // yearOf reads the BS year a file is named for: "seed/2083.json" is 2083.
@@ -316,5 +418,5 @@ func Month(year, month int) (map[int]Day, bool) {
 
 // String is for tests and logs.
 func (d Day) String() string {
-	return fmt.Sprintf("festivals.Day{tithi=%q name=%q holiday=%v scope=%q}", d.Tithi, d.Name, d.Holiday, d.Scope)
+	return fmt.Sprintf("festivals.Day{tithi=%q name=%q holiday=%v scope=%q day_off=%v}", d.Tithi, d.Name, d.Holiday, d.Scope, d.DayOff)
 }

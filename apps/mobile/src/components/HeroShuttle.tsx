@@ -12,7 +12,8 @@
  */
 import type { DayView, Locale } from "@patro/core";
 import { useEffect, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from "react-native";
+import { Animated, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { EASE_OUT, useReduceMotion } from "../motion";
 import { DayHero } from "./DayHero";
 
 interface Props {
@@ -53,13 +54,23 @@ export function HeroShuttle({ view, lang }: Props) {
     setState({ view, lang, leaving: null });
   }
 
+  // The hero keeps the height of the tallest day it has shown and never
+  // shrinks: a day with a long festival line would otherwise push the month
+  // below down, and the next shorter day pull it back up, so the grid jumped
+  // under the reader's finger at each tap. It grows at most once per length.
+  const [minHeight, setMinHeight] = useState(0);
+  const measure = (e: LayoutChangeEvent) => {
+    const height = Math.ceil(e.nativeEvent.layout.height);
+    setMinHeight((h) => (height > h ? height : h));
+  };
+
   const { leaving } = state;
   useEffect(() => {
     if (!leaving) return;
     const run = Animated.timing(leaving.progress, {
       toValue: 1,
       duration: reduce ? FADE_DURATION : DURATION,
-      easing: Easing.out(Easing.cubic),
+      easing: EASE_OUT,
       useNativeDriver: true,
     });
     run.start(({ finished }) => {
@@ -89,7 +100,7 @@ export function HeroShuttle({ view, lang }: Props) {
   }
 
   return (
-    <View>
+    <View style={{ minHeight }}>
       {leaving ? (
         <Animated.View
           style={[styles.leaving, outStyle]}
@@ -100,26 +111,11 @@ export function HeroShuttle({ view, lang }: Props) {
           <DayHero view={leaving.view} lang={leaving.lang} />
         </Animated.View>
       ) : null}
-      <Animated.View style={inStyle}>
+      <Animated.View style={inStyle} onLayout={measure}>
         <DayHero view={view} lang={lang} />
       </Animated.View>
     </View>
   );
-}
-
-/** The phone's reduce-motion setting, kept current. */
-function useReduceMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    let live = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((on) => live && setReduce(on));
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduce);
-    return () => {
-      live = false;
-      sub.remove();
-    };
-  }, []);
-  return reduce;
 }
 
 const styles = StyleSheet.create({
