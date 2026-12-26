@@ -24,6 +24,9 @@ a patro to print it red.
 - **One question, everywhere:** `isRedDay` in `@patro/core` (holiday,
   Saturday or day off) for the web, the app and the desktop widget; the
   Android widget reads `day_off` itself.
+- **Column heads follow:** `redWeekdays` heads a weekday red where every one
+  of its days that month is off (Sunday from Baishakh 2083; not Chaitra 2082,
+  whose first Sundays were working days), on every grid.
 - **Red is never colour alone:** a Sunday off says "Government offices and
   schools closed" (`holidayNote`), as a holiday says its name.
 - **Not a public holiday:** a day off is in no holiday list, ICS feed or

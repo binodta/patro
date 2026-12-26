@@ -107,6 +107,12 @@ a {
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.2em;
 }
+/* A link standing alone in its paragraph is a target, not a word in a
+   sentence: at least 24px tall (WCAG 2.5.8). */
+p > a:only-child {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
 
 :focus-visible {
   outline: 3px solid var(--focus);

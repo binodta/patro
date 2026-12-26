@@ -16,6 +16,7 @@
  */
 import {
   isRedDay,
+  redWeekdays,
   adMonthName,
   dictionary,
   eventFor,
@@ -63,6 +64,7 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
   const name = `${lang === "en" ? info.nameEn : info.nameNe} ${numeral(info.year, lang)}`;
   const leading = info.firstWeekday;
   const trailing = ROWS * 7 - leading - info.days;
+  const redHeads = redWeekdays(info, events);
 
   const cells = Array.from({ length: info.days }, (_, i) => {
     const date = { year: info.year, month: info.month, day: i + 1 };
@@ -139,7 +141,7 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
         {[0, 1, 2, 3, 4, 5, 6].map((d) => (
           <Text
             key={`h${d}`}
-            style={[styles.head, { color: d === 6 ? p.sindoor : p.muted, borderColor: p.rule }]}
+            style={[styles.head, { color: redHeads[d] ? p.sindoor : p.muted, borderColor: p.rule }]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.7}

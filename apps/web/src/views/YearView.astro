@@ -1,6 +1,6 @@
 ---
 /** A BS year at a glance: twelve small months, red days marked, each linking to its month. */
-import { isRedDay, eventFor, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import { isRedDay, eventFor, monthInfo, numeral, redWeekdays, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import { eventsFor, pad2, range, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
@@ -51,7 +51,7 @@ const INITIALS = {
           </h2>
           <ol class="mini" role="list" aria-hidden="true">
             {INITIALS.map((name, i) => (
-              <li class:list={["head", { red: i === 6 }]}>{name}</li>
+              <li class:list={["head", { red: redWeekdays(m, events)[i] }]}>{name}</li>
             ))}
             {Array.from({ length: m.firstWeekday }, () => <li />)}
             {Array.from({ length: m.days }, (_, i) => {

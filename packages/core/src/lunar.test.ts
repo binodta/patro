@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { eventFor, isRedDay, type EventsFile } from "./calendar";
+import { eventFor, isRedDay, monthInfo, redWeekdays, type EventsFile, type RangeFile } from "./calendar";
 import { holidayNote, nepalSambatLine, tibetanLine, tibetanNames } from "./strings";
 
 const events = JSON.parse(
@@ -14,6 +14,7 @@ test("the Tibetan date of a day, in both languages", () => {
   const day = eventFor(events, { year: 2083, month: 9, day: 11 });
   assert.equal(tibetanLine(day, "en"), "Tibetan (Phugpa) 2153: month 11, day 18");
   assert.equal(tibetanLine(day, "ne"), "तिब्बती (फुग्पा) २१५३: ११ महिना १८ गते");
+  assert.equal(tibetanLine(day, "en", true), "Tibetan 2153: month 11, day 18");
   assert.equal(tibetanNames(day, events, "en"), "Fire Horse ♂ year · Earth Tiger ♂ month");
   assert.equal(tibetanNames(day, events, "ne"), "आगो घोडा ♂ वर्ष · माटो बाघ ♂ महिना");
 });
@@ -46,4 +47,14 @@ test("the Nepal Sambat date of a day, in both languages", () => {
   assert.equal(nepalSambatLine(at(2, 5), "ne"), "ने.सं. ११४६ अनलाथ्व तृतीया"); // the leap month
   assert.equal(nepalSambatLine(at(2, 17), "ne"), "ने.सं. ११४६ अनलाथ्व पुन्हि");
   assert.equal(nepalSambatLine({}, "en"), "");
+});
+
+test("the Sunday column is red where all its Sundays are off", () => {
+  const range = JSON.parse(readFileSync(path.join(__dirname, "../../../../data/range.json"), "utf8")) as RangeFile;
+  const at = (year: number, month: number) =>
+    JSON.parse(readFileSync(path.join(__dirname, `../../../../data/events/${year}.json`), "utf8")) as EventsFile;
+  // Poush 2083: every Sunday off. Chaitra 2082: off only from the 23rd.
+  assert.deepEqual(redWeekdays(monthInfo(range, 2083, 9)!, at(2083, 9)), [true, false, false, false, false, false, true]);
+  assert.deepEqual(redWeekdays(monthInfo(range, 2082, 12)!, at(2082, 12)), [false, false, false, false, false, false, true]);
+  assert.deepEqual(redWeekdays(monthInfo(range, 2083, 9)!, undefined), [false, false, false, false, false, false, true]);
 });

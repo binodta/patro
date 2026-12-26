@@ -218,6 +218,23 @@ export function eventFor(events: EventsFile | undefined, date: BSDate): Calendar
   return events.days[`${date.month}-${date.day}`] ?? {};
 }
 
+/**
+ * Which weekday columns of a month's grid are headed in red: Saturday, and
+ * any weekday every one of whose days that month is a weekly day off (the
+ * Sundays from 2082-12-23, .arch/0016). Indexed by weekday, Sunday 0.
+ */
+export function redWeekdays(info: MonthInfo, events: EventsFile | undefined): boolean[] {
+  return Array.from({ length: 7 }, (_, weekday) => {
+    if (weekday === 6) return true;
+    const first = 1 + ((weekday - info.firstWeekday + 7) % 7);
+    if (first > info.days) return false;
+    for (let day = first; day <= info.days; day += 7) {
+      if (eventFor(events, { year: info.year, month: info.month, day }).day_off !== true) return false;
+    }
+    return true;
+  });
+}
+
 /** Whole days from one AD day to another; positive when `to` is later. */
 export function daysBetween(from: string, to: string): number {
   return dayNumber(to) - dayNumber(from);
