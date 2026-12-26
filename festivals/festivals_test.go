@@ -118,3 +118,29 @@ func TestSeedFlagIsTheFallback(t *testing.T) {
 		t.Errorf("2082/6/6 = %v, want the seed's holiday flag", d)
 	}
 }
+
+// Sundays are a day off from 2082-12-23 (holidays/weekly.json), and only
+// Sundays from then: red, but not public holidays.
+func TestSundaysOffFromChaitra23(t *testing.T) {
+	cases := []struct {
+		name             string
+		year, month, day int
+		off              bool
+	}{
+		{"the Sunday before the notice", 2082, 12, 22, false},
+		{"the Monday it takes effect", 2082, 12, 23, false},
+		{"the first Sunday off", 2082, 12, 29, true},
+		{"a Sunday in BS 2083", 2083, 9, 12, true},
+		{"the Saturday before it", 2083, 9, 11, false},
+		{"a Sunday in BS 2081", 2081, 1, 2, false},
+	}
+	for _, c := range cases {
+		d, _ := For(c.year, c.month, c.day)
+		if d.DayOff != c.off {
+			t.Errorf("%s (%d-%d-%d): DayOff = %v, want %v", c.name, c.year, c.month, c.day, d.DayOff, c.off)
+		}
+		if c.off && d.Holiday {
+			t.Errorf("%s: a day off is not a public holiday", c.name)
+		}
+	}
+}

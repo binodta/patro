@@ -17,13 +17,16 @@ object PatroCalendar {
 
     data class BSDate(val year: Int, val month: Int, val day: Int)
 
+    /** A Gregorian (AD) day: month 1-12. */
+    data class ADDate(val year: Int, val month: Int, val day: Int)
+
     data class Month(val year: Int, val month: Int, val startEpochDay: Long, val days: Int)
 
     class Range(val months: List<Month>, val namesNe: List<String>, val namesEn: List<String>) {
         fun month(year: Int, month: Int): Month? = months.firstOrNull { it.year == year && it.month == month }
     }
 
-    data class Event(val tithi: String?, val festival: String?, val holiday: Boolean, val scope: String?)
+    data class Event(val tithi: String?, val festival: String?, val holiday: Boolean, val scope: String?, val dayOff: Boolean = false)
 
     class Events(val year: Int, val official: Boolean, val days: Map<String, Event>) {
         fun on(date: BSDate): Event? = if (date.year == year) days["${date.month}-${date.day}"] else null
@@ -57,6 +60,7 @@ object PatroCalendar {
                 d.optString("festival").ifEmpty { null },
                 d.optBoolean("holiday", false),
                 d.optString("holiday_scope").ifEmpty { null },
+                d.optBoolean("day_off", false),
             )
         }
         return Events(root.getInt("year"), root.optBoolean("official_holidays", false), out)
@@ -71,6 +75,20 @@ object PatroCalendar {
         val doy = (153 * (m + if (m > 2) -3 else 9) + 2) / 5 + d - 1
         val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
         return era * 146_097L + doe - 719_468L
+    }
+
+    /** The civil (AD) date of a day number: the inverse of [epochDay]. */
+    fun toAD(epochDay: Long): ADDate {
+        val z = epochDay + 719_468L
+        val era = Math.floorDiv(z, 146_097L)
+        val doe = z - era * 146_097L
+        val yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365
+        val doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
+        val mp = (5 * doy + 2) / 153
+        val d = (doy - (153 * mp + 2) / 5 + 1).toInt()
+        val m = (if (mp < 10) mp + 3 else mp - 9).toInt()
+        val y = (yoe + era * 400 + if (m <= 2) 1 else 0).toInt()
+        return ADDate(y, m, d)
     }
 
     /** Today's day number in Nepal, for an instant. An instant after 18:15 UTC is already tomorrow. */
@@ -121,6 +139,11 @@ object PatroCalendar {
     fun nepaliDigits(n: Int): String = n.toString().map { if (it in '0'..'9') DIGITS[it - '0'] else it }.joinToString("")
 
     val WEEKDAYS_NE = listOf("आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार")
+
+    /** As packages/core's AD_MONTHS: our own names, never the phone's locale data. */
+    val AD_MONTHS_NE = listOf("जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर")
+
+    val AD_MONTHS_EN = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
     val WEEKDAYS_EN = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 }

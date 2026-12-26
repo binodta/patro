@@ -3,8 +3,8 @@
  * from Phase 2. Nepali is the default. Kept here so the two never word the
  * same thing differently.
  */
-import type { CalendarDay, EventsFile, HolidayScope } from "./calendar";
-import type { Locale } from "./format";
+import type { CalendarDay, EventsFile, HolidayScope, TibetanName } from "./calendar";
+import { numeral, type Locale } from "./format";
 
 export const dictionary = {
   ne: {
@@ -62,6 +62,32 @@ export const dictionary = {
     toDate: "सम्म",
     holidaysOfficial: "नेपाल सरकारको त्यस वर्षको आधिकारिक सूची अनुसार। शनिबार यसमा गनिएका छैनन्।",
     holidaysSunday: "२०८२ चैत २३ देखि सरकारी कार्यालय र शिक्षण संस्थामा आइतबार पनि बिदा हुन्छ। निजी कार्यालय र केही स्थानीय तह भने आइतबार खुल्छन्।",
+    dayOff: "सरकारी कार्यालय र शिक्षण संस्था बिदा",
+    tibetan: (year: string, month: string, day: string) => `तिब्बती (फुग्पा) ${year}: ${month} ${day} गते`,
+    tibetanYear: (name: string) => `${name} वर्ष`,
+    tibetanMonthName: (name: string) => `${name} महिना`,
+    tibetanMonth: (n: string, leap: boolean) => `${leap ? "अधिक " : ""}${n} महिना`,
+    tibetanLeapDay: "अधिक दिन",
+    tibetanShort: (year: string, month: string, day: string) => `तिब्बती ${year}: ${month} ${day} गते`,
+    otherCalendars: "अरू पात्रो",
+    otherCalendarsTitle: "यो दिन अरू पात्रोमा",
+    otherCalendarsHint: "मुख्य पृष्ठमा कुन देखाउने, छान्नुहोस्।",
+    calendarNone: "नदेखाउने",
+    calendarNoneDetail: "नेपाली पात्रो मात्र",
+    nepalSambatName: "नेपाल संवत्",
+    tibetanName: "तिब्बती पात्रो (फुग्पा)",
+    tibetanNote: "तिब्बती पञ्चाङ्गको मिति। नेपालको ग्याल्पो ल्होसार कहिलेकाहीँ एक महिना पछि पर्छ।",
+    close: "बन्द गर्नुहोस्",
+    nsEra: "ने.सं.",
+    nsMonths: ["कछला", "थिंला", "पोहेला", "सिला", "चिला", "चौला", "बछला", "तछला", "दिला", "गुंला", "यंला", "कौला"],
+    nsLeap: "अनला",
+    nsHalves: ["थ्व", "गा"],
+    nsTithis: ["पारु", "द्वितीया", "तृतीया", "चौथी", "पञ्चमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी", "पुन्हि", "आमाइ"],
+    tibetanElements: { wood: "काठ", fire: "आगो", earth: "माटो", iron: "फलाम", water: "पानी" },
+    tibetanAnimals: {
+      mouse: "मुसा", ox: "गोरु", tiger: "बाघ", rabbit: "खरायो", dragon: "ड्रागन", snake: "सर्प",
+      horse: "घोडा", sheep: "भेडा", monkey: "बाँदर", bird: "चरा", dog: "कुकुर", pig: "सुँगुर",
+    },
     holidaysFallback: "यो वर्षको आधिकारिक सूची यहाँ छैन: पात्रोमा बिदा भनिएका दिन मात्र। शनिबार गनिएका छैनन्।",
     holidayCount: (n: string) => `${n} दिन`,
     holidayEveryone: "सबैका लागि",
@@ -163,6 +189,32 @@ export const dictionary = {
     toDate: "To",
     holidaysOfficial: "From the Government of Nepal's official list for the year. Saturdays are not listed.",
     holidaysSunday: "Since Chaitra 23, 2082 (April 6, 2026) government offices and schools are also closed on Sundays. Private offices and some local governments still open.",
+    dayOff: "Government offices and schools closed",
+    tibetan: (year: string, month: string, day: string) => `Tibetan (Phugpa) ${year}: ${month}, day ${day}`,
+    tibetanYear: (name: string) => `${name} year`,
+    tibetanMonthName: (name: string) => `${name} month`,
+    tibetanMonth: (n: string, leap: boolean) => `${leap ? "leap " : ""}month ${n}`,
+    tibetanLeapDay: "extra day",
+    tibetanShort: (year: string, month: string, day: string) => `Tibetan ${year}: ${month}, day ${day}`,
+    otherCalendars: "Other calendars",
+    otherCalendarsTitle: "This day in other calendars",
+    otherCalendarsHint: "Choose which to show on the main screen.",
+    calendarNone: "None",
+    calendarNoneDetail: "The Nepali calendar only",
+    nepalSambatName: "Nepal Sambat",
+    tibetanName: "Tibetan calendar (Phugpa)",
+    tibetanNote: "The Tibetan almanac's date. Nepal's Gyalpo Lhosar sometimes falls a month later.",
+    close: "Close",
+    nsEra: "Nepal Sambat",
+    nsMonths: ["Kachhala", "Thinla", "Pohela", "Silla", "Chilla", "Chaula", "Bachhala", "Tachhala", "Dilla", "Gunla", "Yanla", "Kaula"],
+    nsLeap: "Anala",
+    nsHalves: [" Thwa", " Ga"],
+    nsTithis: ["Paru", "Dwitiya", "Tritiya", "Chauthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Punhi", "Amai"],
+    tibetanElements: { wood: "Wood", fire: "Fire", earth: "Earth", iron: "Iron", water: "Water" },
+    tibetanAnimals: {
+      mouse: "Mouse", ox: "Ox", tiger: "Tiger", rabbit: "Rabbit", dragon: "Dragon", snake: "Snake",
+      horse: "Horse", sheep: "Sheep", monkey: "Monkey", bird: "Bird", dog: "Dog", pig: "Pig",
+    },
     holidaysFallback: "This year's official list is not on file: these are the days the published calendar marks as holidays. Saturdays are not listed.",
     holidayCount: (n: string) => `${n} days`,
     holidayEveryone: "Everyone",
@@ -226,5 +278,50 @@ export function holidayNote(
 ): string {
   const t = dictionary[lang];
   if (event.holiday && (weekday !== 6 || events?.official_holidays)) return t.holiday;
+  if (event.day_off) return t.dayOff;
   return event.holiday_scope ? t.holidayScope[event.holiday_scope] : "";
+}
+
+/**
+ * The day's Tibetan (Phugpa) date as one line, "" when the data has none
+ * (.arch/0017): "Tibetan (Phugpa) 2153: month 11, day 18", "leap month 2" for a
+ * leap month, and "extra day" after the first of two days that share a number.
+ * short leaves out "(Phugpa)", for where the calendar is named nearby.
+ */
+export function tibetanLine(event: CalendarDay, lang: Locale, short = false): string {
+  const tib = event.tibetan;
+  if (!tib) return "";
+  const t = dictionary[lang];
+  const line = (short ? t.tibetanShort : t.tibetan)(numeral(tib.y, lang), t.tibetanMonth(numeral(tib.m, lang), tib.lm === true), numeral(tib.d, lang));
+  return tib.ld ? `${line} (${t.tibetanLeapDay})` : line;
+}
+
+/** The Tibetan year's and month's names in the sixty cycle, each with its
+ * gender as the almanacs mark it: "Fire Horse ♂ year · Earth Tiger ♂ month",
+ * or "". */
+export function tibetanNames(event: CalendarDay, events: EventsFile | undefined, lang: Locale): string {
+  const tib = event.tibetan;
+  const year = tib && events?.tibetan_years?.[String(tib.y)];
+  if (!tib || !year) return "";
+  const t = dictionary[lang];
+  const name = (n: TibetanName) =>
+    `${t.tibetanElements[n.element]} ${t.tibetanAnimals[n.animal]} ${n.gender === "male" ? "♂" : "♀"}`;
+  const month = year.months?.[tib.m - 1];
+  return [t.tibetanYear(name(year)), month && t.tibetanMonthName(name(month))].filter(Boolean).join(" · ");
+}
+
+/**
+ * The day's Nepal Sambat date as one line, "" when the data has none
+ * (.arch/0017): "ने.सं. ११४७ थिंलागा तृतीया", "Nepal Sambat 1147 Thinla Ga
+ * Tritiya". The leap month is अनला, and the full and new moons are पुन्हि
+ * and आमाइ.
+ */
+export function nepalSambatLine(event: CalendarDay, lang: Locale): string {
+  const ns = event.ns;
+  if (!ns) return "";
+  const t = dictionary[lang];
+  const month = ns.a ? t.nsLeap : t.nsMonths[ns.m - 1];
+  const waning = ns.t > 15;
+  const tithi = ns.t === 30 ? t.nsTithis[15] : t.nsTithis[(waning ? ns.t - 15 : ns.t) - 1];
+  return `${t.nsEra} ${numeral(ns.y, lang)} ${month}${t.nsHalves[waning ? 1 : 0]} ${tithi}`;
 }

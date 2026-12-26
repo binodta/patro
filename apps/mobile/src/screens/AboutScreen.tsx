@@ -1,13 +1,15 @@
 /**
- * About पात्रो: the mascot, what the app is, where its days come from, 400bc.com and a
+ * About पात्रो: the mascot, what the app is, where its days come from, the
+ * notification-bar switch (Android), 400bc.com and a
  * few of its free tools, our sister app KharchaPana, the privacy policy, and the app's version (from
  * app.json, through scripts/bundle-data.mjs) with the calendar data in use.
  */
 import { dictionary, type Locale } from "@patro/core";
-import { useRef } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View, type GestureResponderEvent } from "react-native";
 import { Yeti, type YetiHandle } from "../components/Yeti";
 import { dataVersion } from "../data";
+import { notificationAvailable, notificationOn, setNotification } from "../notification";
 import { appVersion, tools, versionCode } from "../generated/app";
 import { usePalette } from "../theme";
 
@@ -32,6 +34,10 @@ const copy = {
     sister: "खर्चपाना",
     sisterNote: "नेपालका लागि निःशुल्क खर्च र बजेटको हिसाब: खर्च लेख्नुहोस्, बिल बाँड्नुहोस्, बजेट बनाउनुहोस्।",
     sisterOpen: "kharchapana.com खोल्नुहोस्",
+    notification: "सूचना पट्टीमा आजको मिति",
+    notificationNote: "फोनको माथिल्लो पट्टीमा आजको गते, र तल तान्दा मिति, अङ्ग्रेजी मिति र तिथि। आवाज आउँदैन।",
+    notificationDenied: "सूचनाको अनुमति छैन। फोनको सेटिङमा पात्रोलाई सूचना दिन दिनुहोस्।",
+    openSettings: "सेटिङ खोल्नुहोस्",
     more: "थप",
     privacy: "गोपनीयता नीति",
     website: "पात्रो वेबसाइटमा",
@@ -54,6 +60,10 @@ const copy = {
     sister: "KharchaPana",
     sisterNote: "The free expense tracker for Nepal: track your spending, split bills and set budgets.",
     sisterOpen: "Open kharchapana.com",
+    notification: "Today's date in the notification bar",
+    notificationNote: "Today's BS day in your phone's status bar; pull down for the date, the AD date and the tithi. It makes no sound.",
+    notificationDenied: "Notifications are not allowed. Allow Patro to send notifications in your phone's settings.",
+    openSettings: "Open settings",
     more: "More",
     privacy: "Privacy policy",
     website: "Patro on the web",
@@ -83,6 +93,16 @@ export function AboutScreen({ lang }: Props) {
     { label: c.privacy, url: lang === "en" ? "https://400bc.com/privacy/en" : "https://400bc.com/privacy" },
     { label: c.website, url: lang === "en" ? "https://400bc.com/calendar/en" : "https://400bc.com/calendar" },
   ];
+  const [notify, setNotify] = useState(false);
+  const [denied, setDenied] = useState(false);
+  useEffect(() => {
+    if (notificationAvailable) notificationOn().then(setNotify);
+  }, []);
+  const toggleNotify = async (on: boolean) => {
+    const done = await setNotification(on);
+    setDenied(!done);
+    setNotify(on && done);
+  };
   const build = versionCode === null ? appVersion : `${appVersion} (${versionCode})`;
 
   return (
@@ -105,6 +125,30 @@ export function AboutScreen({ lang }: Props) {
         ))}
       </View>
       <Text style={[styles.body, { color: p.muted }]}>{dictionary[lang].credit}</Text>
+
+      {notificationAvailable ? (
+        <View style={[styles.setting, { borderColor: p.rule }]}>
+          <View style={styles.settingText}>
+            <Text style={[styles.settingName, { color: p.ink }]}>{c.notification}</Text>
+            <Text style={[styles.toolNote, { color: p.muted }]}>{c.notificationNote}</Text>
+          </View>
+          <Switch
+            value={notify}
+            onValueChange={toggleNotify}
+            trackColor={{ true: p.sindoor, false: p.rule }}
+            thumbColor={p.paper}
+            accessibilityLabel={c.notification}
+          />
+        </View>
+      ) : null}
+      {denied ? (
+        <Text style={[styles.body, { color: p.sindoor }]}>
+          {c.notificationDenied}{" "}
+          <Text style={styles.linkText} onPress={() => Linking.openSettings()} accessibilityRole="link">
+            {c.openSettings}
+          </Text>
+        </Text>
+      ) : null}
 
       <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
         {c.site}
@@ -200,6 +244,9 @@ const styles = StyleSheet.create({
   },
   linkText: { fontSize: 17, textDecorationLine: "underline" },
   arrow: { fontSize: 22 },
+  setting: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 24, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth },
+  settingText: { flex: 1 },
+  settingName: { fontSize: 17, fontWeight: "600" },
   facts: { marginTop: 28, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, gap: 4 },
   fact: { fontSize: 15 },
 });

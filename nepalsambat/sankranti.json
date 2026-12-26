@@ -1,0 +1,9 @@
+{
+  "source": "Days on which the sun enters a sign (a BS month's first day) on an औंसी. Day counts cannot tell whether the entry is before or after the new moon, so each is decided from the published leap month (अधिकमास) it bounds. before: the entry belongs to the lunar month ending that day; after: to the one starting the next day.",
+  "days": {
+    "2075-02-01": {"side": "before", "why": "Adhik Jyeshtha ran 2018-05-16 to 2018-06-13 (BS 2075-02-02 to 2075-02-30), as Indian and Nepali panchangas publish."},
+    "2077-06-01": {"side": "before", "why": "Adhik Ashwin ran 2020-09-18 to 2020-10-16 (BS 2077-06-02 to 2077-06-31), as Indian and Nepali panchangas publish."},
+    "2080-04-01": {"side": "before", "why": "The patro marks अधिकमास आरम्भ on 2080-04-02 and समाप्ति on 2080-04-31 (festivals/seed/2080.json)."},
+    "2083-03-01": {"side": "after", "why": "The patro marks अधिकमास आरम्भ on 2083-02-03 and समाप्ती on 2083-03-01 (festivals/seed/2083.json)."}
+  }
+}

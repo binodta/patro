@@ -26,10 +26,13 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"sync"
 	"time"
 
 	"github.com/binodta/patro/bsdate"
 	"github.com/binodta/patro/festivals"
+	"github.com/binodta/patro/nepalsambat"
+	"github.com/binodta/patro/tibetan"
 )
 
 // schema versions the JSON shapes. A client refuses a schema it does not know.
@@ -46,6 +49,9 @@ func main() {
 
 func run(out string) error {
 	if err := festivals.Check(); err != nil {
+		return err
+	}
+	if _, err := nepalSambatDays(); err != nil {
 		return err
 	}
 	old, err := readManifest(out)
@@ -140,7 +146,47 @@ type eventsFile struct {
 	// so it is exact on Saturdays too (.arch/0002).
 	OfficialHolidays bool                `json:"official_holidays,omitempty"`
 	Days             map[string]eventDay `json:"days"`
+	// TibetanYears names each Tibetan year the days' "tibetan" dates are in,
+	// keyed by its number (2153 for the year from Losar 2026; .arch/0017).
+	TibetanYears map[string]tibetanYear `json:"tibetan_years,omitempty"`
 }
+
+// tibetanDay is a day's Tibetan (Phugpa) date: year number, month and day,
+// with lm on the first of two months that share a number and ld on the first
+// of two days that do. Short keys: it is on every day.
+type tibetanDay struct {
+	Y  int  `json:"y"`
+	M  int  `json:"m"`
+	D  int  `json:"d"`
+	LM bool `json:"lm,omitempty"`
+	LD bool `json:"ld,omitempty"`
+}
+
+// tibetanName is a name in the sixty cycle, a year's or a month's.
+type tibetanName struct {
+	Element string `json:"element"` // wood, fire, earth, iron, water
+	Gender  string `json:"gender"`  // male, female
+	Animal  string `json:"animal"`  // mouse ... pig
+}
+
+// tibetanYear is a Tibetan year's name, and its twelve months' (Janson,
+// appendix E.2; a leap month shares its number's).
+type tibetanYear struct {
+	tibetanName
+	Months []tibetanName `json:"months"`
+}
+
+func genderOf(male bool) string {
+	if male {
+		return "male"
+	}
+	return "female"
+}
+
+var (
+	tibetanElements = []string{"wood", "fire", "earth", "iron", "water"}
+	tibetanAnimals  = []string{"mouse", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "sheep", "monkey", "bird", "dog", "pig"}
+)
 
 type eventDay struct {
 	Tithi    string `json:"tithi,omitempty"`
@@ -152,7 +198,48 @@ type eventDay struct {
 	// HolidayScope is who a partial holiday is off for: valley, women,
 	// community, region, education or disability.
 	HolidayScope string `json:"holiday_scope,omitempty"`
+	// DayOff is a weekly day off besides Saturday: Sundays from 2082-12-23,
+	// when government offices and schools close. Printed red; not a holiday.
+	DayOff bool `json:"day_off,omitempty"`
+	// Tibetan is the day's date in the Tibetan (Phugpa) calendar.
+	Tibetan *tibetanDay `json:"tibetan,omitempty"`
+	// NS is the day's Nepal Sambat date, the published tithi renamed.
+	NS *nsDay `json:"ns,omitempty"`
 }
+
+// nsDay is a day's Nepal Sambat date (.arch/0017): year, month 1 कछला to 12
+// कौला, a on the leap month अनला (m is then the month after it), and t the
+// tithi, 1-15 in the waxing half (15 the full moon) and 16-30 in the waning
+// (30 the new moon). Short keys: it is on every day.
+type nsDay struct {
+	Y int  `json:"y"`
+	M int  `json:"m"`
+	A bool `json:"a,omitempty"`
+	T int  `json:"t"`
+}
+
+// nepalSambatDays names every day of the festival window in Nepal Sambat,
+// once: a lunar month is only known whole, so years are not named apart.
+var nepalSambatDays = sync.OnceValues(func() (map[bsdate.Date]nepalsambat.Date, error) {
+	var days []nepalsambat.Day
+	for _, y := range festivals.Years() {
+		for m := 1; m <= 12; m++ {
+			month, _ := festivals.Month(y, m)
+			for d := 1; d <= bsdate.DaysInMonth(y, m); d++ {
+				days = append(days, nepalsambat.Day{BS: bsdate.Date{Year: y, Month: m, Day: d}, Tithi: month[d].Tithi})
+			}
+		}
+	}
+	named, err := nepalsambat.Name(days)
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[bsdate.Date]nepalsambat.Date, len(days))
+	for i, d := range days {
+		out[d.BS] = named[i]
+	}
+	return out, nil
+})
 
 func buildEvents(year int) eventsFile {
 	f := eventsFile{Schema: schema, Year: year, OfficialHolidays: festivals.HasOfficialHolidays(year), Days: map[string]eventDay{}}
@@ -160,10 +247,53 @@ func buildEvents(year int) eventsFile {
 		days, _ := festivals.Month(year, month)
 		for day, d := range days {
 			key := strconv.Itoa(month) + "-" + strconv.Itoa(day)
-			f.Days[key] = eventDay{Tithi: d.Tithi, Festival: d.Name, Holiday: d.Holiday, HolidayScope: d.Scope}
+			f.Days[key] = eventDay{Tithi: d.Tithi, Festival: d.Name, Holiday: d.Holiday, HolidayScope: d.Scope, DayOff: d.DayOff}
+		}
+	}
+	addTibetan(&f)
+	ns, _ := nepalSambatDays() // run checked the error
+	for key, e := range f.Days {
+		var month, day int
+		fmt.Sscanf(key, "%d-%d", &month, &day)
+		if d, ok := ns[bsdate.Date{Year: year, Month: month, Day: day}]; ok {
+			e.NS = &nsDay{Y: d.Year, M: d.Month, A: d.Anala, T: d.Tithi}
+			f.Days[key] = e
 		}
 	}
 	return f
+}
+
+// addTibetan puts each day's Tibetan date into its events, and names the
+// Tibetan years they fall in.
+func addTibetan(f *eventsFile) {
+	f.TibetanYears = map[string]tibetanYear{}
+	for month := 1; month <= 12; month++ {
+		for day := 1; day <= bsdate.DaysInMonth(f.Year, month); day++ {
+			ad, ok := bsdate.ToGregorian(bsdate.Date{Year: f.Year, Month: month, Day: day})
+			if !ok {
+				continue
+			}
+			t := tibetan.FromJD(ad.Unix()/86400 + 2440588)
+			key := strconv.Itoa(month) + "-" + strconv.Itoa(day)
+			e := f.Days[key]
+			e.Tibetan = &tibetanDay{Y: t.Number(), M: t.Month, D: t.Day, LM: t.LeapMonth, LD: t.LeapDay}
+			f.Days[key] = e
+			key = strconv.Itoa(t.Number())
+			if _, done := f.TibetanYears[key]; done {
+				continue
+			}
+			y := tibetanYear{tibetanName: tibetanName{
+				Element: tibetanElements[t.Element()-1], Gender: genderOf(t.Male()), Animal: tibetanAnimals[t.Animal()-1],
+			}}
+			for m := 1; m <= 12; m++ {
+				mo := tibetan.Date{Year: t.Year, Month: m}
+				y.Months = append(y.Months, tibetanName{
+					Element: tibetanElements[mo.MonthElement()-1], Gender: genderOf(mo.MonthMale()), Animal: tibetanAnimals[mo.MonthAnimal()-1],
+				})
+			}
+			f.TibetanYears[key] = y
+		}
+	}
 }
 
 // festivalsFile is festivals.json: the major festivals (festivals.Majors)

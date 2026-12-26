@@ -65,6 +65,8 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       try {
         var theme = localStorage.getItem("patro-theme");
         if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+        var calendar = localStorage.getItem("patro-calendar");
+        if (calendar === "ns" || calendar === "tibetan") document.documentElement.dataset.calendar = calendar;
       } catch (e) {}
     </script>
     <link rel="icon" href={`${BASE}/favicon.svg`} type="image/svg+xml" />

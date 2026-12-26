@@ -15,7 +15,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Keeps the widget on the Nepal day (.arch/0001 §7): an alarm at each Nepal
+ * Keeps the widget, and the notification-bar date when the reader turned it on
+ * (DateNotification), on the Nepal day (.arch/0001 §7): an alarm at each Nepal
  * midnight (18:15 UTC) redraws it, as do a clock or time-zone change and a
  * reboot, and so does the app after a language switch or a data update
  * (ACTION_RELOAD). The alarm is exact up to Android 12L and may run late from
@@ -36,7 +37,7 @@ open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
-        if (!hasWidgets(context)) alarms(context).cancel(midnightIntent(context))
+        if (!needsMidnight(context)) alarms(context).cancel(midnightIntent(context))
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -48,14 +49,18 @@ open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             ACTION_RELOAD,
+            ACTION_NOTIFICATION_DISMISSED,
             -> {
-                if (!hasWidgets(context)) return
+                val widgets = hasWidgets(context)
                 val pending = goAsync()
                 CoroutineScope(Dispatchers.Default).launch {
                     try {
-                        glanceAppWidget.updateAll(context)
+                        // Posts it, or takes it away after the reader turned it off.
+                        runCatching { DateNotification.update(context) }
+                        if (widgets && intent.action != ACTION_NOTIFICATION_DISMISSED) glanceAppWidget.updateAll(context)
                     } finally {
-                        scheduleMidnight(context)
+                        if (widgets || DateNotification.enabled(context)) scheduleMidnight(context)
+                        else alarms(context).cancel(midnightIntent(context))
                         pending.finish()
                     }
                 }
@@ -66,8 +71,11 @@ open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
     companion object {
         const val ACTION_MIDNIGHT = "com.binodta.patro.widget.NEPAL_MIDNIGHT"
 
-        /** Sent by the app (modules/patro-widget) after a language switch or a data update. */
+        /** Sent by the app (modules/patro-widget) after a language, theme or notification switch, or a data update. */
         const val ACTION_RELOAD = "com.binodta.patro.widget.RELOAD"
+
+        /** The reader swiped the notification-bar date away (Android 14+): it is posted again (DateNotification). */
+        const val ACTION_NOTIFICATION_DISMISSED = "com.binodta.patro.widget.NOTIFICATION_DISMISSED"
 
         private fun alarms(context: Context) = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
@@ -77,6 +85,8 @@ open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
         private fun hasWidgets(context: Context): Boolean = RECEIVERS.any {
             AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, it)).isNotEmpty()
         }
+
+        private fun needsMidnight(context: Context): Boolean = hasWidgets(context) || DateNotification.enabled(context)
 
         private fun midnightIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
             context,

@@ -75,12 +75,21 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 - **Tithi and festival text are published data, passed through verbatim.**
   Nothing is computed from an ephemeris, and nothing is reworded. `/kundali` alone
   computes positions (`.arch/0011`), and nothing from it feeds the calendar.
+  The two lunar dates beside each day are the exceptions, made in the
+  generator (`.arch/0017`): Nepal Sambat renames the published tithi
+  (`nepalsambat/`), and the Tibetan (Phugpa) date is the Kalachakra's integer
+  arithmetic (`tibetan/`), labelled as such. Nepal's Lhosar holidays stay as
+  published even where Phugpa Losar differs.
 - **Public holidays come from the government's list** in
   `festivals/holidays/<year>.json` (`.arch/0002`), with a source for every day.
   The seed's own `holiday` flag is set on every Saturday and was wrong on four
   BS 2083 days, so it is only the fallback for a year with no list. When the
   Ministry publishes a year's list, or the Cabinet adds a holiday, edit that
   file and regenerate. The generator refuses a list it cannot read whole.
+- **Red days are `isRedDay`** (`@patro/core`): a public holiday, a Saturday,
+  or a weekly day off from `festivals/holidays/weekly.json` (Sundays from
+  2082-12-23, `.arch/0016`), which the generator marks `day_off`. A day off
+  is red but not a public holiday. No client tests `weekday === 6` itself.
 - **No ads, analytics SDKs, personal events, accounts or server.** Each is
   out of scope by decision (`.arch/0001` §2). Ask before adding one. The one
   exception is the planned service for readers' Loksewa reports
@@ -96,7 +105,7 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 - **Performance is the product:** the budget in `.arch/0001` §3b. Speed wins
   any conflict with design. That is why the web is Astro, not Next.js: a bare
   Next 16 page ships about 137 KB of gzipped JS. Today the homepage's first
-  view is about 16 KB (JS 5.2 of it), and the converter fetches range.json
+  view is about 20 KB (JS 8.1 of it), and the converter fetches range.json
   (4.4 KB) only when the form is first used. `npm run budget` fails CI over
   budget.
 - **Fonts:** body text uses the reader's system Devanagari font (0 bytes).
@@ -113,6 +122,9 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 ## Layout
 
 - `bsdate/`: the pure BS↔AD engine (stdlib only).
+- `nepalsambat/`, `tibetan/`: each day's Nepal Sambat and Tibetan dates,
+  for the generator only (`.arch/0017`). `nepalsambat/sankranti.json`
+  decides the days a sign entry falls on an औंसी.
 - `festivals/` + `seed/`: the bundled tithi/festival/holiday data (BS 2075–2083,
   the day-page window so far; the ICS feeds start at 2082). `holidays/`: the
   official public-holiday lists.
@@ -131,7 +143,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `manifest.json`'s `revision`, `src/plan.ts`) and `src/storage.ts` keeps
   it and the language where the widget reads them too (`.arch/0004`);
   `modules/patro-widget` is the local Expo module that tells the widget to
-  redraw.
+  redraw. `DateNotification.kt` beside the widget is the opt-in, sticky
+  notification-bar date (`.arch/0015`), redrawn by the widget's receiver.
 - `apps/desktop/`: the desktop widget for Linux, Windows and macOS
   (`.arch/0013`): one page over `@patro/core` with the data bundled, in a
   Tauri window (`src-tauri/`). `src/shell.ts` holds all it asks of the window.

@@ -33,6 +33,8 @@ export interface EventsFile {
    * Saturdays too (.arch/0002). */
   official_holidays?: boolean;
   days: Record<string, CalendarDay>;
+  /** The names of the Tibetan years the days fall in, keyed by number. */
+  tibetan_years?: Record<string, TibetanYear>;
 }
 
 /** Who a partial public holiday is a day off for. */
@@ -46,6 +48,55 @@ export interface CalendarDay {
   holiday?: boolean;
   /** Set on a partial holiday in an official list. */
   holiday_scope?: HolidayScope;
+  /** A weekly day off besides Saturday: Sundays from 2082-12-23, when
+   * government offices, public bodies and schools close. Red, but not a
+   * public holiday. */
+  day_off?: boolean;
+  /** The day's Tibetan date, Phugpa version (.arch/0017): year number, month,
+   * day; lm on the first of two months sharing a number, ld on the first of
+   * two days. */
+  tibetan?: TibetanDay;
+  /** The day's Nepal Sambat date: the published tithi renamed (.arch/0017). */
+  ns?: NepalSambatDay;
+}
+
+/** y the year, m 1 कछला to 12 कौला, a on the leap month अनला (m is the month
+ * after it), t the tithi: 1-15 waxing (15 the full moon), 16-30 waning (30
+ * the new moon). */
+export interface NepalSambatDay {
+  y: number;
+  m: number;
+  a?: boolean;
+  t: number;
+}
+
+export interface TibetanDay {
+  y: number;
+  m: number;
+  d: number;
+  lm?: boolean;
+  ld?: boolean;
+}
+
+/** A name in the sixty cycle, a Tibetan year's or month's. */
+export interface TibetanName {
+  element: "wood" | "fire" | "earth" | "iron" | "water";
+  gender: "male" | "female";
+  animal: "mouse" | "ox" | "tiger" | "rabbit" | "dragon" | "snake" | "horse" | "sheep" | "monkey" | "bird" | "dog" | "pig";
+}
+
+/** A Tibetan year's name, and its twelve months' (a leap month shares its
+ * number's). */
+export interface TibetanYear extends TibetanName {
+  months?: TibetanName[];
+}
+
+/**
+ * Whether a day is printed red: a public holiday, a Saturday, or a weekly day
+ * off (`day_off`). Every surface asks this, so they all agree.
+ */
+export function isRedDay(event: CalendarDay, weekday: number): boolean {
+  return event.holiday === true || weekday === 6 || event.day_off === true;
 }
 
 /** A Bikram Sambat date. */
@@ -165,6 +216,23 @@ export function todayBS(range: RangeFile, now: Date | number = Date.now()): BSDa
 export function eventFor(events: EventsFile | undefined, date: BSDate): CalendarDay {
   if (!events || events.year !== date.year) return {};
   return events.days[`${date.month}-${date.day}`] ?? {};
+}
+
+/**
+ * Which weekday columns of a month's grid are headed in red: Saturday, and
+ * any weekday every one of whose days that month is a weekly day off (the
+ * Sundays from 2082-12-23, .arch/0016). Indexed by weekday, Sunday 0.
+ */
+export function redWeekdays(info: MonthInfo, events: EventsFile | undefined): boolean[] {
+  return Array.from({ length: 7 }, (_, weekday) => {
+    if (weekday === 6) return true;
+    const first = 1 + ((weekday - info.firstWeekday + 7) % 7);
+    if (first > info.days) return false;
+    for (let day = first; day <= info.days; day += 7) {
+      if (eventFor(events, { year: info.year, month: info.month, day }).day_off !== true) return false;
+    }
+    return true;
+  });
 }
 
 /** Whole days from one AD day to another; positive when `to` is later. */
