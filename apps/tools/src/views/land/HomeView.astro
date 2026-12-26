@@ -3,6 +3,7 @@
 import Base from "../../layouts/Base.astro";
 import Converter from "./Converter.astro";
 import PairLinks from "./PairLinks.astro";
+import Guide from "../../components/Guide.astro";
 import { amount } from "../../lib/format.ts";
 import { dictionary, unitNames, type Locale } from "../../lib/land/i18n.ts";
 import { crumbs, homeMeta, webApp } from "../../lib/land/seo.ts";
@@ -30,6 +31,49 @@ const faq = en
       ["एक रोपनीमा कति वर्ग फिट हुन्छ?", "एक रोपनी ५,४७६ वर्ग फिट (७४ फिट × ७४ फिट), अर्थात् करिब ५०८.७४ वर्ग मिटर हो। यो १६ आना, ६४ पैसा वा २५६ दाम हो।"],
       ["एक बिघामा कति कट्ठा हुन्छ?", "एक बिघा २० कट्ठा, र एक कट्ठा २० धुर हो। एक बिघा ७२,९०० वर्ग फिट, अर्थात् करिब ६,७७२.६३ वर्ग मिटर हो।"],
       ["एक बिघा कति रोपनी हुन्छ?", "एक बिघा करिब १३.३१ रोपनी, अर्थात् १३ रोपनी ५ आना हो। एक रोपनी करिब १.५ कट्ठा हो।"],
+    ];
+const guide = en
+  ? [
+      {
+        h: "Hill and Terai units",
+        p: [
+          "Two systems are used in Nepal. In the hills and the Kathmandu valley land is measured in ropani, aana, paisa and daam; in the Terai in bigha, kattha and dhur. A lalpurja in the hill system writes an area as four numbers in that order: 0-8-0-0 is 8 aana, half a ropani, or 2,738 square feet.",
+          "One aana is 342.25 square feet and one paisa 85.5625. In the Terai one kattha is 3,645 square feet and one dhur 182.25.",
+        ],
+      },
+      {
+        h: "Square feet and square metres",
+        p: [
+          "Every unit here is defined exactly in square feet: a ropani is a square 74 feet a side, a bigha a square 270 feet a side. Square metres follow from the international foot of 0.3048 metres, so one square metre is about 10.76 square feet.",
+        ],
+      },
+      {
+        h: "What the converter does not do",
+        p: [
+          "It changes units, it does not measure land. The official area of a plot is the one on its lalpurja and in the Survey Office's map; check those before you buy or sell.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "पहाडी र तराईका एकाइ",
+        p: [
+          "नेपालमा दुई किसिमका नाप चल्छन्। पहाड र काठमाडौं उपत्यकामा रोपनी, आना, पैसा र दाम; तराईमा बिघा, कट्ठा र धुर। पहाडी नापको लालपुर्जामा क्षेत्रफल यही क्रममा चार अङ्कमा लेखिन्छ: ०-८-०-० भनेको ८ आना, अर्थात् आधा रोपनी वा २,७३८ वर्ग फिट हो।",
+          "एक आना ३४२.२५ वर्ग फिट र एक पैसा ८५.५६२५ वर्ग फिट हो। तराईमा एक कट्ठा ३,६४५ वर्ग फिट र एक धुर १८२.२५ वर्ग फिट हो।",
+        ],
+      },
+      {
+        h: "वर्ग फिट र वर्ग मिटर",
+        p: [
+          "यहाँका सबै एकाइ वर्ग फिटमा ठ्याक्कै तोकिएका छन्: रोपनी ७४ फिट × ७४ फिटको वर्ग हो, बिघा २७० फिट × २७० फिटको। वर्ग मिटरको हिसाब अन्तर्राष्ट्रिय फिट (०.३०४८ मिटर) बाट गरिएको छ, त्यसैले एक वर्ग मिटर करिब १०.७६ वर्ग फिट हो।",
+        ],
+      },
+      {
+        h: "रूपान्तरकले के गर्दैन",
+        p: [
+          "यसले एकाइ मात्र बदल्छ, जग्गा नाप्दैन। कित्ताको आधिकारिक क्षेत्रफल लालपुर्जा र नापी कार्यालयको नक्सामा हुन्छ; किनबेच गर्नुअघि ती हेर्नुहोस्।",
+        ],
+      },
     ];
 ---
 
@@ -72,6 +116,8 @@ const faq = en
   </section>
 
   <PairLinks lang={lang} />
+
+  <Guide sections={guide} />
 
   <section aria-labelledby="faq-title">
     <h2 id="faq-title">{t.questions}</h2>

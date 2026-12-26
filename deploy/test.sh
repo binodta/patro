@@ -131,6 +131,21 @@ redirect /en/about          301 /en
 redirect /en/status         301 /en
 redirect /en/crawler        301 /en
 redirect "/en/search?q=x"   301 /en
+redirect /ne/gold           301 /gold
+redirect /ne/calendar       301 /calendar
+redirect /en/gold           301 /gold/en
+redirect /en/calendar       301 /calendar/en
+redirect /ne/no-such-page   301 /
+redirect /en/no-such-page   301 /en
+redirect /ne/a/b            301 /
+# A question's short address, from the map built with the site (its first
+# question in each language, whichever are published).
+map=apps/tools/dist-nginx/loksewa-short.map
+for base in /loksewa/q/ /loksewa/en/q/; do
+  read -r short full < <(grep "^$base" "$map" | head -1)
+  redirect "$short" 301 "${full%;}"
+done
+check /loksewa/q/999999     404 "$html" "text/html"
 # One address per page: no trailing slash (the canonical form).
 redirect /calendar/         301 /calendar
 redirect /calendar/2083/09/ 301 /calendar/2083/09

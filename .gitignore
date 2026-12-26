@@ -23,6 +23,7 @@ apps/web/dist/
 
 apps/web/.astro/
 apps/tools/dist/
+apps/tools/dist-nginx/
 apps/tools/.astro/
 # Copied from data/ by apps/web/scripts/copy-data.mjs
 apps/web/public/data/

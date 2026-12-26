@@ -5,6 +5,7 @@
 # The site is built and tested before this, by CI; the image only serves it.
 FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY apps/tools/dist-nginx/loksewa-short.map /etc/nginx/loksewa-short.map
 COPY --chmod=755 deploy/resolver.sh /docker-entrypoint.d/05-resolver.sh
 COPY apps/tools/dist /usr/share/nginx/html/
 COPY apps/web/dist /usr/share/nginx/html/calendar

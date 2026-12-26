@@ -81,6 +81,17 @@ const calendar: Row[] = (
   note: en ? enNote : neNote,
   find: [ne, enName, neNote, enNote].join(" ").toLowerCase(),
 }));
+/**
+ * The calendar's Android app and widget. It is in closed testing on Google
+ * Play, so the link is the testers' opt-in page, labelled as a test version,
+ * and it is in no structured data as a published app.
+ */
+calendar.push({
+  href: "https://play.google.com/apps/testing/com.binodta.patro",
+  name: en ? "Android app (test version)" : "एन्ड्रोइड एप (परीक्षण संस्करण)",
+  note: en ? "Join the test on Google Play" : "Google Play मा परीक्षणमा सामेल हुनुहोस्",
+  find: "android app एप एन्ड्रोइड widget विजेट play store google play test beta परीक्षण patro पात्रो",
+});
 /** Our sister site: spending, the one money job no tool here does. */
 const kharchapana: Row = {
   href: en ? "https://kharchapana.com/" : "https://kharchapana.com/ne/",

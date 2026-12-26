@@ -4,7 +4,7 @@
  * "nepali date converter": the form the homepage has, then a table of this
  * year's month starts, which reads without the script.
  */
-import { formatADDate, monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
+import { formatADDate, formatBSDate, monthInfo, numeral, toAD, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import Converter from "../components/Converter.astro";
 import ShareLinks from "../components/ShareLinks.astro";
@@ -22,6 +22,63 @@ const meta = converterMeta(range, lang);
 const year = today.year;
 const months = Array.from({ length: 12 }, (_, i) => monthInfo(range, year, i + 1) as MonthInfo);
 const en = lang === "en";
+
+// The facts the explanation below states, read from the same table the
+// converter uses, so they stay true when the table grows.
+const rows = Object.values(range.years).flat();
+const shortest = Math.min(...rows.map((m) => m.days));
+const longest = Math.max(...rows.map((m) => m.days));
+const newYears = Object.values(range.years).map((ms) => Number(ms[0].start_ad.slice(8, 10)));
+const n = (x: number) => numeral(x, lang);
+const example = { year, month: 1, day: 10 };
+const exampleAD = toAD(range, example) as string;
+const guide = en
+  ? [
+      {
+        h: "How to use it",
+        p: [
+          "Pick a Bikram Sambat year, month and day to get the AD date, or type an AD date to get the BS one. The answer appears as you type, with its weekday and a link to that day's page, which shows both calendars, the tithi and any festival or holiday.",
+          `It covers BS ${n(range.first_year)} to ${n(range.last_year)}. From BS ${n(range.provisional_from)} the table is provisional, and the answer says so: those years' month lengths can still change when their calendars are published.`,
+        ],
+      },
+      {
+        h: "Why it isn't a fixed number of years",
+        p: [
+          "From Baishakh 1 until the end of December, the AD year is the BS year minus 57. From 1 January until the end of Chaitra, it is the BS year minus 56. So BS and AD dates can't be converted by subtracting one number.",
+          `Months are not fixed either: in this table a BS month has from ${n(shortest)} to ${n(longest)} days, and which months are long changes from year to year. Baishakh 1, the new year, falls between ${n(Math.min(...newYears))} and ${n(Math.max(...newYears))} April. The converter counts days from each month's first day in that year's table.`,
+        ],
+      },
+      {
+        h: "Converting by hand",
+        p: [
+          `The table below gives the AD date of each month's 1st in BS ${n(year)}. Add the day of the month minus one: ${formatBSDate(range, example, lang)} is nine days after Baishakh 1 (${formatADDate(monthInfo(range, year, 1)!.startAD, lang)}): ${formatADDate(exampleAD, lang)}.`,
+          "Today on this site is always the day in Nepal, at Nepal's time, wherever you open it, so just after midnight in Nepal the date moves on here even if it is still the day before where you are.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "कसरी प्रयोग गर्ने",
+        p: [
+          "ई.सं. मिति पाउन बि.सं.को वर्ष, महिना र गते छान्नुहोस्, वा बि.सं. मिति पाउन ई.सं. मिति लेख्नुहोस्। टाइप गर्दै जाँदा उत्तर, त्यस दिनको बार र त्यस दिनको पेजको लिङ्क आउँछ। त्यो पेजमा दुवै मिति, तिथि र चाडपर्व वा बिदा देखिन्छन्।",
+          `यसले बि.सं. ${n(range.first_year)} देखि ${n(range.last_year)} सम्म बदल्छ। बि.सं. ${n(range.provisional_from)} देखिको तालिका अस्थायी हो र उत्तरमा पनि त्यो लेखिन्छ: ती वर्षका पात्रो प्रकाशित भएपछि महिनाको लम्बाइ फेरिन सक्छ।`,
+        ],
+      },
+      {
+        h: "किन एउटै वर्ष घटाएर मिल्दैन?",
+        p: [
+          "बैशाख १ देखि डिसेम्बरको अन्त्यसम्म ई.सं. वर्ष बि.सं. वर्षभन्दा ५७ कम हुन्छ। जनवरी १ देखि चैतको अन्त्यसम्म ५६ कम हुन्छ। त्यसैले बि.सं. र ई.सं. एउटै संख्या घटाएर बदलिँदैनन्।",
+          `महिना पनि निश्चित हुँदैनन्: यो तालिकामा बि.सं.को एक महिना ${n(shortest)} देखि ${n(longest)} दिनसम्मको हुन्छ, र कुन महिना लामो हुन्छ भन्ने वर्षैपिच्छे फरक पर्छ। नयाँ वर्ष, बैशाख १, अप्रिल ${n(Math.min(...newYears))} देखि ${n(Math.max(...newYears))} भित्र पर्छ। परिवर्तकले त्यस वर्षको तालिकामा हरेक महिनाको पहिलो दिनबाट दिन गन्छ।`,
+        ],
+      },
+      {
+        h: "आफैं बदल्ने तरिका",
+        p: [
+          `तलको तालिकामा बि.सं. ${n(year)} का हरेक महिनाको १ गते ई.सं.मा कहिले पर्छ भन्ने छ। त्यसमा गतेभन्दा एक कम दिन जोड्नुहोस्: ${formatBSDate(range, example, lang)} बैशाख १ (${formatADDate(monthInfo(range, year, 1)!.startAD, lang)}) भन्दा नौ दिनपछि, ${formatADDate(exampleAD, lang)} मा पर्छ।`,
+          "यो साइटमा आज भनेको सधैं नेपालको समयअनुसारको दिन हो, तपाईं जहाँबाट खोले पनि। त्यसैले नेपालमा मध्यरात भएपछि, तपाईं भएको ठाउँमा अझै अघिल्लो दिन भए पनि, यहाँ मिति बदलिन्छ।",
+        ],
+      },
+    ];
 ---
 
 <Base lang={lang} path="/converter" title={meta.title} description={meta.description} jsonLd={[pageCrumbs(lang, t.navConvert, "/converter")]}>
@@ -62,6 +119,16 @@ const en = lang === "en";
       </tbody>
     </table>
   </section>
+  <section class="guide">
+    {
+      guide.map((g) => (
+        <>
+          <h2>{g.h}</h2>
+          {g.p.map((p) => <p>{p}</p>)}
+        </>
+      ))
+    }
+  </section>
 </Base>
 
 <script>
@@ -73,8 +140,12 @@ const en = lang === "en";
     max-width: 44rem;
     margin: 0.75rem 0 0;
   }
-  .starts {
+  .starts,
+  .guide {
     margin-top: 3rem;
+  }
+  .guide p {
+    max-width: 44rem;
   }
   table {
     margin-top: 1rem;
