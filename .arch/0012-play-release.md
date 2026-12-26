@@ -117,6 +117,9 @@ only for faults and abuse. So "none" fits, and the owner makes the declaration.
   400bc.com, so `/privacy` can say no tracking.
 - **1.1.0 (3)** adds the 4x1 and 4x2 widgets, and see-through paper. It goes to the internal test once
   its widgets have been seen on a phone.
+- **1.4.0 (8)**, 2026-12-26: red Sundays, Nepal Sambat and the Tibetan
+  date (one, as the reader chooses), a steadier Today screen and month swipe,
+  the notification-bar date on every phone, and the name "पात्रो Patro".
 - **Next:** the owner installs it from Play and checks the widget overnight;
   then the closed test, which waits on 12 or more testers' Gmail addresses.
 
