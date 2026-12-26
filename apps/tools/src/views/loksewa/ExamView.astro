@@ -69,9 +69,17 @@ const t = en
       none: "No mistakes saved yet. Wrong answers in any test are kept here, on this phone, until you get them right.",
       shareText: `I got {score} in today's ${exam.post.en} quiz on 400bc.com`,
       topics: "Read the questions and answers",
+      howTitle: "How to practise",
+      how: [
+        ...(mock ? [`Mock test: the real paper, ${paper.questions} questions in ${paper.minutes} minutes, marked as the commission marks it.`] : []),
+        "Today's 10: ten questions, the same for everyone today. Share your score with a link.",
+        ...(total >= 20 ? ["Quick practice: 20 questions from every unit."] : []),
+        "By unit: press Practise beside a unit in the table below.",
+        "My mistakes: the questions you got wrong, kept on this phone until you get them right.",
+      ],
     }
   : {
-      title: `${exam.post.ne} लोक सेवा परीक्षा: पाठ्यक्रम, अङ्क, गलत उत्तरको कट्टी, अभ्यास | 400bc.com`,
+      title: `${exam.post.ne} लोक सेवा परीक्षा: पाठ्यक्रम र अभ्यास | ${exam.post.en} Loksewa`,
       description: `${exam.post.ne}, ${commission}: ${d(paper.minutes)} मिनेटमा ${d(paper.marks)} अङ्कका ${d(paper.questions)} प्रश्न, उत्तीर्णाङ्क ${d(paper.pass)}। पाठ्यक्रमका एकाइअनुसार अभ्यास, हरेक उत्तर कारणसहित।`,
       practice: "अभ्यास",
       mock: `नमुना परीक्षा: ${d(paper.questions)} प्रश्न, ${d(paper.minutes)} मिनेट`,
@@ -107,6 +115,14 @@ const t = en
       none: "अहिलेसम्म कुनै गल्ती छैन। कुनै पनि परीक्षामा गलत भएका उत्तर सही नहुन्जेल यही फोनमा यहाँ राखिन्छन्।",
       shareText: `400bc.com मा आजको ${exam.post.ne} क्विजमा मेरो {score}`,
       topics: "प्रश्न र उत्तर पढ्नुहोस्",
+      howTitle: "कसरी अभ्यास गर्ने",
+      how: [
+        ...(mock ? [`नमुना परीक्षा: असली पत्रजस्तै, ${d(paper.minutes)} मिनेटमा ${d(paper.questions)} प्रश्न, आयोगकै तरिकाले अङ्क।`] : []),
+        "आजका १०: आज सबैका लागि उही दस प्रश्न। आफ्नो अङ्क लिङ्कमार्फत पठाउनुहोस्।",
+        ...(total >= 20 ? ["छोटो अभ्यास: सबै एकाइबाट २० प्रश्न।"] : []),
+        "एकाइअनुसार: तलको तालिकामा एकाइको छेउको अभ्यास थिच्नुहोस्।",
+        "मेरा गल्ती: गलत भएका प्रश्न, सही नहुन्जेल यही फोनमा।",
+      ],
     };
 const path = `/${exam.slug}`;
 const mine = topics.filter((x) => paper.sections.some((s) => s.topics.includes(x.id)));
@@ -145,6 +161,12 @@ const crumbs = {
       </div>
     )}
     {total > 0 && !mock && <p class="note">{t.noMock}</p>}
+    {total > 0 && (
+      <details class="how">
+        <summary>{t.howTitle}</summary>
+        <ul>{t.how.map((line) => <li>{line}</li>)}</ul>
+      </details>
+    )}
 
     <h2>{t.scheme}</h2>
     <p>{paper[lang]}</p>
@@ -208,6 +230,19 @@ const crumbs = {
   }
   .more a {
     display: block;
+  }
+  .how {
+    margin-top: 1rem;
+  }
+  .how summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .how ul {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.3rem;
   }
   tbody th {
     font-weight: 400;

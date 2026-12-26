@@ -1,0 +1,492 @@
+[
+  {
+    "n": 13001,
+    "slug": "binary-101101-to-decimal",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "बाइनरी संख्या १०११०१ को दशमलव मान कति हुन्छ?",
+      "en": "What is the binary number 101101 in decimal?"
+    },
+    "options": [
+      {
+        "ne": "४३",
+        "en": "43"
+      },
+      {
+        "ne": "४५",
+        "en": "45"
+      },
+      {
+        "ne": "५३",
+        "en": "53"
+      },
+      {
+        "ne": "९०",
+        "en": "90"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "दायाँबाट स्थानमान १, २, ४, ८, १६, ३२ हुन्छन्। १ भएका स्थान जोड्दा ३२ + ८ + ४ + १ = ४५ हुन्छ।",
+      "en": "From the right the place values are 1, 2, 4, 8, 16 and 32. Adding the places that hold a 1 gives 32 + 8 + 4 + 1 = 45."
+    }
+  },
+  {
+    "n": 13002,
+    "slug": "hex-2f-to-decimal",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "हेक्साडेसिमल संख्या 2F को दशमलव मान कति हुन्छ?",
+      "en": "What is the hexadecimal number 2F in decimal?"
+    },
+    "options": [
+      {
+        "ne": "३२",
+        "en": "32"
+      },
+      {
+        "ne": "४२",
+        "en": "42"
+      },
+      {
+        "ne": "४७",
+        "en": "47"
+      },
+      {
+        "ne": "२१५",
+        "en": "215"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "हेक्साडेसिमलमा F को मान १५ हो र बायाँको अङ्कको स्थानमान १६ हो। त्यसैले २ × १६ + १५ = ४७ हुन्छ।",
+      "en": "In hexadecimal F stands for 15, and the left digit's place value is 16. So 2 × 16 + 15 = 47."
+    }
+  },
+  {
+    "n": 13003,
+    "slug": "twos-complement-minus-five",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "८ बिटको 2's complement रूपमा −५ लाई कसरी लेखिन्छ?",
+      "en": "How is −5 written in 8-bit two's complement?"
+    },
+    "options": [
+      {
+        "ne": "१००००१०१",
+        "en": "10000101"
+      },
+      {
+        "ne": "१११११०१०",
+        "en": "11111010"
+      },
+      {
+        "ne": "१११११०११",
+        "en": "11111011"
+      },
+      {
+        "ne": "०००००१०१",
+        "en": "00000101"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "+५ लाई ८ बिटमा ०००००१०१ लेखी सबै बिट उल्टाउँदा १११११०१० हुन्छ। त्यसमा १ जोड्दा १११११०११ हुन्छ।",
+      "en": "Write +5 in 8 bits as 00000101 and flip every bit to get 11111010. Adding 1 gives 11111011."
+    }
+  },
+  {
+    "n": 13004,
+    "slug": "usable-hosts-slash-26",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "/26 सबनेटमा कति वटा होस्टलाई ठेगाना दिन सकिन्छ?",
+      "en": "How many usable host addresses does a /26 subnet have?"
+    },
+    "options": [
+      {
+        "ne": "३०",
+        "en": "30"
+      },
+      {
+        "ne": "६२",
+        "en": "62"
+      },
+      {
+        "ne": "६४",
+        "en": "64"
+      },
+      {
+        "ne": "१२६",
+        "en": "126"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "IPv4 ठेगाना ३२ बिटको हुन्छ, त्यसैले होस्टका लागि ३२ − २६ = ६ बिट बाँकी रहन्छन्। २ को घात ६ = ६४ ठेगानामध्ये नेटवर्क र ब्रोडकास्ट ठेगाना घटाउँदा ६२ बाँकी रहन्छन्।",
+      "en": "An IPv4 address has 32 bits, so 32 − 26 = 6 bits are left for hosts. Of the 2 to the power 6 = 64 addresses, the network and broadcast addresses are taken out, leaving 62."
+    }
+  },
+  {
+    "n": 13005,
+    "slug": "network-address-slash-27",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "192.168.10.77/27 कुन नेटवर्कमा पर्छ?",
+      "en": "Which network does 192.168.10.77/27 belong to?"
+    },
+    "options": [
+      {
+        "ne": "192.168.10.0",
+        "en": "192.168.10.0"
+      },
+      {
+        "ne": "192.168.10.32",
+        "en": "192.168.10.32"
+      },
+      {
+        "ne": "192.168.10.64",
+        "en": "192.168.10.64"
+      },
+      {
+        "ne": "192.168.10.96",
+        "en": "192.168.10.96"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "/27 मा होस्टका लागि ५ बिट हुन्छन्, त्यसैले प्रत्येक नेटवर्क ३२ ठेगानाको हुन्छ: ०, ३२, ६४, ९६ … । ७७ चाहिँ ६४ देखि ९५ सम्मको भागमा पर्छ, त्यसैले नेटवर्क 192.168.10.64 हो।",
+      "en": "A /27 leaves 5 host bits, so each network spans 32 addresses: 0, 32, 64, 96 and so on. 77 falls in the block from 64 to 95, so the network is 192.168.10.64."
+    }
+  },
+  {
+    "n": 13006,
+    "slug": "stack-pop-order",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "खाली स्ट्याकमा क्रमशः A, B र C push गरी एक पटक pop गरियो, त्यसपछि D push गरी दुई पटक pop गरियो। दोस्रो pop ले कुन वस्तु निकाल्छ?",
+      "en": "On an empty stack, A, B and C are pushed in turn and one item is popped. Then D is pushed and two items are popped. What does the second of those two pops return?"
+    },
+    "options": [
+      {
+        "ne": "A",
+        "en": "A"
+      },
+      {
+        "ne": "B",
+        "en": "B"
+      },
+      {
+        "ne": "C",
+        "en": "C"
+      },
+      {
+        "ne": "D",
+        "en": "D"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "स्ट्याकमा पछि राखेको पहिले निस्कन्छ: पहिलो pop ले C निकाल्छ र A, B बाँकी रहन्छन्। D राखेपछि pop ले D र अनि B निकाल्छन्, त्यसैले दोस्रो B हो।",
+      "en": "A stack returns the last item in first: the first pop returns C and leaves A and B. After D is pushed, the pops return D and then B, so the second one is B."
+    }
+  },
+  {
+    "n": 13007,
+    "slug": "queue-first-dequeue",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "खाली क्युमा क्रमशः ५, ८ र २ enqueue गरिन्छ। पहिलो dequeue ले कुन संख्या निकाल्छ?",
+      "en": "The numbers 5, 8 and 2 are enqueued in turn on an empty queue. Which number does the first dequeue return?"
+    },
+    "options": [
+      {
+        "ne": "२",
+        "en": "2"
+      },
+      {
+        "ne": "५",
+        "en": "5"
+      },
+      {
+        "ne": "८",
+        "en": "8"
+      },
+      {
+        "ne": "१५",
+        "en": "15"
+      }
+    ],
+    "answer": 1,
+    "why": {
+      "ne": "क्यु FIFO हो: पहिले राखेको पहिले निस्कन्छ। सबैभन्दा पहिले राखिएको ५ हो, त्यसैले पहिलो dequeue ले ५ निकाल्छ।",
+      "en": "A queue is first in, first out. The first number in was 5, so the first dequeue returns 5."
+    }
+  },
+  {
+    "n": 13008,
+    "slug": "nested-loop-complexity",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "n पटक चल्ने लुपभित्र अर्को n पटक चल्ने लुप छ र भित्रको काम स्थिर समय लिन्छ। यसको समय जटिलता (time complexity) कति हुन्छ?",
+      "en": "A loop that runs n times holds another loop that runs n times, and the work inside takes constant time. What is the time complexity?"
+    },
+    "options": [
+      {
+        "ne": "O(n)",
+        "en": "O(n)"
+      },
+      {
+        "ne": "O(n log n)",
+        "en": "O(n log n)"
+      },
+      {
+        "ne": "O(n²)",
+        "en": "O(n²)"
+      },
+      {
+        "ne": "O(2ⁿ)",
+        "en": "O(2ⁿ)"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "बाहिरी लुपको प्रत्येक पटकमा भित्री लुप n पटक चल्छ। जम्मा n × n = n² पटक काम हुने भएकाले जटिलता O(n²) हुन्छ।",
+      "en": "For each pass of the outer loop the inner loop runs n times. The work is done n × n = n² times in all, so the complexity is O(n²)."
+    }
+  },
+  {
+    "n": 13009,
+    "slug": "boolean-absorption",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "बुलियन अभिव्यक्ति A + A·B लाई सरल गर्दा के हुन्छ?",
+      "en": "What does the Boolean expression A + A·B simplify to?"
+    },
+    "options": [
+      {
+        "ne": "A",
+        "en": "A"
+      },
+      {
+        "ne": "B",
+        "en": "B"
+      },
+      {
+        "ne": "A·B",
+        "en": "A·B"
+      },
+      {
+        "ne": "A + B",
+        "en": "A + B"
+      }
+    ],
+    "answer": 0,
+    "why": {
+      "ne": "A लाई A·1 लेखेर A साझा निकाल्दा A·(1 + B) हुन्छ। बुलियनमा 1 + B = 1 हुने भएकाले नतिजा A हुन्छ।",
+      "en": "Write A as A·1 and factor out A to get A·(1 + B). In Boolean algebra 1 + B = 1, so the result is A."
+    }
+  },
+  {
+    "n": 13010,
+    "slug": "address-lines-64kb",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "प्रत्येक बाइटको छुट्टै ठेगाना हुने ६४ KB मेमोरीका लागि कति वटा एड्रेस लाइन चाहिन्छ?",
+      "en": "How many address lines does a 64 KB memory need if every byte has its own address?"
+    },
+    "options": [
+      {
+        "ne": "६",
+        "en": "6"
+      },
+      {
+        "ne": "१०",
+        "en": "10"
+      },
+      {
+        "ne": "१६",
+        "en": "16"
+      },
+      {
+        "ne": "६४",
+        "en": "64"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "६४ KB = ६४ × १०२४ = ६५५३६ बाइट हुन्छ। २ को घात १६ = ६५५३६ भएकाले १६ वटा एड्रेस लाइन चाहिन्छ।",
+      "en": "64 KB is 64 × 1024 = 65536 bytes. Since 2 to the power 16 is 65536, it needs 16 address lines."
+    }
+  },
+  {
+    "n": 13011,
+    "slug": "even-parity-bit",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "डेटा १०११००१ पठाउँदा even parity का लागि कुन parity bit जोडिन्छ?",
+      "en": "Which parity bit is added to the data 1011001 for even parity?"
+    },
+    "options": [
+      {
+        "ne": "०",
+        "en": "0"
+      },
+      {
+        "ne": "१",
+        "en": "1"
+      },
+      {
+        "ne": "दुवैमध्ये जुनसुकै",
+        "en": "Either of them"
+      },
+      {
+        "ne": "parity bit चाहिँदैन",
+        "en": "No parity bit is needed"
+      }
+    ],
+    "answer": 0,
+    "why": {
+      "ne": "डेटामा १ को संख्या गन्दा ४ हुन्छ। ४ पहिल्यै जोर संख्या भएकाले even parity का लागि ० जोडिन्छ।",
+      "en": "Counting the 1s in the data gives 4. Since 4 is already even, the even parity bit is 0."
+    }
+  },
+  {
+    "n": 13012,
+    "slug": "file-transfer-time",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "१० MB को फाइल ८ Mbps को लिङ्कबाट पठाउन कति समय लाग्छ? १ MB = ८ मेगाबिट मान्नुहोस् र अतिरिक्त डेटा नगन्नुहोस्।",
+      "en": "How long does a 10 MB file take over an 8 Mbps link? Take 1 MB as 8 megabits and ignore overheads."
+    },
+    "options": [
+      {
+        "ne": "१.२५ सेकेन्ड",
+        "en": "1.25 seconds"
+      },
+      {
+        "ne": "८ सेकेन्ड",
+        "en": "8 seconds"
+      },
+      {
+        "ne": "१० सेकेन्ड",
+        "en": "10 seconds"
+      },
+      {
+        "ne": "८० सेकेन्ड",
+        "en": "80 seconds"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "फाइलको आकार १० × ८ = ८० मेगाबिट हुन्छ। ८० ÷ ८ = १० सेकेन्ड लाग्छ।",
+      "en": "The file is 10 × 8 = 80 megabits. 80 ÷ 8 gives 10 seconds."
+    }
+  },
+  {
+    "n": 13013,
+    "slug": "max-nodes-binary-tree",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "रुटको तह ० मान्दा, तह ३ सम्म भएको बाइनरी ट्रीमा बढीमा कति नोड हुन सक्छन्?",
+      "en": "Counting the root as level 0, what is the most nodes a binary tree with levels 0 to 3 can have?"
+    },
+    "options": [
+      {
+        "ne": "७",
+        "en": "7"
+      },
+      {
+        "ne": "८",
+        "en": "8"
+      },
+      {
+        "ne": "१५",
+        "en": "15"
+      },
+      {
+        "ne": "१६",
+        "en": "16"
+      }
+    ],
+    "answer": 2,
+    "why": {
+      "ne": "प्रत्येक तहमा बढीमा २ को घात तह जति नोड हुन्छन्: १, २, ४ र ८। जोड्दा १ + २ + ४ + ८ = १५ हुन्छ।",
+      "en": "Each level holds at most 2 to the power of its number: 1, 2, 4 and 8. Adding them gives 1 + 2 + 4 + 8 = 15."
+    }
+  },
+  {
+    "n": 13014,
+    "slug": "clock-period-2ghz",
+    "topic": "engineering/computer",
+    "kind": "reasoning",
+    "lang": "both",
+    "format": "choice",
+    "q": {
+      "ne": "२ GHz को प्रोसेसरको एउटा क्लक साइकल कति समयको हुन्छ?",
+      "en": "How long is one clock cycle of a 2 GHz processor?"
+    },
+    "options": [
+      {
+        "ne": "०.५ ns",
+        "en": "0.5 ns"
+      },
+      {
+        "ne": "२ ns",
+        "en": "2 ns"
+      },
+      {
+        "ne": "०.५ µs",
+        "en": "0.5 µs"
+      },
+      {
+        "ne": "२ µs",
+        "en": "2 µs"
+      }
+    ],
+    "answer": 0,
+    "why": {
+      "ne": "२ GHz भनेको एक सेकेन्डमा २ × १० को घात ९ साइकल हो। एउटा साइकल १ ÷ (२ × १० को घात ९) = ०.५ × १० को घात −९ सेकेन्ड, अर्थात् ०.५ ns हुन्छ।",
+      "en": "2 GHz is 2 × 10 to the power 9 cycles a second. One cycle lasts 1 ÷ (2 × 10 to the power 9) = 0.5 × 10 to the power −9 seconds, which is 0.5 ns."
+    }
+  }
+]

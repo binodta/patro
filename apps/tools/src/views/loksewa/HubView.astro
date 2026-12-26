@@ -3,9 +3,9 @@
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
 import { digits } from "../../lib/format.ts";
-import { objective } from "../../lib/loksewa/banks.ts";
+import { bankOf, objective } from "../../lib/loksewa/banks.ts";
 import { commissions } from "../../lib/loksewa/check.ts";
-import { exams, topics } from "../../lib/loksewa/content.ts";
+import { current, exams, topics } from "../../lib/loksewa/content.ts";
 import { toolLd } from "../../lib/seo.ts";
 import { href, type Locale } from "../../lib/site.ts";
 import { toolBySlug } from "../../lib/tools.ts";
@@ -23,7 +23,19 @@ const t = en
       description: "Practise for Nepal's Public Service Commission exams, federal and provincial, by syllabus: marks, time, negative marking, and a reason for every answer.",
       h1: "Loksewa practice",
       intro: "Choose the exam you are sitting. Its marks, time, pass mark and negative marking are taken from the commission's own syllabus, and every answer comes with its reason and where it is written.",
+      offer: "What you can do here",
+      offers: [
+        ["Pick your exam", "each follows its commission's syllabus: units, marks, time, pass mark and negative marking."],
+        ["Today's 10", "ten questions for your exam, the same for everyone today, with a link to share your score."],
+        ["Practise by unit", "questions from one unit of the syllabus at a time, or 20 mixed."],
+        ["Learn from mistakes", "wrong answers are kept on your phone until you get them right."],
+        ["See why", "every answer has its reason and where it is written, such as the constitution's article."],
+      ],
+      exams: "Exams",
+      count: (n: number) => (n ? `${n} practice questions` : "Questions being written; the scheme and units are ready"),
+      total: (n: number) => `${n} questions so far, each checked against its source.`,
       topics: "Questions by topic",
+      topicsNote: "Read any topic's questions with their answers, without a test.",
       paper: (q: number, m: number, p: number) => `${q} questions, ${m} minutes, ${p} of 100 marks passes`,
       faqTitle: "Questions",
     }
@@ -32,7 +44,19 @@ const t = en
       description: "सङ्घीय र प्रदेश लोक सेवा आयोगका परीक्षाको अभ्यास, आयोगकै पाठ्यक्रमअनुसार: अङ्क, समय, गलत उत्तरको कट्टी, र हरेक उत्तरको कारण र स्रोत।",
       h1: "लोक सेवा तयारी",
       intro: "आफूले दिने परीक्षा छान्नुहोस्। अङ्क, समय, उत्तीर्णाङ्क र गलत उत्तरको कट्टी आयोगकै पाठ्यक्रमबाट लिइएका हुन्, र हरेक उत्तरसँग कारण र त्यो कहाँ लेखिएको छ भन्ने दिइएको छ।",
+      offer: "यहाँ के गर्न सकिन्छ",
+      offers: [
+        ["आफ्नो परीक्षा छान्नुहोस्", "हरेक परीक्षा आयोगकै पाठ्यक्रमअनुसार छ: एकाइ, अङ्क, समय, उत्तीर्णाङ्क र गलत उत्तरको कट्टी।"],
+        ["आजका १०", "तपाईंको परीक्षाका दस प्रश्न, आज सबैका लागि उही, अङ्क साथीलाई पठाउन मिल्ने।"],
+        ["एकाइअनुसार अभ्यास", "पाठ्यक्रमको एक एकाइका प्रश्न, वा मिसाइएका २० प्रश्न।"],
+        ["गल्तीबाट सिक्नुहोस्", "गलत भएका उत्तर सही नहुन्जेल तपाईंकै फोनमा राखिन्छन्।"],
+        ["कारण हेर्नुहोस्", "हरेक उत्तरसँग कारण र त्यो कहाँ लेखिएको छ, जस्तै संविधानको धारा।"],
+      ],
+      exams: "परीक्षा",
+      count: (n: number) => (n ? `${d(n)} अभ्यास प्रश्न` : "प्रश्न बन्दै छन्; परीक्षा योजना र एकाइ तयार छन्"),
+      total: (n: number) => `अहिलेसम्म ${d(n)} प्रश्न, हरेक स्रोतसँग दाँजिएको।`,
       topics: "विषयअनुसार प्रश्न",
+      topicsNote: "परीक्षा नदिई कुनै पनि विषयका प्रश्न उत्तरसहित पढ्नुहोस्।",
       paper: (q: number, m: number, p: number) => `${d(q)} प्रश्न, ${d(m)} मिनेट, १०० मा ${d(p)} अङ्क ल्याए उत्तीर्ण`,
       faqTitle: "प्रश्नहरू",
     };
@@ -55,16 +79,28 @@ const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
   <h1>{t.h1}</h1>
   <p class="intro">{t.intro}</p>
+  <p class="note">{t.total(current.length)}</p>
+
+  <section class="offer" aria-labelledby="offer">
+    <h2 id="offer">{t.offer}</h2>
+    <ul>
+      {t.offers.map(([what, how]) => <li><b>{what}:</b> {how}</li>)}
+    </ul>
+  </section>
+
+  <h2 class="exams">{t.exams}</h2>
   {groups.map((g) => (
     <section>
-      <h2>{commissions[g.id][lang]}</h2>
+      <h3>{commissions[g.id][lang]}</h3>
       <ul class="list">
         {g.exams.map((e) => {
           const p = objective(e);
+          const n = bankOf(e, current, lang).questions.length;
           return (
             <li>
               <a href={href("loksewa", lang, `/${e.slug}`)}>{e.post[lang]}, {e.level[lang]}</a>
               <span class="note">{t.paper(p.questions, p.minutes, p.pass)}</span>
+              <span class:list={["count", { soon: n === 0 }]}>{t.count(n)}</span>
             </li>
           );
         })}
@@ -74,6 +110,7 @@ const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((
   {topics.length > 0 && (
     <section>
       <h2>{t.topics}</h2>
+      <p class="note">{t.topicsNote}</p>
       <ul class="list">
         {topics.map((x) => <li><a href={href("loksewa", lang, `/topic/${x.id}`)}>{x.name[lang]} ({d(x.questions.length)})</a></li>)}
       </ul>
@@ -83,6 +120,32 @@ const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((
 </Base>
 
 <style>
+  .offer ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .offer b {
+    color: var(--ink);
+  }
+  .exams {
+    margin-bottom: 0;
+  }
+  h3 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: 1rem;
+  }
+  .count {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .count.soon {
+    color: var(--muted);
+    font-weight: 400;
+  }
   .list {
     list-style: none;
     margin: 0;

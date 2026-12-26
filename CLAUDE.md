@@ -50,6 +50,7 @@ python3 tools/fares/build.py <find-rental-rates.html> <notice.txt> <date> <url> 
 python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /license's banks from DoTM's question collections
 python3 -I tools/kundali/places.py <NP.txt from GeoNames>   # /kundali's district headquarters
 node apps/tools/scripts/check-loksewa.mjs && python3 tools/loksewa/source.py  # check /loksewa's questions, and their quotes against the constitution
+node apps/tools/scripts/check-loksewa.mjs --next       # the next free question number in each subject file (content/loksewa/README.md)
 python3 tools/loksewa/syllabi.py                       # monthly: has a commission changed a syllabus /loksewa follows?
 python3 -m unittest discover tools/loksewa             # the Loksewa tools' own tests
 ```
