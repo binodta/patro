@@ -20,7 +20,7 @@ import java.io.File
  * Today in the phone's notification bar (.arch/0015), when the reader turns it
  * on in the app (settings.json's "notification"): the BS day's numeral as the
  * status-bar icon, and in the shade the BS date over the AD date, the tithi and
- * any festival. It is silent, and it is redrawn with the widget: at each Nepal
+ * any festival. It makes no sound, and it is redrawn with the widget: at each Nepal
  * midnight, on a clock or time-zone change, after a reboot or an app update,
  * and when the app changes a setting or the data (PatroWidgetReceiver).
  *
@@ -31,7 +31,14 @@ import java.io.File
  * data leaves the phone.
  */
 object DateNotification {
-    private const val CHANNEL = "today"
+    /**
+     * "date", not the first build's "today": that one was LOW importance, which
+     * many phones (Samsung's and stock Android's "hide silent notification
+     * icons", ColorOS, MIUI) keep out of the status bar. An app cannot raise
+     * a channel's importance once made, so it is replaced.
+     */
+    private const val CHANNEL = "date"
+    private const val OLD_CHANNEL = "today"
     private const val ID = 1
 
     /** Whether the reader turned it on in the app. */
@@ -57,16 +64,14 @@ object DateNotification {
         val title = "${today.monthName} $day, ${digits(today.date.year)}, ${weekdayName(today)}"
         val text = listOfNotNull(adText(today, withYear = true), today.tithi, today.festival).joinToString(" · ")
         val builder = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(IconCompat.createWithBitmap(icon(context, day, 24, android.graphics.Color.WHITE)))
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setSilent(true)
             .setShowWhen(false)
             .setLocalOnly(true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         val again = Intent(context, PatroWidgetReceiver::class.java).setAction(PatroWidgetReceiver.ACTION_NOTIFICATION_DISMISSED)
@@ -75,19 +80,30 @@ object DateNotification {
             builder.setContentIntent(PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         }
         // areNotificationsEnabled above is the permission check; a revoke in between only drops this one.
-        runCatching { manager.notify(ID, builder.build()) }
+        // Some phones refuse a bitmap as the status-bar icon: it is then posted with the app's own.
+        val posted = runCatching {
+            builder.setSmallIcon(IconCompat.createWithBitmap(icon(context, day, 24, android.graphics.Color.WHITE)))
+            manager.notify(ID, builder.build())
+        }
+        if (posted.isFailure) runCatching { manager.notify(ID, builder.setSmallIcon(context.applicationInfo.icon).build()) }
     }
 
-    /** Low importance: in the status bar and the shade, never a sound or a pop-up. Renamed with the language. */
+    /**
+     * Default importance, so phones put it in the status bar, but with no sound
+     * or vibration; a pop-up needs high importance, so there is none either.
+     * Renamed with the language.
+     */
     private fun channel(context: Context, en: Boolean) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val name = if (en) "Today's date" else "आजको मिति"
-        val channel = NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_LOW).apply {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.deleteNotificationChannel(OLD_CHANNEL)
+        val channel = NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT).apply {
             setShowBadge(false)
             enableVibration(false)
             setSound(null, null)
         }
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        manager.createNotificationChannel(channel)
     }
 
     /**

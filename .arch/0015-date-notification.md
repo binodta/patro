@@ -30,8 +30,17 @@ Readers asked for two things common in Nepali calendar apps:
   swipe; a dismissed one is posted again from its delete intent. A foreground
   service would add a permission, a Play declaration and a running process for
   nothing more.
-- **Quiet.** Channel `today`, importance LOW: in the status bar and the shade,
-  never a sound, vibration, badge or pop-up. It is local to the phone.
+- **Quiet, but in the status bar.** Channel `date`, importance DEFAULT with no
+  sound or vibration: never a sound, vibration, badge or pop-up (a pop-up needs
+  HIGH). The first build used channel `today` at LOW, and a reader saw nothing:
+  many phones keep LOW ("silent") notifications out of the status bar, as
+  Samsung's and stock Android's "hide silent notification icons", ColorOS and
+  MIUI do. An app cannot raise a channel's importance, so `today` is deleted
+  and `date` replaces it. It is local to the phone.
+- **Posted again whenever the app opens,** if it is on: some phones' battery
+  savers stop an app and clear its notifications, and a stopped app hears no
+  alarm until it is opened. If a phone refuses the numeral bitmap as the
+  status-bar icon, it is posted with the app's own icon rather than not at all.
 - **The status-bar icon is the day's numeral** in the display font, drawn to a
   24dp white bitmap; Android uses only its alpha.
 - **The AD date** comes from `PatroCalendar.toAD`, plain civil arithmetic over

@@ -17,7 +17,7 @@ import { AboutScreen } from "./src/screens/AboutScreen";
 import { ConvertScreen } from "./src/screens/ConvertScreen";
 import { FestivalsScreen } from "./src/screens/FestivalsScreen";
 import { TodayScreen } from "./src/screens/TodayScreen";
-import { saveLang, savedLang } from "./src/storage";
+import { saveLang, savedLang, savedNotification } from "./src/storage";
 import { DISPLAY, usePalette, useTheme } from "./src/theme";
 import { checkForUpdate } from "./src/update";
 
@@ -48,9 +48,15 @@ export default function App() {
   }, [todayAD]);
 
   // New festival data, at most daily: at launch and on coming back to the app.
+  // Opening the app also posts the notification-bar date again, if it is on:
+  // some phones' battery savers clear an app's notifications when they stop it.
   useEffect(() => {
-    checkForUpdate();
-    const sub = AppState.addEventListener("change", (state) => state === "active" && checkForUpdate());
+    const opened = () => {
+      checkForUpdate();
+      if (savedNotification()) reloadWidget();
+    };
+    opened();
+    const sub = AppState.addEventListener("change", (state) => state === "active" && opened());
     return () => sub.remove();
   }, []);
 
