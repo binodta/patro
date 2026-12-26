@@ -68,6 +68,16 @@ export const dictionary = {
     tibetanMonthName: (name: string) => `${name} महिना`,
     tibetanMonth: (n: string, leap: boolean) => `${leap ? "अधिक " : ""}${n} महिना`,
     tibetanLeapDay: "अधिक दिन",
+    tibetanShort: (year: string, month: string, day: string) => `तिब्बती ${year}: ${month} ${day} गते`,
+    otherCalendars: "अरू पात्रो",
+    otherCalendarsTitle: "यो दिन अरू पात्रोमा",
+    otherCalendarsHint: "मुख्य पृष्ठमा कुन देखाउने, छान्नुहोस्।",
+    calendarNone: "नदेखाउने",
+    calendarNoneDetail: "नेपाली पात्रो मात्र",
+    nepalSambatName: "नेपाल संवत्",
+    tibetanName: "तिब्बती पात्रो (फुग्पा)",
+    tibetanNote: "तिब्बती पञ्चाङ्गको मिति। नेपालको ग्याल्पो ल्होसार कहिलेकाहीँ एक महिना पछि पर्छ।",
+    close: "बन्द गर्नुहोस्",
     nsEra: "ने.सं.",
     nsMonths: ["कछला", "थिंला", "पोहेला", "सिला", "चिला", "चौला", "बछला", "तछला", "दिला", "गुंला", "यंला", "कौला"],
     nsLeap: "अनला",
@@ -185,6 +195,16 @@ export const dictionary = {
     tibetanMonthName: (name: string) => `${name} month`,
     tibetanMonth: (n: string, leap: boolean) => `${leap ? "leap " : ""}month ${n}`,
     tibetanLeapDay: "extra day",
+    tibetanShort: (year: string, month: string, day: string) => `Tibetan ${year}: ${month}, day ${day}`,
+    otherCalendars: "Other calendars",
+    otherCalendarsTitle: "This day in other calendars",
+    otherCalendarsHint: "Choose which to show on the main screen.",
+    calendarNone: "None",
+    calendarNoneDetail: "The Nepali calendar only",
+    nepalSambatName: "Nepal Sambat",
+    tibetanName: "Tibetan calendar (Phugpa)",
+    tibetanNote: "The Tibetan almanac's date. Nepal's Gyalpo Lhosar sometimes falls a month later.",
+    close: "Close",
     nsEra: "Nepal Sambat",
     nsMonths: ["Kachhala", "Thinla", "Pohela", "Silla", "Chilla", "Chaula", "Bachhala", "Tachhala", "Dilla", "Gunla", "Yanla", "Kaula"],
     nsLeap: "Anala",
@@ -266,12 +286,13 @@ export function holidayNote(
  * The day's Tibetan (Phugpa) date as one line, "" when the data has none
  * (.arch/0017): "Tibetan (Phugpa) 2153: month 11, day 18", "leap month 2" for a
  * leap month, and "extra day" after the first of two days that share a number.
+ * short leaves out "(Phugpa)", for where the calendar is named nearby.
  */
-export function tibetanLine(event: CalendarDay, lang: Locale): string {
+export function tibetanLine(event: CalendarDay, lang: Locale, short = false): string {
   const tib = event.tibetan;
   if (!tib) return "";
   const t = dictionary[lang];
-  const line = t.tibetan(numeral(tib.y, lang), t.tibetanMonth(numeral(tib.m, lang), tib.lm === true), numeral(tib.d, lang));
+  const line = (short ? t.tibetanShort : t.tibetan)(numeral(tib.y, lang), t.tibetanMonth(numeral(tib.m, lang), tib.lm === true), numeral(tib.d, lang));
   return tib.ld ? `${line} (${t.tibetanLeapDay})` : line;
 }
 

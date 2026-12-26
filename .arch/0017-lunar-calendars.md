@@ -62,9 +62,21 @@ breaking it in spirit, and each in its own way.
   male, and the Tiger month takes the element after the next year's).
   2026-12-26 is month 11, day 18, an Earth Tiger month of the Fire Horse year
   2153, as a Tibetan almanac app the owner checked prints it. `@patro/core`
-  formats them (`nepalSambatLine`, `tibetanLine`, `tibetanNames`), and the
-  web's hero, the app's hero and the desktop widget print them, smaller and
-  muted, under the AD date.
+  formats them (`nepalSambatLine`, `tibetanLine`, `tibetanNames`). The
+  desktop widget prints both, smaller and muted, under the AD date.
+- **The app shows one, if the reader chooses:** its hero had too much on one
+  screen with both, so under the AD date it has one muted line, a button: the
+  chosen calendar's date, or "Other calendars" when none is chosen (the
+  default). It opens a sheet with the day in each calendar in full, the
+  Tibetan year's and month's names among it, where the reader picks which
+  the line shows. The choice is kept in `settings.json` (`/privacy` says so).
+- **The web does the same:** a disclosure under the date whose summary is the
+  chosen calendar's date or "Other calendars", over a panel that floats (so
+  the bottom-aligned hero never moves) and closes on a choice, Escape or a
+  click elsewhere. The choice is in localStorage (`patro-calendar`) and on
+  `<html data-calendar>` before the first paint, as the theme is. Without
+  JavaScript the panel still opens on both calendars. A day without the data
+  has no chooser.
 
 ## Costs and limits
 

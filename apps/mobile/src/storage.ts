@@ -2,7 +2,8 @@
  * What the app keeps on the device, under <document>/patro/ (on Android the
  * app's filesDir, which the widget reads too; .arch/0004):
  *
- *   settings.json            {"lang": "ne" | "en", "theme"?: "light" | "dark", "notification"?: true}
+ *   settings.json            {"lang": "ne" | "en", "theme"?: "light" | "dark", "notification"?: true,
+ *                             "calendar"?: "ns" | "tibetan"}
  *   data/current.json        {"version", "base", "revision"}: the downloaded set in use
  *   data/<version>/          a verified copy of manifest.json, range.json, events/
  *   data/checked.json        {"at"}: when the last update check finished
@@ -49,6 +50,8 @@ interface Settings {
   theme?: string;
   /** Today's date in the notification bar (Android; .arch/0015). */
   notification?: boolean;
+  /** The other calendar shown under the day, if any (.arch/0017). */
+  calendar?: string;
 }
 
 const readSettings = (): Settings => readJSON<Settings>(patroFile("settings.json")) ?? {};
@@ -87,4 +90,17 @@ export function savedNotification(): boolean {
 
 export function saveNotification(on: boolean): void {
   saveSetting({ notification: on || undefined });
+}
+
+/** Another calendar the hero shows the day in: Nepal Sambat or Tibetan. */
+export type OtherCalendar = "ns" | "tibetan";
+
+/** The other calendar the reader chose to see, or null for none. */
+export function savedCalendar(): OtherCalendar | null {
+  const { calendar } = readSettings();
+  return calendar === "ns" || calendar === "tibetan" ? calendar : null;
+}
+
+export function saveCalendar(calendar: OtherCalendar | null): void {
+  saveSetting({ calendar: calendar ?? undefined });
 }

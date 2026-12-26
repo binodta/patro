@@ -3,8 +3,13 @@
  * One day, set the way a wall patro sets it: the day numeral is the image,
  * with the month, weekday, tithi and AD date beneath it. On a red day
  * (holiday or Saturday) the numeral is sindoor, and the reason is also said
- * in words so colour is never the only cue. Last, smaller, the same day in
- * Nepal Sambat and the Tibetan calendar (.arch/0017).
+ * in words so colour is never the only cue. Last, the day in another
+ * calendar, Nepal Sambat or Tibetan, if the reader chose one (.arch/0017): a
+ * disclosure whose summary is the chosen calendar's date, or "Other
+ * calendars", and which opens on the day in each, where the choice is made.
+ * The choice is kept in localStorage ("patro-calendar") and put on <html> as
+ * data-calendar before the first paint (layouts/Base.astro), so the summary
+ * never flashes. Without JavaScript the panel still opens on both calendars.
  *
  * The data-field attributes are where the today-correction script writes
  * when a cached homepage has gone stale (scripts/today.ts).
@@ -22,7 +27,7 @@ import {
   type Locale,
 } from "@patro/core";
 import { eventsFor, range, type DayView } from "../lib/data";
-import { holidayNote } from "../lib/i18n";
+import { dictionary, holidayNote } from "../lib/i18n";
 
 interface Props {
   view: DayView;
@@ -37,9 +42,10 @@ const red = isRedDay(view.event, weekday);
 const note = holidayNote(view.event, weekday, eventsFor(view.bs.year), lang);
 const monthName = (lang === "en" ? range.month_names.en : range.month_names.ne)[view.bs.month - 1];
 const label = `${formatBSDate(range, view.bs, lang)}, ${weekdayName(weekday, lang)}`;
-const tibetan = [tibetanLine(view.event, lang), tibetanNames(view.event, eventsFor(view.bs.year), lang)]
-  .filter(Boolean)
-  .join(" · ");
+const t = dictionary[lang];
+const ns = nepalSambatLine(view.event, lang);
+const tibetan = tibetanLine(view.event, lang, true);
+const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
 ---
 
 <section class="hero" data-live={live ? "" : undefined}>
@@ -62,16 +68,83 @@ const tibetan = [tibetanLine(view.event, lang), tibetanNames(view.event, eventsF
         <dd data-field="ad"><time datetime={view.ad}>{formatADDate(view.ad, lang)}</time></dd>
       </div>
     </dl>
+    {
+      (ns || tibetan) && (
+        <details class="calendars">
+          <summary>
+            <span class="pick" data-for="none">{t.otherCalendars}</span>
+            <span class="pick" data-for="ns" data-field="ns">{ns}</span>
+            <span class="pick" data-for="tibetan" data-field="tibetan">{tibetan}</span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <fieldset>
+            <legend>{t.otherCalendarsTitle}</legend>
+            <p class="hint">{t.otherCalendarsHint}</p>
+            <label>
+              <input type="radio" name="calendar" value="ns" />
+              <span>
+                <strong>{t.nepalSambatName}</strong>
+                <span data-field="ns">{ns}</span>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="calendar" value="tibetan" />
+              <span>
+                <strong>{t.tibetanName}</strong>
+                <span data-field="tibetan">{tibetan}</span>
+                <span data-field="tibetan-names">{tibetanName}</span>
+                <small>{t.tibetanNote}</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="calendar" value="none" />
+              <span>
+                <strong>{t.calendarNone}</strong>
+                <span>{t.calendarNoneDetail}</span>
+              </span>
+            </label>
+          </fieldset>
+        </details>
+      )
+    }
     <p class="festival">
       <strong class:list={["note", { red: view.event.holiday }]} data-field="holiday">{note}</strong>
       <span data-field="festival">{view.event.festival}</span>
     </p>
-    <p class="lunar">
-      <span data-field="ns">{nepalSambatLine(view.event, lang)}</span>
-      <span data-field="tibetan">{tibetan}</span>
-    </p>
   </div>
 </section>
+
+<script>
+  // The other-calendar choice: kept, put on <html>, and the panel closed.
+  const root = document.documentElement;
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(".calendars")) {
+    const chosen = root.dataset.calendar ?? "none";
+    const input = details.querySelector<HTMLInputElement>(`input[value="${chosen}"]`);
+    if (input) input.checked = true;
+    details.addEventListener("change", (event) => {
+      const value = (event.target as HTMLInputElement).value;
+      try {
+        if (value === "none") localStorage.removeItem("patro-calendar");
+        else localStorage.setItem("patro-calendar", value);
+      } catch {
+        // Kept for this page only.
+      }
+      if (value === "none") delete root.dataset.calendar;
+      else root.dataset.calendar = value;
+      details.open = false;
+    });
+    // Like a menu: Escape or a click elsewhere closes it.
+    details.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && details.open) {
+        details.open = false;
+        details.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (details.open && !details.contains(event.target as Node)) details.open = false;
+    });
+  }
+</script>
 
 <style>
   .hero {
@@ -134,15 +207,90 @@ const tibetan = [tibetanLine(view.event, lang), tibetanNames(view.event, eventsF
     max-width: 36rem;
     font-size: var(--step-1);
   }
-  .lunar {
-    display: flex;
-    flex-direction: column;
-    margin: 0.75rem 0 0;
+  /* The panel floats over the page, as a menu would, so opening it moves
+     nothing: the hero is bottom-aligned, and anything growing in it would
+     lift the numeral. */
+  .calendars {
+    position: relative;
+    margin: 0.5rem 0 0;
+    font-size: var(--step--1);
+  }
+  .calendars summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2rem;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  .calendars summary::-webkit-details-marker {
+    display: none;
+  }
+  /* The summary names the chosen calendar's date, or "Other calendars". */
+  .pick {
+    display: none;
+  }
+  :global(html:not([data-calendar])) .pick[data-for="none"],
+  :global(html[data-calendar="ns"]) .pick[data-for="ns"],
+  :global(html[data-calendar="tibetan"]) .pick[data-for="tibetan"] {
+    display: inline;
+  }
+  .calendars fieldset {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    inset-inline-end: 0;
+    width: min(30rem, calc(100vw - 2 * var(--gutter)));
+    display: grid;
+    gap: 0.25rem;
+    margin: 0.25rem 0 0;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+    font-size: var(--step-0);
+  }
+  @media (max-width: 40rem) {
+    .calendars fieldset {
+      inset-inline: 0 auto;
+    }
+  }
+  /* Floated, a legend sits inside its fieldset rather than on the border. */
+  .calendars legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    font-weight: 600;
+  }
+  .hint,
+  .calendars small {
+    margin: 0;
     color: var(--muted);
     font-size: var(--step--1);
   }
-  .lunar span:empty {
-    display: none;
+  .calendars label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .calendars label:hover {
+    background: var(--paper);
+  }
+  .calendars label > span {
+    display: flex;
+    flex-direction: column;
+  }
+  .calendars input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15em 0 0;
+    accent-color: var(--ink);
   }
   .note {
     display: block;
