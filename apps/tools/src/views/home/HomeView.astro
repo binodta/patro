@@ -35,9 +35,8 @@ const near = { ...range, first_year: day.year, last_year: Math.max(...Object.key
 const t = en
   ? {
       title: "Nepali Patro and everyday tools for Nepal | 400bc.com",
-      description: "Free tools for Nepal, with no ads or sign-up: Nepali calendar, date converter, gold price, exchange rates, income tax, land area, Preeti to Unicode and more.",
+      description: "Everyday tools for Nepal: Nepali calendar, date converter, gold price, exchange rates, income tax, land area, Preeti to Unicode and more.",
       h1: "Everyday tools for Nepal",
-      pitch: "Free, no ads, no sign-up.",
       switchLang: "नेपाली",
       patro: "Nepali Patro",
       open: "Open the calendar",
@@ -49,9 +48,8 @@ const t = en
     }
   : {
       title: "नेपाली पात्रो र दैनिक औजार | Nepali Patro, Gold, Forex – 400bc",
-      description: "नेपालका लागि निःशुल्क औजार, विज्ञापन र दर्ताबिना: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड र अरू धेरै।",
+      description: "नेपालका लागि दैनिक औजार: नेपाली पात्रो, मिति परिवर्तक, सुनको भाउ, विदेशी मुद्रा दर, आयकर, जग्गा नाप, प्रीति देखि युनिकोड र अरू धेरै।",
       h1: "नेपालका लागि दैनिक औजार",
-      pitch: "निःशुल्क, विज्ञापन र दर्ताबिना।",
       switchLang: "English",
       patro: "नेपाली पात्रो",
       open: "पात्रो हेर्नुहोस्",
@@ -211,7 +209,6 @@ const jsonLd = [
     </header>
     <main class="page">
       <h1>{t.h1}</h1>
-      <p class="pitch">{t.pitch}</p>
 
       <search class="find" hidden>
         <label for="find">{t.search}</label>
@@ -348,7 +345,6 @@ const jsonLd = [
   @keyframes blink { 0%, 33%, 39%, 100% { transform: none; } 36% { transform: scaleY(0.08); } }
 
   h1 { margin: 1rem 0 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; text-wrap: balance; }
-  .pitch { margin: 0.35rem 0 0; color: var(--muted); }
   .find { display: block; max-width: 34rem; margin-top: 1.5rem; }
   .find label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
   .find input {
