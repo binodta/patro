@@ -36,7 +36,8 @@ const average = (options: number) => Math.round((paper.marks - lost * (options -
 const t = en
   ? {
       title: `${exam.post.en} Loksewa Exam: Syllabus, Marks, Negative Marking, Practice | 400bc.com`,
-      description: `${exam.post.en}, ${commission}: ${paper.questions} questions, ${paper.marks} marks each, ${paper.minutes} minutes, pass mark ${paper.pass}. Practice by unit; every answer explained.`,
+      // Search engines cut a description past 160 characters, so a long post's leaves out the commission.
+      description: [`${exam.post.en}, ${commission}: `, `${exam.post.en}: `].map((head) => `${head}${paper.questions} questions, ${paper.marks} mark${paper.marks === 1 ? "" : "s"} each, ${paper.minutes} minutes, pass mark ${paper.pass}. Practice by unit; every answer explained.`).find((x) => x.length <= 160) ?? `${exam.post.en}: practice by unit; every answer explained.`,
       practice: "Choose how to practise",
       trail: "Loksewa practice",
       modes: {
@@ -304,7 +305,7 @@ const crumbs = {
             <h3>{s[lang]}</h3>
             <ul>
               {s.papers.map((p) => (
-                <li>{p[lang]}: {t.kinds[p.type]}{p.type === "written" && ` (${t.parts(p.parts)})`}, {t.full(p)}</li>
+                <li>{p[lang]}: {t.kinds[p.type]}{p.type === "written" && ` (${p.parts.length ? t.parts(p.parts) : p.varies![lang]})`}, {t.full(p)}</li>
               ))}
             </ul>
           </li>

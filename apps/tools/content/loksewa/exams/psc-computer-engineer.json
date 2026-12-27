@@ -1,0 +1,191 @@
+{
+  "slug": "psc-computer-engineer",
+  "commission": "psc",
+  "service": {
+    "ne": "नेपाल विविध सेवा",
+    "en": "Nepal Miscellaneous Service"
+  },
+  "level": {
+    "ne": "राजपत्राङ्कित तृतीय श्रेणी",
+    "en": "Gazetted third class"
+  },
+  "post": {
+    "ne": "कम्प्युटर इन्जिनियर",
+    "en": "Computer Engineer"
+  },
+  "syllabus": {
+    "pscCourse": 569,
+    "pdf": "https://psc.gov.np/site_uploads/course/20231110070747654dd6c388682.pdf",
+    "sha256": "d0aac16b9e912d89dabdfddedbb4fdb28ad1e08613c7222a974ca0cb8dec2498",
+    "from": {
+      "ne": "२०८०/०७/२० देखि लागू",
+      "en": "In force from 2080/07/20"
+    },
+    "checkedOn": "2026-12-27"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: लिखित परीक्षा",
+      "en": "Stage I: written examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "सामान्य विषय (प्रथम पत्र)",
+          "en": "General subject (Paper I)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 90,
+          "questions": 100,
+          "marks": 1,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1, scheme table",
+            "pass": "p. 1, scheme table",
+            "negative": "p. 1, note 3",
+            "law": "p. 1, note 7",
+            "sections": "pp. 2–6"
+          },
+          "sections": [
+            {
+              "unit": "1",
+              "ne": "सामान्य सचेतना र समसामयिक विषय",
+              "en": "General awareness and contemporary issues",
+              "pick": 25,
+              "topics": [
+                "geo/nepal",
+                "history/nepal",
+                "society/nepal",
+                "economy/nepal",
+                "environment",
+                "science",
+                "world/organisations",
+                "governance/constitution",
+                "law/federal",
+                "management/public",
+                "current"
+              ],
+              "parts": [
+                [
+                  1,
+                  5
+                ]
+              ]
+            },
+            {
+              "unit": "2.1",
+              "ne": "तार्किक परीक्षण",
+              "en": "Logical reasoning",
+              "pick": 9,
+              "topics": [
+                "skills/analogy",
+                "skills/classification",
+                "skills/coding",
+                "skills/direction",
+                "skills/analytical",
+                "skills/instructions"
+              ]
+            },
+            {
+              "unit": "2.2",
+              "ne": "संख्यात्मक तार्किक परीक्षण",
+              "en": "Numerical reasoning",
+              "pick": 8,
+              "topics": [
+                "skills/numerical",
+                "skills/completion",
+                "skills/verification",
+                "skills/filing"
+              ]
+            },
+            {
+              "unit": "2.3",
+              "ne": "स्थानिक (चित्रात्मक) तार्किक परीक्षण",
+              "en": "Spatial reasoning",
+              "pick": 8,
+              "topics": [
+                "skills/spatial"
+              ]
+            },
+            {
+              "unit": "II-A",
+              "ne": "खण्ड क: नेटवर्क, आर्किटेक्चर, डिजिटल डिजाइन, इलेक्ट्रोनिक्स र सञ्चार",
+              "en": "Section A: networks, architecture, digital design, electronics and communication",
+              "pick": 17,
+              "topics": [
+                "engineering/computer/a"
+              ]
+            },
+            {
+              "unit": "II-B",
+              "ne": "खण्ड ख: प्रोग्रामिङ, डाटा स्ट्रक्चर, सफ्टवेयर इन्जिनियरिङ, डाटाबेस र अपरेटिङ सिस्टम",
+              "en": "Section B: programming, data structures, software engineering, databases and operating systems",
+              "pick": 18,
+              "topics": [
+                "engineering/computer/b"
+              ]
+            },
+            {
+              "unit": "II-C",
+              "ne": "खण्ड ग: आर्टिफिसियल इन्टेलिजेन्स, थ्योरी अफ कम्प्युटेसन, कम्पाइलर, ग्राफिक्स र नयाँ प्रविधि",
+              "en": "Section C: AI, theory of computation, compilers, graphics and emerging technology",
+              "pick": 15,
+              "topics": [
+                "engineering/computer/c"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "written",
+          "ne": "प्राविधिक विषय (द्वितीय पत्र)",
+          "en": "Technical subject (Paper II)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 2,
+              "marks": 5
+            },
+            {
+              "questions": 7,
+              "marks": 10
+            },
+            {
+              "questions": 1,
+              "marks": 20
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1, scheme table"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण",
+      "en": "Stage II",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "सामूहिक परीक्षण (सामूहिक छलफल)",
+          "en": "Group test (group discussion)",
+          "full": 10,
+          "minutes": 30,
+          "cite": {
+            "scheme": "p. 1, stage II table"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1, stage II table"
+          }
+        }
+      ]
+    }
+  ]
+}

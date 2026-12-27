@@ -1,0 +1,257 @@
+{
+  "slug": "psc-nayab-subba",
+  "commission": "psc",
+  "service": {
+    "ne": "न्याय, परराष्ट्र, प्रशासन, लेखापरीक्षण र संसद सेवा (संयुक्त)",
+    "en": "Justice, Foreign Affairs, Administration, Audit and Parliament services (joint)"
+  },
+  "level": {
+    "ne": "राजपत्र अनङ्कित प्रथम श्रेणी",
+    "en": "Non-gazetted first class"
+  },
+  "post": {
+    "ne": "नायब सुब्बा वा सो सरह",
+    "en": "Nayab Subba or equivalent"
+  },
+  "syllabus": {
+    "pscCourse": 669,
+    "pdf": "https://psc.gov.np/site_uploads/course/2024072511021066a230b2d30f6.pdf",
+    "sha256": "50afa57cbefb94aba8b6abf920097fded0090777382eb339475a76a21b3fd680",
+    "from": {
+      "ne": "आ.व. २०८१/८२ को विज्ञापनदेखि",
+      "en": "From FY 2081/82 advertisements"
+    },
+    "checkedOn": "2026-12-27"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: प्रारम्भिक परीक्षा",
+      "en": "Stage I: preliminary examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "सामान्य ज्ञान र सामान्य बौद्धिक परीक्षण",
+          "en": "General knowledge and general mental ability",
+          "full": 100,
+          "pass": 45,
+          "minutes": 45,
+          "questions": 50,
+          "marks": 2,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1, table 1",
+            "pass": "p. 2, note 10",
+            "negative": "p. 2, note 5",
+            "law": "p. 2, note 9",
+            "sections": "p. 4, table"
+          },
+          "sections": [
+            {
+              "unit": "1.1",
+              "ne": "ब्रह्माण्ड र सौर्यमण्डल",
+              "en": "The universe and the solar system",
+              "pick": 1,
+              "topics": [
+                "geo/solar"
+              ]
+            },
+            {
+              "unit": "1.2",
+              "ne": "विश्वको भूगोल",
+              "en": "World geography",
+              "pick": 2,
+              "topics": [
+                "geo/world"
+              ]
+            },
+            {
+              "unit": "1.3",
+              "ne": "नेपालको भूगोल",
+              "en": "Geography of Nepal",
+              "pick": 4,
+              "topics": [
+                "geo/nepal"
+              ]
+            },
+            {
+              "unit": "1.4",
+              "ne": "विश्वको इतिहास",
+              "en": "World history",
+              "pick": 1,
+              "topics": [
+                "history/world"
+              ]
+            },
+            {
+              "unit": "1.5",
+              "ne": "नेपालको इतिहास",
+              "en": "History of Nepal",
+              "pick": 2,
+              "topics": [
+                "history/nepal"
+              ]
+            },
+            {
+              "unit": "1.6",
+              "ne": "नेपालको सामाजिक एवं सांस्कृतिक अवस्था",
+              "en": "Nepal's society and culture",
+              "pick": 4,
+              "topics": [
+                "society/nepal"
+              ]
+            },
+            {
+              "unit": "1.7",
+              "ne": "नेपालको आर्थिक अवस्था",
+              "en": "Nepal's economy",
+              "pick": 3,
+              "topics": [
+                "economy/nepal"
+              ]
+            },
+            {
+              "unit": "1.8",
+              "ne": "विज्ञान प्रविधि र स्वास्थ्य",
+              "en": "Science, technology and health",
+              "pick": 3,
+              "topics": [
+                "science",
+                "health/public"
+              ]
+            },
+            {
+              "unit": "1.9",
+              "ne": "पारिस्थितिक पद्धति र वातावरण",
+              "en": "Ecosystems and the environment",
+              "pick": 3,
+              "topics": [
+                "environment"
+              ]
+            },
+            {
+              "unit": "1.10",
+              "ne": "अन्तर्राष्ट्रिय सम्बन्ध तथा संघ/संस्था",
+              "en": "International relations and organisations",
+              "pick": 2,
+              "topics": [
+                "world/organisations"
+              ]
+            },
+            {
+              "unit": "1.11",
+              "ne": "समसामयिक घटना",
+              "en": "Current affairs",
+              "pick": 5,
+              "topics": [
+                "current"
+              ]
+            },
+            {
+              "unit": "2.1",
+              "ne": "शाब्दिक तार्किक परीक्षण",
+              "en": "Verbal reasoning",
+              "pick": 6,
+              "topics": [
+                "skills/analogy",
+                "skills/classification",
+                "skills/coding",
+                "skills/direction",
+                "skills/analytical",
+                "skills/instructions"
+              ]
+            },
+            {
+              "unit": "2.2",
+              "ne": "मात्रात्मक तार्किक परीक्षण",
+              "en": "Quantitative reasoning",
+              "pick": 8,
+              "topics": [
+                "skills/numerical",
+                "skills/completion",
+                "skills/verification",
+                "skills/filing"
+              ]
+            },
+            {
+              "unit": "2.3",
+              "ne": "अशाब्दिक तार्किक परीक्षण",
+              "en": "Non-verbal reasoning",
+              "pick": 6,
+              "topics": [
+                "skills/spatial"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण: मूल परीक्षा",
+      "en": "Stage II: main examination",
+      "papers": [
+        {
+          "type": "written",
+          "ne": "समसामयिक अध्ययन र सार्वजनिक सेवा व्यवस्थापन",
+          "en": "Contemporary studies and public service management",
+          "full": 100,
+          "pass": 40,
+          "minutes": 150,
+          "parts": [
+            {
+              "questions": 14,
+              "marks": 5
+            },
+            {
+              "questions": 3,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1, table 2"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "सेवा–समूह सम्बन्धी विषय",
+          "en": "Service or group subject",
+          "full": 100,
+          "pass": 40,
+          "minutes": 150,
+          "parts": [],
+          "varies": {
+            "ne": "प्रश्न सेवा–समूहको पाठ्यक्रमअनुसार",
+            "en": "questions as each service's syllabus sets"
+          },
+          "cite": {
+            "scheme": "p. 1, table 2"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "अन्तिम चरण",
+      "en": "Final stage",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "कम्प्युटर सीप परीक्षण",
+          "en": "Computer skill test",
+          "full": 10,
+          "minutes": 15,
+          "cite": {
+            "scheme": "p. 1, table 3"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1, table 3"
+          }
+        }
+      ]
+    }
+  ]
+}

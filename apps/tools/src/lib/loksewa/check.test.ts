@@ -21,6 +21,11 @@ test("the schemes, as the syllabi print them", () => {
   assert.deepEqual(scheme("psc-kharidar"), [50, 2, 45, 45, 0.2, 15]);
   assert.deepEqual(scheme("madhesh-staff-nurse"), [50, 2, 45, 40, 0.2, 12]);
   assert.deepEqual(scheme("koshi-staff-nurse"), [50, 2, 45, 40, 0.2, 16]);
+  assert.deepEqual(scheme("psc-nayab-subba"), [50, 2, 45, 45, 0.2, 14]);
+  assert.deepEqual(scheme("psc-section-officer"), [100, 1, 90, 45, 0.2, 16]);
+  assert.deepEqual(scheme("psc-computer-engineer"), [100, 1, 90, 40, 0.2, 7]);
+  assert.deepEqual(scheme("psc-civil-engineer"), [100, 1, 90, 40, 0.2, 14]);
+  assert.deepEqual(scheme("psc-electrical-engineer"), [100, 1, 90, 40, 0.2, 14]);
 });
 
 test("an exam that breaks a rule is named", () => {
@@ -34,6 +39,7 @@ test("an exam that breaks a rule is named", () => {
   assert.match(broken((_, p) => delete p.cite.negative), /no cite for negative/);
   assert.match(broken((_, p) => (p.sections[0].topics = ["nothing"])), /unknown topic nothing/);
   assert.match(broken((_, p) => (p.sections[1].unit = "1")), /listed twice/);
+  assert.match(broken((_, p) => p.sections[1].topics.push("geo/solar")), /topic geo\/solar is in more than one unit/);
   assert.match(broken((e) => (e.commission = "xyz")), /unknown commission/);
   assert.match(broken((e) => (e.syllabus.pdf = "https://example.com/gov.np/a.pdf")), /not on a gov.np site/);
   assert.match(broken((e) => ((e.stages[1].papers[0] as { full: number }).full = 90)), /do not add up to 90/);

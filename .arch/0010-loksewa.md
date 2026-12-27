@@ -222,6 +222,32 @@ English pages sit under `/loksewa/en/…`, as with `/license/en/…`.
 | `/loksewa/topic/governance/constitution` | a topic's questions |
 | `/loksewa/q/1042-right-to-live-with-dignity` | one question |
 
+## Five more federal exams (2026-12-27)
+
+Once psc.gov.np could be reached from the workspace, these were read from
+the commission's own syllabus PDFs (the scheme and Paper I file of each
+course; sha256 in each exam file):
+
+| Exam | Course | Paper I | Units |
+|---|---|---|---|
+| Nayab Subba | 669 | 50 × 2, 45 min, pass 45 | GK 1.1–1.11 (30), mental ability 2.1–2.3 (20) |
+| Section Officer | 670 | 100 × 1, 90 min, pass 45 | awareness 1.1–1.8 (50), aptitude 2.1–2.5 (30), English 3.1–3.3 (20) |
+| Computer Engineer | 569 | 100 × 1, 90 min, pass 40 | awareness 25, reasoning 9+8+8, technical sections A/B/C 17/18/15 |
+| Civil Engineer (building and architecture) | 576 | 100 × 1, 90 min, pass 40 | awareness 25, reasoning 9+8+8, 10 technical units by their marks |
+| Electrical Engineer | 578 | 100 × 1, 90 min, pass 40 | awareness 25, reasoning 9+8+8, 10 technical units at 10% each |
+
+- The engineers' awareness unit (25) prints no split by sub-unit, so it is one
+  unit over its topics; its constitution is Parts 1–5, as written.
+- New topics with no questions yet: non-verbal and spatial reasoning, data
+  interpretation, three English ones, and one per technical unit. The 37
+  engineering questions keep their topics (`engineering/civil` and so on),
+  so they are in no exam yet; moving each into its unit is a question change
+  for the owner to review.
+- A written paper that differs by service (Nayab Subba's Paper III, Section
+  Officer's English paper) says so (`varies`) in place of its parts.
+- A topic may sit in only one unit of a paper (the check fails otherwise),
+  since a question joins every unit that lists its topic.
+
 ## How the pages are laid out (2026-12-27)
 
 The owner found the pages confusing, and asked for them to be clear, with
