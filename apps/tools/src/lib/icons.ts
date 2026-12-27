@@ -1,10 +1,11 @@
 /**
- * The home page's icons: one small line drawing per tool, per calendar page,
- * per group and per sister site, drawn on a 24-unit square in the text's own
+ * The home page's icons: one small line drawing per tool, per calendar page
+ * and per group, drawn on a 24-unit square in the text's own
  * colour (stroke="currentColor"), so they follow the light and dark themes.
  * The page holds each once, as a <symbol> in a hidden sprite, and every row
  * points at its symbol with <use>. They are decoration: the text beside each
- * one says what it is, so every icon is aria-hidden.
+ * one says what it is, so every icon is aria-hidden. The sister sites show
+ * their own logos instead, from public/sites/.
  *
  * Keys are a tool's slug, a group's id, or a name below for the rows that are
  * not tools. The build fails on a tool or group with no icon.
@@ -70,10 +71,6 @@ export const icons: Record<string, string> = {
   // The North Indian kundali chart itself: a square, its diagonals and a diamond.
   kundali: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/>',
 
-  // Sister sites.
-  kharchapana: '<path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15v13H5a2 2 0 0 1-2-2V5"/><path d="M16 13.5h.01"/>',
-  wishparcel: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 7 4 7 6s3 2 5 2 5 0 5-2-3-2-5 2"/>',
-  landscapes: '<path d="M2 20L9 7l4 7 2-3 7 9z"/>',
 };
 
 for (const key of [...tools.map((t) => t.slug), ...groups.map((g) => g.id)]) {

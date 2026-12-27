@@ -65,6 +65,11 @@ const t = en
 interface Row {
   /** Its key in lib/icons.ts. */
   icon: string;
+  /**
+   * A sister site's own logo, taken from its site, in public/sites/: drawn as
+   * it is, or, with mask, in the text's colour (a white-on-clear logo).
+   */
+  logo?: { src: string; mask?: boolean };
   href: string;
   name: string;
   note: string;
@@ -103,7 +108,8 @@ calendar.push({
 });
 /** Our sister site: spending, the one money job no tool here does. */
 const kharchapana: Row = {
-  icon: "kharchapana",
+  icon: "sites",
+  logo: { src: "/sites/kharchapana.png" },
   href: en ? "https://kharchapana.com/" : "https://kharchapana.com/ne/",
   name: en ? "KharchaPana" : "खर्चपाना",
   note: en ? "Track your spending and budget, at kharchapana.com" : "खर्च र बजेटको हिसाब, kharchapana.com मा",
@@ -111,7 +117,8 @@ const kharchapana: Row = {
 };
 /** And another: digital wishes, for the birthdays and weddings of everyday life. Its site is in English only. */
 const wishparcel: Row = {
-  icon: "wishparcel",
+  icon: "sites",
+  logo: { src: "/sites/wishparcel.png" },
   href: "https://wishparcel.com/",
   name: "WishParcel",
   note: en ? "Send digital wishes that open on the day, at wishparcel.com" : "जन्मदिन र विवाहमा डिजिटल शुभकामना पठाउनुहोस्, wishparcel.com मा",
@@ -119,7 +126,8 @@ const wishparcel: Row = {
 };
 /** And a guide to the country itself: treks, regions and seasons. In English only. */
 const landscapes: Row = {
-  icon: "landscapes",
+  icon: "sites",
+  logo: { src: "/sites/landscapes.png", mask: true },
   href: "https://landscapesofnepal.com/",
   name: "Landscapes of Nepal",
   note: en ? "Trekking and travel guides: places, regions and seasons, at landscapesofnepal.com" : "ट्रेकिङ र घुमफिरका गन्तव्य, क्षेत्र र मौसमको जानकारी, landscapesofnepal.com मा",
@@ -150,7 +158,7 @@ const cards: Card[] = groups.map((g) => ({
 cards.push({ id: "sites", name: t.sites, rows: [kharchapana, wishparcel, landscapes] });
 /** The calendar's card is first, and has its own hue: the sindoor red. */
 const patroHue = 4;
-const used = new Set(["patro", ...cards.map((c) => c.id), ...calendar.map((r) => r.icon), ...cards.flatMap((c) => c.rows.map((r) => r.icon))]);
+const used = new Set(["patro", ...cards.map((c) => c.id), ...calendar.map((r) => r.icon), ...cards.flatMap((c) => c.rows.filter((r) => !r.logo).map((r) => r.icon))]);
 for (const name of used) if (!icons[name]) throw new Error(`home: no icon "${name}"`);
 const url = SITE + homeHref(lang);
 // The site's name in search results (WebSite), and who stands behind it.
@@ -235,7 +243,20 @@ const jsonLd = [
             <section class={c.hue === undefined ? "card plain" : "card"} id={c.id} data-card aria-labelledby={`${c.id}-name`} style={c.hue === undefined ? undefined : `--h:${c.hue}`}>
               <h2 id={`${c.id}-name`}><svg class="i" aria-hidden="true" focusable="false"><use href={`#i-${c.id}`} /></svg>{c.name}</h2>
               <ul role="list">
-                {c.rows.map((r) => <li data-find={r.find}><a href={r.href}><span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span><span class="text"><b>{r.name}</b> <span>{r.note}</span></span></a></li>)}
+                {c.rows.map((r) => (
+                  <li data-find={r.find}>
+                    <a href={r.href}>
+                      {r.logo?.mask ? (
+                        <span class="tile logo mask" aria-hidden="true" style={`--logo:url(${r.logo.src})`} />
+                      ) : r.logo ? (
+                        <span class="tile logo" aria-hidden="true"><img src={r.logo.src} width="40" height="40" alt="" loading="lazy" decoding="async" /></span>
+                      ) : (
+                        <span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span>
+                      )}
+                      <span class="text"><b>{r.name}</b> <span>{r.note}</span></span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </section>
           ))
@@ -386,6 +407,11 @@ const jsonLd = [
   /* Each tool's icon on a tile of its group's tint, so a group reads as one at a glance. */
   .tile { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 10px; background: hsl(var(--h) var(--tile-s) var(--tile-l)); color: hsl(var(--h) var(--icon-s) var(--icon-l)); }
   .plain .tile { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
+  /* A sister site's own logo, at the tile's size; a white-on-clear one in the text's colour. */
+  .tile.logo, .plain .tile.logo { background: none; border: 0; border-radius: 0; }
+  .tile.logo img { display: block; width: 100%; height: 100%; }
+  .tile.mask { background: var(--ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+  .plain .tile.mask { background: var(--ink); }
   .text { min-width: 0; }
   li b { display: block; font-weight: 600; }
   li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
