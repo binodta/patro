@@ -6,6 +6,8 @@
  */
 import Base from "../../layouts/Base.astro";
 import Quiz, { type QuizConfig } from "../../components/Quiz.astro";
+import Kit from "./Kit.astro";
+import { areaOf } from "../../lib/loksewa/areas.ts";
 import { digits } from "../../lib/format.ts";
 import { bankOf, mockReady, objective } from "../../lib/loksewa/banks.ts";
 import { commissions, type Exam, type Paper } from "../../lib/loksewa/check.ts";
@@ -35,7 +37,21 @@ const t = en
   ? {
       title: `${exam.post.en} Loksewa Exam: Syllabus, Marks, Negative Marking, Practice | 400bc.com`,
       description: `${exam.post.en}, ${commission}: ${paper.questions} questions, ${paper.marks} marks each, ${paper.minutes} minutes, pass mark ${paper.pass}. Practice by unit; every answer explained.`,
-      practice: "Practise",
+      practice: "Choose how to practise",
+      trail: "Loksewa practice",
+      modes: {
+        daily: ["Today's 10", "Ten questions, the same for everyone today. Share your score with a link.", "10 questions · answers shown as you go"],
+        mock: ["Mock test", `The real paper, marked as the commission marks it, with the clock running.`, `${paper.questions} questions · ${paper.minutes} minutes`],
+        quick: ["Quick practice", "Twenty questions drawn from every unit.", "20 questions · answers shown as you go"],
+        mistakes: ["My mistakes", "The questions you got wrong, kept on this phone until you get them right.", "Saved on this phone"],
+      },
+      begin: "Start",
+      locked: "Opens when every unit has enough questions",
+      unitsNote: "Practise one unit of the syllabus at a time. The number is how many the real paper asks from it.",
+      inExam: (n: number) => `${n} in the exam`,
+      pool: (n: number) => (n ? `${n} questions here` : "No questions yet"),
+      unitLabel: (u: string) => `Unit ${u}`,
+      rules: "Rules of the paper",
       mock: `Mock test: ${paper.questions} questions, ${paper.minutes} minutes`,
       quick: "Quick practice: 20 questions",
       daily: "Today's 10",
@@ -81,7 +97,21 @@ const t = en
   : {
       title: `${exam.post.ne} लोक सेवा परीक्षा: पाठ्यक्रम र अभ्यास | ${exam.post.en} Loksewa`,
       description: `${exam.post.ne}, ${commission}: ${d(paper.minutes)} मिनेटमा ${d(paper.marks)} अङ्कका ${d(paper.questions)} प्रश्न, उत्तीर्णाङ्क ${d(paper.pass)}। पाठ्यक्रमका एकाइअनुसार अभ्यास, हरेक उत्तर कारणसहित।`,
-      practice: "अभ्यास",
+      practice: "कसरी अभ्यास गर्ने, छान्नुहोस्",
+      trail: "लोक सेवा तयारी",
+      modes: {
+        daily: ["आजका १०", "आज सबैका लागि उही दस प्रश्न। आफ्नो अङ्क लिङ्कमार्फत पठाउनुहोस्।", "१० प्रश्न · हरेक उत्तर तुरुन्तै"],
+        mock: ["नमुना परीक्षा", "असली पत्रजस्तै, घडी चलाएर, आयोगकै तरिकाले अङ्क।", `${d(paper.questions)} प्रश्न · ${d(paper.minutes)} मिनेट`],
+        quick: ["छोटो अभ्यास", "सबै एकाइबाट २० प्रश्न।", "२० प्रश्न · हरेक उत्तर तुरुन्तै"],
+        mistakes: ["मेरा गल्ती", "गलत भएका प्रश्न, सही नहुन्जेल यही फोनमा।", "यही फोनमा राखिएका"],
+      },
+      begin: "सुरु गर्नुहोस्",
+      locked: "हरेक एकाइमा पुग्ने प्रश्न भएपछि खुल्छ",
+      unitsNote: "पाठ्यक्रमको एक एकाइको मात्र अभ्यास गर्नुहोस्। अङ्क भनेको असली पत्रमा त्यो एकाइबाट सोधिने प्रश्नको सङ्ख्या हो।",
+      inExam: (n: number) => `परीक्षामा ${d(n)}`,
+      pool: (n: number) => (n ? `यहाँ ${d(n)} प्रश्न` : "अहिले प्रश्न छैनन्"),
+      unitLabel: (u: string) => `एकाइ ${d(u)}`,
+      rules: "पत्रका नियम",
       mock: `नमुना परीक्षा: ${d(paper.questions)} प्रश्न, ${d(paper.minutes)} मिनेट`,
       quick: "छोटो अभ्यास: २० प्रश्न",
       daily: "आजका १०",
@@ -146,127 +176,322 @@ const crumbs = {
 ---
 
 <Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
-  <h1>{name}</h1>
+  <Kit use={["exam", "daily", "mock", "quick", "mistakes", "lock", "arrow", "syllabus", "read", ...paper.sections.map((s) => areaOf(s.topics[0]).id), ...mine.map((x) => areaOf(x.id).id)]} />
+  <ol class="ls-trail">
+    <li><a href={href("loksewa", lang)}>{t.trail}</a></li>
+    <li aria-current="page">{exam.post[lang]}</li>
+  </ol>
+  <div class="ls-head" style="--h:320">
+    <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-exam" /></svg></span>
+    <h1>{name}</h1>
+  </div>
   <p class="intro">{commission}{en ? ". " : "। "}{exam.service[lang]}{en ? "." : "।"}</p>
+  <ul class="ls-facts">
+    <li><b>{t.marksValue}</b></li>
+    <li>{t.minutes(paper.minutes)}</li>
+    <li>{t.pass} <b>{d(paper.pass)}</b></li>
+    <li>{t.wrong} <b>−{d(lost)}</b></li>
+  </ul>
 
   {total === 0 && <p>{t.soon}</p>}
 
   <div data-menu>
     {total > 0 && (
-      <div class="modes">
-        {mock && <button class="button" type="button" data-start="mock">{t.mock}</button>}
-        <button class:list={["button", { quiet: mock }]} type="button" data-start="daily">{t.daily}</button>
-        {total >= 20 && <button class="button quiet" type="button" data-start="quick">{t.quick}</button>}
-        <button class="button quiet" type="button" data-start="mistakes">{t.mistakes}<span data-count></span></button>
-      </div>
-    )}
-    {total > 0 && !mock && <p class="note">{t.noMock}</p>}
-    {total > 0 && (
-      <details class="how">
-        <summary>{t.howTitle}</summary>
-        <ul>{t.how.map((line) => <li>{line}</li>)}</ul>
-      </details>
+      <section aria-labelledby="modes">
+        <h2 id="modes">{t.practice}</h2>
+        <ul class="ls-grid modes">
+          <li class="mode ls-card main" style="--h:42">
+            <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-daily" /></svg></span>
+            <b>{t.modes.daily[0]}</b>
+            <span class="what">{t.modes.daily[1]}</span>
+            <span class="meta">{t.modes.daily[2]}</span>
+            <button class="button" type="button" data-start="daily" data-title={t.modes.daily[0]} aria-label={`${t.begin}: ${t.modes.daily[0]}`}>{t.begin}</button>
+          </li>
+          <li class:list={["mode ls-card", { off: !mock }]} style="--h:215">
+            <span class="tile" aria-hidden="true"><svg class="i"><use href={mock ? "#ls-mock" : "#ls-lock"} /></svg></span>
+            <b>{t.modes.mock[0]}</b>
+            <span class="what">{t.modes.mock[1]}</span>
+            <span class="meta">{t.modes.mock[2]}</span>
+            {mock ? <button class="button quiet" type="button" data-start="mock" data-title={t.modes.mock[0]} aria-label={`${t.begin}: ${t.modes.mock[0]}`}>{t.begin}</button> : <span class="lock">{t.locked}</span>}
+          </li>
+          {total >= 20 && (
+            <li class="mode ls-card" style="--h:145">
+              <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-quick" /></svg></span>
+              <b>{t.modes.quick[0]}</b>
+              <span class="what">{t.modes.quick[1]}</span>
+              <span class="meta">{t.modes.quick[2]}</span>
+              <button class="button quiet" type="button" data-start="quick" data-title={t.modes.quick[0]} aria-label={`${t.begin}: ${t.modes.quick[0]}`}>{t.begin}</button>
+            </li>
+          )}
+          <li class="mode ls-card" style="--h:4" id="mistakes">
+            <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-mistakes" /></svg></span>
+            <b>{t.modes.mistakes[0]} <span class="ls-badge" data-count="badge" hidden></span></b>
+            <span class="what">{t.modes.mistakes[1]}</span>
+            <span class="meta">{t.modes.mistakes[2]}</span>
+            <button class="button quiet" type="button" data-start="mistakes" data-title={t.modes.mistakes[0]} aria-label={`${t.begin}: ${t.modes.mistakes[0]}`}>{t.begin}</button>
+          </li>
+        </ul>
+        {!mock && <p class="note">{t.noMock}</p>}
+      </section>
     )}
 
-    <h2>{t.scheme}</h2>
-    <p>{paper[lang]}</p>
-    <table>
-      <tbody>
-        <tr><th scope="row">{t.marks}</th><td>{t.marksValue}</td><td class="note">{t.cite}: {where(paper.cite.scheme!)}</td></tr>
-        <tr><th scope="row">{t.time}</th><td>{t.minutes(paper.minutes)}</td><td class="note">{t.cite}: {where(paper.cite.scheme!)}</td></tr>
-        <tr><th scope="row">{t.pass}</th><td>{d(paper.pass)}</td><td class="note">{t.cite}: {where(paper.cite.pass!)}</td></tr>
-        <tr><th scope="row">{t.wrong}</th><td>{t.wrongValue}</td><td class="note">{t.cite}: {where(paper.cite.negative!)}</td></tr>
-        <tr><th scope="row">{t.blank}</th><td>{t.blankValue}</td><td class="note">{t.cite}: {where(paper.cite.negative!)}</td></tr>
-      </tbody>
-    </table>
-    <p class="note">{t.guess}</p>
-    <p class="note">{t.law} {t.cite}: {where(paper.cite.law!)}{en ? "." : "।"}</p>
+    <section aria-labelledby="units">
+      <h2 id="units">{t.units}</h2>
+      <p class="note lead">{t.unitsNote}</p>
+      <ol class="units">
+        {bank.sections.map((s, i) => {
+          const sec = paper.sections[i];
+          const a = areaOf(sec.topics[0]);
+          return (
+            <li class="unit ls-card" style={`--h:${a.hue}`}>
+              <span class="tile sm" aria-hidden="true"><svg class="i"><use href={`#ls-${a.id}`} /></svg></span>
+              <span class="body">
+                <span class="label">{t.unitLabel(sec.unit)} · {t.inExam(s.pick)}</span>
+                <b>{s[lang]}</b>
+                <span class="label">{t.pool(s.pool)}</span>
+                <span class="ls-meter" aria-hidden="true"><span style={`width:${Math.min(100, Math.round((s.pool / (3 * s.pick)) * 100))}%`}></span></span>
+              </span>
+              {s.pool > 0 && <button class="button quiet" type="button" data-start="subject" data-section={i} data-title={s[lang]} aria-label={`${t.start}: ${s[lang]}`}>{t.start}</button>}
+            </li>
+          );
+        })}
+      </ol>
+      <p class="note">{t.cite}: {where(paper.cite.sections!)}</p>
+    </section>
 
-    <h2>{t.units}</h2>
-    <table>
-      <thead><tr><th scope="col">{t.unit}</th><th scope="col">{t.count}</th><th scope="col">{t.here}</th></tr></thead>
-      <tbody>
-        {bank.sections.map((s, i) => (
-          <tr>
-            <th scope="row">{s[lang]}</th>
-            <td>{d(s.pick)}</td>
-            <td>{s.pool > 0 ? <button class="link" type="button" data-start="subject" data-section={i} aria-label={`${t.start}: ${s[lang]}`}>{t.start} ({d(s.pool)})</button> : d(0)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="note">{t.cite}: {where(paper.cite.sections!)}</p>
     {mine.length > 0 && (
-      <Fragment>
-        <h2>{t.topics}</h2>
-        <p class="more">{mine.map((x) => <a href={href("loksewa", lang, `/topic/${x.id}`)}>{x.name[lang]} ({d(x.questions.length)})</a>)}</p>
-      </Fragment>
-    )}
-
-    <h2>{t.all}</h2>
-    {exam.stages.map((s) => (
-      <section>
-        <h3>{s[lang]}</h3>
-        <ul>
-          {s.papers.map((p) => (
-            <li>{p[lang]}: {t.kinds[p.type]}{p.type === "written" && ` (${t.parts(p.parts)})`}, {t.full(p)}</li>
-          ))}
+      <section aria-labelledby="read">
+        <h2 id="read">{t.topics}</h2>
+        <ul class="chips">
+          {mine.map((x) => {
+            const a = areaOf(x.id);
+            return <li style={`--h:${a.hue}`}><a href={href("loksewa", lang, `/topic/${x.id}`)}><svg class="i" aria-hidden="true"><use href={`#ls-${a.id}`} /></svg>{x.name[lang]} <span class="n">{d(x.questions.length)}</span></a></li>;
+          })}
         </ul>
       </section>
-    ))}
-    <p class="more"><a href={exam.syllabus.pdf} rel="noopener">{t.syllabus}</a></p>
-    <p class="note">{t.from}: {exam.syllabus.from[lang]}</p>
+    )}
+
+    <section aria-labelledby="rules">
+      <h2 id="rules">{t.rules}</h2>
+      <p>{t.scheme}: {paper[lang]}</p>
+      <dl class="rules">
+        <div class="ls-card"><dt>{t.marks}</dt><dd>{t.marksValue}</dd><dd class="note">{t.cite}: {where(paper.cite.scheme!)}</dd></div>
+        <div class="ls-card"><dt>{t.time}</dt><dd>{t.minutes(paper.minutes)}</dd><dd class="note">{t.cite}: {where(paper.cite.scheme!)}</dd></div>
+        <div class="ls-card"><dt>{t.pass}</dt><dd>{d(paper.pass)}</dd><dd class="note">{t.cite}: {where(paper.cite.pass!)}</dd></div>
+        <div class="ls-card"><dt>{t.wrong}</dt><dd>{t.wrongValue}</dd><dd class="note">{t.cite}: {where(paper.cite.negative!)}</dd></div>
+        <div class="ls-card"><dt>{t.blank}</dt><dd>{t.blankValue}</dd><dd class="note">{t.cite}: {where(paper.cite.negative!)}</dd></div>
+      </dl>
+      <p class="note">{t.guess}</p>
+      <p class="note">{t.law} {t.cite}: {where(paper.cite.law!)}{en ? "." : "।"}</p>
+    </section>
+
+    <section aria-labelledby="all">
+      <h2 id="all">{t.all}</h2>
+      <ol class="stages">
+        {exam.stages.map((s) => (
+          <li>
+            <h3>{s[lang]}</h3>
+            <ul>
+              {s.papers.map((p) => (
+                <li>{p[lang]}: {t.kinds[p.type]}{p.type === "written" && ` (${t.parts(p.parts)})`}, {t.full(p)}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a class="pdf" href={exam.syllabus.pdf} rel="noopener"><svg class="i" aria-hidden="true"><use href="#ls-syllabus" /></svg>{t.syllabus}</a></p>
+      <p class="note">{t.from}: {exam.syllabus.from[lang]}</p>
+    </section>
   </div>
 
   {total > 0 && <Quiz lang={lang} config={config} />}
 </Base>
 
 <style>
+  .ls-head + .intro {
+    margin-top: 0.6rem;
+  }
+  .lead {
+    margin: -0.25rem 0 1rem;
+  }
   .modes {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  .mode {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.3rem;
+    padding: 1rem;
+  }
+  .mode.main {
+    border-color: var(--ink);
+  }
+  .mode b {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+  .what {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .mode .button,
+  .lock {
+    margin-top: auto;
+  }
+  .mode .button {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+  .mode.off {
+    background: transparent;
+    border-style: dashed;
+  }
+  .lock {
+    padding-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .units {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .unit {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.9rem;
+  }
+  .body {
+    flex: 1;
+    min-width: 0;
+  }
+  .body b {
+    display: block;
+    line-height: 1.35;
+  }
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .unit .button {
+    flex: none;
+    padding-inline: 1rem;
+  }
+  .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .more a {
-    display: block;
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+    background: var(--ls-card);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
   }
-  .how {
-    margin-top: 1rem;
+  .chips a:hover {
+    border-color: var(--ink);
   }
-  .how summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--ink);
+  .chips .i {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: hsl(var(--h) var(--icon-s) var(--icon-l));
   }
-  .how ul {
-    margin-top: 0.5rem;
+  .n {
+    min-width: 1.75rem;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.8rem;
+    text-align: center;
+    color: hsl(var(--h) var(--icon-s) var(--icon-l));
+    background: hsl(var(--h) var(--tile-s) var(--tile-l));
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rules {
     display: grid;
-    gap: 0.3rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 0.6rem;
+    margin: 1rem 0;
   }
-  tbody th {
+  .rules div {
+    padding: 0.75rem 0.9rem;
+  }
+  .rules dt {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .rules dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .rules dd.note {
     font-weight: 400;
+    font-size: 0.8rem;
+  }
+  .stages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: stage;
+  }
+  .stages > li {
+    position: relative;
+    padding: 0 0 1rem 2.25rem;
+    border-inline-start: 2px solid var(--rule);
+    margin-inline-start: 0.75rem;
+  }
+  .stages > li:last-child {
+    border-color: transparent;
+  }
+  .stages > li::before {
+    counter-increment: stage;
+    content: counter(stage);
+    position: absolute;
+    inset-inline-start: -0.8rem;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  :root[lang="ne"] .stages > li::before {
+    content: counter(stage, devanagari);
   }
   h3 {
-    margin: 1.25rem 0 0.25rem;
+    margin: 0 0 0.25rem;
     font-size: 1rem;
   }
-  ul {
+  .stages ul {
     margin: 0;
-    padding-inline-start: 1.25rem;
+    padding-inline-start: 1.1rem;
   }
-  .link {
-    min-height: 2.75rem;
-    margin-block: -0.6rem;
-    padding: 0;
-    font: inherit;
+  .pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-weight: 600;
-    color: var(--accent);
-    background: none;
-    border: 0;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    white-space: nowrap;
-    cursor: pointer;
   }
 </style>
