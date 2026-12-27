@@ -22,7 +22,7 @@ the order most readers need them: prices, photos and PDF, exams, Nepali
 writing, money, land and vehicles, everyday. The sister sites have a
 plain card of their own, last, each with its own logo, taken from its
 site and kept in `apps/tools/public/sites/` (96 px PNGs, loaded lazily;
-Landscapes of Nepal's white logo is a CSS mask in the text's colour). URLs, titles, descriptions and structured
+Landscapes of Nepal's white logo sits on a tile of the date card's ink, in both themes). URLs, titles, descriptions and structured
 data are unchanged, and every tool page builds byte for byte as before.
 The first view grows from about 11.7 to 14.7 KB gzipped.
 
