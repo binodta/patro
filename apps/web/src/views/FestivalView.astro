@@ -140,6 +140,15 @@ const heading = `${name} ${numeral(year, lang)}`;
       </tbody>
     </table>
   </section>
+  {
+    festival.slug === "new-year" && (
+      <p class="source">
+        <a href="https://wishparcel.com/blog/nepali-new-year-2084-wishes">
+          {en ? "Nepali New Year wishes to send, in Nepali and English, at wishparcel.com" : "नयाँ वर्षका शुभकामना सन्देश, wishparcel.com मा"}
+        </a>
+      </p>
+    )
+  }
   <p class="source">{t.festivalSource}</p>
 </Base>
 

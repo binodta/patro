@@ -133,7 +133,8 @@ const url = SITE + homeHref(lang);
 // The site's name in search results (WebSite), and who stands behind it.
 const jsonLd = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "400bc", alternateName: "400bc.com", url: `${SITE}/`, inLanguage: ["ne", "en"] },
-  { "@context": "https://schema.org", "@type": "Organization", name: "400bc", url: `${SITE}/`, logo: `${SITE}/calendar/favicon.svg` },
+  { "@context": "https://schema.org", "@type": "Organization", name: "400bc", url: `${SITE}/`, logo: `${SITE}/calendar/favicon.svg`,
+    founder: { "@type": "Person", "@id": "https://binodbomjan.com.np/#person", name: "Binod Tamang", url: "https://binodbomjan.com.np/" } },
 ];
 ---
 
