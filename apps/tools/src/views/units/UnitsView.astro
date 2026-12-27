@@ -1,6 +1,8 @@
 ---
 /** /units: tola, lal, pau, ser, dharni, man in grams; mana, pathi, muri in litres. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { amount, digits } from "../../lib/format.ts";
 import { toolLd } from "../../lib/seo.ts";
@@ -79,8 +81,10 @@ const value = (n: number) => digits(String(Number(n.toPrecision(6))), lang);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <form class="units" data-units data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <fieldset data-kind="weight">
       <legend>{t.weight}</legend>
@@ -123,6 +127,8 @@ const value = (n: number) => digits(String(Number(n.toPrecision(6))), lang);
       }
     </tbody>
   </table>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>
 </Base>

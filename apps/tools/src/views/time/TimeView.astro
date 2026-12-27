@@ -5,6 +5,8 @@
  * differences is right at build time and kept right by the script.
  */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { difference, offsetAt, PLACES } from "../../lib/daily/time.ts";
 import { digits } from "../../lib/format.ts";
@@ -60,8 +62,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <div class="result" data-time data-lang={lang} data-words={JSON.stringify({ tomorrow: t.tomorrow, yesterday: t.yesterday })}>
     <p class="note">{t.nepal}</p>
     <p class="big" data-nepal>&nbsp;</p>
@@ -80,6 +84,8 @@ const faq: [string, string][] = en
       }
     </tbody>
   </table>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

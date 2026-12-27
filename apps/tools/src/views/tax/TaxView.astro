@@ -1,6 +1,8 @@
 ---
 /** /tax: income tax on a salary at the 2083/84 rates, slab by slab. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import RatesYear from "../../components/RatesYear.astro";
 import Faq from "../../components/Faq.astro";
 import { digits, rupees } from "../../lib/format.ts";
@@ -82,8 +84,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <RatesYear fiscalYear={FISCAL_YEAR} lang={lang} />
   <form class="form" data-tax data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <label class="field">{t.income}<input name="income" inputmode="decimal" autocomplete="off" value={digits("1200000", lang)} /></label>
@@ -118,6 +122,8 @@ const faq: [string, string][] = en
       </tbody>
     </table>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.check}</p>
 </Base>

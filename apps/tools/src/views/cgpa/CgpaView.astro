@@ -1,6 +1,8 @@
 ---
 /** /cgpa: a university CGPA from each semester's GPA and credits. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { digits } from "../../lib/format.ts";
 import { toolLd } from "../../lib/seo.ts";
@@ -52,8 +54,10 @@ const n = (x: number) => digits(String(x), lang);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <form data-cgpa data-lang={lang} data-empty={t.empty} onsubmit="return false">
     <table class="terms">
       <thead><tr><th>{t.term}</th><th>{t.gpa}</th><th>{t.credit}</th></tr></thead>
@@ -72,6 +76,8 @@ const n = (x: number) => digits(String(x), lang);
     <dl class="rows"><div class="total"><dt>{t.result}</dt><dd data-cgpa-out>–</dd></div></dl>
     <p class="note" data-cgpa-note>{t.empty}</p>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

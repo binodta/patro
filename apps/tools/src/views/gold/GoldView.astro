@@ -1,6 +1,8 @@
 ---
 /** /gold: today's gold and silver rates from FENEGOSIDA, and what a weight costs. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import Guide from "../../components/Guide.astro";
 import { adDate, digits, money } from "../../lib/format.ts";
@@ -144,17 +146,19 @@ const guide = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro" data-gold-lang={lang}>
-    <span data-date-label hidden={!day}>{t.ratesFor} </span><strong data-date>{day ? adDate(day.date, lang) : t.noDate}</strong>
-  </p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro" data-gold-lang={lang}>
+      <span data-date-label hidden={!day}>{t.ratesFor} </span><strong data-date>{day ? adDate(day.date, lang) : t.noDate}</strong>
+    </p>
+  </ToolHead>
+  <div class="panel">
   <p class="error" data-stale hidden>{t.stale}</p>
   <div class="cards">
     {
       cards.map(([metal, unit, label]) => {
         const r = rate(metal, unit);
         return (
-          <div class={`card ${metal}`}>
+          <div class={`rate ${metal}`}>
             <p class="note">{label}</p>
             <p class="price">
               Rs <span data-rate={`${metal}-${unit}`}>{r ? money(r.today, lang) : "—"}</span>
@@ -178,6 +182,8 @@ const guide = en
   <p class="note">{t.calcNote}</p>
   <script type="application/json" data-gold-json set:html={JSON.stringify(day)} />
   <script type="application/json" data-gold-words set:html={JSON.stringify({ up: t.up, down: t.down, same: t.same, from: t.fromYesterday, ratesFor: t.ratesFor })} />
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Guide sections={guide} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>
@@ -194,12 +200,12 @@ const guide = en
     gap: 1rem;
     margin-top: 1.5rem;
   }
-  .card {
+  .rate {
     padding: 1rem 1.1rem;
     border: 1px solid var(--rule);
     border-radius: 12px;
   }
-  .card .note {
+  .rate .note {
     margin: 0;
   }
   .price {

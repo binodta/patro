@@ -1,6 +1,8 @@
 ---
 /** /nepali-numbers: digits between Devanagari (१२३) and Latin (123), both ways. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { toolLd } from "../../lib/seo.ts";
 import type { Locale } from "../../lib/site.ts";
@@ -42,8 +44,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <div class="pair" data-numbers>
     <label class="field">{t.nepali}<textarea name="ne" rows="4">२०८३ पुष ७, रु. १,२५,०००</textarea></label>
     <label class="field">{t.latin}<textarea name="en" rows="4">2083 पुष 7, रु. 1,25,000</textarea></label>
@@ -54,6 +58,8 @@ const faq: [string, string][] = en
     <tr>{[..."0123456789"].map((d) => <td>{d}</td>)}</tr>
   </table>
   <p class="more"><a href={href("words", lang)}>{t.words}</a></p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

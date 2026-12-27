@@ -1,0 +1,15 @@
+---
+/** One line icon from lib/icons.ts or lib/ui-icons.ts; decoration only, so hidden from screen readers. */
+import { icons } from "../lib/icons.ts";
+import { uiIcons } from "../lib/ui-icons.ts";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls } = Astro.props;
+const body = icons[name] ?? uiIcons[name];
+if (!body) throw new Error(`Icon: no icon "${name}"`);
+---
+
+<svg class:list={["i", cls]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={body} />
