@@ -1,12 +1,16 @@
-/** The home page's cards, in order. */
+/**
+ * The home page's cards, in order: what most readers come for first (today's
+ * rates, then the photo and PDF jobs that online forms ask for, then exams).
+ * `hue` tints the group's icons (an HSL hue; the page sets lightness per theme).
+ */
 export const groups = [
-  { id: "prices", ne: "आजको भाउ", en: "Today's prices" },
-  { id: "money", ne: "पैसा र कर", en: "Money and tax" },
-  { id: "home", ne: "घरजग्गा र सवारी", en: "Land, home and vehicles" },
-  { id: "writing", ne: "नेपाली लेखाइ", en: "Nepali writing" },
-  { id: "files", ne: "फोटो र PDF", en: "Photos and PDF" },
-  { id: "exams", ne: "परीक्षा र पढाइ", en: "Exams and study" },
-  { id: "daily", ne: "दैनिक जीवन", en: "Everyday life" },
+  { id: "prices", ne: "आजको भाउ", en: "Today's prices", hue: 42 },
+  { id: "files", ne: "फोटो र PDF", en: "Photos and PDF", hue: 185 },
+  { id: "exams", ne: "परीक्षा र पढाइ", en: "Exams and study", hue: 320 },
+  { id: "writing", ne: "नेपाली लेखाइ", en: "Nepali writing", hue: 265 },
+  { id: "money", ne: "पैसा र कर", en: "Money and tax", hue: 145 },
+  { id: "home", ne: "घरजग्गा र सवारी", en: "Land, home and vehicles", hue: 215 },
+  { id: "daily", ne: "दैनिक जीवन", en: "Everyday life", hue: 95 },
 ] as const;
 export type GroupId = (typeof groups)[number]["id"];
 
