@@ -43,6 +43,7 @@ const t = en
         daily: ["Today's 10", "Ten questions, the same for everyone today. Share your score with a link.", "10 questions · answers shown as you go"],
         mock: ["Mock test", `The real paper, marked as the commission marks it, with the clock running.`, `${paper.questions} questions · ${paper.minutes} minutes`],
         quick: ["Quick practice", "Twenty questions drawn from every unit.", "20 questions · answers shown as you go"],
+        timed: ["Timed test", "Twenty questions like the exam: a clock, the question list, mark for review, and answers at the end.", `20 questions · ${Math.max(5, Math.round((paper.minutes * 20) / paper.questions))} minutes`],
         mistakes: ["My mistakes", "The questions you got wrong, kept on this phone until you get them right.", "Saved on this phone"],
       },
       begin: "Start",
@@ -103,6 +104,7 @@ const t = en
         daily: ["आजका १०", "आज सबैका लागि उही दस प्रश्न। आफ्नो अङ्क लिङ्कमार्फत पठाउनुहोस्।", "१० प्रश्न · हरेक उत्तर तुरुन्तै"],
         mock: ["नमुना परीक्षा", "असली पत्रजस्तै, घडी चलाएर, आयोगकै तरिकाले अङ्क।", `${d(paper.questions)} प्रश्न · ${d(paper.minutes)} मिनेट`],
         quick: ["छोटो अभ्यास", "सबै एकाइबाट २० प्रश्न।", "२० प्रश्न · हरेक उत्तर तुरुन्तै"],
+        timed: ["समय तोकिएको परीक्षा", "परीक्षाजस्तै २० प्रश्न: घडी, प्रश्नसूची, फेरि हेर्ने चिनो, र उत्तर अन्त्यमा।", `२० प्रश्न · ${d(Math.max(5, Math.round((paper.minutes * 20) / paper.questions)))} मिनेट`],
         mistakes: ["मेरा गल्ती", "गलत भएका प्रश्न, सही नहुन्जेल यही फोनमा।", "यही फोनमा राखिएका"],
       },
       begin: "सुरु गर्नुहोस्",
@@ -214,6 +216,15 @@ const crumbs = {
             <span class="meta">{t.modes.mock[2]}</span>
             {mock ? <button class="button quiet" type="button" data-start="mock" data-title={t.modes.mock[0]} aria-label={`${t.begin}: ${t.modes.mock[0]}`}>{t.begin}</button> : <span class="lock">{t.locked}</span>}
           </li>
+          {total >= 20 && (
+            <li class="mode ls-card" style="--h:265">
+              <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-mock" /></svg></span>
+              <b>{t.modes.timed[0]}</b>
+              <span class="what">{t.modes.timed[1]}</span>
+              <span class="meta">{t.modes.timed[2]}</span>
+              <button class="button quiet" type="button" data-start="timed" data-title={t.modes.timed[0]} aria-label={`${t.begin}: ${t.modes.timed[0]}`}>{t.begin}</button>
+            </li>
+          )}
           {total >= 20 && (
             <li class="mode ls-card" style="--h:145">
               <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-quick" /></svg></span>

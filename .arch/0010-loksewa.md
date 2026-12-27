@@ -266,6 +266,10 @@ the GRE and the GED. What they share, and what the mock now does:
   the second tap that ended a mock before.
 - Practice keeps showing each answer at once; the exam's hint line says
   which kind of test it is.
+- A timed test, beside practice, so the exam style can be used before a
+  mock opens: 20 questions drawn as the paper is, in the paper's own pace
+  of time (Kharidar: 45 minutes for 50, so 18 for 20), with no pass mark,
+  since it is not the whole paper.
 
 
 ## Decisions

@@ -4,7 +4,7 @@
  * .arch/0010): a question at a time, the answer with its reason, the timer,
  * the result, the list to look at again, and sharing. The page around it
  * draws the menu: an element with [data-menu], whose [data-start] buttons
- * name a mode (mock, quick, daily, subject, mistakes), and radios named
+ * name a mode (mock, timed, quick, daily, subject, mistakes), and radios named
  * "bank" if there is more than one.
  */
 import type { Locale } from "../lib/site.ts";
@@ -701,7 +701,7 @@ const t = lang === "en"
   import { digits } from "../lib/format.ts";
   import { daily, drill, paper, review, score, type Bank, type Question } from "../lib/quiz/quiz.ts";
 
-  type Mode = "mock" | "quick" | "daily" | "subject" | "mistakes";
+  type Mode = "mock" | "timed" | "quick" | "daily" | "subject" | "mistakes";
   const T = JSON.parse(document.getElementById("quiz-text")!.textContent!) as Record<string, string> & { lang: "en" | "ne"; sections: string[]; bank?: string; st: Record<State, string>; rules: string[] };
   /** A question's state on the palette, as computer-based exams show it. */
   type State = "answered" | "marked" | "skipped" | "unseen" | "right" | "wrong" | "current";
@@ -783,7 +783,11 @@ const t = lang === "en"
   let tick = 0;
   let last: { mode: Mode; section: number; title: string } = { mode: "mock", section: 0, title: "" };
 
-  const instant = () => mode !== "mock";
+  /** Exam style: answers and marks at the end, with a clock. The mock is the
+   * whole paper; a timed test is 20 of its questions in its pace of time. */
+  const exam = (m: Mode = mode) => m === "mock" || m === "timed";
+  const instant = () => !exam();
+  let minutes = 0;
   const show = (part: "menu" | "quiz" | "result") => {
     menu.hidden = part !== "menu";
     quiz.hidden = part !== "quiz";
@@ -823,7 +827,7 @@ const t = lang === "en"
     questions =
       ids ? ids.flatMap((id) => bank.questions.find((q) => q.id === id) ?? [])
       : m === "mock" ? paper(bank, seed)
-      : m === "quick" ? paper(bank, seed, 20)
+      : m === "quick" || m === "timed" ? paper(bank, seed, 20)
       : m === "daily" ? daily(bank, nepalDay(Date.now()))
       : m === "subject" ? drill(bank, seed, { section })
       : drill(bank, seed, { ids: mistakes(bank.id) });
@@ -840,10 +844,12 @@ const t = lang === "en"
     marked = new Set();
     at = 0;
     clearInterval(tick);
-    timer.hidden = m !== "mock";
+    timer.hidden = !exam(m);
+    const full = bank.sections.reduce((n, x) => n + x.pick, 0);
+    minutes = m === "mock" ? bank.exam.minutes : Math.max(5, Math.round((bank.exam.minutes * questions.length) / full));
     timer.classList.remove("low");
-    $("[data-hint]").textContent = m === "mock" ? T.examHint : T.practiceHint;
-    $("[data-tools]").hidden = m !== "mock";
+    $("[data-hint]").textContent = exam(m) ? T.examHint : T.practiceHint;
+    $("[data-tools]").hidden = !exam(m);
     map.replaceChildren(
       ...questions.map((_, i) => {
         const li = document.createElement("li");
@@ -859,11 +865,12 @@ const t = lang === "en"
     palette.open = matchMedia("(min-width: 48rem)").matches;
     show("quiz");
     quiz.scrollIntoView({ block: "start" });
-    if (m === "mock") {
+    if (exam(m)) {
       // The rules first, as an exam hall reads them out; the clock starts on Start.
-      const v = { n: questions.length, m: bank.exam.minutes, marks: bank.exam.marks, neg: Math.round(bank.exam.marks * (bank.exam.negative ?? 0) * 100) / 100, pass: bank.exam.pass, max: questions.length * bank.exam.marks };
+      const v = { n: questions.length, m: minutes, marks: bank.exam.marks, neg: Math.round(bank.exam.marks * (bank.exam.negative ?? 0) * 100) / 100, pass: bank.exam.pass, max: questions.length * bank.exam.marks };
       $("[data-rules]").replaceChildren(
-        ...T.rules.filter((r, i) => i !== 1 || bank.exam.negative).map((r) => {
+        // A timed test is part of the paper, so the paper's pass mark is left out.
+        ...T.rules.filter((r, i) => (i !== 1 || bank.exam.negative) && (i !== 2 || m === "mock")).map((r) => {
           const li = document.createElement("li");
           li.textContent = fill(r, v);
           return li;
@@ -876,8 +883,8 @@ const t = lang === "en"
 
   /** The paper itself: for a mock, once the reader presses Start. */
   function begin() {
-    if (mode === "mock") {
-      ends = Date.now() + bank.exam.minutes * 60_000;
+    if (exam()) {
+      ends = Date.now() + minutes * 60_000;
       tick = window.setInterval(clock, 1000);
       clock();
     }
@@ -1083,7 +1090,7 @@ const t = lang === "en"
    * seen, as exam software does, so a stray tap cannot end it. Practice ends at once.
    */
   function end() {
-    if (mode !== "mock") return finish();
+    if (!exam()) return finish();
     const many = (x: State) => questions.filter((_, i) => stateOf(i).includes(x)).length;
     const row = (label: string, n: number) => {
       const div = document.createElement("div");
@@ -1120,7 +1127,7 @@ const t = lang === "en"
     clearInterval(tick);
     // In a mock test, as in the exam, a question left blank counts as wrong:
     // one the reader saw goes on the list of mistakes, one never reached does not.
-    save(bank.id, review(saved(bank.id), questions, mode === "mock" ? answers.map((a, i) => a ?? (seen.has(i) ? -1 : null)) : answers));
+    save(bank.id, review(saved(bank.id), questions, exam() ? answers.map((a, i) => a ?? (seen.has(i) ? -1 : null)) : answers));
     count();
     const whole = answers.every((a) => a !== null);
     if (instant()) {
@@ -1147,7 +1154,7 @@ const t = lang === "en"
       div.append(dt, dd);
       return div;
     };
-    $("[data-totals]").replaceChildren(...(graded ? [row(T.correct, `${d(s.correct)}/${d(s.total)}`), ...(bank.exam.negative ? [row(T.wrongs, `${d(s.wrong)} (−${d(Math.round(s.wrong * bank.exam.negative * bank.exam.marks * 100) / 100)})`)] : []), row(T.marks, `${d(s.marks)}/${d(s.max)}`, true)] : []));
+    $("[data-totals]").replaceChildren(...(graded || exam() ? [row(T.correct, `${d(s.correct)}/${d(s.total)}`), ...(bank.exam.negative ? [row(T.wrongs, `${d(s.wrong)} (−${d(Math.round(s.wrong * bank.exam.negative * bank.exam.marks * 100) / 100)})`)] : []), row(T.marks, `${d(s.marks)}/${d(s.max)}`, true)] : []));
     const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
     $("[data-ring]").style.setProperty("--p", String(pct));
     $("[data-pct]").textContent = `${d(pct)}%`;
