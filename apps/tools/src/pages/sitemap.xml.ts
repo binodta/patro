@@ -23,7 +23,7 @@ const extra: Record<string, string[]> = {
 };
 
 /** A tool's view folder, where its name differs from the slug. */
-const views: Record<string, string> = { "nepali-numbers": "numbers", "nepali-date-words": "datewords" };
+const views: Record<string, string> = { "nepali-numbers": "numbers", "nepali-date-words": "datewords", "unicode-to-preeti": "preeti" };
 
 const app = "apps/tools/";
 /** The frame around every page: layouts, shared components and site.ts. */

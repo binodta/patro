@@ -57,6 +57,18 @@ export const howto: Record<string, Steps> = {
       "वर्षभरको कर, महिनाको कर र हरेक स्ल्याबले कति थप्छ हेर्नुहोस्।",
     ],
   },
+  salary: {
+    en: [
+      "Type your monthly basic salary and your other allowances, as your contract splits them.",
+      "Pick your retirement fund (SSF, or provident fund outside it), add any CIT and insurance, and tick the boxes that apply.",
+      "Read your take-home pay a month and a year, and what goes into your funds.",
+    ],
+    ne: [
+      "सम्झौताअनुसार मासिक आधारभूत तलब र अरू भत्ता लेख्नुहोस्।",
+      "आफ्नो अवकाश कोष (एसएसएफ, वा त्यसबाहिर सञ्चय कोष) छान्नुहोस्, नागरिक लगानी कोष र बीमा भए लेख्नुहोस्, र लाग्ने बाकसमा चिनो लगाउनुहोस्।",
+      "महिना र वर्षमा हातमा आउने तलब, र कोषमा जाने रकम हेर्नुहोस्।",
+    ],
+  },
   emi: {
     en: [
       "Type the loan amount in rupees.",
@@ -139,6 +151,18 @@ export const howto: Record<string, Steps> = {
       "पुरानो कागजात वा फाइलबाट प्रीति फन्टमा टाइप गरिएको पाठ कपी गर्नुहोस्।",
       "प्रीतिको बाकसमा टाँस्नुहोस्: युनिकोड तुरुन्तै आउँछ।",
       "युनिकोड कपी गर्नुहोस् थिचेर चाहिएको ठाउँमा टाँस्नुहोस्।",
+    ],
+  },
+  "unicode-to-preeti": {
+    en: [
+      "Type Nepali in Unicode, or paste it from a phone, a website or a Word file.",
+      "Read the Preeti text in the right box: it changes as you type.",
+      "Tap Copy Preeti, paste it into your document and set its font to Preeti.",
+    ],
+    ne: [
+      "युनिकोडमा नेपाली लेख्नुहोस्, वा फोन, वेबसाइट वा वर्ड फाइलबाट टाँस्नुहोस्।",
+      "दायाँको बाकसमा प्रीतिको पाठ हेर्नुहोस्: लेख्दालेख्दै बदलिन्छ।",
+      "प्रीति कपी गर्नुहोस् थिचेर कागजातमा टाँस्नुहोस् र त्यसको फन्ट प्रीति राख्नुहोस्।",
     ],
   },
   unicode: {
