@@ -10,7 +10,7 @@ import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { privacyPage, related as relatedSlugs, tools, type Tool } from "../lib/tools.ts";
+import { privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -103,6 +103,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
         <a href={homeHref(lang)}>{c.home}</a>
         <a href={calendarHref(lang)}>{c.calendar}</a>
         {related.map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
+        {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
     </footer>

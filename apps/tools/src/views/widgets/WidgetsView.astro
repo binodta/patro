@@ -1,0 +1,190 @@
+---
+/**
+ * /widgets: today's Nepali date and gold price as widgets any site can paste
+ * (.arch/0018). Each shows itself live, with its language and colours to
+ * choose and the code to copy. The code is right without JavaScript too: it
+ * is the Nepali, follow-the-system version until a choice changes it.
+ */
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { widgetsPage } from "../../lib/tools.ts";
+import { WIDGET_KINDS, embedCode, embedPath, widgetSize, widgetTitle, type WidgetKind } from "../../lib/widgets/widgets.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const tool = widgetsPage;
+const t = en
+  ? {
+      title: "Free Nepali Date and Gold Price Widgets for Your Website | 400bc.com",
+      description: "Free widgets for any website: today's Nepali date (BS) with tithi, and today's gold and silver price in Nepal. Copy the code. No ads or tracking.",
+      h1: "Free widgets for your website",
+      intro: "Show today's Nepali date or today's gold price on your site. Copy the code into your page and the widget keeps itself up to date. Free, with no ads, tracking or sign-up.",
+      kinds: {
+        date: ["Today's Nepali date", "The BS date, weekday and AD date, with the tithi and any festival. It turns over at midnight in Nepal, for every visitor."],
+        gold: ["Today's gold and silver price", "Fine gold per tola and per 10 grams, and silver per tola, with the change from yesterday, as the Federation of Nepal Gold and Silver Dealers' Association publishes them."],
+      } as Record<WidgetKind, [string, string]>,
+      language: "Language",
+      ne: "Nepali",
+      enName: "English",
+      theme: "Colours",
+      auto: "Follow the visitor's device",
+      light: "Light",
+      dark: "Dark",
+      code: "Code to paste",
+      copy: "Copy the code",
+      copied: "Copied",
+      rulesTitle: "Using the widgets",
+      rules: [
+        "They are free on any site, including a business's. Keep the 400bc.com link under the widget as it is.",
+        "The widget is a small page from 400bc.com in a frame, so it never changes your site's look and cannot read your page.",
+        "It sets no cookies and has no ads or tracking. Your visitors' browsers ask 400bc.com for it, as for any page, under our privacy policy.",
+      ],
+      privacy: "privacy policy",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "वेबसाइटका लागि नेपाली मिति र सुनको भाउ विजेट | Free Widgets – 400bc",
+      description: "कुनै पनि वेबसाइटमा राख्न मिल्ने निःशुल्क विजेट: तिथिसहित आजको नेपाली मिति र आजको सुन चाँदीको भाउ। कोड कपी गर्नुहोस्। विज्ञापन र ट्र्याकिङ छैन।",
+      h1: "तपाईंको वेबसाइटका लागि निःशुल्क विजेट",
+      intro: "आफ्नो साइटमा आजको नेपाली मिति वा आजको सुनको भाउ देखाउनुहोस्। कोड आफ्नो पेजमा राख्नुहोस्, विजेट आफैं ताजा रहन्छ। निःशुल्क, विज्ञापन, ट्र्याकिङ र दर्ताबिना।",
+      kinds: {
+        date: ["आजको नेपाली मिति", "वि.सं. मिति, बार र ई.सं. मिति, तिथि र चाडपर्वसहित। नेपालको मध्यरातमा सबै पाठकका लागि बदलिन्छ।"],
+        gold: ["आजको सुन चाँदीको भाउ", "छापावाल सुन प्रति तोला र प्रति १० ग्राम, चाँदी प्रति तोला, हिजोभन्दा कति फरक सहित, नेपाल सुनचाँदी व्यवसायी महासंघले प्रकाशित गरेअनुसार।"],
+      } as Record<WidgetKind, [string, string]>,
+      language: "भाषा",
+      ne: "नेपाली",
+      enName: "English",
+      theme: "रङ",
+      auto: "पाठकको फोनअनुसार",
+      light: "उज्यालो",
+      dark: "अँध्यारो",
+      code: "राख्ने कोड",
+      copy: "कोड कपी गर्नुहोस्",
+      copied: "कपी भयो",
+      rulesTitle: "विजेट प्रयोग गर्दा",
+      rules: [
+        "कुनै पनि साइटमा, व्यवसायको साइटमा पनि, निःशुल्क राख्न सकिन्छ। विजेटमुनिको 400bc.com लिङ्क जस्ताको तस्तै राख्नुहोस्।",
+        "विजेट फ्रेमभित्र 400bc.com को सानो पेज हो, त्यसैले यसले तपाईंको साइटको रूप बदल्दैन र तपाईंको पेज पढ्न सक्दैन।",
+        "यसले कुकी राख्दैन, विज्ञापन र ट्र्याकिङ छैन। तपाईंका पाठकको ब्राउजरले अरू पेजजस्तै 400bc.com बाट यो माग्छ, हाम्रो गोपनीयता नीतिअनुसार।",
+      ],
+      privacy: "गोपनीयता नीति",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["How do I add a widget to WordPress or Blogger?", "In WordPress, add a Custom HTML block (or a Custom HTML widget in a sidebar) and paste the code. In Blogger, go to Layout, add an HTML/JavaScript gadget and paste the code."],
+      ["Does the widget slow my site down?", "No. It loads after your page, in its own frame, and is a few kilobytes. The date widget holds the coming weeks' dates, so it needs nothing more from us to stay right."],
+      ["Can I change its size?", "Yes. It fills the width you give it, up to the max-width in the code. Keep the height as it is so nothing is cut off."],
+    ]
+  : [
+      ["वर्डप्रेस वा ब्लगरमा विजेट कसरी राख्ने?", "वर्डप्रेसमा Custom HTML ब्लक (वा साइडबारमा Custom HTML विजेट) थपेर कोड राख्नुहोस्। ब्लगरमा Layout मा गएर HTML/JavaScript ग्याजेट थप्नुहोस् र कोड राख्नुहोस्।"],
+      ["विजेटले मेरो साइट ढिलो बनाउँछ?", "बनाउँदैन। यो तपाईंको पेजपछि आफ्नै फ्रेममा खुल्छ र केही किलोबाइट मात्र हो। मिति विजेटमा आउँदा हप्ताहरूका मिति हुन्छन्, त्यसैले सही रहन अरू केही माग्नु पर्दैन।"],
+      ["यसको आकार बदल्न मिल्छ?", "मिल्छ। कोडको max-width सम्म, तपाईंले दिएको चौडाइ भरिन्छ। केही नकाटियोस् भनेर उचाइ जस्ताको तस्तै राख्नुहोस्।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  {
+    WIDGET_KINDS.map((kind) => {
+      const { width, height } = widgetSize[kind];
+      return (
+        <section class="widget-card" data-widget={kind} data-lang={lang} aria-labelledby={`w-${kind}`}>
+          <h2 id={`w-${kind}`}>{t.kinds[kind][0]}</h2>
+          <p class="intro">{t.kinds[kind][1]}</p>
+          <div class="pair">
+            <div class="preview" style={`max-width:${width}px`}>
+              <iframe src={embedPath(kind, lang)} title={widgetTitle(kind, lang)} width={width} height={height} style={`height:${height}px`} loading="lazy" data-preview />
+            </div>
+            <div class="controls">
+              <div class="form">
+                <label class="field">
+                  {t.language}
+                  <select data-choose="lang">
+                    <option value="ne" selected={!en}>{t.ne}</option>
+                    <option value="en" selected={en}>{t.enName}</option>
+                  </select>
+                </label>
+                <label class="field">
+                  {t.theme}
+                  <select data-choose="theme">
+                    <option value="auto">{t.auto}</option>
+                    <option value="light">{t.light}</option>
+                    <option value="dark">{t.dark}</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field code">
+                {t.code}
+                <textarea id={`code-${kind}`} readonly spellcheck="false" data-code>{embedCode(kind, lang, "auto")}</textarea>
+              </label>
+              <button class="button" type="button" data-copy={`code-${kind}`} data-copied={t.copied} hidden>{t.copy}</button>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+  <h2>{t.rulesTitle}</h2>
+  <ul class="rules">
+    {t.rules.map((r) => <li>{r}</li>)}
+  </ul>
+  <p class="more"><a href={en ? "/privacy/en" : "/privacy"}>{t.privacy} →</a></p>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "../../scripts/copy.ts";
+  import "./widgets.ts";
+</script>
+
+<style>
+  .widget-card {
+    margin-top: 2.5rem;
+  }
+  .widget-card h2 {
+    margin-top: 0;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+  @media (max-width: 40rem) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .preview iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+  .controls .form {
+    margin-top: 0;
+  }
+  .code {
+    margin-top: 1rem;
+  }
+  .code textarea {
+    min-height: 8rem;
+    font: 0.8rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .controls .button {
+    margin-top: 0.75rem;
+  }
+  .rules {
+    padding-inline-start: 1.25rem;
+  }
+  .rules li + li {
+    margin-top: 0.4rem;
+  }
+</style>

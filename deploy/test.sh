@@ -71,6 +71,14 @@ check /land/nope            404 "$html" "text/html" "404"
 check /kundali/en           200 "$html" "text/html" "Trial version"
 check /privacy              200 "$html" "text/html" 'lang="ne"'
 check /privacy/en           200 "$html" "text/html" "no cookies of its own"
+# The widgets (.arch/0018): their page, and the embeds other sites frame.
+embed="public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400"
+check /widgets              200 "$html" "text/html" 'lang="ne"'
+check /widgets/en           200 "$html" "text/html" "embed/gold/en"
+check /embed/date           200 "$embed" "text/html" 'name="robots" content="noindex"'
+check /embed/date/en        200 "$embed" "text/html" 'lang="en"'
+check /embed/gold           200 "$embed" "text/html" "data-gold-embed"
+check /embed/gold/en        200 "$embed" "text/html" "400bc.com"
 # Every tool answers in both languages (.arch/0008).
 for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license kundali loksewa alerts; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
@@ -157,6 +165,17 @@ loc=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/calendar/20
 [[ $loc == 200 ]] || { echo "FAIL /calendar/2083/09 answered $loc"; fail=1; }
 enc=$(curl -s -H 'Accept-Encoding: gzip' -D - -o /dev/null "http://127.0.0.1:$port/calendar" | grep -i '^content-encoding:' | tr -d '\r' || true)
 [[ ${enc,,} == "content-encoding: gzip" ]] && echo "ok   gzip" || { echo "FAIL no gzip on /calendar"; fail=1; }
+# Only the embeds may be framed by other sites; every other page only by 400bc.com.
+frames() {
+  local path=$1 want=$2 got
+  got=$(curl -s -D - -o /dev/null "http://127.0.0.1:$port$path" | grep -i '^content-security-policy:' | cut -d' ' -f2- | tr -d '\r' || true)
+  if [[ $got == "$want" ]]; then echo "ok   frames $path"; else echo "FAIL frames $path: '$got' (want '$want')"; fail=1; fi
+}
+frames /embed/date    ""
+frames /embed/gold/en ""
+frames /widgets       "frame-ancestors 'self'"
+frames /calendar      "frame-ancestors 'self'"
+frames /gold          "frame-ancestors 'self'"
 nosniff=$(curl -s -D - -o /dev/null "http://127.0.0.1:$port/calendar/2099/01/01" | grep -ci '^x-content-type-options: nosniff' || true)
 [[ $nosniff == 1 ]] && echo "ok   nosniff" || { echo "FAIL no nosniff on a 404"; fail=1; }
 
