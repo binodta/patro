@@ -69,6 +69,9 @@ export const tools: Tool[] = [
 /** The privacy policy: a page in the tools' frame, not a tool, so not in the list. */
 export const privacyPage: Tool = { slug: "privacy", group: "daily", ne: "गोपनीयता", en: "Privacy", neNote: "", enNote: "" };
 
+/** Widgets for other sites to paste (.arch/0019): a page in the tools' frame, not a tool. */
+export const widgetsPage: Tool = { slug: "widgets", group: "daily", ne: "वेबसाइटका लागि विजेट", en: "Widgets for your website", neNote: "", enNote: "" };
+
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) as Tool;
 
 /**

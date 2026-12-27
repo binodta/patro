@@ -1,0 +1,127 @@
+---
+/**
+ * /embed/gold: today's gold and silver price for other sites' pages
+ * (.arch/0019), per tola, as the Federation of Nepal Gold and Silver
+ * Dealers' Association publishes it. The page holds the rates read at build
+ * time; only when those are not today's (in Nepal) does it ask this site's
+ * cached /api/gold, so most views ask for nothing.
+ */
+import EmbedFrame from "./EmbedFrame.astro";
+import { adDate, rupees } from "../../lib/format.ts";
+import type { GoldDay } from "../../lib/prices/prices.ts";
+import { creditHref, widgetTitle } from "../../lib/widgets/widgets.ts";
+import type { Locale } from "../../lib/site.ts";
+
+interface Props {
+  lang: Locale;
+  day: GoldDay | null;
+}
+const { lang, day } = Astro.props;
+const en = lang === "en";
+const t = en
+  ? { title: "Gold and silver price", ratesFor: "Rates for", loading: "Loading today's rates", fine: "Fine gold", silver: "Silver", tola: "per tola", g10: "per 10 g", by: "FENEGOSIDA rates", same: "same", up: "▲", down: "▼" }
+  : { title: "सुन चाँदीको भाउ", ratesFor: "मिति", loading: "आजको दर आउँदैछ", fine: "छापावाल सुन", silver: "चाँदी", tola: "प्रति तोला", g10: "प्रति १० ग्राम", by: "महासंघको दर", same: "उस्तै", up: "▲", down: "▼" };
+const rows = [
+  ["fine", "tola", t.fine, t.tola],
+  ["fine", "10g", t.fine, t.g10],
+  ["silver", "tola", t.silver, t.tola],
+] as const;
+const rate = (metal: string, unit: string) => day?.rates.find((r) => r.metal === metal && r.unit === unit) ?? null;
+const change = (today: number, yesterday: number) => {
+  const d = today - yesterday;
+  return Math.abs(d) < 0.005 ? t.same : `${d > 0 ? t.up : t.down} ${rupees(Math.abs(d), lang)}`;
+};
+const href = creditHref("gold", lang);
+---
+
+<EmbedFrame lang={lang} title={widgetTitle("gold", lang)}>
+  <div class="widget" data-gold-embed data-lang={lang}>
+    <a class="body" href={href} target="_blank" rel="noopener">
+      <p class="head">
+        <strong>{t.title}</strong>
+        <span class="muted" data-date>{day ? adDate(day.date, lang) : t.loading}</span>
+      </p>
+      <table>
+        <tbody>
+          {
+            rows.map(([metal, unit, name, per]) => {
+              const r = rate(metal, unit);
+              return (
+                <tr>
+                  <th scope="row">
+                    {name} <span class="muted">{per}</span>
+                  </th>
+                  <td>
+                    <span class="price">
+                      {en ? "Rs " : "रु. "}
+                      <span data-rate={`${metal}-${unit}`}>{r ? rupees(r.today, lang) : "—"}</span>
+                    </span>
+                    <span class="change" data-change={`${metal}-${unit}`}>
+                      {r ? change(r.today, r.yesterday) : ""}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </a>
+    <p class="credit"><span>{t.by}</span><a href={href} target="_blank" rel="noopener">400bc.com ↗</a></p>
+  </div>
+  <script type="application/json" data-gold-json set:html={JSON.stringify(day)} />
+  <script type="application/json" data-gold-words set:html={JSON.stringify({ same: t.same, up: t.up, down: t.down })} />
+</EmbedFrame>
+
+<script>
+  import "./gold-embed.ts";
+</script>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 6px;
+  }
+  .head strong {
+    font-size: 15px;
+  }
+  .head span {
+    font-size: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 5px 0;
+    border-top: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+  th {
+    font-weight: 400;
+    text-align: start;
+  }
+  th .muted {
+    display: block;
+    font-size: 11px;
+  }
+  td {
+    text-align: end;
+    white-space: nowrap;
+  }
+  .price {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .change {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>

@@ -13,7 +13,7 @@ import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { groups, privacyPage, related as relatedSlugs, tools, type Tool } from "../lib/tools.ts";
+import { groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -128,6 +128,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
             {t[lang]}
           </a>
         ))}
+        {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
     </footer>

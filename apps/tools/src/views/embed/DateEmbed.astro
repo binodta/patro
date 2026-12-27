@@ -1,0 +1,139 @@
+---
+/**
+ * /embed/date: today's Nepali date for other sites' pages (.arch/0019). The
+ * page holds the next weeks' days, each made at build time over
+ * @patro/core, and the script below shows the one that is today in Nepal,
+ * so a copy cached anywhere stays right without asking for anything. Past
+ * the last day it holds, it shows a link to the calendar, never a wrong
+ * date. The tithi and festival are the published text, as on the calendar.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { dictionary, nepalDay, type EventsFile, type RangeFile } from "@patro/core";
+import EmbedFrame from "./EmbedFrame.astro";
+import { widgetDays } from "../../lib/widgets/days.ts";
+import { creditHref, widgetTitle } from "../../lib/widgets/widgets.ts";
+import type { Locale } from "../../lib/site.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as RangeFile;
+const events = new Map<number, EventsFile | undefined>();
+const eventsOf = (year: number) => {
+  if (!events.has(year)) {
+    const file = join(data, `events/${year}.json`);
+    events.set(year, existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as EventsFile) : undefined);
+  }
+  return events.get(year);
+};
+// Six weeks from yesterday: a day's slack for a reader's clock, and room for
+// a rebuild that is late.
+const yesterday = nepalDay(Date.now() - 86_400_000);
+const days = widgetDays(range, eventsOf, yesterday, 43, lang);
+if (days.length < 2) throw new Error("embed/date: today is outside data/range.json");
+const first = days[1];
+const t = en
+  ? { by: "Nepali Patro", open: "Open the Nepali calendar", projected: "Projected" }
+  : { by: "नेपाली पात्रो", open: "नेपाली पात्रो हेर्नुहोस्", projected: "अनुमानित" };
+const href = creditHref("date", lang);
+---
+
+<EmbedFrame lang={lang} title={widgetTitle("date", lang)}>
+  <div class="widget">
+    <a class="body" href={href} target="_blank" rel="noopener" data-today>
+      <div class="row">
+        <span class:list={["big", { red: first.red }]} data-f="day">{first.day}</span>
+        <span class="side">
+          <strong class="one-line"><span data-f="month">{first.month}</span> <span data-f="year">{first.year}</span></strong>
+          <span class="one-line"><span data-f="weekday">{first.weekday}</span><span class="proj" data-f="provisional" title={dictionary[lang].provisional} hidden={!first.provisional}> · {t.projected}</span></span>
+          <span class="one-line muted" data-f="adText">{first.adText}</span>
+        </span>
+      </div>
+      <p class="one-line muted day-note" lang="ne"><span data-f="tithi">{first.tithi ?? ""}</span><span data-f="festival" class="fest">{first.festival ? ` · ${first.festival}` : ""}</span></p>
+    </a>
+    <a class="body gone" href={href} target="_blank" rel="noopener" data-gone hidden>{t.open} →</a>
+    <p class="credit"><span>{t.by}</span><a href={href} target="_blank" rel="noopener">400bc.com ↗</a></p>
+  </div>
+  <script type="application/json" id="days" set:html={JSON.stringify(days)} />
+  <script is:inline>
+    (function () {
+      var days = JSON.parse(document.getElementById("days").textContent);
+      var card = document.querySelector("[data-today]");
+      var gone = document.querySelector("[data-gone]");
+      function set(name, text) {
+        card.querySelector('[data-f="' + name + '"]').textContent = text;
+      }
+      // Today in Nepal: a fixed +05:45 for every reader, abroad too.
+      function show() {
+        var ad = new Date(Date.now() + 20700000).toISOString().slice(0, 10);
+        var d = null;
+        for (var i = 0; i < days.length; i++) if (days[i].ad === ad) d = days[i];
+        card.hidden = !d;
+        gone.hidden = !!d;
+        if (!d) return;
+        ["day", "month", "year", "weekday", "adText", "tithi"].forEach(function (k) {
+          set(k, d[k] || "");
+        });
+        set("festival", d.festival ? " · " + d.festival : "");
+        card.querySelector('[data-f="day"]').classList.toggle("red", d.red);
+        card.querySelector('[data-f="provisional"]').hidden = !d.provisional;
+      }
+      show();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) show();
+      });
+      (function midnight() {
+        var day = 86400000, off = 20700000, now = Date.now();
+        setTimeout(function () {
+          show();
+          midnight();
+        }, (Math.floor((now + off) / day) + 1) * day - off - now + 1000);
+      })();
+    })();
+  </script>
+</EmbedFrame>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .big {
+    min-width: 2.2ch;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .big.red {
+    color: var(--sindoor);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .side strong {
+    font-size: 17px;
+  }
+  .day-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  .fest {
+    color: var(--ink);
+  }
+  .gone:not([hidden]) {
+    display: flex;
+    align-items: center;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+</style>

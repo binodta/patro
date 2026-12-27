@@ -1,0 +1,8 @@
+---
+import GoldEmbed from "../../../views/embed/GoldEmbed.astro";
+import { fetchAtBuild, parseGold } from "../../../lib/prices/prices.ts";
+
+const data = await fetchAtBuild("gold", parseGold);
+---
+
+<GoldEmbed lang="ne" day={data} />

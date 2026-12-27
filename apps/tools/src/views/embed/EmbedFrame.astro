@@ -1,0 +1,131 @@
+---
+/**
+ * The page inside a widget's iframe on another site (.arch/0019): no header,
+ * footer or tracking, system fonts, the site's colours. Kept out of search
+ * (noindex), since the page to find is /widgets. ?theme=light or dark sets
+ * the colours; with neither, the reader's system decides.
+ */
+import type { Locale } from "../../lib/site.ts";
+
+interface Props {
+  lang: Locale;
+  title: string;
+}
+const { lang, title } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={title} />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #fafaf8;
+    --ink: #22223b;
+    --muted: #6b6a7a;
+    --rule: #e3e2dc;
+    --accent: #0f6b5c;
+    --sindoor: #d0201a;
+    --focus: #2f5bd3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121212;
+      --ink: #e6e3dc;
+      --muted: #a3a09a;
+      --rule: #33322f;
+      --accent: #72c8b4;
+      --sindoor: #f0776b;
+      --focus: #94b3f5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #121212;
+    --ink: #e6e3dc;
+    --muted: #a3a09a;
+    --rule: #33322f;
+    --accent: #72c8b4;
+    --sindoor: #f0776b;
+    --focus: #94b3f5;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 14px/1.4 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  }
+  .widget {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px 14px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .widget .body {
+    flex: 1;
+    min-height: 0;
+  }
+  .widget a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .widget a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .credit {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .credit a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .credit a:hover {
+    text-decoration: underline;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .one-line {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+</style>
