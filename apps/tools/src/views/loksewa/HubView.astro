@@ -2,6 +2,8 @@
 /** /loksewa: the exams, by the commission that sets them, and the topics (.arch/0010). */
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
+import Kit from "./Kit.astro";
+import { areaOf, areas } from "../../lib/loksewa/areas.ts";
 import { digits } from "../../lib/format.ts";
 import { bankOf, objective } from "../../lib/loksewa/banks.ts";
 import { commissions } from "../../lib/loksewa/check.ts";
@@ -31,11 +33,19 @@ const t = en
         ["Learn from mistakes", "wrong answers are kept on your phone until you get them right."],
         ["See why", "every answer has its reason and where it is written, such as the constitution's article."],
       ],
-      exams: "Exams",
+      exams: "Choose your exam",
+      examsNote: "Each exam follows its commission's own syllabus. Open one to practise it.",
       count: (n: number) => (n ? `${n} practice questions` : "Questions being written; the scheme and units are ready"),
+      stats: (q: number, e: number, s: number) => [[q, "questions"], [e, e === 1 ? "exam" : "exams"], [s, "subjects"]] as [number, string][],
+      open: "Practise this exam",
+      saved: (n: number) => `${n} to look at again`,
+      savedTitle: "Your saved mistakes",
+      savedNote: "Wrong answers stay on this phone until you get them right.",
+      facts: (q: number, m: number, p: number, neg: number) => [`${q} questions`, `${m} minutes`, `pass ${p}/100`, `−${neg}% if wrong`],
       total: (n: number) => `${n} questions so far, each checked against its source.`,
-      topics: "Questions by topic",
+      topics: "Questions by subject",
       topicsNote: "Read any topic's questions with their answers, without a test.",
+      qs: (n: number) => `${n} questions`,
       paper: (q: number, m: number, p: number) => `${q} questions, ${m} minutes, ${p} of 100 marks passes`,
       faqTitle: "Questions",
     }
@@ -52,11 +62,19 @@ const t = en
         ["गल्तीबाट सिक्नुहोस्", "गलत भएका उत्तर सही नहुन्जेल तपाईंकै फोनमा राखिन्छन्।"],
         ["कारण हेर्नुहोस्", "हरेक उत्तरसँग कारण र त्यो कहाँ लेखिएको छ, जस्तै संविधानको धारा।"],
       ],
-      exams: "परीक्षा",
+      exams: "आफ्नो परीक्षा छान्नुहोस्",
+      examsNote: "हरेक परीक्षा आयोगकै पाठ्यक्रमअनुसार छ। अभ्यास गर्न एउटा खोल्नुहोस्।",
       count: (n: number) => (n ? `${d(n)} अभ्यास प्रश्न` : "प्रश्न बन्दै छन्; परीक्षा योजना र एकाइ तयार छन्"),
+      stats: (q: number, e: number, s: number) => [[q, "प्रश्न"], [e, "परीक्षा"], [s, "विषय"]] as [number, string][],
+      open: "यो परीक्षाको अभ्यास",
+      saved: (n: number) => `${d(n)} फेरि हेर्नुपर्ने`,
+      savedTitle: "तपाईंका राखिएका गल्ती",
+      savedNote: "गलत भएका उत्तर सही नहुन्जेल यही फोनमा रहन्छन्।",
+      facts: (q: number, m: number, p: number, neg: number) => [`${d(q)} प्रश्न`, `${d(m)} मिनेट`, `उत्तीर्ण ${d(p)}/१००`, `गलतमा −${d(neg)}%`],
       total: (n: number) => `अहिलेसम्म ${d(n)} प्रश्न, हरेक स्रोतसँग दाँजिएको।`,
       topics: "विषयअनुसार प्रश्न",
       topicsNote: "परीक्षा नदिई कुनै पनि विषयका प्रश्न उत्तरसहित पढ्नुहोस्।",
+      qs: (n: number) => `${d(n)} प्रश्न`,
       paper: (q: number, m: number, p: number) => `${d(q)} प्रश्न, ${d(m)} मिनेट, १०० मा ${d(p)} अङ्क ल्याए उत्तीर्ण`,
       faqTitle: "प्रश्नहरू",
     };
@@ -73,71 +91,220 @@ const faq: [string, string][] = en
       ["प्रदेशका परीक्षाको नियम पनि उही हो?", "सधैँ होइन। हरेक प्रदेशको आफ्नै लोक सेवा आयोग र पाठ्यक्रम हुन्छ। जस्तै, सङ्घीय खरिदारको प्रारम्भिक परीक्षाको उत्तीर्णाङ्क ४५ हो भने मधेश र कोशीको स्टाफ नर्सको ४०।"],
       ["मेरो प्रगति बच्छ?", "गलत भएका उत्तर सही नहुन्जेल यही फोनको यही ब्राउजरमा राखिन्छन्। कतै पठाइँदैन, खाता पनि चाहिँदैन।"],
     ];
-const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((e) => e.commission === id) })).filter((g) => g.exams.length);
+const cards = exams.map((e) => ({ e, p: objective(e), n: bankOf(e, current, lang).questions.length }));
+/** The topics that have questions, under their subject areas, in the areas' order. */
+const shelves = areas
+  .map((a) => ({ a, topics: topics.filter((x) => areaOf(x.id) === a) }))
+  .filter((s) => s.topics.length)
+  .map((s) => ({ ...s, n: s.topics.reduce((sum, x) => sum + x.questions.length, 0) }));
+const offerIcons = ["exam", "daily", "read", "mistakes", "check"];
+const stats = t.stats(current.length, exams.length, shelves.length);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
+  <Kit use={["loksewa", "exam", "arrow", "daily", "read", "mistakes", "check", ...shelves.map((s) => s.a.id)]} />
+  <div class="ls-head">
+    <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-loksewa" /></svg></span>
+    <h1>{t.h1}</h1>
+  </div>
   <p class="intro">{t.intro}</p>
+  <ul class="stats" aria-label={t.total(current.length)}>
+    {stats.map(([n, what]) => <li><b>{d(n)}</b> {what}</li>)}
+  </ul>
   <p class="note">{t.total(current.length)}</p>
 
-  <section class="offer" aria-labelledby="offer">
-    <h2 id="offer">{t.offer}</h2>
-    <ul>
-      {t.offers.map(([what, how]) => <li><b>{what}:</b> {how}</li>)}
+  <section class="saved ls-card" data-saved hidden aria-labelledby="saved">
+    <span class="tile sm" aria-hidden="true" style="--h:4"><svg class="i"><use href="#ls-mistakes" /></svg></span>
+    <div>
+      <h2 id="saved">{t.savedTitle}</h2>
+      <p class="note">{t.savedNote}</p>
+      <ul data-saved-list></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="exams">
+    <h2 id="exams" class="step"><span aria-hidden="true">{d(1)}</span>{t.exams}</h2>
+    <p class="note lead">{t.examsNote}</p>
+    <ul class="ls-grid">
+      {cards.map(({ e, p, n }) => (
+        <li>
+          <a class="exam ls-card" href={href("loksewa", lang, `/${e.slug}`)} data-exam={e.slug} data-name={e.post[lang]}>
+            <span class="top">
+              <span class="tile" aria-hidden="true"><svg class="i"><use href="#ls-exam" /></svg></span>
+              <span class="who">{commissions[e.commission][lang]}</span>
+            </span>
+            <b class="name">{e.post[lang]}</b>
+            <span class="level">{e.level[lang]}</span>
+            <ul class="ls-facts">
+              {t.facts(p.questions, p.minutes, p.pass, Math.round(p.negative * 100)).map((f) => <li>{f}</li>)}
+            </ul>
+            <span class:list={["count", { soon: n === 0 }]}>{t.count(n)}</span>
+            <span class="ls-badge" data-badge hidden></span>
+            <span class="go">{t.open}<svg class="i" aria-hidden="true"><use href="#ls-arrow" /></svg></span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
-  <h2 class="exams">{t.exams}</h2>
-  {groups.map((g) => (
-    <section>
-      <h3>{commissions[g.id][lang]}</h3>
-      <ul class="list">
-        {g.exams.map((e) => {
-          const p = objective(e);
-          const n = bankOf(e, current, lang).questions.length;
-          return (
-            <li>
-              <a href={href("loksewa", lang, `/${e.slug}`)}>{e.post[lang]}, {e.level[lang]}</a>
-              <span class="note">{t.paper(p.questions, p.minutes, p.pass)}</span>
-              <span class:list={["count", { soon: n === 0 }]}>{t.count(n)}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ))}
-  {topics.length > 0 && (
-    <section>
-      <h2>{t.topics}</h2>
-      <p class="note">{t.topicsNote}</p>
-      <ul class="list">
-        {topics.map((x) => <li><a href={href("loksewa", lang, `/topic/${x.id}`)}>{x.name[lang]} ({d(x.questions.length)})</a></li>)}
-      </ul>
+  {shelves.length > 0 && (
+    <section aria-labelledby="topics">
+      <h2 id="topics" class="step"><span aria-hidden="true">{d(2)}</span>{t.topics}</h2>
+      <p class="note lead">{t.topicsNote}</p>
+      <div class="shelves">
+        {shelves.map(({ a, topics: list, n }) => (
+          <section class="shelf ls-card" style={`--h:${a.hue}`} aria-labelledby={`area-${a.id}`}>
+            <h3 id={`area-${a.id}`}>
+              <span class="tile sm" aria-hidden="true"><svg class="i"><use href={`#ls-${a.id}`} /></svg></span>
+              <span>{a.name[lang]}<span class="sub">{t.qs(n)}</span></span>
+            </h3>
+            <ul>
+              {list.map((x) => (
+                <li><a href={href("loksewa", lang, `/topic/${x.id}`)}><span>{x.name[lang]}</span><span class="n">{d(x.questions.length)}</span></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </section>
   )}
+
+  <section class="offer" aria-labelledby="offer">
+    <h2 id="offer">{t.offer}</h2>
+    <ul class="ls-grid">
+      {t.offers.map(([what, how], i) => (
+        <li class="ls-card">
+          <span class="tile sm" aria-hidden="true"><svg class="i"><use href={`#ls-${offerIcons[i]}`} /></svg></span>
+          <span><b>{what}</b> <span class="note">{how}</span></span>
+        </li>
+      ))}
+    </ul>
+  </section>
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 
+<script>
+  // The mistakes kept on this phone (Quiz.astro keeps them per exam), so a
+  // reader coming back sees where to start. Nothing leaves the phone.
+  const list = document.querySelector("[data-saved-list]")!;
+  const ne = document.documentElement.lang === "ne";
+  const d = (n: number) => (ne ? String(n).replace(/\d/g, (x) => "०१२३४५६७८९"[Number(x)]) : String(n));
+  let any = false;
+  document.querySelectorAll<HTMLAnchorElement>("[data-exam]").forEach((a) => {
+    let n = 0;
+    try {
+      const v: unknown = JSON.parse(localStorage.getItem(`loksewa:${a.dataset.exam}:review`) ?? "[]");
+      n = Array.isArray(v) ? v.length : 0;
+    } catch {
+      // Storage may be off in a private window.
+    }
+    if (!n) return;
+    any = true;
+    const badge = a.querySelector<HTMLElement>("[data-badge]")!;
+    badge.textContent = ne ? `${d(n)} गल्ती` : `${n} mistakes`;
+    badge.hidden = false;
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `${a.pathname}#mistakes`;
+    link.textContent = `${a.dataset.name}: ${ne ? `${d(n)} प्रश्न` : `${n} questions`}`;
+    li.append(link);
+    list.append(li);
+  });
+  document.querySelector<HTMLElement>("[data-saved]")!.hidden = !any;
+</script>
+
 <style>
-  .offer ul {
-    margin: 0;
-    padding-inline-start: 1.25rem;
-    display: grid;
-    gap: 0.35rem;
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
   }
-  .offer b {
+  .stats b {
+    font-size: 1.6rem;
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
-  .exams {
-    margin-bottom: 0;
+  .stats + .note {
+    margin: 0.25rem 0 0;
   }
-  h3 {
-    margin: 1.25rem 0 0.25rem;
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .step > span {
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.95rem;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  .lead {
+    margin: -0.25rem 0 1rem;
+  }
+  .saved {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+  }
+  .saved h2 {
+    margin: 0;
     font-size: 1rem;
   }
+  .saved .note {
+    margin: 0.15rem 0 0.25rem;
+  }
+  .saved ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .saved a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-weight: 600;
+  }
+  .exam {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    text-decoration: none;
+    --h: 320;
+  }
+  .exam:hover {
+    border-color: var(--ink);
+  }
+  .exam .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .who {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: end;
+  }
+  .name {
+    margin-top: 0.85rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .level {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
   .count {
-    display: block;
+    margin-top: 0.85rem;
     font-size: 0.875rem;
     color: var(--accent);
     font-weight: 600;
@@ -146,18 +313,91 @@ const groups = Object.keys(commissions).map((id) => ({ id, exams: exams.filter((
     color: var(--muted);
     font-weight: 400;
   }
-  .list {
-    list-style: none;
+  .exam .ls-badge {
+    align-self: start;
+    margin-top: 0.4rem;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .exam:hover .go {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .shelves {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    align-items: start;
+    gap: 0.85rem;
+  }
+  .shelf {
+    padding: 0.85rem 0.5rem 0.4rem;
+  }
+  .shelf h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 0.35rem;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .sub {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .shelf ul {
     margin: 0;
     padding: 0;
+    list-style: none;
   }
-  .list li {
-    border-top: 1px solid var(--rule);
-    padding-block: 0.4rem;
+  .shelf a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 8px;
+    text-decoration: none;
   }
-  .list a {
+  .shelf a:hover {
+    background: var(--paper);
+  }
+  .shelf a:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .n {
+    flex: none;
+    min-width: 2rem;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.8rem;
+    text-align: center;
+    color: hsl(var(--h) var(--icon-s) var(--icon-l));
+    background: hsl(var(--h) var(--tile-s) var(--tile-l));
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .offer li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+    --h: 320;
+  }
+  .offer b {
     display: block;
-    padding-block: 0.35rem;
-    font-weight: 600;
+    color: var(--ink);
+  }
+  .offer .note {
+    margin: 0;
   }
 </style>

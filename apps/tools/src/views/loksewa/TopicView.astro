@@ -1,6 +1,8 @@
 ---
 /** /loksewa/topic/<topic>: every question of one topic, with its answer. */
 import Base from "../../layouts/Base.astro";
+import Kit from "./Kit.astro";
+import { areaOf } from "../../lib/loksewa/areas.ts";
 import { digits } from "../../lib/format.ts";
 import { langOf, pathOf } from "../../lib/loksewa/banks.ts";
 import type { LoksewaQuestion } from "../../lib/loksewa/check.ts";
@@ -25,6 +27,10 @@ const t = lang === "en"
       intro: `${questions.length} questions, each with its answer. Open one for the reason and the source.`,
       answer: "Answer",
       exams: "Exams that ask this",
+      trail: "Loksewa practice",
+      hide: "Hide the answers, to test yourself",
+      practise: "Practise this exam",
+      count: `${questions.length} questions`,
     }
   : {
       title: `${name.ne}: लोक सेवाका प्रश्न र उत्तर | 400bc.com`,
@@ -32,9 +38,14 @@ const t = lang === "en"
       intro: `${d(questions.length)} प्रश्न, उत्तरसहित। कारण र स्रोत हेर्न प्रश्न खोल्नुहोस्।`,
       answer: "उत्तर",
       exams: "यो सोधिने परीक्षा",
+      trail: "लोक सेवा तयारी",
+      hide: "आफैँ जाँच्न उत्तर लुकाउनुहोस्",
+      practise: "यो परीक्षाको अभ्यास",
+      count: `${d(questions.length)} प्रश्न`,
     };
 const path = `/topic/${id}`;
 const asking = exams.filter((e) => e.stages.some((s) => s.papers.some((p) => p.type === "objective" && p.sections.some((x) => x.topics.includes(id)))));
+const area = areaOf(id);
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -47,39 +58,123 @@ const crumbs = {
 ---
 
 <Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
-  <h1>{name[lang]}</h1>
+  <Kit use={[area.id, "exam", "arrow"]} />
+  <ol class="ls-trail">
+    <li><a href={href("loksewa", lang)}>{t.trail}</a></li>
+    <li>{area.name[lang]}</li>
+  </ol>
+  <div class="ls-head" style={`--h:${area.hue}`}>
+    <span class="tile" aria-hidden="true"><svg class="i"><use href={`#ls-${area.id}`} /></svg></span>
+    <h1>{name[lang]}</h1>
+  </div>
   <p class="intro">{t.intro}</p>
-  <ol>
-    {questions.map((q) => {
+  <label class="check hide"><input type="checkbox" data-hide /> {t.hide}</label>
+  <ol class="qs" style={`--h:${area.hue}`}>
+    {questions.map((q, i) => {
       const l = langOf(q, lang);
       return (
-        <li lang={l}>
-          <a href={href("loksewa", l, pathOf(q))}>{q.q[l]}</a>
-          <p class="note">{t.answer}: {q.options[q.answer][l]}</p>
+        <li class="ls-card" lang={l}>
+          <span class="num" aria-hidden="true">{d(i + 1)}</span>
+          <span class="body">
+            <a href={href("loksewa", l, pathOf(q))}>{q.q[l]}</a>
+            <span class="note ans" data-ans>{t.answer}: {q.options[q.answer][l]}</span>
+          </span>
         </li>
       );
     })}
   </ol>
-  <h2>{t.exams}</h2>
-  <p class="more">{asking.map((e) => <a href={href("loksewa", lang, `/${e.slug}`)}>{e.post[lang]}, {e.level[lang]}</a>)}</p>
+  {asking.length > 0 && (
+    <Fragment>
+      <h2>{t.exams}</h2>
+      <ul class="ls-grid exams">
+        {asking.map((e) => (
+          <li>
+            <a class="ls-card" href={href("loksewa", lang, `/${e.slug}`)}>
+              <span class="tile sm" aria-hidden="true" style="--h:320"><svg class="i"><use href="#ls-exam" /></svg></span>
+              <span><b>{e.post[lang]}, {e.level[lang]}</b><span class="go">{t.practise}<svg class="i" aria-hidden="true"><use href="#ls-arrow" /></svg></span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  )}
 </Base>
 
+<script>
+  // Hiding the answers turns the list into a test; the choice is not kept.
+  const box = document.querySelector<HTMLInputElement>("[data-hide]")!;
+  box.addEventListener("change", () => document.querySelectorAll<HTMLElement>("[data-ans]").forEach((a) => (a.hidden = box.checked)));
+</script>
+
 <style>
-  ol {
-    margin: 1.5rem 0 0;
-    padding-inline-start: 2rem;
+  .hide {
+    margin-top: 1rem;
+  }
+  .qs {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
-  li a {
-    display: block;
-    padding-block: 0.3rem;
+  .qs li {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.8rem 0.95rem;
+  }
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.3rem;
+    font-size: 0.85rem;
     font-weight: 600;
+    border-radius: 999px;
+    color: hsl(var(--h) var(--icon-s) var(--icon-l));
+    background: hsl(var(--h) var(--tile-s) var(--tile-l));
+    font-variant-numeric: tabular-nums;
   }
-  li p {
-    margin: 0;
+  .body {
+    min-width: 0;
   }
-  .more a {
+  .body a {
     display: block;
+    padding-block: 0.2rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .ans {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+  .exams a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+  }
+  .exams a:hover {
+    border-color: var(--ink);
+  }
+  .exams b {
+    display: block;
+    line-height: 1.35;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .go .i {
+    width: 1rem;
+    height: 1rem;
   }
 </style>
