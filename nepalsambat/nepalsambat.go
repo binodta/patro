@@ -147,7 +147,7 @@ func Name(days []Day) ([]Date, error) {
 
 	// The years: from each first day of Kachhalā (the Kartik lunar month).
 	ns := func(lunar int) int { return amod(lunar-6, 12) } // Kartik (7) is 1
-	var newYears []int                                       // indexes of कछला थ्व पारु
+	var newYears []int                                     // indexes of कछला थ्व पारु
 	for _, m := range months {
 		if ns(m.number) == 1 && !m.anala && ord[m.start] <= 3 {
 			newYears = append(newYears, m.start)
