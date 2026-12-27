@@ -14,7 +14,7 @@ import Theme from "../../components/Theme.astro";
 import ThemeSwitch from "../../components/ThemeSwitch.astro";
 import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
 import { icons } from "../../lib/icons.ts";
-import { groups, privacyPage, tools } from "../../lib/tools.ts";
+import { groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -278,6 +278,7 @@ const jsonLd = [
       </div>
     </main>
     <footer class="page">
+      <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>
       <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
       <a href={kharchapana.href}>{kharchapana.name}</a>
       <a href={wishparcel.href}>{wishparcel.name}</a>
