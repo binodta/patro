@@ -19,8 +19,9 @@ four lightness values). The cards are a grid, read left to right. The
 group chips carry the same icons, start with the calendar, and on a phone
 are one sideways-scrolling row that stays at the top. The groups are in
 the order most readers need them: prices, photos and PDF, exams, Nepali
-writing, money, land and vehicles, everyday. The sister sites have a
-plain card of their own, last, each with its own logo, taken from its
+writing, money, land and vehicles, everyday. The Patro Android app (its
+Play closed-test opt-in, with the app's own icon) and the sister sites
+have a card of their own, last; the app is also in the calendar's card, each with its own logo, taken from its
 site and kept in `apps/tools/public/sites/` (96 px PNGs, loaded lazily;
 Landscapes of Nepal's white logo sits on a tile of the date card's ink, in both themes). URLs, titles, descriptions and structured
 data are unchanged, and every tool page builds byte for byte as before.

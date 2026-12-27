@@ -44,7 +44,7 @@ const t = en
       search: "Find a tool",
       hint: "Gold, tax, PDF…",
       none: "No tool matches that. Try a shorter word.",
-      sites: "Our other sites",
+      sites: "Our app and other sites",
       jump: "Tool groups",
     }
   : {
@@ -58,7 +58,7 @@ const t = en
       search: "औजार खोज्नुहोस्",
       hint: "सुन, कर, PDF…",
       none: "यस्तो औजार भेटिएन। छोटो शब्द लेख्नुहोस्।",
-      sites: "हाम्रा अरू साइट",
+      sites: "हाम्रो एप र अरू साइट",
       jump: "औजारका समूह",
     };
 
@@ -99,13 +99,16 @@ const calendar: Row[] = (
  * Play, so the link is the testers' opt-in page, labelled as a test version,
  * and it is in no structured data as a published app.
  */
-calendar.push({
+const app: Row = {
   icon: "app",
+  // The app's own icon: the eyes on red, the same file as the calendar's tab icon.
+  logo: { src: "/calendar/favicon.svg" },
   href: "https://play.google.com/apps/testing/com.binodta.patro",
-  name: en ? "Android app (test version)" : "एन्ड्रोइड एप (परीक्षण संस्करण)",
+  name: en ? "Patro Android app (test version)" : "पात्रो एन्ड्रोइड एप (परीक्षण संस्करण)",
   note: en ? "Join the test on Google Play" : "Google Play मा परीक्षणमा सामेल हुनुहोस्",
   find: "android app एप एन्ड्रोइड widget विजेट play store google play test beta परीक्षण patro पात्रो",
-});
+};
+calendar.push(app);
 /** Our sister site: spending, the one money job no tool here does. */
 const kharchapana: Row = {
   icon: "sites",
@@ -154,11 +157,13 @@ const cards: Card[] = groups.map((g) => ({
       find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
     })),
 }));
-// The sister sites in a card of their own, last, so no tool group mixes in a link that leaves the site.
-cards.push({ id: "sites", name: t.sites, rows: [kharchapana, wishparcel, landscapes] });
+// The Android app and the sister sites in a card of their own, last, so no
+// tool group mixes in a link that leaves the site. The app is also in the
+// calendar's card, at the top.
+cards.push({ id: "sites", name: t.sites, rows: [app, kharchapana, wishparcel, landscapes] });
 /** The calendar's card is first, and has its own hue: the sindoor red. */
 const patroHue = 4;
-const used = new Set(["patro", ...cards.map((c) => c.id), ...calendar.map((r) => r.icon), ...cards.flatMap((c) => c.rows.filter((r) => !r.logo).map((r) => r.icon))]);
+const used = new Set(["patro", ...cards.map((c) => c.id), ...calendar.filter((r) => !r.logo).map((r) => r.icon), ...cards.flatMap((c) => c.rows.filter((r) => !r.logo).map((r) => r.icon))]);
 for (const name of used) if (!icons[name]) throw new Error(`home: no icon "${name}"`);
 const url = SITE + homeHref(lang);
 // The site's name in search results (WebSite), and who stands behind it.
@@ -232,7 +237,18 @@ const jsonLd = [
         <div class="also">
           <h2 id="patro"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-patro" /></svg>{t.patro}</h2>
           <ul role="list">
-            {calendar.map((r) => <li data-find={r.find}><a href={r.href}><span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span><span class="text"><b>{r.name}</b> <span>{r.note}</span></span></a></li>)}
+            {calendar.map((r) => (
+              <li data-find={r.find}>
+                <a href={r.href}>
+                  {r.logo ? (
+                    <span class="tile logo" aria-hidden="true"><img src={r.logo.src} width="40" height="40" alt="" decoding="async" /></span>
+                  ) : (
+                    <span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span>
+                  )}
+                  <span class="text"><b>{r.name}</b> <span>{r.note}</span></span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -407,7 +423,7 @@ const jsonLd = [
   .plain .tile { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
   /* A sister site's own logo, at the tile's size; a white one on the date card's ink. */
   .tile.logo, .plain .tile.logo { background: none; border: 0; border-radius: 0; }
-  .tile.logo img { display: block; width: 100%; height: 100%; }
+  .tile.logo img { display: block; width: 100%; height: 100%; border-radius: 10px; }
   .tile.logo.dark, .plain .tile.logo.dark { padding: 0.3rem; background: #22223b; border-radius: 10px; }
   .text { min-width: 0; }
   li b { display: block; font-weight: 600; }
