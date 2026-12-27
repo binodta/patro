@@ -1,0 +1,333 @@
+{
+  "slug": "psc-section-officer",
+  "commission": "psc",
+  "service": {
+    "ne": "परराष्ट्र, प्रशासन, लेखापरीक्षण र संघीय संसद सेवा (संयुक्त)",
+    "en": "Foreign Affairs, Administration, Audit and Federal Parliament services (joint)"
+  },
+  "level": {
+    "ne": "राजपत्राङ्कित तृतीय श्रेणी",
+    "en": "Gazetted third class"
+  },
+  "post": {
+    "ne": "शाखा अधिकृत वा सो सरह",
+    "en": "Section Officer or equivalent"
+  },
+  "syllabus": {
+    "pscCourse": 670,
+    "pdf": "https://psc.gov.np/site_uploads/course/202512091112156938040f1c8f0.pdf",
+    "sha256": "1a25343eed1dcc8b48ceaec1084b46620ca99b3c86ebf7464846ad96ca9e2397",
+    "from": {
+      "ne": "२०८१/०३/२० मा स्वीकृत, परीक्षा योजना २०८२/०८/२२ मा संशोधित",
+      "en": "Approved 2081/03/20; scheme amended 2082/08/22"
+    },
+    "checkedOn": "2026-12-27"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: प्रारम्भिक परीक्षा",
+      "en": "Stage I: preliminary examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "प्रशासनिक अभिरुचि परीक्षण",
+          "en": "Administrative aptitude test",
+          "full": 100,
+          "pass": 45,
+          "minutes": 90,
+          "questions": 100,
+          "marks": 1,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1, table 1",
+            "pass": "p. 3, note 12",
+            "negative": "p. 3, note 7",
+            "law": "p. 3, note 11",
+            "sections": "pp. 4–7, table of specification"
+          },
+          "sections": [
+            {
+              "unit": "1.1",
+              "ne": "भूगोल",
+              "en": "Geography",
+              "pick": 6,
+              "topics": [
+                "geo/world",
+                "geo/nepal"
+              ]
+            },
+            {
+              "unit": "1.2",
+              "ne": "इतिहास, संस्कृति र सामाजिक व्यवस्था",
+              "en": "History, culture and social system",
+              "pick": 6,
+              "topics": [
+                "history/world",
+                "history/nepal",
+                "society/nepal"
+              ]
+            },
+            {
+              "unit": "1.3",
+              "ne": "शासनपद्धति र शासन",
+              "en": "Polity and governance",
+              "pick": 6,
+              "topics": [
+                "governance/constitution",
+                "law/federal"
+              ]
+            },
+            {
+              "unit": "1.4",
+              "ne": "आर्थिक विकास",
+              "en": "Economic development",
+              "pick": 6,
+              "topics": [
+                "economy/nepal"
+              ]
+            },
+            {
+              "unit": "1.5",
+              "ne": "दिगो विकास, वातावरण र जनसङ्ख्या",
+              "en": "Sustainable development, environment and population",
+              "pick": 6,
+              "topics": [
+                "environment"
+              ]
+            },
+            {
+              "unit": "1.6",
+              "ne": "विज्ञान र प्रविधि",
+              "en": "Science and technology",
+              "pick": 6,
+              "topics": [
+                "science",
+                "health/public"
+              ]
+            },
+            {
+              "unit": "1.7",
+              "ne": "अन्तर्राष्ट्रिय मामिला तथा संघ/संस्था",
+              "en": "International affairs and organisations",
+              "pick": 6,
+              "topics": [
+                "world/organisations"
+              ]
+            },
+            {
+              "unit": "1.8",
+              "ne": "समसामयिक घटना",
+              "en": "Current affairs",
+              "pick": 8,
+              "topics": [
+                "current"
+              ]
+            },
+            {
+              "unit": "2.1",
+              "ne": "शाब्दिक तार्किक परीक्षण",
+              "en": "Verbal reasoning",
+              "pick": 6,
+              "topics": [
+                "skills/analogy",
+                "skills/classification",
+                "skills/coding",
+                "skills/direction",
+                "skills/completion"
+              ]
+            },
+            {
+              "unit": "2.2",
+              "ne": "अशाब्दिक तार्किक परीक्षण",
+              "en": "Non-verbal reasoning",
+              "pick": 6,
+              "topics": [
+                "skills/spatial"
+              ]
+            },
+            {
+              "unit": "2.3",
+              "ne": "संख्यात्मक अभिरुचि",
+              "en": "Quantitative aptitude",
+              "pick": 6,
+              "topics": [
+                "skills/numerical"
+              ]
+            },
+            {
+              "unit": "2.4",
+              "ne": "सामान्य मानसिक क्षमता र तार्किक विश्लेषण",
+              "en": "General mental ability and analytical reasoning",
+              "pick": 6,
+              "topics": [
+                "skills/analytical",
+                "skills/instructions"
+              ]
+            },
+            {
+              "unit": "2.5",
+              "ne": "तथ्याङ्क व्याख्या",
+              "en": "Data interpretation",
+              "pick": 6,
+              "topics": [
+                "skills/data"
+              ]
+            },
+            {
+              "unit": "3.1",
+              "ne": "बोध",
+              "en": "Comprehension",
+              "pick": 5,
+              "topics": [
+                "english/comprehension"
+              ]
+            },
+            {
+              "unit": "3.2",
+              "ne": "शब्दभण्डार",
+              "en": "Vocabulary",
+              "pick": 7,
+              "topics": [
+                "english/vocabulary"
+              ]
+            },
+            {
+              "unit": "3.3",
+              "ne": "वाक्य संरचना",
+              "en": "Syntactic ability",
+              "pick": 8,
+              "topics": [
+                "english/grammar"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण: मूल परीक्षा",
+      "en": "Stage II: main examination",
+      "papers": [
+        {
+          "type": "written",
+          "ne": "शासन प्रणाली",
+          "en": "Governance systems",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 10,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 2, table 2"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "समसामयिक विषय",
+          "en": "Contemporary issues",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 10,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 2, table 2"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "सेवा समूह सम्बन्धी विषय (परराष्ट्र सेवाबाहेक)",
+          "en": "Service subject (not for Foreign Affairs)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 10,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 2, table 2"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "अङ्ग्रेजी भाषा (परराष्ट्र सेवामा थप)",
+          "en": "English language (extra, Foreign Affairs)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [],
+          "varies": {
+            "ne": "प्रश्न सम्बन्धित पाठ्यक्रमअनुसार",
+            "en": "questions as its syllabus sets"
+          },
+          "cite": {
+            "scheme": "p. 2, table 3"
+          }
+        },
+        {
+          "type": "written",
+          "ne": "परराष्ट्र नीति तथा अन्तर्राष्ट्रिय सम्बन्ध (परराष्ट्र सेवामा थप)",
+          "en": "Foreign policy and international relations (extra, Foreign Affairs)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 10,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 2, table 3"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "अन्तिम चरण",
+      "en": "Final stage",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "सूचना प्रविधि सीप परीक्षण",
+          "en": "Information technology skill test",
+          "full": 10,
+          "minutes": 20,
+          "cite": {
+            "scheme": "p. 2, tables 4 and 5"
+          }
+        },
+        {
+          "type": "practical",
+          "ne": "सामूहिक परीक्षण (समूहमा व्यक्तिगत प्रस्तुति)",
+          "en": "Group test (individual presentation in a group)",
+          "full": 10,
+          "minutes": 30,
+          "cite": {
+            "scheme": "p. 2, table 4"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता (परराष्ट्र सेवामा ५० अङ्क)",
+          "en": "Interview (50 marks for Foreign Affairs)",
+          "full": 40,
+          "cite": {
+            "scheme": "p. 2, table 4"
+          }
+        }
+      ]
+    }
+  ]
+}

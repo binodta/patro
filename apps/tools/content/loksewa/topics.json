@@ -182,5 +182,117 @@
   "skills/verification": {
     "ne": "रुजु गर्ने",
     "en": "Verification"
+  },
+  "skills/spatial": {
+    "ne": "अशाब्दिक र स्थानिक तार्किकता",
+    "en": "Non-verbal and spatial reasoning"
+  },
+  "skills/data": {
+    "ne": "तथ्याङ्क व्याख्या",
+    "en": "Data interpretation"
+  },
+  "english/comprehension": {
+    "ne": "अङ्ग्रेजी: बोध",
+    "en": "English: comprehension"
+  },
+  "english/vocabulary": {
+    "ne": "अङ्ग्रेजी: शब्दभण्डार",
+    "en": "English: vocabulary"
+  },
+  "english/grammar": {
+    "ne": "अङ्ग्रेजी: वाक्य संरचना",
+    "en": "English: grammar and usage"
+  },
+  "engineering/computer/a": {
+    "ne": "कम्प्युटर: नेटवर्क, आर्किटेक्चर र इलेक्ट्रोनिक्स",
+    "en": "Computer: networks, architecture and electronics"
+  },
+  "engineering/computer/b": {
+    "ne": "कम्प्युटर: प्रोग्रामिङ, डाटाबेस र अपरेटिङ सिस्टम",
+    "en": "Computer: programming, databases and operating systems"
+  },
+  "engineering/computer/c": {
+    "ne": "कम्प्युटर: एआई, थ्योरी, कम्पाइलर र ग्राफिक्स",
+    "en": "Computer: AI, theory, compilers and graphics"
+  },
+  "engineering/civil/structural": {
+    "ne": "सिभिल: स्ट्रक्चरल इन्जिनियरिङ",
+    "en": "Civil: Structural engineering"
+  },
+  "engineering/civil/survey": {
+    "ne": "सिभिल: इन्जिनियरिङ सर्वे",
+    "en": "Civil: Engineering survey"
+  },
+  "engineering/civil/materials": {
+    "ne": "सिभिल: निर्माण सामग्री",
+    "en": "Civil: Construction materials"
+  },
+  "engineering/civil/concrete": {
+    "ne": "सिभिल: कङ्क्रिट प्रविधि",
+    "en": "Civil: Concrete technology"
+  },
+  "engineering/civil/geotechnical": {
+    "ne": "सिभिल: जियोटेक्निकल इन्जिनियरिङ",
+    "en": "Civil: Geotechnical engineering"
+  },
+  "engineering/civil/management": {
+    "ne": "सिभिल: निर्माण व्यवस्थापन",
+    "en": "Civil: Construction management"
+  },
+  "engineering/civil/estimating": {
+    "ne": "सिभिल: लागत अनुमान, स्पेसिफिकेसन र मूल्याङ्कन",
+    "en": "Civil: Estimating, costing, specification and valuation"
+  },
+  "engineering/civil/drawing": {
+    "ne": "सिभिल: इन्जिनियरिङ ड्रइङ",
+    "en": "Civil: Engineering drawing"
+  },
+  "engineering/civil/economics": {
+    "ne": "सिभिल: इन्जिनियरिङ अर्थशास्त्र",
+    "en": "Civil: Engineering economics"
+  },
+  "engineering/civil/practice": {
+    "ne": "सिभिल: पेसागत अभ्यास",
+    "en": "Civil: Professional practices"
+  },
+  "engineering/electrical/dc": {
+    "ne": "इलेक्ट्रिकल: डिसी सर्किट विश्लेषण",
+    "en": "Electrical: D.C. circuit analysis"
+  },
+  "engineering/electrical/ac": {
+    "ne": "इलेक्ट्रिकल: एसी सर्किट विश्लेषण",
+    "en": "Electrical: A.C. circuit analysis"
+  },
+  "engineering/electrical/machines": {
+    "ne": "इलेक्ट्रिकल: इलेक्ट्रिकल मेसिन",
+    "en": "Electrical: Electrical machines"
+  },
+  "engineering/electrical/instrumentation": {
+    "ne": "इलेक्ट्रिकल: इन्स्ट्रुमेन्टेसन",
+    "en": "Electrical: Instrumentation"
+  },
+  "engineering/electrical/generation": {
+    "ne": "इलेक्ट्रिकल: उत्पादन, प्रसारण र वितरण",
+    "en": "Electrical: Generation, transmission and distribution"
+  },
+  "engineering/electrical/power-system": {
+    "ne": "इलेक्ट्रिकल: पावर सिस्टम विश्लेषण",
+    "en": "Electrical: Power system analysis"
+  },
+  "engineering/electrical/protection": {
+    "ne": "इलेक्ट्रिकल: स्विचगियर र प्रोटेक्सन",
+    "en": "Electrical: Switchgear and protection"
+  },
+  "engineering/electrical/control": {
+    "ne": "इलेक्ट्रिकल: स्वचालित नियन्त्रण प्रणाली",
+    "en": "Electrical: Automatic control systems"
+  },
+  "engineering/electrical/electronics": {
+    "ne": "इलेक्ट्रिकल: आधारभूत इलेक्ट्रोनिक्स",
+    "en": "Electrical: Basic electronics"
+  },
+  "engineering/electrical/utilization": {
+    "ne": "इलेक्ट्रिकल: विद्युत् ऊर्जाको उपयोग",
+    "en": "Electrical: Utilization of electrical energy"
   }
 }

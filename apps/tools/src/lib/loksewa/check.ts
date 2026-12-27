@@ -35,6 +35,8 @@ export interface Written extends PaperBase {
   pass: number;
   minutes: number;
   parts: { questions: number; marks: number }[];
+  /** A paper whose questions differ by service: what its syllabus says, in place of parts. */
+  varies?: Localized;
 }
 export interface Other extends PaperBase {
   type: "practical" | "interview";
@@ -111,7 +113,7 @@ export function checkExam(exam: Exam, topics: readonly string[]): string[] {
   if (!papers.some((p) => p.type === "objective")) bad("no objective paper");
   for (const p of papers) {
     if (!p.cite?.scheme) bad(`${p.en}: no cite for the scheme`);
-    if (p.type === "written" && p.parts.reduce((t, x) => t + x.questions * x.marks, 0) !== p.full) bad(`${p.en}: the parts do not add up to ${p.full} marks`);
+    if (p.type === "written" && !(p.varies && !p.parts.length) && p.parts.reduce((t, x) => t + x.questions * x.marks, 0) !== p.full) bad(`${p.en}: the parts do not add up to ${p.full} marks`);
     if (p.type !== "objective") continue;
     for (const k of ["pass", "negative", "sections", "law"] as const) if (!p.cite[k]) bad(`${p.en}: no cite for ${k}`);
     if (p.questions * p.marks !== p.full) bad(`${p.en}: ${p.questions} × ${p.marks} is not ${p.full}`);
@@ -119,6 +121,9 @@ export function checkExam(exam: Exam, topics: readonly string[]): string[] {
     const picks = p.sections.reduce((t, s) => t + s.pick, 0);
     if (picks !== p.questions) bad(`${p.en}: the sections pick ${picks}, not ${p.questions}`);
     if (new Set(p.sections.map((s) => s.unit)).size !== p.sections.length) bad(`${p.en}: a unit is listed twice`);
+    // A question joins every unit that lists its topic, so a topic in two units would be drawn twice.
+    const listed = p.sections.flatMap((s) => s.topics);
+    for (const t of new Set(listed)) if (listed.filter((x) => x === t).length > 1) bad(`${p.en}: topic ${t} is in more than one unit`);
     for (const s of p.sections) {
       if (!s.topics.length) bad(`unit ${s.unit} has no topic`);
       for (const t of s.topics) if (!topics.includes(t)) bad(`unit ${s.unit}: unknown topic ${t}`);

@@ -1,0 +1,250 @@
+{
+  "slug": "psc-electrical-engineer",
+  "commission": "psc",
+  "service": {
+    "ne": "नेपाल इन्जिनियरिङ सेवा, इलेक्ट्रिकल समूह, जनरल इलेक्ट्रिकल उपसमूह",
+    "en": "Nepal Engineering Service, Electrical group, General Electrical subgroup"
+  },
+  "level": {
+    "ne": "राजपत्राङ्कित तृतीय श्रेणी",
+    "en": "Gazetted third class"
+  },
+  "post": {
+    "ne": "इलेक्ट्रिकल इन्जिनियर",
+    "en": "Electrical Engineer"
+  },
+  "syllabus": {
+    "pscCourse": 578,
+    "pdf": "https://psc.gov.np/site_uploads/course/20231110072546654ddafa0e90f.pdf",
+    "sha256": "02f4956c8e487bc94f3c9e40ae63dfec2b522a26a5f2a60f9c28dd65e60cb9f7",
+    "from": {
+      "ne": "२०८०/०७/२० देखि लागू",
+      "en": "In force from 2080/07/20"
+    },
+    "checkedOn": "2026-12-27"
+  },
+  "stages": [
+    {
+      "ne": "प्रथम चरण: लिखित परीक्षा",
+      "en": "Stage I: written examination",
+      "papers": [
+        {
+          "type": "objective",
+          "ne": "सामान्य विषय (प्रथम पत्र)",
+          "en": "General subject (Paper I)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 90,
+          "questions": 100,
+          "marks": 1,
+          "negative": 0.2,
+          "cite": {
+            "scheme": "p. 1, scheme table",
+            "pass": "p. 1, scheme table",
+            "negative": "p. 1, note 3",
+            "law": "p. 1, note 7",
+            "sections": "pp. 2–6"
+          },
+          "sections": [
+            {
+              "unit": "1",
+              "ne": "सामान्य सचेतना र समसामयिक विषय",
+              "en": "General awareness and contemporary issues",
+              "pick": 25,
+              "topics": [
+                "geo/nepal",
+                "history/nepal",
+                "society/nepal",
+                "economy/nepal",
+                "environment",
+                "science",
+                "world/organisations",
+                "governance/constitution",
+                "law/federal",
+                "management/public",
+                "current"
+              ],
+              "parts": [
+                [
+                  1,
+                  5
+                ]
+              ]
+            },
+            {
+              "unit": "2.1",
+              "ne": "तार्किक परीक्षण",
+              "en": "Logical reasoning",
+              "pick": 9,
+              "topics": [
+                "skills/analogy",
+                "skills/classification",
+                "skills/coding",
+                "skills/direction",
+                "skills/analytical",
+                "skills/instructions"
+              ]
+            },
+            {
+              "unit": "2.2",
+              "ne": "संख्यात्मक तार्किक परीक्षण",
+              "en": "Numerical reasoning",
+              "pick": 8,
+              "topics": [
+                "skills/numerical",
+                "skills/completion",
+                "skills/verification",
+                "skills/filing"
+              ]
+            },
+            {
+              "unit": "2.3",
+              "ne": "स्थानिक (चित्रात्मक) तार्किक परीक्षण",
+              "en": "Spatial reasoning",
+              "pick": 8,
+              "topics": [
+                "skills/spatial"
+              ]
+            },
+            {
+              "unit": "II-1",
+              "ne": "डिसी सर्किट विश्लेषण",
+              "en": "D.C. circuit analysis",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/dc"
+              ]
+            },
+            {
+              "unit": "II-2",
+              "ne": "एसी सर्किट विश्लेषण",
+              "en": "A.C. circuit analysis",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/ac"
+              ]
+            },
+            {
+              "unit": "II-3",
+              "ne": "इलेक्ट्रिकल मेसिन",
+              "en": "Electrical machines",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/machines"
+              ]
+            },
+            {
+              "unit": "II-4",
+              "ne": "इन्स्ट्रुमेन्टेसन",
+              "en": "Instrumentation",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/instrumentation"
+              ]
+            },
+            {
+              "unit": "II-5",
+              "ne": "उत्पादन, प्रसारण र वितरण",
+              "en": "Generation, transmission and distribution",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/generation"
+              ]
+            },
+            {
+              "unit": "II-6",
+              "ne": "पावर सिस्टम विश्लेषण",
+              "en": "Power system analysis",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/power-system"
+              ]
+            },
+            {
+              "unit": "II-7",
+              "ne": "स्विचगियर र प्रोटेक्सन",
+              "en": "Switchgear and protection",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/protection"
+              ]
+            },
+            {
+              "unit": "II-8",
+              "ne": "स्वचालित नियन्त्रण प्रणाली",
+              "en": "Automatic control systems",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/control"
+              ]
+            },
+            {
+              "unit": "II-9",
+              "ne": "आधारभूत इलेक्ट्रोनिक्स",
+              "en": "Basic electronics",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/electronics"
+              ]
+            },
+            {
+              "unit": "II-10",
+              "ne": "विद्युत् ऊर्जाको उपयोग",
+              "en": "Utilization of electrical energy",
+              "pick": 5,
+              "topics": [
+                "engineering/electrical/utilization"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "written",
+          "ne": "प्राविधिक विषय (द्वितीय पत्र)",
+          "en": "Technical subject (Paper II)",
+          "full": 100,
+          "pass": 40,
+          "minutes": 180,
+          "parts": [
+            {
+              "questions": 4,
+              "marks": 5
+            },
+            {
+              "questions": 8,
+              "marks": 10
+            }
+          ],
+          "cite": {
+            "scheme": "p. 1, scheme table"
+          }
+        }
+      ]
+    },
+    {
+      "ne": "द्वितीय चरण",
+      "en": "Stage II",
+      "papers": [
+        {
+          "type": "practical",
+          "ne": "सामूहिक परीक्षण (सामूहिक छलफल)",
+          "en": "Group test (group discussion)",
+          "full": 10,
+          "minutes": 30,
+          "cite": {
+            "scheme": "p. 1, stage II table"
+          }
+        },
+        {
+          "type": "interview",
+          "ne": "अन्तर्वार्ता",
+          "en": "Interview",
+          "full": 30,
+          "cite": {
+            "scheme": "p. 1, stage II table"
+          }
+        }
+      ]
+    }
+  ]
+}
