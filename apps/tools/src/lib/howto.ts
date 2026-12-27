@@ -429,6 +429,18 @@ export const howto: Record<string, Steps> = {
       "बीएमआई, त्यसको अर्थ र आफ्नो उचाइका लागि स्वस्थ तौल हेर्नुहोस्।",
     ],
   },
+  "phone-numbers": {
+    en: [
+      "Type a service, place or number in the search box, or tap a category.",
+      "Tap a number to call it from your phone, or tap Copy to paste it elsewhere.",
+      "In an emergency call Police 100, Fire 101 or Ambulance 102 first.",
+    ],
+    ne: [
+      "खोज बाकसमा सेवा, ठाउँ वा नम्बर लेख्नुहोस्, वा कुनै समूह छान्नुहोस्।",
+      "फोनबाट गर्न नम्बरमा थिच्नुहोस्, वा अन्यत्र टाँस्न कपी थिच्नुहोस्।",
+      "आपत्मा पहिले प्रहरी १००, दमकल १०१ वा एम्बुलेन्स १०२ मा फोन गर्नुहोस्।",
+    ],
+  },
   alerts: {
     en: [
       "Read the warnings in force at the top: flood, rain and road warnings.",

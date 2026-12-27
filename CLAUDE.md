@@ -160,6 +160,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   page with libraries (pdf.js, pdf-lib), loaded when a PDF is opened.
   `/clipper` sends text and files between a reader's own devices over WebRTC,
   paired through PeerJS's public server with STUN only (`.arch/0020`).
+  `/phone-numbers` lists emergency and service numbers, each with its
+  official source and the day it was read (`src/lib/phones/`, `.arch/0021`).
   `/embed/date` and `/embed/gold` are widgets other sites frame, and `/widgets`
   shows them with the code to paste (`src/lib/widgets/`, `.arch/0019`); only
   `/embed/*` may be framed by another site (`deploy/nginx.conf`).
