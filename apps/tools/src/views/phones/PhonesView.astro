@@ -1,0 +1,346 @@
+---
+/** /phone-numbers: Nepal's emergency and public-service numbers, to call or copy (.arch/0021). */
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import Faq from "../../components/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import { digits } from "../../lib/format.ts";
+import { categories, entries, lastChecked, searchKey, sources, telHref, type SourceId } from "../../lib/phones/numbers.ts";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("phone-numbers");
+const en = lang === "en";
+const d = (s: string) => digits(s, lang);
+const checked = d(lastChecked);
+const quick = ["police", "fire", "ambulance", "traffic"].map((id) => entries.find((e) => e.id === id)!);
+const report = `https://github.com/binodta/patro/issues/new?title=${encodeURIComponent(en ? "Wrong phone number on /phone-numbers" : "/phone-numbers मा गलत फोन नम्बर")}&body=${encodeURIComponent(en ? "Which number:\nWhat it should be:\nWhere you saw the right one (a link if you have it):\n" : "कुन नम्बर:\nसही नम्बर:\nसही नम्बर कहाँ देख्नुभयो (लिङ्क भए):\n")}`;
+const t = en
+  ? {
+      title: "Nepal Emergency and Useful Phone Numbers: Police 100, Ambulance 102 | 400bc.com",
+      description: "Nepal's emergency numbers (police 100, fire 101, ambulance 102), helplines, hospitals, Tourist Police, NEA, KUKL, NTC, Ncell and Hello Sarkar, each from an official source.",
+      h1: "Useful phone numbers",
+      intro: "In an emergency, call 100 for police, 101 for fire or 102 for an ambulance. Tap any number to call it.",
+      search: "Search a service, place or number",
+      placeholder: "hospital, Pokhara, 1150",
+      all: "All",
+      copy: "Copy",
+      copied: "Copied",
+      none: "No number matches. Try another word, or pick All.",
+      source: "Source",
+      checked: `Every number was read from its source on ${checked}.`,
+      report: "Report a wrong number",
+      sourcesTitle: "Sources",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "नेपालका आपत्कालीन र उपयोगी फोन नम्बर: प्रहरी १००, एम्बुलेन्स १०२ | 400bc.com",
+      description: "प्रहरी १००, दमकल १०१, एम्बुलेन्स १०२, हेल्पलाइन, अस्पताल, पर्यटक प्रहरी, विद्युत प्राधिकरण, खानेपानी, टेलिकम, एनसेल र हेलो सरकारका नम्बर, आधिकारिक स्रोतबाट।",
+      h1: "उपयोगी फोन नम्बर",
+      intro: "आपत्मा प्रहरीका लागि १००, दमकलका लागि १०१ र एम्बुलेन्सका लागि १०२ मा फोन गर्नुहोस्। फोन गर्न नम्बरमा थिच्नुहोस्।",
+      search: "सेवा, ठाउँ वा नम्बर खोज्नुहोस्",
+      placeholder: "अस्पताल, पोखरा, ११५०",
+      all: "सबै",
+      copy: "कपी",
+      copied: "कपी भयो",
+      none: "कुनै नम्बर भेटिएन। अर्को शब्द लेख्नुहोस्, वा सबै छान्नुहोस्।",
+      source: "स्रोत",
+      checked: `हरेक नम्बर ${checked} मा स्रोतबाट हेरिएको।`,
+      report: "गलत नम्बर जानकारी गराउनुहोस्",
+      sourcesTitle: "स्रोतहरू",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Do the short numbers like 100 and 102 cost anything?", "Ncell's list of emergency services says these numbers are free and answer 24 hours."],
+      ["Can I call these numbers from abroad?", "No. Short numbers like 100, 1098 or 1150 work only on a phone in Nepal. From abroad, call an office's full number with +977 in front, such as +977-1-5321119 for Bir Hospital."],
+      ["Why is a hospital or office I know missing?", "A number is listed only when an official page gives it today. For some hospitals, two official pages give different numbers, and where we could not tell which is current we left it out rather than guess. If you know a correct number and where it is published, report it with the link at the bottom of the list."],
+      ["Which number should I call for a power cut?", "Call 1150, Nepal Electricity Authority's hotline for outages. It also takes complaints online."],
+    ]
+  : [
+      ["१००, १०२ जस्ता छोटा नम्बरमा पैसा लाग्छ?", "एनसेलको आपत्कालीन सेवा सूचीअनुसार यी नम्बर निःशुल्क र २४ घण्टा खुला छन्।"],
+      ["विदेशबाट यी नम्बरमा फोन गर्न मिल्छ?", "मिल्दैन। १००, १०९८ वा ११५० जस्ता छोटा नम्बर नेपालभित्रको फोनबाट मात्र लाग्छन्। विदेशबाट कार्यालयको पूरा नम्बर अगाडि +९७७ राखेर गर्नुहोस्, जस्तै वीर अस्पतालका लागि +९७७-१-५३२१११९।"],
+      ["मलाई थाहा भएको अस्पताल वा कार्यालय किन छैन?", "आज आधिकारिक पृष्ठमा भेटिएको नम्बर मात्र यहाँ राखिएको छ। कतिपय अस्पतालका लागि दुई आधिकारिक पृष्ठमा फरक नम्बर छन्, र कुन चालु हो थाहा नभएकाले अनुमान गर्नुको सट्टा छोडिएको छ। सही नम्बर र त्यो छापिएको ठाउँ थाहा भए सूचीको तलको लिङ्कबाट जानकारी दिनुहोस्।"],
+      ["बत्ती जाँदा कुन नम्बरमा फोन गर्ने?", "नेपाल विद्युत प्राधिकरणको हटलाइन ११५० मा। अनलाइन उजुरी पनि गर्न सकिन्छ।"],
+    ];
+const name = (s: SourceId) => (en ? sources[s].en : sources[s].ne);
+const usedSources = [...new Set(entries.flatMap((e) => e.src))];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel" data-phones data-copied={t.copied}>
+    <ul class="quick">
+      {quick.map((e) => (
+        <li><a class="dial" href={telHref(e.nums[0].n)}><span class="big">{d(e.nums[0].n)}</span><span>{en ? e.en : e.ne}</span></a></li>
+      ))}
+    </ul>
+    <form class="form" role="search" onsubmit="return false">
+      <label class="field">{t.search}<input name="q" type="search" autocomplete="off" placeholder={t.placeholder} data-q /></label>
+    </form>
+    <div class="cats" role="group" aria-label={en ? "Categories" : "समूह"}>
+      <button type="button" class="cat" aria-pressed="true" data-cat="">{t.all}</button>
+      {categories.map((c) => (
+        <button type="button" class="cat" aria-pressed="false" data-cat={c.id}><Icon name={c.icon} />{en ? c.en : c.ne}</button>
+      ))}
+    </div>
+    {categories.map((c) => (
+      <section class="group" data-group={c.id}>
+        <h2><span class="tile"><Icon name={c.icon} /></span>{en ? c.en : c.ne}</h2>
+        <ul class="list">
+          {entries.filter((e) => e.cat === c.id).map((e) => (
+            <li class="entry" data-key={searchKey(e, c.ne, c.en)}>
+              <div class="who">
+                <strong>{en ? e.en : e.ne}</strong>
+                {(en ? e.noteEn : e.noteNe) && <span class="note">{en ? e.noteEn : e.noteNe}</span>}
+              </div>
+              <ul class="nums">
+                {e.nums.map((x) => (
+                  <li>
+                    <a class="num" href={telHref(x.n)}><Icon name="call" />{d(x.n)}</a>
+                    {(en ? x.en : x.ne) && <span class="for">{en ? x.en : x.ne}</span>}
+                    <button type="button" class="copy" data-copy={x.n} aria-label={`${t.copy} ${x.n}`}><Icon name="copy" /><span>{t.copy}</span></button>
+                  </li>
+                ))}
+              </ul>
+              <p class="src">{t.source}: {e.src.map((s, i) => <>{i > 0 && ", "}<a href={sources[s].url} rel="noopener">{name(s)}</a></>)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="none" data-none hidden>{t.none}</p>
+    <p class="checked">{t.checked} <a href={report} rel="noopener"><Icon name="flag" />{t.report}</a></p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
+  <section class="card">
+    <h2><Icon name="guide" />{t.sourcesTitle}</h2>
+    <ul class="sources">
+      {usedSources.map((s) => <li><a href={sources[s].url} rel="noopener">{name(s)}</a> <span class="note">({d(sources[s].checked)})</span></li>)}
+    </ul>
+  </section>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .dial {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: var(--hue-soft);
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--rule);
+  }
+  .dial .big {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--hue-ink);
+    line-height: 1.1;
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  .cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .cat[aria-pressed="true"] {
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .cat :global(.i),
+  .num :global(.i),
+  .copy :global(.i),
+  .checked :global(.i) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .group h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.1rem;
+    margin: 1.75rem 0 0.6rem;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  .tile :global(.i) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entry {
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+  }
+  .note,
+  .for,
+  .src {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .nums {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nums li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    padding-block: 0.15rem;
+  }
+  .num {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    min-height: 2rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .src {
+    margin: 0.4rem 0 0;
+  }
+  .src a {
+    color: inherit;
+  }
+  .none {
+    color: var(--muted);
+  }
+  .checked {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .checked a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .sources {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  import { matches } from "../../lib/phones/numbers.ts";
+
+  const box = document.querySelector<HTMLElement>("[data-phones]");
+  if (box) {
+    const q = box.querySelector<HTMLInputElement>("[data-q]")!;
+    const cats = [...box.querySelectorAll<HTMLButtonElement>("[data-cat]")];
+    const groups = [...box.querySelectorAll<HTMLElement>("[data-group]")];
+    const none = box.querySelector<HTMLElement>("[data-none]")!;
+    let cat = "";
+    const update = () => {
+      let shown = 0;
+      for (const g of groups) {
+        let inGroup = 0;
+        for (const li of g.querySelectorAll<HTMLElement>("[data-key]")) {
+          const hit = (!cat || g.dataset.group === cat) && matches(li.dataset.key!, q.value);
+          li.hidden = !hit;
+          if (hit) inGroup++;
+        }
+        g.hidden = inGroup === 0;
+        shown += inGroup;
+      }
+      none.hidden = shown > 0;
+    };
+    q.addEventListener("input", update);
+    for (const b of cats)
+      b.addEventListener("click", () => {
+        cat = b.dataset.cat ?? "";
+        for (const c of cats) c.setAttribute("aria-pressed", String(c === b));
+        update();
+      });
+    box.addEventListener("click", async (ev) => {
+      const b = (ev.target as Element).closest<HTMLButtonElement>("[data-copy]");
+      if (!b) return;
+      const label = b.querySelector("span")!;
+      const before = label.textContent;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        label.textContent = box.dataset.copied ?? "";
+      } catch {
+        label.textContent = b.dataset.copy!;
+      }
+      setTimeout(() => (label.textContent = before), 1500);
+    });
+  }
+</script>
