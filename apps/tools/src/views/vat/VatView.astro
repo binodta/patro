@@ -1,6 +1,8 @@
 ---
 /** /vat: 13% VAT added to a price, or taken out of one. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { money } from "../../lib/format.ts";
 import { vat } from "../../lib/money/money.ts";
@@ -56,8 +58,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <form class="form" data-vat data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <label class="field">{t.amount}<input name="amount" inputmode="decimal" autocomplete="off" value={en ? "1000" : "१०००"} /></label>
     <fieldset class="field choice">
@@ -73,6 +77,8 @@ const faq: [string, string][] = en
       <div class="total"><dt>{t.gross}</dt><dd>Rs <span data-out="gross">{money(first.gross, lang)}</span></dd></div>
     </dl>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

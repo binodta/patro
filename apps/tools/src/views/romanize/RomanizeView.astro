@@ -1,6 +1,8 @@
 ---
 /** /romanize: Nepali (Devanagari) names and text in plain Roman letters. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { toolLd } from "../../lib/seo.ts";
 import type { Locale } from "../../lib/site.ts";
@@ -41,13 +43,17 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <div class="pair" data-romanize>
     <label class="field">{t.input}<textarea name="ne" rows="4">{sample}</textarea></label>
     <label class="field">{t.output}<textarea name="out" rows="4" readonly>{romanize(sample)}</textarea></label>
     <label class="check"><input type="checkbox" name="caps" checked /> {t.caps}</label>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

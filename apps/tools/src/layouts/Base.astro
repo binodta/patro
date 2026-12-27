@@ -4,13 +4,16 @@
  * a slim header with the domain, the tool, the language switch and the
  * light/dark switch, and a
  * footer with the tool's note and the tools of its group. The calendar's colours,
- * system fonts only (.arch/0008).
+ * system fonts only (.arch/0008). A tool's page is tinted with its group's hue
+ * (lib/tools.ts, the same as its icons on the home page): the tile beside its
+ * name, its steps and the cards that link on.
  */
 import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
+import { groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -38,6 +41,7 @@ const canonical = SITE + (lang === "en" ? enPath : nePath);
 // readers type (.arch/0006): "आयकर गणना … | Income tax". Pages that already
 // carry English words in their title end otherwise.
 const pageTitle = lang === "ne" && tool && title.endsWith(" | 400bc.com") ? `${title.slice(0, -" | 400bc.com".length)} | ${tool.en}` : title;
+const hue = tool ? groups.find((g) => g.id === tool.group)?.hue : undefined;
 const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${lang}.png`;
 ---
 
@@ -67,7 +71,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
     {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
   </head>
-  <body>
+  <body style={hue === undefined ? undefined : `--h:${hue}`}>
     <header class="top page">
       <a class="domain" href={homeHref(lang)}><Logo /></a>
       {tool && <a class="tool" href={href(tool.slug, lang)}>{tool[lang]}</a>}
@@ -86,11 +90,21 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     {
       also.length > 0 && (
         <nav class="page also" aria-label={c.related}>
-          <h2>{c.related}</h2>
+          <h2>
+            <Icon name="next" />
+            {c.related}
+          </h2>
           <ul role="list">
             {also.map((t) => (
-              <li>
-                <a href={href(t.slug, lang)}>{t[lang]}</a> <span>{lang === "en" ? t.enNote : t.neNote}</span>
+              <li style={`--h:${groups.find((g) => g.id === t.group)?.hue}`}>
+                <a href={href(t.slug, lang)}>
+                  <span class="tile" aria-hidden="true">
+                    <Icon name={t.slug} />
+                  </span>
+                  <span>
+                    <strong>{t[lang]}</strong> <span class="muted">{lang === "en" ? t.enNote : t.neNote}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -100,9 +114,20 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <footer class="page">
       <slot name="note" />
       <nav aria-label={c.tools}>
-        <a href={homeHref(lang)}>{c.home}</a>
-        <a href={calendarHref(lang)}>{c.calendar}</a>
-        {related.map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
+        <a href={homeHref(lang)}>
+          <Icon name="grid" />
+          {c.home}
+        </a>
+        <a href={calendarHref(lang)}>
+          <Icon name="calendar" />
+          {c.calendar}
+        </a>
+        {related.map((t) => (
+          <a href={href(t.slug, lang)}>
+            <Icon name={t.slug} />
+            {t[lang]}
+          </a>
+        ))}
         {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
@@ -120,6 +145,15 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     --accent: #0f6b5c;
     --sindoor: #d0201a;
     --focus: #2f5bd3;
+    --card: #ffffff;
+    /* A group's tint (its hue, --h, set on the body or a card): the same
+       saturations and lightnesses as the home page's tiles. */
+    --tile-s: 70%;
+    --tile-l: 93%;
+    --icon-s: 65%;
+    --icon-l: 33%;
+    --soft-s: 45%;
+    --soft-l: 97.5%;
     color-scheme: light dark;
   }
   /* Dark follows the system unless the reader chose otherwise (ThemeSwitch).
@@ -134,6 +168,13 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
       --accent: #72c8b4;
       --sindoor: #f0776b;
       --focus: #94b3f5;
+      --card: #1e1e1d;
+      --tile-s: 30%;
+      --tile-l: 21%;
+      --icon-s: 70%;
+      --icon-l: 76%;
+      --soft-s: 18%;
+      --soft-l: 14%;
     }
   }
   :root[data-theme="dark"] {
@@ -145,6 +186,13 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     --accent: #72c8b4;
     --sindoor: #f0776b;
     --focus: #94b3f5;
+    --card: #1e1e1d;
+    --tile-s: 30%;
+    --tile-l: 21%;
+    --icon-s: 70%;
+    --icon-l: 76%;
+    --soft-s: 18%;
+    --soft-l: 14%;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
@@ -153,7 +201,14 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   * {
     box-sizing: border-box;
   }
+  body,
+  [style*="--h"] {
+    --hue-tile: hsl(var(--h) var(--tile-s) var(--tile-l));
+    --hue-ink: hsl(var(--h) var(--icon-s) var(--icon-l));
+    --hue-soft: hsl(var(--h) var(--soft-s) var(--soft-l));
+  }
   body {
+    --h: 215;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
@@ -347,6 +402,72 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   [hidden] {
     display: none !important;
   }
+  /* Every icon: a line drawing in the colour of what holds it. */
+  .i {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* A tool's icon on its group's tint, as on the home page. */
+  .tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  /* The tool itself, then each part under it (steps, explanation, questions),
+     is a card: one thing to read at a time. */
+  .panel,
+  .card {
+    margin-top: 1.25rem;
+    padding: clamp(1rem, 3.5vw, 1.5rem);
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+  .panel {
+    margin-top: 0;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -8px rgb(0 0 0 / 0.08);
+  }
+  .panel > :first-child,
+  .card > :first-child {
+    margin-top: 0;
+  }
+  .panel > :last-child,
+  .card > :last-child {
+    margin-bottom: 0;
+  }
+  .panel h2 {
+    margin-top: 2rem;
+  }
+  .card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.85rem;
+  }
+  .card h2 .i {
+    color: var(--hue-ink);
+  }
+  .panel .form:first-child {
+    margin-top: 0;
+  }
+  .panel .result {
+    background: var(--hue-soft);
+  }
+  /* A table wider than a phone scrolls inside its card, not the page. */
+  .panel .scroll {
+    overflow-x: auto;
+  }
 </style>
 
 <style>
@@ -384,11 +505,14 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     min-height: 60vh;
   }
   .also {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
   .also h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 1rem;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.75rem;
     color: var(--ink);
   }
   .also ul {
@@ -396,14 +520,29 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 0.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
   }
   .also a {
-    color: var(--accent);
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    text-decoration: none;
   }
-  .also span {
-    color: var(--muted);
+  .also a:hover {
+    border-color: var(--hue-ink);
+  }
+  .also strong {
+    display: block;
+    color: var(--ink);
+  }
+  .also .muted {
+    font-size: 0.875rem;
   }
   footer {
     margin-top: 3.5rem;
@@ -418,11 +557,25 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
   footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    gap: 0.5rem;
   }
   footer nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.85rem;
     color: var(--ink);
-    display: inline-block;
-    padding-block: 0.3rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  footer nav a:hover {
+    border-color: var(--hue-ink);
+  }
+  footer nav .i {
+    width: 1rem;
+    height: 1rem;
+    color: var(--hue-ink);
   }
 </style>

@@ -71,7 +71,7 @@ check /land/nope            404 "$html" "text/html" "404"
 check /kundali/en           200 "$html" "text/html" "Trial version"
 check /privacy              200 "$html" "text/html" 'lang="ne"'
 check /privacy/en           200 "$html" "text/html" "no cookies of its own"
-# The widgets (.arch/0018): their page, and the embeds other sites frame.
+# The widgets (.arch/0019): their page, and the embeds other sites frame.
 embed="public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400"
 check /widgets              200 "$html" "text/html" 'lang="ne"'
 check /widgets/en           200 "$html" "text/html" "embed/gold/en"

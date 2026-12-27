@@ -8,6 +8,7 @@
 import { numeral, type Locale } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import ShareLinks from "../components/ShareLinks.astro";
+import PageHead from "../components/PageHead.astro";
 import { range, today } from "../lib/data";
 import { dictionary } from "../lib/i18n";
 import { ageMeta, pageCrumbs } from "../lib/seo";
@@ -32,12 +33,13 @@ const forms = [
 ---
 
 <Base lang={lang} path="/age" title={meta.title} description={meta.description} jsonLd={[pageCrumbs(lang, t.navAge, "/age")]}>
-  <h1>{t.ageTitle}</h1>
-  <p class="intro">{t.ageIntro}</p>
+  <PageHead icon={'<path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M4 16c2 1.5 3 1.5 4 0s3-1.5 4 0 3 1.5 4 0 3-1.5 4 0M12 11V7.5M12 4.5v-.01"/>'} title={t.ageTitle}>
+    <p class="intro">{t.ageIntro}</p>
+  </PageHead>
   <div class="tools" data-age hidden>
     {
       forms.map((f) => (
-        <form class="row" data-mode={f.mode} novalidate>
+        <form class="row card" data-mode={f.mode} novalidate>
           {f.mode === "between" && <h2>{f.legend}</h2>}
           {f.dates.map((d, i) => (
             <fieldset>
@@ -81,13 +83,14 @@ const forms = [
   }
   .tools {
     display: grid;
-    gap: 3rem;
+    gap: 1.25rem;
     margin-top: 2rem;
   }
   .tools[hidden] {
     display: none;
   }
   h2 {
+    margin-top: 0;
     margin-bottom: 0.75rem;
   }
   fieldset {

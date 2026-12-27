@@ -222,6 +222,33 @@ English pages sit under `/loksewa/en/…`, as with `/license/en/…`.
 | `/loksewa/topic/governance/constitution` | a topic's questions |
 | `/loksewa/q/1042-right-to-live-with-dignity` | one question |
 
+## How the pages are laid out (2026-12-27)
+
+The owner found the pages confusing, and asked for them to be clear, with
+cards and icons, after looking at how quiz sites honoured on Awwwards show
+a test. Their pattern, taken here: one question at a time on a card, with
+the reader's place always in view, big answers, and a result screen.
+
+- Every subject has one icon and one hue (`src/lib/loksewa/areas.ts`, the
+  home page's line style), on the hub's cards, an exam's units, topic and
+  question pages. `views/loksewa/Kit.astro` holds the sprite and the shared
+  card, tile, trail and fact styles. A topic with no area fails the build.
+- Hub: numbered steps, (1) exam cards with the paper's facts, (2) subjects as
+  cards listing their topics with counts; saved mistakes show on top once
+  there are any (read from the phone, never sent).
+- Exam: a visible trail, the paper's facts as pills, the ways to practise as
+  cards (the mock shows locked, with why, until it is ready), units as cards
+  with Practise, then the rules with their syllabus notes.
+- Quiz (`components/Quiz.astro`, shared with /license): the test's name, a
+  progress bar and a dot per question that also moves to it; answers with
+  lettered badges that turn to a tick or cross; the reason under "Why"; Back
+  and Next kept at the bottom of a phone's screen; a skip in practice;
+  A–D, ← and → on a keyboard; the score as a ring, each unit as a bar, and
+  the answers to look at again as cards.
+- Question: the options can be tried, and a right answer or a second try
+  opens the answer; without a script the folded answer works as before.
+- Titles, descriptions, canonicals and structured data are unchanged.
+
 ## Decisions
 
 ### Exams and syllabi

@@ -1,4 +1,4 @@
-/** The days the date widget holds (.arch/0018), made at build time over @patro/core. */
+/** The days the date widget holds (.arch/0019), made at build time over @patro/core. */
 import { eventFor, formatADDate, isRedDay, monthInfo, numeral, toBS, weekdayName, weekdayOf, type EventsFile, type RangeFile } from "@patro/core";
 import type { Locale } from "../site.ts";
 

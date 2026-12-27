@@ -1,6 +1,6 @@
 /**
  * /embed/gold's one moving part: when the rates in the page are not today's
- * in Nepal, ask this site's cached proxy for today's (.arch/0018). If that
+ * in Nepal, ask this site's cached proxy for today's (.arch/0019). If that
  * fails, the widget keeps what it has, under its own date.
  */
 import { nepalDay } from "@patro/core";

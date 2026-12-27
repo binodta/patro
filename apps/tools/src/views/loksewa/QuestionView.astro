@@ -5,6 +5,8 @@
  * page, which says why.
  */
 import Base from "../../layouts/Base.astro";
+import Kit from "./Kit.astro";
+import { areaOf } from "../../lib/loksewa/areas.ts";
 import { digits } from "../../lib/format.ts";
 import { cite, pathOf } from "../../lib/loksewa/banks.ts";
 import type { LoksewaQuestion } from "../../lib/loksewa/check.ts";
@@ -31,6 +33,12 @@ const t = lang === "en"
       source: "Source",
       more: "More on this topic",
       next: "Next question",
+      prev: "Previous question",
+      trail: "Loksewa practice",
+      of: (i: number, n: number) => `Question ${i} of ${n} on this topic`,
+      tap: "Choose an answer to check it, or open the answer below.",
+      right: "Correct",
+      wrong: "Not this one",
       share: "Share",
       retired: "This question is no longer used",
       expired: "This answer was true when it was written, and has not been checked since. The question is no longer asked.",
@@ -43,6 +51,12 @@ const t = lang === "en"
       source: "स्रोत",
       more: "यही विषयका अरू प्रश्न",
       next: "अर्को प्रश्न",
+      prev: "अघिल्लो प्रश्न",
+      trail: "लोक सेवा तयारी",
+      of: (i: number, n: number) => `यस विषयको ${digits(String(n), "ne")} मध्ये ${digits(String(i), "ne")}औँ प्रश्न`,
+      tap: "जाँच्न एउटा उत्तर छान्नुहोस्, वा तल उत्तर खोल्नुहोस्।",
+      right: "सही",
+      wrong: "यो होइन",
       share: "सेयर",
       retired: "यो प्रश्न अब प्रयोगमा छैन",
       expired: "यो उत्तर लेखिँदा सही थियो, त्यसपछि जाँचिएको छैन। यो प्रश्न अब सोधिँदैन।",
@@ -52,6 +66,9 @@ const url = SITE + href("loksewa", lang, path);
 const source = cite(q, lang);
 const peers = current.filter((x) => x.topic === q.topic && (x.lang === "both" || x.lang === lang));
 const next = peers.find((x) => x.n > q.n) ?? peers.find((x) => x.n !== q.n);
+const place = peers.indexOf(q);
+const prev = place > 0 ? peers[place - 1] : undefined;
+const area = areaOf(q.topic);
 const message = encodeURIComponent(`${text} ${url}`);
 const jsonLd = [
   {
@@ -77,30 +94,46 @@ const jsonLd = [
 ---
 
 <Base lang={lang} tool={tool} path={path} langs={q.lang === "both" ? undefined : [q.lang]} title={`${text} | 400bc.com`} description={t.description} jsonLd={jsonLd} noindex={Boolean(q.retired)}>
-  <h1>{text}</h1>
-  {q.retired && <p class="error">{t.retired}: {q.retired[lang]}</p>}
-  {expired && <p class="error">{t.expired}</p>}
-  <ol class="opts" type="A">
-    {q.options.map((o) => <li>{o[lang]}</li>)}
+  <Kit use={[area.id, "arrow", "share", "check", "cross"]} />
+  <ol class="ls-trail">
+    <li><a href={href("loksewa", lang)}>{t.trail}</a></li>
+    <li><a href={href("loksewa", lang, peers.length ? `/topic/${q.topic}` : "/")}>{topic}</a></li>
   </ol>
-  <details>
-    <summary>{t.show}</summary>
-    <p class="big">{"ABCD"[q.answer]}. {right}</p>
-    <h2>{t.why}</h2>
-    <p>{q.why[lang]}</p>
-    {source && (
-      <Fragment>
-        <h2>{t.source}</h2>
-        <p><a href={source.url} rel="noopener">{source.text}</a></p>
-        {q.source!.quote && <blockquote lang="en">{q.source!.quote}</blockquote>}
-      </Fragment>
-    )}
-  </details>
+  <article class="ls-card card" style={`--h:${area.hue}`}>
+    <p class="topic">
+      <span class="tile sm" aria-hidden="true"><svg class="i"><use href={`#ls-${area.id}`} /></svg></span>
+      <span>{topic}{place >= 0 && <span class="of">{t.of(place + 1, peers.length)}</span>}</span>
+    </p>
+    <h1>{text}</h1>
+    {q.retired && <p class="error">{t.retired}: {q.retired[lang]}</p>}
+    {expired && <p class="error">{t.expired}</p>}
+    <p class="note tap" data-tap hidden>{t.tap}</p>
+    <ol class="opts" data-opts data-answer={q.answer} data-right={t.right} data-wrong={t.wrong}>
+      {q.options.map((o, i) => <li><b aria-hidden="true">{"ABCD"[i]}</b><span>{o[lang]}</span></li>)}
+    </ol>
+    <details data-answer-box>
+      <summary>{t.show}</summary>
+      <p class="big">{"ABCD"[q.answer]}. {right}</p>
+      <h2>{t.why}</h2>
+      <p>{q.why[lang]}</p>
+      {source && (
+        <Fragment>
+          <h2>{t.source}</h2>
+          <p><a href={source.url} rel="noopener">{source.text}</a></p>
+          {q.source!.quote && <blockquote lang="en">{q.source!.quote}</blockquote>}
+        </Fragment>
+      )}
+    </details>
+  </article>
+  <nav class="steps" aria-label={t.more}>
+    {prev && <a class="ls-card prev" href={href("loksewa", lang, pathOf(prev))}><span class="label">{t.prev}</span><span class="text">{prev.q[lang]}</span></a>}
+    {next && <a class="ls-card next" href={href("loksewa", lang, pathOf(next))}><span class="label">{t.next}<svg class="i" aria-hidden="true"><use href="#ls-arrow" /></svg></span><span class="text">{next.q[lang]}</span></a>}
+  </nav>
   <p class="more">
-    {next && <a href={href("loksewa", lang, pathOf(next))}>{t.next}: {next.q[lang]}</a>}
     <a href={href("loksewa", lang, peers.length ? `/topic/${q.topic}` : "/")}>{t.more}: {topic}</a>
   </p>
   <p class="share">
+    <svg class="i" aria-hidden="true"><use href="#ls-share" /></svg>
     <span class="muted">{t.share}</span>
     <a href={`https://wa.me/?text=${message}`} rel="noopener">WhatsApp</a>
     <a href={`viber://forward?text=${message}`}>Viber</a>
@@ -108,26 +141,158 @@ const jsonLd = [
   </p>
 </Base>
 
+<script>
+  // Try first: the options become buttons that say right or not, and a right
+  // answer (or a second try) opens the answer and its reason. Without a script
+  // the folded answer works alone.
+  const list = document.querySelector<HTMLOListElement>("[data-opts]");
+  if (list) {
+    const answer = Number(list.dataset.answer);
+    const box = document.querySelector<HTMLDetailsElement>("[data-answer-box]")!;
+    document.querySelector<HTMLElement>("[data-tap]")!.hidden = false;
+    let tries = 0;
+    [...list.children].forEach((li, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.append(...li.childNodes);
+      li.append(btn);
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        tries++;
+        const ok = i === answer;
+        btn.classList.add(ok ? "is-right" : "is-wrong");
+        btn.disabled = true;
+        const mark = document.createElement("span");
+        mark.className = "mark";
+        mark.textContent = ok ? `✓ ${list.dataset.right}` : `✗ ${list.dataset.wrong}`;
+        btn.append(mark);
+        if (ok || tries >= 2) {
+          list.querySelectorAll("button").forEach((b, j) => {
+            b.disabled = true;
+            if (j === answer) b.classList.add("is-right");
+          });
+          box.open = true;
+        }
+      });
+    });
+  }
+</script>
+
 <style>
+  .card {
+    padding: 1.1rem clamp(1rem, 3vw, 1.5rem) 1.25rem;
+  }
+  .topic {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .of {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
   h1 {
     font-size: clamp(1.3rem, 4vw, 1.7rem);
-    line-height: 1.4;
+    line-height: 1.45;
   }
   h2 {
     margin: 1.25rem 0 0.25rem;
     font-size: 1rem;
   }
+  .tap {
+    margin: 0.75rem 0 0;
+  }
   .opts {
-    margin: 1.25rem 0;
-    padding-inline-start: 2rem;
+    margin: 1.1rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
     display: grid;
     gap: 0.6rem;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
-  details {
-    padding: 0.25rem 1.25rem;
+  .opts li,
+  .opts :global(button) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+    background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: 12px;
+  }
+  .opts li:has(button) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .opts :global(button) {
+    width: 100%;
+    font: inherit;
+    text-align: start;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .opts :global(button:not(:disabled):hover) {
+    border-color: var(--ink);
+  }
+  .opts :global(button:disabled) {
+    cursor: default;
+  }
+  .opts :global(b) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+  }
+  .opts :global(span:not(.mark)) {
+    flex: 1;
+  }
+  .opts :global(.mark) {
+    flex: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .opts :global(.is-right) {
+    border: 2px solid var(--accent);
+  }
+  .opts :global(.is-right b) {
+    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .opts :global(.is-right .mark) {
+    color: var(--accent);
+  }
+  .opts :global(.is-wrong) {
+    border: 2px dashed var(--sindoor);
+  }
+  .opts :global(.is-wrong b) {
+    color: var(--paper);
+    background: var(--sindoor);
+    border-color: var(--sindoor);
+  }
+  .opts :global(.is-wrong .mark) {
+    color: var(--sindoor);
+  }
+  details {
+    padding: 0.25rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  details[open] {
+    padding-bottom: 1rem;
   }
   summary {
     min-height: 2.75rem;
@@ -141,19 +306,58 @@ const jsonLd = [
     border-inline-start: 2px solid var(--rule);
     color: var(--muted);
   }
-  .more a {
-    display: block;
-  }
   details a {
     display: inline-block;
     padding-block: 0.4rem;
   }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .steps a {
+    display: block;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+  }
+  .steps a:hover {
+    border-color: var(--ink);
+  }
+  .steps .next {
+    text-align: end;
+  }
+  .steps .label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .steps .next .label {
+    justify-content: end;
+  }
+  .steps .label .i {
+    width: 1rem;
+    height: 1rem;
+  }
+  .steps .text {
+    display: block;
+    margin-top: 0.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
   .share {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.25rem 1.25rem;
   }
   .share > * {
     padding-block: 0.5rem;
+  }
+  .share .i {
+    padding: 0;
+    color: var(--muted);
   }
 </style>

@@ -1,6 +1,8 @@
 ---
 /** /vehicle-tax: a private vehicle's yearly tax by province, from each province's Finance Act, 2083. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import RatesYear from "../../components/RatesYear.astro";
 import Faq from "../../components/Faq.astro";
 import { rupees } from "../../lib/format.ts";
@@ -81,8 +83,10 @@ const first = fuelTax("bagmati", "bike", 125);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <RatesYear fiscalYear={FISCAL_YEAR} lang={lang} />
   <form class="form" data-vtax data-lang={lang} data-invalid={t.invalid} data-labels={JSON.stringify({ cc: t.cc, watts: t.watts, price: t.price, upTo: t.upTo, above: t.above })} onsubmit="return false">
     <label class="field">{t.province}
@@ -110,6 +114,8 @@ const first = fuelTax("bagmati", "bike", 125);
     <tbody data-bands></tbody>
   </table>
   <p class="more"><a data-act href="https://moeap.bagamati.gov.np/content/13440/state-economic-bill--2083/" rel="noopener">{t.act}</a></p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

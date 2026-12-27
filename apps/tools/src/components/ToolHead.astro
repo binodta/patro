@@ -1,0 +1,122 @@
+---
+/**
+ * The top of every tool page (.arch/0008): where it sits (all tools › its
+ * group), its icon on its group's tint beside its name, the one line on what
+ * it does (the slot), and links down to how to use it and its questions.
+ */
+import Icon from "./Icon.astro";
+import { common, homeHref, type Locale } from "../lib/site.ts";
+import { groups, type Tool } from "../lib/tools.ts";
+
+interface Props {
+  tool: Tool;
+  lang: Locale;
+  /** The page's h1. */
+  title: string;
+  /** Whether the page has steps (HowTo) and questions (Faq) to link down to. */
+  how?: boolean;
+  faq?: boolean;
+}
+const { tool, lang, title, how = true, faq = true } = Astro.props;
+const c = common[lang];
+const group = groups.find((g) => g.id === tool.group)!;
+const en = lang === "en";
+---
+
+<header class="tool-head">
+  <nav class="crumbs" aria-label={en ? "You are here" : "तपाईं यहाँ हुनुहुन्छ"}>
+    <a href={homeHref(lang)}><Icon name="grid" />{c.home}</a>
+    <span aria-hidden="true">›</span>
+    <a href={`${homeHref(lang)}#${group.id}`}>{group[lang]}</a>
+  </nav>
+  <div class="name">
+    <span class="tile" aria-hidden="true"><Icon name={tool.slug} /></span>
+    <h1>{title}</h1>
+  </div>
+  {Astro.slots.has("default") ? <slot /> : <p class="intro">{en ? tool.enNote : tool.neNote}</p>}
+  {
+    (how || faq) && (
+      <ul class="jump" role="list">
+        {how && <li><a href="#how"><Icon name="steps" />{en ? "How to use it" : "कसरी प्रयोग गर्ने"}</a></li>}
+        {faq && <li><a href="#faq-title"><Icon name="faq" />{en ? "Questions" : "प्रश्नहरू"}</a></li>}
+      </ul>
+    )
+  }
+</header>
+
+<style>
+  .tool-head {
+    margin-bottom: 1.5rem;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.35rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .crumbs .i {
+    width: 1rem;
+    height: 1rem;
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .name .tile {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 14px;
+  }
+  .name .tile :global(.i) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .tool-head :global(.intro) {
+    max-width: 42rem;
+    margin-top: 0.75rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--card);
+    text-decoration: none;
+  }
+  .jump a:hover {
+    border-color: var(--hue-ink);
+  }
+  .jump .i {
+    width: 1rem;
+    height: 1rem;
+    color: var(--hue-ink);
+  }
+</style>

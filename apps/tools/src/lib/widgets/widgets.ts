@@ -1,5 +1,5 @@
 /**
- * Widgets other sites can paste onto their pages (.arch/0018): today's
+ * Widgets other sites can paste onto their pages (.arch/0019): today's
  * Nepali date and today's gold and silver price, each a small page at
  * /embed/<kind> that the site shows in an iframe. The code to paste puts a
  * plain, visible link to 400bc.com under the frame, on the site's own page,
