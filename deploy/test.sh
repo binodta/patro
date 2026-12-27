@@ -80,7 +80,7 @@ check /embed/date/en        200 "$embed" "text/html" 'lang="en"'
 check /embed/gold           200 "$embed" "text/html" "data-gold-embed"
 check /embed/gold/en        200 "$embed" "text/html" "400bc.com"
 # Every tool answers in both languages (.arch/0008).
-for tool in preeti unicode words gold forex fuel tax emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license kundali loksewa alerts; do
+for tool in preeti unicode-to-preeti unicode words gold forex fuel tax salary emi units photo pdf compress pdf-form remit vat fd fuel-cost bmi time nepali-numbers romanize nepali-date-words share ipo gpa cgpa nea vehicle-tax bus-fare license kundali loksewa alerts; do
   check "/$tool"            200 "$html" "text/html" 'lang="ne"'
   check "/$tool/en"         200 "$html" "text/html" 'lang="en"'
 done
@@ -88,6 +88,8 @@ worker=$(ls apps/tools/dist/_astro 2>/dev/null | grep -m1 '^pdf.worker.*\.mjs$' 
 [[ -n $worker ]] && check "/_astro/$worker" 200 "$year" "text/javascript"
 check /words/en             200 "$html" "text/html" "one lakh twenty-five thousand"
 check /preeti               200 "$html" "text/html" "नेपाल सुन्दर देश हो"
+check /unicode-to-preeti    200 "$html" "text/html" 'data-convert="topreeti"'
+check /salary/en            200 "$html" "text/html" "Take-home pay a month"
 check /license/en/ak        200 "$html" "text/html" "pass mark at 60"
 check /license/b            200 "$html" "text/html" 'lang="ne"'
 check /license/ak.json      200 "$html" "application/json" '"questions"'

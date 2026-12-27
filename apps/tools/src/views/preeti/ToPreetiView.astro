@@ -1,0 +1,158 @@
+---
+/** /unicode-to-preeti: Unicode Nepali turned into Preeti-font keys as it is typed or pasted. */
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import Faq from "../../components/Faq.astro";
+import Guide from "../../components/Guide.astro";
+import { toolLd } from "../../lib/seo.ts";
+import { href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { unicodeToPreeti } from "../../lib/unicode/topreeti.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("unicode-to-preeti");
+const en = lang === "en";
+const sample = "नेपाल सुन्दर देश हो। हामी सबैलाई राम्रो सामग्री उपलब्ध गराउन चाहन्छौं।";
+const t = en
+  ? {
+      title: "Unicode to Preeti Converter: Nepali Unicode to Preeti Font | 400bc.com",
+      description: "Paste Nepali Unicode text and get the same text in Preeti, ready for Word, PageMaker and print files that use the Preeti font. Runs in your browser.",
+      h1: "Unicode to Preeti",
+      intro: "Paste or type Nepali in Unicode. It turns into Preeti as you type, here in your browser. Paste the result where the Preeti font is set.",
+      input: "Unicode text",
+      output: "Preeti text",
+      copy: "Copy Preeti",
+      copied: "Copied",
+      clear: "Clear",
+      privacy: "The text never leaves your device: the conversion runs in this page.",
+      other: "The other way: Preeti to Unicode",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "Unicode to Preeti Converter | युनिकोडबाट प्रीति",
+      description: "युनिकोड नेपाली पाठ टाँस्नुहोस् र प्रीति फन्टमा चल्ने पाठ पाउनुहोस्: वर्ड, पेजमेकर र प्रीतिमै छापिने फाइलका लागि। यही ब्राउजरमा बदलिन्छ।",
+      h1: "युनिकोडबाट प्रीति",
+      intro: "युनिकोडमा नेपाली टाँस्नुहोस् वा लेख्नुहोस्। लेख्दालेख्दै यही ब्राउजरमा प्रीतिमा बदलिन्छ। नतिजा प्रीति फन्ट राखिएको ठाउँमा टाँस्नुहोस्।",
+      input: "युनिकोड पाठ",
+      output: "प्रीति पाठ",
+      copy: "प्रीति कपी गर्नुहोस्",
+      copied: "कपी भयो",
+      clear: "खाली गर्नुहोस्",
+      privacy: "पाठ तपाईंको उपकरणबाट कतै जाँदैन: परिवर्तन यही पेजमा हुन्छ।",
+      other: "उल्टो: प्रीति देखि युनिकोड",
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Why does the Preeti text look like English letters here?", "Preeti text is stored as English keyboard letters: नेपाल is g]kfn. This page shows those letters. Paste them into a document and set the font to Preeti, and they show as Nepali."],
+      ["Will the result read back the same?", "Yes. Every conversion here is tested to turn back into the same Unicode on the Preeti to Unicode page, including half letters, conjuncts like क्ष, त्र and ज्ञ, the reph (र्) and रु."],
+      ["What happens to English words and numbers?", "English words are left as they are, so set them in an English font after you paste. The Preeti font has no English digits, so 2083 becomes Nepali २०८३."],
+      ["Which letters does Preeti not have?", "Preeti has no key for the dotted ड़ and ढ़, so they come out as ड and ढ. A few rare conjuncts are typed as a letter with a visible halant."],
+    ]
+  : [
+      ["प्रीतिको पाठ यहाँ किन अंग्रेजी अक्षरजस्तो देखिन्छ?", "प्रीतिको पाठ अंग्रेजी किबोर्डका अक्षरमै बस्छ: नेपाल चाहिँ g]kfn हो। यो पेजले ती अक्षर देखाउँछ। कागजातमा टाँसेर फन्ट प्रीति राख्नुभयो भने नेपालीमा देखिन्छ।"],
+      ["फेरि युनिकोडमा बदल्दा उस्तै आउँछ?", "आउँछ। यहाँको हरेक परिवर्तन प्रीति देखि युनिकोड पेजमा फेरि उही युनिकोड बन्ने गरी जाँचिएको छ: आधा अक्षर, क्ष, त्र, ज्ञ जस्ता संयुक्त अक्षर, रेफ (र्) र रु पनि।"],
+      ["अंग्रेजी शब्द र अङ्कलाई के हुन्छ?", "अंग्रेजी शब्द जस्ताको तस्तै रहन्छन्, त्यसैले टाँसेपछि तिनलाई अंग्रेजी फन्टमा राख्नुहोस्। प्रीति फन्टमा अंग्रेजी अङ्क हुँदैन, त्यसैले 2083 चाहिँ नेपाली २०८३ बन्छ।"],
+      ["प्रीतिमा कुन अक्षर छैनन्?", "प्रीतिमा थोप्लो भएका ड़ र ढ़ को कुञ्जी छैन, त्यसैले ती ड र ढ बन्छन्। केही दुर्लभ संयुक्त अक्षर हलन्त देखिने गरी टाइप हुन्छन्।"],
+    ];
+const guide = en
+  ? [
+      {
+        h: "When you still need Preeti",
+        p: [
+          "Many offices, printing presses and old templates still use the Preeti font: Word letters with a Preeti letterhead, PageMaker and CorelDraw files, and forms that ask for Preeti. Text typed on a phone or copied from a website is Unicode, and it doesn't show in those files until it is turned into Preeti.",
+        ],
+      },
+      {
+        h: "How to use the result",
+        p: [
+          "Paste the Unicode text in the left box and press Copy Preeti. In your document, paste it and set the font of that text to Preeti. If it still shows English letters, the Preeti font isn't installed on that computer.",
+          "Check the result once, above all names and figures, before you print it.",
+        ],
+      },
+      {
+        h: "Unicode is still better for the web",
+        p: [
+          "Use Preeti only where a file needs it. For websites, Facebook, email and government online forms, keep the text in Unicode: Preeti text looks like English letters there, and search engines can't read it.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "प्रीति अझै कहाँ चाहिन्छ?",
+        p: [
+          "धेरै कार्यालय, छापाखाना र पुराना टेम्प्लेटमा अझै प्रीति फन्ट चल्छ: प्रीतिको लेटरप्याड भएका वर्डका चिठी, पेजमेकर र कोरलड्रका फाइल, र प्रीतिमै माग्ने फारम। फोनमा टाइप गरेको वा वेबसाइटबाट कपी गरेको पाठ युनिकोड हुन्छ, र प्रीतिमा नबदलेसम्म ती फाइलमा देखिँदैन।",
+        ],
+      },
+      {
+        h: "नतिजा कसरी प्रयोग गर्ने",
+        p: [
+          "युनिकोड पाठ बायाँको बाकसमा टाँसेर \"प्रीति कपी गर्नुहोस्\" थिच्नुहोस्। कागजातमा टाँसेर त्यो पाठको फन्ट प्रीति राख्नुहोस्। अझै अंग्रेजी अक्षर देखिए त्यो कम्प्युटरमा प्रीति फन्ट छैन।",
+          "छाप्नुअघि नतिजा एक पटक, विशेषगरी नाम र अङ्क, जाँच्नुहोस्।",
+        ],
+      },
+      {
+        h: "वेबका लागि युनिकोड नै राम्रो",
+        p: [
+          "फाइलले माग्ने ठाउँमा मात्र प्रीति प्रयोग गर्नुहोस्। वेबसाइट, फेसबुक, इमेल र सरकारी अनलाइन फारममा पाठ युनिकोडमै राख्नुहोस्: त्यहाँ प्रीतिको पाठ अंग्रेजी अक्षरजस्तो देखिन्छ, र सर्च इन्जिनले पढ्न सक्दैनन्।",
+        ],
+      },
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
+  <div class="pair" data-convert="topreeti">
+    <label class="field">
+      {t.input}
+      <textarea id="u-in" lang="ne">{sample}</textarea>
+    </label>
+    <label class="field">
+      {t.output}
+      <textarea id="u-out" readonly spellcheck="false" lang="zxx">{unicodeToPreeti(sample)}</textarea>
+    </label>
+  </div>
+  <p class="actions">
+    <button class="button" type="button" data-copy="u-out" data-copied={t.copied} hidden>{t.copy}</button>
+    <button class="button quiet" type="button" data-clear hidden>{t.clear}</button>
+  </p>
+  <p class="note">{t.privacy}</p>
+  <p class="more"><a href={href("preeti", lang)}>{t.other}</a></p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
+  <Guide sections={guide} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "../../scripts/copy.ts";
+  import "../unicode/convert.ts";
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  #u-in {
+    font-size: 1.2rem;
+  }
+  #u-out {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+</style>

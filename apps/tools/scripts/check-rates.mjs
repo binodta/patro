@@ -12,7 +12,8 @@ const range = JSON.parse(readFileSync(new URL("../../../data/range.json", import
 const now = process.argv[2] ? Date.parse(process.argv[2]) : Date.now();
 if (Number.isNaN(now)) throw new Error(`not a date: ${process.argv[2]}`);
 
-for (const [page, year] of Object.entries({ "/tax": tax, "/vehicle-tax": vehicleTax })) {
+// /salary uses /tax's rates and year.
+for (const [page, year] of Object.entries({ "/tax and /salary": tax, "/vehicle-tax": vehicleTax })) {
   const until = nextFiscalYear(year, range);
   const days = Math.ceil((Date.parse(until) - now) / 86_400_000);
   const due = days <= NOTICE_DAYS;

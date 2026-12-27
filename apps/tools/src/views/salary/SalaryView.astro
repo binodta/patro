@@ -1,0 +1,220 @@
+---
+/** /salary: take-home pay after SSF or provident fund, CIT and income tax, at the 2083/84 tax rates. */
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import RatesYear from "../../components/RatesYear.astro";
+import Faq from "../../components/Faq.astro";
+import Guide from "../../components/Guide.astro";
+import { digits, rupees } from "../../lib/format.ts";
+import { takeHome } from "../../lib/salary/salary.ts";
+import { toolLd } from "../../lib/seo.ts";
+import { href, type Locale } from "../../lib/site.ts";
+import { FISCAL_YEAR } from "../../lib/tax/tax.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { rows } from "./rows.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("salary");
+const en = lang === "en";
+const r = takeHome({ basic: 80_000, allowances: 20_000, scheme: "ssf", cit: 0, lifeInsurance: 0, healthInsurance: 0, festival: true, woman: false });
+const fy = digits(FISCAL_YEAR, lang);
+const t = en
+  ? {
+      title: `Salary Calculator Nepal ${FISCAL_YEAR}: Take-Home Pay after SSF, PF, CIT and Tax | 400bc.com`,
+      description: `Work out your monthly take-home salary in Nepal: SSF 11% and 20%, or provident fund and gratuity, CIT, and income tax at the ${FISCAL_YEAR} rates.`,
+      h1: "Take-home salary",
+      intro: `Your pay in hand each month after SSF or provident fund, CIT and income tax, at the ${FISCAL_YEAR} tax rates.`,
+      basic: "Monthly basic salary (Rs)",
+      allowances: "Other monthly allowances (Rs)",
+      scheme: "Retirement fund",
+      ssf: "Social Security Fund (SSF)",
+      pf: "Provident fund and gratuity, outside the SSF",
+      none: "Neither",
+      cit: "Your monthly CIT deposit (Rs)",
+      life: "Yearly life insurance premium",
+      health: "Yearly health insurance premium",
+      festival: "Include the Dashain allowance (one month's basic)",
+      woman: "Woman with income only from employment (10% off the tax)",
+      takeHome: "Take-home pay a month",
+      year: "Take-home pay a year",
+      month: "A month",
+      perYear: "A year",
+      invalid: "Type amounts in rupees.",
+      more: "See the tax slab by slab",
+      check: `Contributions are worked out on the basic salary only: SSF from the Social Security Fund's formal-sector scheme (ssf.gov.np), provident fund, gratuity and the Dashain allowance from the Labour Act 2074 (sections 52, 53 and 37), and tax at the ${FISCAL_YEAR} slabs from the Inland Revenue Department (ird.gov.np). Tax is spread evenly over 12 months. This is a guide, not tax advice: your employer's payroll may round or time deductions differently.`,
+      faqTitle: "Questions",
+    }
+  : {
+      title: `तलब हिसाब ${fy} | Salary Calculator Nepal: SSF, PF, CIT र कर कटाएर हातमा आउने तलब`,
+      description: `एसएसएफको ११% र २०%, वा सञ्चय कोष र उपदान, नागरिक लगानी कोष र ${fy} को आयकर कटाएर महिनामा हातमा आउने तलब निकाल्नुहोस्।`,
+      h1: "हातमा आउने तलब",
+      intro: `एसएसएफ वा सञ्चय कोष, नागरिक लगानी कोष र आयकर कटाएपछि महिनामा हातमा आउने तलब, ${fy} को करको दरमा।`,
+      basic: "मासिक आधारभूत तलब (रु.)",
+      allowances: "अरू मासिक भत्ता (रु.)",
+      scheme: "अवकाश कोष",
+      ssf: "सामाजिक सुरक्षा कोष (एसएसएफ)",
+      pf: "एसएसएफबाहिर सञ्चय कोष र उपदान",
+      none: "कुनै पनि होइन",
+      cit: "तपाईंले मासिक जम्मा गर्ने नागरिक लगानी कोष (रु.)",
+      life: "वार्षिक जीवन बीमाको प्रिमियम",
+      health: "वार्षिक स्वास्थ्य बीमाको प्रिमियम",
+      festival: "दसैं खर्च (एक महिनाको आधारभूत तलब) समेत जोड्नुहोस्",
+      woman: "रोजगारीबाट मात्र आय भएकी महिला (करमा १०% छुट)",
+      takeHome: "महिनामा हातमा आउने तलब",
+      year: "वर्षमा हातमा आउने तलब",
+      month: "मासिक",
+      perYear: "वार्षिक",
+      invalid: "रकम रुपैयाँमा लेख्नुहोस्।",
+      more: "कर स्ल्याबअनुसार हेर्नुहोस्",
+      check: `योगदान आधारभूत तलबमा मात्र निकालिएको छ: एसएसएफ सामाजिक सुरक्षा कोषको औपचारिक क्षेत्र योजनाबाट (ssf.gov.np), सञ्चय कोष, उपदान र दसैं खर्च श्रम ऐन २०७४ (दफा ५२, ५३ र ३७) बाट, र कर आन्तरिक राजस्व विभागका ${fy} का स्ल्याबबाट (ird.gov.np)। कर १२ महिनामा बराबर बाँडिएको छ। यो मार्गदर्शन हो, कर सल्लाह होइन: तपाईंको कार्यालयको तलबी प्रणालीले कट्टी फरक गरी गोलाउन वा फरक महिनामा काट्न सक्छ।`,
+      faqTitle: "प्रश्नहरू",
+    };
+const lines = rows(r, lang, "ssf");
+const faq: [string, string][] = en
+  ? [
+      ["How much is cut for SSF?", "11% of your basic salary is cut from your pay, and your employer adds 20% of it on top, 31% in all. Allowances are not counted. The employer's 20% includes the provident fund and gratuity shares, so SSF members get no separate gratuity."],
+      ["Do SSF members pay the 1% social security tax?", "No. People who contribute to the SSF or an approved pension fund don't pay the 1% on the first Rs 10 lakh of taxable income. Provident fund members outside the SSF still pay it."],
+      ["Why does my employer's contribution count as income?", "The Income Tax Act counts what an employer deposits into your retirement fund as your employment income (section 8). Then all retirement contributions, yours, your employer's and your CIT, are deducted up to Rs 5 lakh a year or a third of your income, whichever is lower, so up to that limit they add no tax."],
+      ["How is the provident fund worked out outside the SSF?", "Under the Labour Act 2074, 10% of the basic salary is cut and the employer adds the same 10%. The employer also sets aside 8.33% of the basic salary each month as gratuity."],
+      ["Is the Dashain allowance taxed?", "Yes. The festival allowance, one month's basic salary, is part of the year's income. Here its tax is spread over the 12 months; many employers take it in the month they pay it."],
+    ]
+  : [
+      ["एसएसएफमा कति कट्छ?", "आधारभूत तलबको ११% तपाईंको तलबबाट कट्छ, र कार्यालयले थप २०% हाल्छ, जम्मा ३१%। भत्ता गनिँदैन। कार्यालयको २०% भित्रै सञ्चय कोष र उपदानको भाग हुन्छ, त्यसैले एसएसएफमा छुट्टै उपदान हुँदैन।"],
+      ["एसएसएफमा हुनेले १% सामाजिक सुरक्षा कर तिर्छन्?", "तिर्दैनन्। एसएसएफ वा स्वीकृत पेन्सन कोषमा योगदान गर्नेलाई करयोग्य आयको पहिलो १० लाखमा १% लाग्दैन। एसएसएफबाहिर सञ्चय कोषमा हुनेलाई लाग्छ।"],
+      ["कार्यालयको योगदान किन आयमा गनिन्छ?", "आयकर ऐनले कार्यालयले तपाईंको अवकाश कोषमा जम्मा गरेको रकमलाई रोजगारीको आय मान्छ (दफा ८)। त्यसपछि तपाईंको, कार्यालयको र नागरिक लगानी कोषको सबै योगदान वार्षिक ५ लाख वा आयको एक तिहाइ, जुन कम छ, त्यतिसम्म घटाइन्छ, त्यसैले त्यो सीमाभित्र तिनले कर बढाउँदैनन्।"],
+      ["एसएसएफबाहिर सञ्चय कोष कसरी निकालिन्छ?", "श्रम ऐन २०७४ अनुसार आधारभूत तलबको १०% कट्छ र कार्यालयले उत्तिकै १०% थप्छ। कार्यालयले हरेक महिना आधारभूत तलबको ८.३३% उपदानका लागि पनि छुट्याउँछ।"],
+      ["दसैं खर्चमा कर लाग्छ?", "लाग्छ। एक महिनाको आधारभूत तलब बराबरको चाडपर्व खर्च वर्षको आयमा पर्छ। यहाँ त्यसको कर १२ महिनामा बाँडिएको छ; धेरै कार्यालयले भने खर्च दिएकै महिनामा काट्छन्।"],
+    ];
+const guide = en
+  ? [
+      {
+        h: "Basic salary and allowances",
+        p: [
+          "Your contract splits your pay into a basic salary and allowances. SSF, provident fund, gratuity and the Dashain allowance are all worked out on the basic salary only, so the split changes your take-home pay even when the total is the same.",
+        ],
+      },
+      {
+        h: "What your employer pays on top",
+        p: [
+          "Under the SSF your employer adds 20% of your basic salary to your fund; outside it, 10% to your provident fund and 8.33% as gratuity. That money is yours, saved for later, but it isn't in your monthly pay. The table shows it, and what the job costs your employer in a year.",
+        ],
+      },
+      {
+        h: "Paying less tax",
+        p: [
+          "A deposit into CIT or another approved retirement fund lowers your taxable income, up to Rs 5 lakh a year or a third of your income in all retirement contributions. Life and health insurance premiums are deducted too, up to Rs 40,000 and Rs 20,000.",
+        ],
+      },
+    ]
+  : [
+      {
+        h: "आधारभूत तलब र भत्ता",
+        p: [
+          "तपाईंको सम्झौताले तलबलाई आधारभूत तलब र भत्तामा छुट्याउँछ। एसएसएफ, सञ्चय कोष, उपदान र दसैं खर्च सबै आधारभूत तलबमा मात्र निकालिन्छन्, त्यसैले कुल तलब उही भए पनि यो बाँडफाँटले हातमा आउने तलब फेर्छ।",
+        ],
+      },
+      {
+        h: "कार्यालयले माथिबाट तिर्ने",
+        p: [
+          "एसएसएफमा कार्यालयले तपाईंको कोषमा आधारभूत तलबको २०% थप्छ; एसएसएफबाहिर सञ्चय कोषमा १० % र उपदानमा ८.३३%। त्यो रकम तपाईंकै हो, पछिका लागि बचत, तर मासिक तलबमा आउँदैन। तालिकाले त्यो र कार्यालयलाई वर्षमा तपाईंको जागिरको खर्च देखाउँछ।",
+        ],
+      },
+      {
+        h: "कर कसरी घटाउने",
+        p: [
+          "नागरिक लगानी कोष वा अर्को स्वीकृत अवकाश कोषमा जम्मा गर्दा करयोग्य आय घट्छ, सबै अवकाश योगदान मिलाएर वार्षिक ५ लाख वा आयको एक तिहाइसम्म। जीवन र स्वास्थ्य बीमाको प्रिमियम पनि क्रमशः ४० हजार र २० हजारसम्म घटाइन्छ।",
+        ],
+      },
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
+  <RatesYear fiscalYear={FISCAL_YEAR} lang={lang} />
+  <form class="form" data-salary data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
+    <label class="field">{t.basic}<input name="basic" inputmode="decimal" autocomplete="off" value={digits("80000", lang)} /></label>
+    <label class="field">{t.allowances}<input name="allowances" inputmode="decimal" autocomplete="off" value={digits("20000", lang)} /></label>
+    <label class="field">{t.scheme}
+      <select name="scheme">
+        <option value="ssf" selected>{t.ssf}</option>
+        <option value="pf">{t.pf}</option>
+        <option value="none">{t.none}</option>
+      </select>
+    </label>
+    <label class="field">{t.cit}<input name="cit" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="field">{t.life}<input name="life" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="field">{t.health}<input name="health" inputmode="decimal" autocomplete="off" value={digits("0", lang)} /></label>
+    <label class="check"><input type="checkbox" name="festival" checked /> {t.festival}</label>
+    <label class="check"><input type="checkbox" name="woman" /> {t.woman}</label>
+  </form>
+  <p class="error" data-error hidden></p>
+  <div class="result" aria-live="polite">
+    <p class="note">{t.takeHome}</p>
+    <p class="big">Rs <span data-out="month">{rupees(r.takeHomeMonth, lang)}</span></p>
+    <p class="year">{t.year}: Rs <span data-out="year">{rupees(r.takeHomeYear, lang)}</span></p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col"><span class="sr">{en ? "Item" : "विवरण"}</span></th><th scope="col">{t.month}</th><th scope="col">{t.perYear}</th></tr>
+      </thead>
+      <tbody data-out="rows" set:html={lines} />
+    </table>
+  </div>
+  <p class="more"><a href={href("tax", lang)}>{t.more}</a></p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
+  <Guide sections={guide} />
+  <Faq title={t.faqTitle} items={faq} />
+  <p slot="note">{t.check}</p>
+</Base>
+
+<script>
+  import "./salary.ts";
+</script>
+
+<style>
+  .check {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+  }
+  .year {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+  table {
+    width: 100%;
+  }
+  td {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  :global(tr.sum) th,
+  :global(tr.sum) td {
+    font-weight: 700;
+    border-top: 1px solid var(--rule);
+  }
+  :global(tr.aside) th,
+  :global(tr.aside) td {
+    color: var(--muted);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>
