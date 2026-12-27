@@ -1,0 +1,643 @@
+---
+/**
+ * /clipper (.arch/0020): text and files between two of the reader's own
+ * devices, browser to browser over WebRTC. Pair with a six-letter code, a
+ * link or its QR code; then send. Nothing goes through 400bc.com.
+ */
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import Guide from "../../components/Guide.astro";
+import Faq from "../../components/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import { toolLd } from "../../lib/seo.ts";
+import type { Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { uiIcons } from "../../lib/ui-icons.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("clipper");
+const en = lang === "en";
+const t = en
+  ? {
+      title: "P2P Clipper: Send Text and Files Between Phone and Computer | 400bc.com",
+      description: "Share text, links, photos and files between your phone and computer directly, browser to browser. Pair with a six-letter code or QR. Nothing is uploaded.",
+      h1: "P2P Clipper",
+      intro: "Send text, links, photos and files between your phone and computer, straight from one browser to the other.",
+      noScript: "This tool runs in your browser and needs JavaScript.",
+      mine: "This device's code",
+      copyCode: "Copy code",
+      copyLink: "Copy link",
+      qr: "QR code",
+      renew: "New code",
+      theirs: "Connect to another device",
+      peer: "The other device's code",
+      pin: "PIN (optional)",
+      pinNote: "For a private connection, type the same PIN on both devices before you connect.",
+      go: "Connect",
+      retry: "Try again",
+      leave: "Disconnect",
+      text: "Text",
+      paste: "Paste",
+      placeholder: "Type or paste text or a link…",
+      keys: "Ctrl + Enter sends",
+      sendText: "Send text",
+      drop: "Choose files to send",
+      dropNote: "or drop them here: photos, PDFs, any file",
+      locked: "Connect a device first, then send from here.",
+      history: "Sent and received",
+      auto: "Copy received text automatically",
+      clear: "Clear",
+      empty: "Nothing yet. What you send and receive shows here, with buttons to copy or download it.",
+      privacy: "Text and files go directly between your two devices, encrypted on the way. They are not uploaded to 400bc.com or anywhere else.",
+      faqTitle: "Questions",
+    }
+  : {
+      title: "P2P क्लिपर: फोन र कम्प्युटरबीच पाठ र फाइल पठाउनुहोस् | 400bc.com",
+      description: "फोन र कम्प्युटरबीच पाठ, लिङ्क, फोटो र फाइल ब्राउजरबाट ब्राउजरमा सिधै पठाउनुहोस्। ६ अक्षरको कोड वा QR ले जोड्नुहोस्। केही अपलोड हुँदैन।",
+      h1: "P2P क्लिपर",
+      intro: "फोन र कम्प्युटरबीच पाठ, लिङ्क, फोटो र फाइल एउटा ब्राउजरबाट अर्कोमा सिधै पठाउनुहोस्।",
+      noScript: "यो औजार ब्राउजरमा चल्छ र यसलाई JavaScript चाहिन्छ।",
+      mine: "यो उपकरणको कोड",
+      copyCode: "कोड कपी",
+      copyLink: "लिङ्क कपी",
+      qr: "QR कोड",
+      renew: "नयाँ कोड",
+      theirs: "अर्को उपकरणसँग जोड्नुहोस्",
+      peer: "अर्को उपकरणको कोड",
+      pin: "PIN (चाहिए मात्र)",
+      pinNote: "निजी जडानका लागि जोड्नुअघि दुवै उपकरणमा एउटै PIN लेख्नुहोस्।",
+      go: "जोड्नुहोस्",
+      retry: "फेरि प्रयास",
+      leave: "छुटाउनुहोस्",
+      text: "पाठ",
+      paste: "टाँस्नुहोस्",
+      placeholder: "पाठ वा लिङ्क लेख्नुहोस् वा टाँस्नुहोस्…",
+      keys: "Ctrl + Enter ले पठाउँछ",
+      sendText: "पाठ पठाउनुहोस्",
+      drop: "पठाउने फाइल छान्नुहोस्",
+      dropNote: "वा यहाँ खसाल्नुहोस्: फोटो, PDF, जुनसुकै फाइल",
+      locked: "पहिले अर्को उपकरण जोड्नुहोस्, अनि यहाँबाट पठाउनुहोस्।",
+      history: "पठाएको र आएको",
+      auto: "आएको पाठ आफैँ कपी गर्नुहोस्",
+      clear: "हटाउनुहोस्",
+      empty: "अहिलेसम्म केही छैन। पठाएको र आएको कुरा यहाँ देखिन्छ, कपी वा डाउनलोड गर्ने बटनसहित।",
+      privacy: "पाठ र फाइल तपाईंका दुई उपकरणबीच सिधै जान्छन्, बाटोमा इन्क्रिप्ट भएर। ती 400bc.com वा अरू कतै अपलोड हुँदैनन्।",
+      faqTitle: "प्रश्नहरू",
+    };
+const words = en
+  ? {
+      starting: "Getting this device's code…",
+      ready: "Ready to connect",
+      readyHint: "Open this page on your other device and type this code there, or type its code below.",
+      self: "That is this device's own code. Type the other device's code.",
+      connecting: "Connecting to {code}…",
+      connected: "Connected to {code}",
+      connectedHint: "Send text or files below. Both devices receive and can send.",
+      left: "The other device has left",
+      down: "Could not reach the pairing service",
+      downHint: "Check the internet connection, then try again.",
+      blocked: "Could not connect the two devices",
+      blockedHint: "Some networks block direct connections. Put both devices on the same Wi-Fi, or join the computer to the phone's hotspot, then try again.",
+      notFound: "No device has that code right now",
+      notFoundHint: "Check the code, and keep this page open on the other device.",
+      pinWrong: "The PINs did not match",
+      pinHint: "Type the same PIN on both devices, or leave both empty, and connect again.",
+      noRtc: "This browser cannot make direct connections. Try a recent Chrome, Edge, Firefox or Safari.",
+      badCode: "A code is six letters and digits, like K7P 2QM.",
+      got: "Received",
+      sent: "Sent",
+      delivered: "delivered",
+      notSent: "not sent",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Select and copy",
+      pasteFailed: "Allow paste",
+      download: "Download",
+      qrLabel: "QR code for this device, {code}",
+      qrNote: "Scan it with the other device's camera. The link opens this page and connects.",
+    }
+  : {
+      starting: "यो उपकरणको कोड लिँदै…",
+      ready: "जोड्न तयार",
+      readyHint: "अर्को उपकरणमा यो पेज खोलेर त्यहाँ यो कोड लेख्नुहोस्, वा त्यसको कोड तल लेख्नुहोस्।",
+      self: "त्यो यही उपकरणको कोड हो। अर्को उपकरणको कोड लेख्नुहोस्।",
+      connecting: "{code} सँग जोड्दै…",
+      connected: "{code} सँग जोडियो",
+      connectedHint: "तल पाठ वा फाइल पठाउनुहोस्। दुवै उपकरणले पाउन र पठाउन सक्छन्।",
+      left: "अर्को उपकरण छुट्यो",
+      down: "जोड्ने सेवामा पुग्न सकिएन",
+      downHint: "इन्टरनेट जाँच्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।",
+      blocked: "दुई उपकरण जोड्न सकिएन",
+      blockedHint: "कतिपय नेटवर्कले सिधा जडान रोक्छन्। दुवै उपकरण एउटै Wi-Fi मा राख्नुहोस्, वा कम्प्युटरलाई फोनको हटस्पटमा जोडेर फेरि प्रयास गर्नुहोस्।",
+      notFound: "अहिले त्यो कोड भएको उपकरण छैन",
+      notFoundHint: "कोड जाँच्नुहोस्, र अर्को उपकरणमा यो पेज खुला राख्नुहोस्।",
+      pinWrong: "PIN मिलेन",
+      pinHint: "दुवै उपकरणमा एउटै PIN लेख्नुहोस्, वा दुवैमा खाली छोड्नुहोस्, र फेरि जोड्नुहोस्।",
+      noRtc: "यो ब्राउजरले सिधा जडान गर्न सक्दैन। नयाँ Chrome, Edge, Firefox वा Safari प्रयोग गर्नुहोस्।",
+      badCode: "कोडमा ६ अक्षर र अङ्क हुन्छन्, जस्तै K7P 2QM।",
+      got: "आयो",
+      sent: "पठाइयो",
+      delivered: "पुग्यो",
+      notSent: "पठाउन सकिएन",
+      copy: "कपी",
+      copied: "कपी भयो",
+      copyFailed: "छानेर कपी गर्नुहोस्",
+      pasteFailed: "टाँस्न अनुमति दिनुहोस्",
+      download: "डाउनलोड",
+      qrLabel: "यो उपकरणको QR कोड, {code}",
+      qrNote: "अर्को उपकरणको क्यामेराले स्क्यान गर्नुहोस्। लिङ्कले यो पेज खोलेर आफैँ जोड्छ।",
+    };
+const guide = en
+  ? [
+      { h: "How it works", p: ["The two browsers talk to each other directly over WebRTC, the same technology video calls use. What you send is encrypted on the way and goes from one device to the other without being stored anywhere, so it works for a link you want on your computer, a photo for a form, or a PDF you need to print.", "Keep the page open on both devices while sending. Received files stay on this page until you download them or close it."] },
+      { h: "How the devices find each other", p: ["Before they can talk, the two devices meet at PeerJS's public pairing service (0.peerjs.com). It passes each device's random code and the network addresses it needs to connect, never the text or files. A public server from Google tells each device its own internet address. 400bc.com sees none of it, and keeps nothing."] },
+      { h: "If it will not connect", p: ["Some office, college and mobile networks block direct connections between devices. Put both devices on the same Wi-Fi, or turn on the phone's hotspot and join it from the computer, then connect again. Check that the code is the other device's, not this one's."] },
+    ]
+  : [
+      { h: "यसले कसरी काम गर्छ", p: ["दुई ब्राउजर WebRTC बाट सिधै कुरा गर्छन्, भिडियो कलमा प्रयोग हुने प्रविधि। तपाईंले पठाएको कुरा बाटोमा इन्क्रिप्ट हुन्छ र कतै नराखिई एउटा उपकरणबाट अर्कोमा जान्छ। कम्प्युटरमा चाहिएको लिङ्क, फारमका लागि फोटो वा छाप्नुपर्ने PDF पठाउन यो काम लाग्छ।", "पठाउँदा दुवै उपकरणमा पेज खुला राख्नुहोस्। आएका फाइल डाउनलोड नगरेसम्म वा पेज बन्द नगरेसम्म यही पेजमा रहन्छन्।"] },
+      { h: "उपकरणले एकअर्कालाई कसरी भेट्टाउँछन्", p: ["कुरा गर्नुअघि दुई उपकरण PeerJS को सार्वजनिक जोड्ने सेवा (0.peerjs.com) मा भेट्छन्। त्यसले हरेक उपकरणको र्‍यान्डम कोड र जोड्न चाहिने नेटवर्क ठेगाना मात्र पुर्‍याउँछ, पाठ वा फाइल होइन। Google को एउटा सार्वजनिक सर्भरले हरेक उपकरणलाई आफ्नो इन्टरनेट ठेगाना बताउँछ। 400bc.com ले यीमध्ये केही देख्दैन, केही राख्दैन।"] },
+      { h: "जोडिएन भने", p: ["कतिपय अफिस, कलेज र मोबाइल नेटवर्कले उपकरणबीच सिधा जडान रोक्छन्। दुवै उपकरण एउटै Wi-Fi मा राख्नुहोस्, वा फोनको हटस्पट खोलेर कम्प्युटर त्यसमा जोड्नुहोस्, अनि फेरि जोड्नुहोस्। कोड अर्को उपकरणको हो, यो उपकरणको होइन, जाँच्नुहोस्।"] },
+    ];
+const faq: [string, string][] = en
+  ? [
+      ["How do I send a file from my phone to my computer?", "Open 400bc.com/clipper on both. Type the computer's code on the phone (or scan its QR code) and tap Connect. When it says Connected, choose the file on the phone; the computer shows a Download button."],
+      ["Do both devices need to be on the same Wi-Fi?", "No. Most home and mobile connections work from anywhere. The same Wi-Fi is the most reliable, and a phone's hotspot helps on networks that block direct connections."],
+      ["What does the PIN do?", "If you type a PIN, the other device must type the same one, or it is disconnected before anything is sent. Use one on shared or public networks."],
+      ["Is there a size limit?", "There is no fixed limit, but the receiving browser holds a file in memory until you download it, so very large files (over about 1 GB) may fail, more so on a phone."],
+      ["Is anything saved?", "No. Codes are new each time you open the page, and nothing you send is kept by 400bc.com or the pairing service."],
+    ]
+  : [
+      ["फोनबाट कम्प्युटरमा फाइल कसरी पठाउने?", "दुवैमा 400bc.com/clipper खोल्नुहोस्। फोनमा कम्प्युटरको कोड लेख्नुहोस् (वा त्यसको QR कोड स्क्यान गर्नुहोस्) र जोड्नुहोस् थिच्नुहोस्। जोडियो देखिएपछि फोनमा फाइल छान्नुहोस्; कम्प्युटरमा डाउनलोड बटन आउँछ।"],
+      ["दुवै उपकरण एउटै Wi-Fi मा हुनुपर्छ?", "पर्दैन। धेरैजसो घर र मोबाइलका इन्टरनेट जहाँबाट पनि चल्छन्। एउटै Wi-Fi सबैभन्दा भरपर्दो हुन्छ, र सिधा जडान रोक्ने नेटवर्कमा फोनको हटस्पटले काम गर्छ।"],
+      ["PIN ले के गर्छ?", "PIN लेख्नुभयो भने अर्को उपकरणले पनि त्यही लेख्नुपर्छ, नभए केही पठाउनुअघि नै जडान छुट्छ। साझा वा सार्वजनिक नेटवर्कमा प्रयोग गर्नुहोस्।"],
+      ["फाइल कति ठूलो हुन सक्छ?", "तोकिएको सीमा छैन, तर पाउने ब्राउजरले डाउनलोड नगरेसम्म फाइल मेमोरीमा राख्छ, त्यसैले धेरै ठूला फाइल (करिब १ GB भन्दा बढी), झन् फोनमा, नआउन सक्छन्।"],
+      ["केही सेभ हुन्छ?", "हुँदैन। पेज खोल्दा हरेक पटक नयाँ कोड बन्छ, र पठाएको कुरा 400bc.com वा जोड्ने सेवाले राख्दैनन्।"],
+    ];
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel clip" data-clipper data-status="starting">
+    <noscript><p class="error">{t.noScript}</p></noscript>
+    <div class="ui" data-ui hidden>
+      <div class="status" role="status" aria-live="polite">
+        <span class="dot" data-dot aria-hidden="true"></span>
+        <div class="words">
+          <p class="state" data-state>{words.starting}</p>
+          <p class="hint" data-hint hidden></p>
+        </div>
+        <button class="button quiet small" type="button" data-retry hidden>{t.retry}</button>
+        <button class="button quiet small" type="button" data-leave hidden>{t.leave}</button>
+      </div>
+
+      <div class="pair" data-pair>
+        <section class="side">
+          <h2><span class="num" aria-hidden="true">1</span>{t.mine}</h2>
+          <p class="code" data-code translate="no">··· ···</p>
+          <div class="acts">
+            <button class="chip" type="button" data-copy-code><Icon name="copy" /><span>{t.copyCode}</span></button>
+            <button class="chip" type="button" data-copy-link><Icon name="link" /><span>{t.copyLink}</span></button>
+            <button class="chip" type="button" data-show-qr aria-expanded="false"><Icon name="qr" /><span>{t.qr}</span></button>
+            <button class="chip" type="button" data-renew><Icon name="refresh" /><span>{t.renew}</span></button>
+          </div>
+          <div class="qr" data-qr hidden></div>
+        </section>
+        <form class="side" data-connect novalidate>
+          <h2><span class="num" aria-hidden="true">2</span>{t.theirs}</h2>
+          <label class="field">{t.peer}<input data-peer class="peer" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P 2QM" maxlength="200" translate="no" /></label>
+          <label class="field">{t.pin}<input data-pin autocomplete="off" inputmode="numeric" maxlength="32" /></label>
+          <p class="note">{t.pinNote}</p>
+          <button class="button go" type="submit" data-go disabled><Icon name="devices" />{t.go}</button>
+        </form>
+      </div>
+
+      <div class="share off" data-share>
+        <p class="locked note"><Icon name="lock" />{t.locked}</p>
+        <section class="box">
+          <div class="box-head">
+            <h2><Icon name="text" />{t.text}</h2>
+            <button class="button quiet small" type="button" data-paste hidden><Icon name="paste" />{t.paste}</button>
+          </div>
+          <textarea data-text placeholder={t.placeholder} aria-label={t.text} disabled></textarea>
+          <div class="send-row">
+            <span class="note keys">{t.keys}</span>
+            <button class="button" type="button" data-send-text disabled><Icon name="send" />{t.sendText}</button>
+          </div>
+        </section>
+        <label class="box drop" data-drop>
+          <span class="drop-icon"><Icon name="file" /></span>
+          <strong>{t.drop}</strong>
+          <span class="note">{t.dropNote}</span>
+          <input type="file" multiple data-files disabled />
+        </label>
+      </div>
+
+      <section class="history">
+        <div class="box-head">
+          <h2>{t.history}</h2>
+          <button class="button quiet small" type="button" data-clear hidden>{t.clear}</button>
+        </div>
+        <label class="check auto"><input type="checkbox" data-auto /> {t.auto}</label>
+        <p class="note" data-empty>{t.empty}</p>
+        <ul class="list" data-list role="list">
+          <template data-icon="text"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={uiIcons.text} /></template>
+          <template data-icon="file"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={uiIcons.file} /></template>
+        </ul>
+      </section>
+    </div>
+    <p class="note privacy"><Icon name="lock" />{t.privacy}</p>
+    <script type="application/json" data-words set:html={JSON.stringify(words)} />
+  </div>
+  <HowTo tool={tool} lang={lang} />
+  <Guide sections={guide} />
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<script>
+  import "./clipper.ts";
+</script>
+
+<style>
+  .clip h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+  }
+  .clip h2 .i {
+    color: var(--hue-ink);
+  }
+  :global(.clip .button.small) {
+    min-height: 2.5rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  .button .i {
+    margin-inline-end: 0.45rem;
+  }
+
+  /* Where the connection stands, always at the top of the card. */
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: var(--hue-soft);
+    border: 1px solid var(--rule);
+  }
+  .words {
+    flex: 1;
+    min-width: 0;
+  }
+  .state {
+    margin: 0;
+    font-weight: 600;
+  }
+  .hint {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .dot {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: #d9a21b;
+  }
+  [data-status="connecting"] .dot,
+  [data-status="starting"] .dot {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  [data-status="ready"] .dot {
+    background: var(--accent);
+  }
+  [data-status="connected"] .dot {
+    background: #1f9d55;
+    box-shadow: 0 0 0 4px rgb(31 157 85 / 0.2);
+  }
+  [data-status="error"] .dot {
+    background: var(--sindoor);
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none !important;
+    }
+  }
+
+  /* Pairing: this device's code, and the other's, side by side on a computer. */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .side h2 {
+    margin: 0;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  .code {
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    font: 700 clamp(1.9rem, 8vw, 2.4rem) / 1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: 0.12em;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--hue-soft);
+    color: var(--hue-ink);
+    user-select: all;
+  }
+  .acts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.6rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip:hover,
+  .chip[aria-expanded="true"] {
+    background: var(--hue-soft);
+  }
+  .chip .i {
+    color: var(--hue-ink);
+  }
+  .qr {
+    text-align: center;
+  }
+  .qr :global(svg) {
+    width: min(100%, 13rem);
+    height: auto;
+    padding: 0.4rem;
+    background: #fff;
+    border-radius: 10px;
+  }
+  .qr :global(path) {
+    fill: #000;
+  }
+  .qr :global(.qr-note) {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .side .field input {
+    font-size: 1.05rem;
+  }
+  .peer {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .peer::placeholder {
+    text-transform: none;
+  }
+  .side .note {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .go {
+    margin-top: auto;
+  }
+
+  /* Sending: text on the left, files on the right on a computer. */
+  .share {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .locked {
+    display: none;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .share.off .locked {
+    display: flex;
+  }
+  .share.off .box {
+    opacity: 0.55;
+  }
+  .share.off .drop {
+    cursor: not-allowed;
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .box-head h2 {
+    margin: 0;
+  }
+  .box textarea {
+    min-height: 8rem;
+    border-radius: 10px;
+    border-bottom-width: 1px;
+  }
+  .send-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .keys {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  @media (hover: none) {
+    .keys {
+      visibility: hidden;
+    }
+  }
+  .drop {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-height: 12rem;
+    text-align: center;
+    border: 2px dashed var(--rule);
+    cursor: pointer;
+  }
+  .drop:hover,
+  .drop.over {
+    border-color: var(--hue-ink);
+    background: var(--hue-soft);
+  }
+  .drop:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .drop .note {
+    margin: 0;
+  }
+  .drop-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  .drop-icon .i {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* Everything sent and received, newest first. */
+  .history {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .auto {
+    min-height: 2.5rem;
+    font-size: 0.9rem;
+  }
+  .history [data-empty] {
+    margin: 0.25rem 0 0;
+  }
+  .list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .list :global(.item) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .list :global(.item.in) {
+    background: var(--hue-soft);
+  }
+  .list :global(.item.failed) {
+    border-color: var(--sindoor);
+  }
+  .list :global(.kind) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9px;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  .list :global(.body) {
+    flex: 1;
+    min-width: 0;
+  }
+  .list :global(.meta) {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .list :global(.text),
+  .list :global(.name) {
+    margin: 0.15rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 12rem;
+    overflow: auto;
+  }
+  .list :global(.name) {
+    font-weight: 600;
+  }
+  .list :global(.bar) {
+    width: 100%;
+    height: 0.4rem;
+    margin-top: 0.5rem;
+    accent-color: var(--hue-ink);
+  }
+  .list :global(.actions) {
+    display: flex;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .privacy .i,
+  .locked .i {
+    margin-top: 0.15rem;
+    color: var(--hue-ink);
+  }
+  @media (max-width: 30rem) {
+    .list :global(.item) {
+      flex-wrap: wrap;
+    }
+    .list :global(.actions) {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+</style>

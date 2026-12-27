@@ -54,6 +54,8 @@ export const icons: Record<string, string> = {
   photo: '<path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/>',
   pdf: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
   compress: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  // Two devices with a two-way arrow between them.
+  clipper: '<rect x="2" y="5" width="7" height="14" rx="1.5"/><rect x="15" y="5" width="7" height="14" rx="1.5"/><path d="M10.5 10H14m-1.5-1.5L14 10l-1.5 1.5M13.5 14H10m1.5-1.5L10 14l1.5 1.5"/>',
   "pdf-form": '<path d="M3 17c3-6 5-9 6-8s-3 8-1 8 4-6 5-5-1 5 1 5 3-2 4-3M3 21h18"/>',
   loksewa: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 13l2 2 4-4"/>',
   license: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5h6.5M14 10.5h6.5M12 14v7"/>',
