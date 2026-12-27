@@ -60,6 +60,15 @@ the pdf.js contributors, under the Apache License 2.0
 Dillon, under the MIT License (https://github.com/Hopding/pdf-lib). Both are
 loaded only on that page, when a PDF is opened.
 
+## QR codes (400bc.com/clipper)
+
+The pairing QR code is drawn by **qrcode-generator**, Copyright (c) 2009
+Kazuhiko Arase, under the MIT License
+(https://github.com/kazuhikoarase/qrcode-generator). It is loaded only when
+the reader asks for the QR code. The pairing service it connects through,
+PeerJS's public server (0.peerjs.com), is used over its WebSocket protocol;
+no PeerJS code is bundled (`.arch/0020`).
+
 ## Kundali (400bc.com/kundali)
 
 - **Astronomy Engine**, Copyright (c) 2019-2023 Don Cross, MIT License

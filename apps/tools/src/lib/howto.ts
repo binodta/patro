@@ -273,6 +273,18 @@ export const howto: Record<string, Steps> = {
       "भरिएको PDF सेभ गर्नुहोस्, अनि छाप्नुहोस् वा पठाउनुहोस्।",
     ],
   },
+  clipper: {
+    en: [
+      "Open this page on both devices. Each one shows its own six-letter code.",
+      "On one device, type the other's code and tap Connect, or scan its QR code with the phone's camera.",
+      "Once it says Connected, type or paste text, or add files, and tap Send. The other device can copy or download them.",
+    ],
+    ne: [
+      "दुवै उपकरणमा यो पेज खोल्नुहोस्। हरेकले आफ्नै ६ अक्षरको कोड देखाउँछ।",
+      "एउटा उपकरणमा अर्कोको कोड लेखेर जोड्नुहोस् थिच्नुहोस्, वा फोनको क्यामेराले त्यसको QR कोड स्क्यान गर्नुहोस्।",
+      "जोडियो देखिएपछि पाठ लेख्नुहोस् वा टाँस्नुहोस्, वा फाइल थप्नुहोस्, र पठाउनुहोस् थिच्नुहोस्। अर्को उपकरणले कपी वा डाउनलोड गर्न सक्छ।",
+    ],
+  },
   loksewa: {
     en: [
       "Choose your exam or a subject.",
