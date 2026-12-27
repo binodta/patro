@@ -4,7 +4,7 @@
  * .arch/0010): a question at a time, the answer with its reason, the timer,
  * the result, the list to look at again, and sharing. The page around it
  * draws the menu: an element with [data-menu], whose [data-start] buttons
- * name a mode (mock, quick, daily, subject, mistakes), and radios named
+ * name a mode (mock, timed, quick, daily, subject, mistakes), and radios named
  * "bank" if there is more than one.
  */
 import type { Locale } from "../lib/site.ts";
@@ -64,6 +64,25 @@ const t = lang === "en"
       keys: "Keys: A–D to answer, → next, ← back",
       score: "Score",
       shared: "Shared test",
+      practiceHint: "Practice: each answer and its reason show as soon as you choose.",
+      examHint: "Exam: like the real paper, answers and marks come at the end.",
+      answeredOf: "{n} of {t} answered",
+      all: "All questions",
+      st: { current: "This question", answered: "Answered", marked: "Marked for review", skipped: "Seen, not answered", unseen: "Not seen yet", right: "Right", wrong: "Wrong" },
+      mark: "Mark for review",
+      marked: "Marked for review",
+      clear: "Clear answer",
+      before: "Before you start",
+      rules: ["{n} questions in {m} minutes. The clock starts when you press Start, and cannot be paused.", "Each question is worth {marks} marks. A wrong answer loses {neg}; one left blank loses nothing.", "You pass with {pass} of {max} marks.", "Open “All questions” to see which you have answered, skipped or marked, and go to any of them.", "Not sure? Choose your best answer and mark it for review. A marked answer still counts.", "When the time is up, the test is handed in by itself."],
+      begin: "Start the test",
+      cancel: "Not now",
+      confirmTitle: "Hand in the test?",
+      confirmNote: "After this you cannot change your answers. A question left blank gets no marks and loses none.",
+      resume: "Back to the test",
+      submit: "Hand in",
+      firstOpen: "Go to the first unanswered",
+      notAnswered: "Not answered",
+      lowTime: "{m} minutes left",
     }
   : {
       question: "प्रश्न",
@@ -98,33 +117,84 @@ const t = lang === "en"
       keys: "कुञ्जी: उत्तरका लागि A–D, अर्को →, पछाडि ←",
       score: "अङ्क",
       shared: "सेयर गरिएको परीक्षा",
+      practiceHint: "अभ्यास: उत्तर छान्नेबित्तिकै सही उत्तर र कारण देखिन्छ।",
+      examHint: "परीक्षा: असली पत्रजस्तै, उत्तर र अङ्क अन्त्यमा देखिन्छन्।",
+      answeredOf: "{t} मध्ये {n} को उत्तर दिइयो",
+      all: "सबै प्रश्न",
+      st: { current: "यो प्रश्न", answered: "उत्तर दिइएको", marked: "फेरि हेर्न चिनो लगाइएको", skipped: "हेरिएको, उत्तर नदिइएको", unseen: "नहेरिएको", right: "सही", wrong: "गलत" },
+      mark: "फेरि हेर्न चिनो",
+      marked: "चिनो लगाइएको",
+      clear: "उत्तर हटाउनुहोस्",
+      before: "सुरु गर्नुअघि",
+      rules: ["{m} मिनेटमा {n} प्रश्न। सुरु थिचेपछि घडी चल्छ, रोकिँदैन।", "हरेक प्रश्नको {marks} अङ्क। गलत उत्तरमा {neg} अङ्क काटिन्छ; उत्तर नदिए काटिँदैन।", "{max} मा {pass} अङ्क ल्याए उत्तीर्ण।", "कुन प्रश्नको उत्तर दिनुभयो, छोड्नुभयो वा चिनो लगाउनुभयो, “सबै प्रश्न” खोलेर हेर्नुहोस् र जुनसुकैमा जानुहोस्।", "पक्का हुनुहुन्न? राम्रो लागेको उत्तर छानेर फेरि हेर्न चिनो लगाउनुहोस्। चिनो लगाएको उत्तर पनि गनिन्छ।", "समय सकिएपछि परीक्षा आफैँ बुझाइन्छ।"],
+      begin: "परीक्षा सुरु गर्नुहोस्",
+      cancel: "अहिले होइन",
+      confirmTitle: "परीक्षा बुझाउने?",
+      confirmNote: "यसपछि उत्तर बदल्न मिल्दैन। उत्तर नदिएको प्रश्नमा अङ्क पाइँदैन, काटिँदा पनि काटिँदैन।",
+      resume: "परीक्षामा फर्कनुहोस्",
+      submit: "बुझाउनुहोस्",
+      firstOpen: "उत्तर नदिएको पहिलो प्रश्नमा जानुहोस्",
+      notAnswered: "उत्तर दिइएन",
+      lowTime: "{m} मिनेट बाँकी",
     };
 ---
 
 <p class="note" data-status aria-live="polite" hidden></p>
 
 <section class="quiz" data-quiz hidden>
-  <div class="head">
-    <p class="mode" data-mode></p>
-    <button class="end" type="button" data-finish>{t.end}</button>
+  <div class="intro" data-intro hidden>
+    <p class="mode" data-intro-mode></p>
+    <h2>{t.before}</h2>
+    <ul data-rules></ul>
+    <div class="modes">
+      <button class="button" type="button" data-begin>{t.begin}</button>
+      <button class="button quiet" type="button" data-cancel>{t.cancel}</button>
+    </div>
   </div>
-  <div class="bar">
-    <span data-progress></span>
-    <span class="timer" data-timer hidden></span>
+  <div data-paper>
+    <div class="head">
+      <div>
+        <p class="mode" data-mode></p>
+        <p class="hint note" data-hint></p>
+      </div>
+      <span class="timer" data-timer role="timer" hidden></span>
+    </div>
+    <div class="bar">
+      <span data-progress></span>
+      <span data-answered></span>
+    </div>
+    <div class="track" aria-hidden="true"><span data-track></span></div>
+    <details class="palette" data-palette>
+      <summary><span>{t.all}</span><span class="sum" data-sum></span></summary>
+      <ul class="legend" data-legend></ul>
+      <ol class="grid" data-map aria-label={t.map}></ol>
+    </details>
+    <div class="card">
+      <div class="sign" data-sign hidden><img data-image alt="" /></div>
+      <p class="q" id="quiz-q" data-q tabindex="-1"></p>
+      <ol class="options" aria-labelledby="quiz-q" data-options></ol>
+      <div class="tools" data-tools hidden>
+        <button class="tool" type="button" data-mark aria-pressed="false"><span aria-hidden="true">⚑</span> {t.mark}</button>
+        <button class="tool" type="button" data-clear>{t.clear}</button>
+      </div>
+      <div class="feedback" data-feedback tabindex="-1" hidden></div>
+    </div>
+    <div class="nav">
+      <button class="button quiet" type="button" data-back>{t.back}</button>
+      <button class="button" type="button" data-next>{t.next}</button>
+    </div>
+    <p class="foot"><span class="keys note">{t.keys}</span><button class="end" type="button" data-finish>{t.end}</button></p>
   </div>
-  <div class="track" aria-hidden="true"><span data-track></span></div>
-  <nav class="map" aria-label={t.map}><ol data-map></ol></nav>
-  <div class="card">
-    <div class="sign" data-sign hidden><img data-image alt="" /></div>
-    <p class="q" id="quiz-q" data-q tabindex="-1"></p>
-    <ol class="options" aria-labelledby="quiz-q" data-options></ol>
-    <div class="feedback" data-feedback tabindex="-1" hidden></div>
+  <div class="confirm" data-confirm hidden>
+    <h2 tabindex="-1" data-confirm-title>{t.confirmTitle}</h2>
+    <dl class="rows" data-confirm-rows></dl>
+    <p class="note">{t.confirmNote}</p>
+    <div class="modes">
+      <button class="button" type="button" data-submit>{t.submit}</button>
+      <button class="button quiet" type="button" data-resume>{t.resume}</button>
+      <button class="button quiet" type="button" data-first-open>{t.firstOpen}</button>
+    </div>
   </div>
-  <div class="nav">
-    <button class="button quiet" type="button" data-back>{t.back}</button>
-    <button class="button" type="button" data-next>{t.next}</button>
-  </div>
-  <p class="keys note">{t.keys}</p>
 </section>
 
 <section data-result hidden>
@@ -165,7 +235,7 @@ const t = lang === "en"
      bar, and a dot per question that also moves to it. */
   .head {
     display: flex;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
     gap: 1rem;
   }
@@ -196,8 +266,18 @@ const t = lang === "en"
     font-variant-numeric: tabular-nums;
   }
   .timer {
-    font-weight: 600;
+    flex: none;
+    padding: 0.3rem 0.7rem;
+    font-weight: 700;
     color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.low {
+    color: var(--paper);
+    background: var(--sindoor);
+    border-color: var(--sindoor);
   }
   .track {
     height: 6px;
@@ -214,45 +294,172 @@ const t = lang === "en"
     border-radius: 3px;
     transition: width 0.2s ease;
   }
-  .map ol {
-    display: flex;
-    gap: 0.3rem;
-    margin: 0.6rem 0 0;
-    padding: 0.15rem 0.1rem 0.4rem;
-    list-style: none;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .map :global(button) {
-    flex: none;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0 0.3rem;
-    font: inherit;
-    font-size: 0.8rem;
-    color: var(--muted);
+  /* The question palette, as computer-based exams show it: a numbered button
+     per question, its state in its colour and shape, with a key and counts. */
+  .palette {
+    margin-top: 0.75rem;
     background: var(--field);
     border: 1px solid var(--rule);
-    border-radius: 8px;
+    border-radius: 12px;
+  }
+  .palette summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sum {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0 0.9rem 0.6rem;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .legend :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .legend :global(i) {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 4px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0 0.9rem 0.9rem;
+    list-style: none;
+  }
+  .grid :global(button) {
+    position: relative;
+    width: 100%;
+    height: 2.6rem;
+    font: inherit;
+    font-size: 0.85rem;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
   }
-  .map :global(.done) {
-    color: var(--ink);
-    border-color: var(--ink);
+  .grid :global(button),
+  .legend :global(.unseen) {
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
   }
-  .map :global(.ok) {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .map :global(.no) {
+  .grid :global(.skipped),
+  .legend :global(.skipped) {
     color: var(--sindoor);
     border: 1px dashed var(--sindoor);
   }
-  .map :global([aria-current="step"]) {
+  .grid :global(.answered),
+  .legend :global(.answered) {
     color: var(--paper);
-    background: var(--ink);
-    border-color: var(--ink);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .grid :global(.right),
+  .legend :global(.right) {
+    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .grid :global(.wrong),
+  .legend :global(.wrong) {
+    color: var(--paper);
+    background: var(--sindoor);
+    border-color: var(--sindoor);
+  }
+  /* Marked for review: a ring of the focus colour, kept over whatever else it is. */
+  .grid :global(.marked),
+  .legend :global(.marked) {
+    box-shadow: inset 0 0 0 2px var(--focus);
+  }
+  .grid :global(.marked)::after {
+    content: "⚑";
+    position: absolute;
+    top: -0.35rem;
+    right: -0.2rem;
+    font-size: 0.7rem;
+    color: var(--focus);
+  }
+  .grid :global([aria-current="step"]),
+  .legend :global(.current) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .intro,
+  .confirm {
+    padding: 1.1rem clamp(0.9rem, 3vw, 1.4rem) 1.25rem;
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+  .intro h2,
+  .confirm h2 {
+    margin: 0.25rem 0 0.75rem;
+  }
+  .intro ul {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    line-height: 1.5;
+  }
+  .confirm h2:focus {
+    outline: none;
+  }
+  .hint {
+    margin: 0.1rem 0 0;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+  .tool {
+    min-height: 2.75rem;
+    padding: 0.3rem 0.85rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tool[aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--focus);
+    border-color: var(--focus);
+  }
+  .tool:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0;
   }
   .card {
     margin-top: 0.75rem;
@@ -405,9 +612,7 @@ const t = lang === "en"
     padding: 0.75rem 0;
     background: var(--paper);
   }
-  .keys {
-    margin: 0;
-  }
+
   @media (hover: none) {
     .keys {
       display: none;
@@ -496,8 +701,10 @@ const t = lang === "en"
   import { digits } from "../lib/format.ts";
   import { daily, drill, paper, review, score, type Bank, type Question } from "../lib/quiz/quiz.ts";
 
-  type Mode = "mock" | "quick" | "daily" | "subject" | "mistakes";
-  const T = JSON.parse(document.getElementById("quiz-text")!.textContent!) as Record<string, string> & { lang: "en" | "ne"; sections: string[]; bank?: string };
+  type Mode = "mock" | "timed" | "quick" | "daily" | "subject" | "mistakes";
+  const T = JSON.parse(document.getElementById("quiz-text")!.textContent!) as Record<string, string> & { lang: "en" | "ne"; sections: string[]; bank?: string; st: Record<State, string>; rules: string[] };
+  /** A question's state on the palette, as computer-based exams show it. */
+  type State = "answered" | "marked" | "skipped" | "unseen" | "right" | "wrong" | "current";
   const d = (x: number | string) => digits(String(x), T.lang);
   const $ = <E extends HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
   const menu = $("[data-menu]");
@@ -512,7 +719,14 @@ const t = lang === "en"
   const image = $<HTMLImageElement>("[data-image]");
   const finishBtn = $<HTMLButtonElement>("[data-finish]");
   const map = $<HTMLOListElement>("[data-map]");
-  let armed = false;
+  const palette = $<HTMLDetailsElement>("[data-palette]");
+  const intro = $("[data-intro]");
+  const paperEl = $("[data-paper]");
+  const confirmEl = $("[data-confirm]");
+  const markBtn = $<HTMLButtonElement>("[data-mark]");
+  const clearBtn = $<HTMLButtonElement>("[data-clear]");
+  // The questions the reader marked to look at again before handing in.
+  let marked = new Set<number>();
   // The questions of this paper the reader has been shown.
   let seen = new Set<number>();
 
@@ -569,17 +783,35 @@ const t = lang === "en"
   let tick = 0;
   let last: { mode: Mode; section: number; title: string } = { mode: "mock", section: 0, title: "" };
 
-  const instant = () => mode !== "mock";
+  /** Exam style: answers and marks at the end, with a clock. The mock is the
+   * whole paper; a timed test is 20 of its questions in its pace of time. */
+  const exam = (m: Mode = mode) => m === "mock" || m === "timed";
+  const instant = () => !exam();
+  let minutes = 0;
   const show = (part: "menu" | "quiz" | "result") => {
     menu.hidden = part !== "menu";
     quiz.hidden = part !== "quiz";
     result.hidden = part !== "result";
+  };
+  /** Within the test: the rules before a mock, the paper, or the check before handing in. */
+  const stage = (part: "intro" | "paper" | "confirm") => {
+    intro.hidden = part !== "intro";
+    paperEl.hidden = part !== "paper";
+    confirmEl.hidden = part !== "confirm";
+  };
+  const fill = (text: string, v: Record<string, number | string>) => text.replace(/\{(\w+)\}/g, (_, k: string) => d(v[k] ?? ""));
+  const stateOf = (i: number): State[] => {
+    const a = answers[i];
+    const out: State[] = [a !== null ? (instant() ? (a === questions[i].answer ? "right" : "wrong") : "answered") : seen.has(i) ? "skipped" : "unseen"];
+    if (marked.has(i)) out.push("marked");
+    return out;
   };
 
   /** Starts a paper; `ids` are the questions a shared link names. */
   async function start(m: Mode, section: number, ids?: string[], title = "") {
     last = { mode: m, section, title };
     $("[data-mode]").textContent = title;
+    $("[data-intro-mode]").textContent = title;
     status.hidden = false;
     status.textContent = T.loading;
     try {
@@ -595,7 +827,7 @@ const t = lang === "en"
     questions =
       ids ? ids.flatMap((id) => bank.questions.find((q) => q.id === id) ?? [])
       : m === "mock" ? paper(bank, seed)
-      : m === "quick" ? paper(bank, seed, 20)
+      : m === "quick" || m === "timed" ? paper(bank, seed, 20)
       : m === "daily" ? daily(bank, nepalDay(Date.now()))
       : m === "subject" ? drill(bank, seed, { section })
       : drill(bank, seed, { ids: mistakes(bank.id) });
@@ -609,14 +841,15 @@ const t = lang === "en"
     status.textContent = T.gone;
     answers = questions.map(() => null);
     seen = new Set();
+    marked = new Set();
     at = 0;
     clearInterval(tick);
-    timer.hidden = m !== "mock";
-    if (m === "mock") {
-      ends = Date.now() + bank.exam.minutes * 60_000;
-      tick = window.setInterval(clock, 1000);
-      clock();
-    }
+    timer.hidden = !exam(m);
+    const full = bank.sections.reduce((n, x) => n + x.pick, 0);
+    minutes = m === "mock" ? bank.exam.minutes : Math.max(5, Math.round((bank.exam.minutes * questions.length) / full));
+    timer.classList.remove("low");
+    $("[data-hint]").textContent = exam(m) ? T.examHint : T.practiceHint;
+    $("[data-tools]").hidden = !exam(m);
     map.replaceChildren(
       ...questions.map((_, i) => {
         const li = document.createElement("li");
@@ -624,19 +857,46 @@ const t = lang === "en"
         b.type = "button";
         b.dataset.go = String(i);
         b.textContent = d(i + 1);
-        b.setAttribute("aria-label", `${T.jump} ${d(i + 1)}`);
         li.append(b);
         return li;
       }),
     );
+    // Open on a wide screen; on a phone, one tap away, so the question comes first.
+    palette.open = matchMedia("(min-width: 48rem)").matches;
     show("quiz");
     quiz.scrollIntoView({ block: "start" });
+    if (exam(m)) {
+      // The rules first, as an exam hall reads them out; the clock starts on Start.
+      const v = { n: questions.length, m: minutes, marks: bank.exam.marks, neg: Math.round(bank.exam.marks * (bank.exam.negative ?? 0) * 100) / 100, pass: bank.exam.pass, max: questions.length * bank.exam.marks };
+      $("[data-rules]").replaceChildren(
+        // A timed test is part of the paper, so the paper's pass mark is left out.
+        ...T.rules.filter((r, i) => (i !== 1 || bank.exam.negative) && (i !== 2 || m === "mock")).map((r) => {
+          const li = document.createElement("li");
+          li.textContent = fill(r, v);
+          return li;
+        }),
+      );
+      stage("intro");
+      $<HTMLButtonElement>("[data-begin]").focus();
+    } else begin();
+  }
+
+  /** The paper itself: for a mock, once the reader presses Start. */
+  function begin() {
+    if (exam()) {
+      ends = Date.now() + minutes * 60_000;
+      tick = window.setInterval(clock, 1000);
+      clock();
+    }
+    stage("paper");
     render("question");
   }
 
   function clock() {
     const s = Math.max(0, Math.round((ends - Date.now()) / 1000));
     timer.textContent = `${d(Math.floor(s / 60))}:${d(String(s % 60).padStart(2, "0"))} ${T.left}`;
+    // The last five minutes in red, as exam clocks warn.
+    timer.classList.toggle("low", s <= 300);
     if (s === 0) finish();
   }
 
@@ -672,16 +932,31 @@ const t = lang === "en"
     $("[data-progress]").textContent = `${T.question} ${d(at + 1)}/${d(questions.length)}`;
     const done = answers.filter((a) => a !== null).length;
     $("[data-track]").style.width = `${(done / questions.length) * 100}%`;
+    $("[data-answered]").textContent = fill(T.answeredOf, { n: done, t: questions.length });
+    const tally = new Map<State, number>();
     map.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
-      const a = answers[i];
-      b.classList.remove("done", "ok", "no");
-      if (a !== null) b.classList.add(!instant() ? "done" : a === questions[i].answer ? "ok" : "no");
-      if (i === at) {
-        b.setAttribute("aria-current", "step");
-        // Keep the current dot in view, without moving the page itself.
-        if (b.offsetLeft < map.scrollLeft || b.offsetLeft + b.offsetWidth > map.scrollLeft + map.clientWidth) map.scrollLeft = b.offsetLeft - map.clientWidth / 2;
-      } else b.removeAttribute("aria-current");
+      const states = stateOf(i);
+      states.forEach((x) => tally.set(x, (tally.get(x) ?? 0) + 1));
+      b.className = "";
+      b.classList.add(...states);
+      b.setAttribute("aria-label", `${T.jump} ${d(i + 1)}: ${states.map((x) => T.st[x]).join(", ")}`);
+      if (i === at) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
     });
+    const keys: State[] = instant() ? ["right", "wrong", "skipped", "unseen"] : ["answered", "marked", "skipped", "unseen"];
+    $("[data-legend]").replaceChildren(
+      ...keys.map((x) => {
+        const li = document.createElement("li");
+        const swatch = document.createElement("i");
+        swatch.className = x;
+        li.append(swatch, `${T.st[x]} ${d(tally.get(x) ?? 0)}`);
+        return li;
+      }),
+    );
+    $("[data-sum]").textContent = marked.size ? `⚑ ${d(marked.size)}` : "";
+    markBtn.setAttribute("aria-pressed", String(marked.has(at)));
+    markBtn.lastChild!.textContent = ` ${marked.has(at) ? T.marked : T.mark}`;
+    clearBtn.disabled = chosen === null;
     const src = q.image ? T.images + q.image : "";
     sign.hidden = !src;
     if (src && image.getAttribute("src") !== src) {
@@ -736,7 +1011,6 @@ const t = lang === "en"
     const end = at === questions.length - 1;
     next.textContent = end ? T.finish : instant() && chosen === null ? T.skip : T.next;
     finishBtn.textContent = T.end;
-    armed = false;
     if (focus === "question") $("[data-q]").focus();
     else if (focus === "answer") (answered ? feedback : options.querySelector<HTMLElement>('[aria-pressed="true"]'))?.focus();
   }
@@ -749,7 +1023,7 @@ const t = lang === "en"
   });
   // On a keyboard: A to D (or 1 to 4) answer, the arrows move on and back.
   document.addEventListener("keydown", (e) => {
-    if (quiz.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (quiz.hidden || paperEl.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
     const el = e.target instanceof Element ? e.target : document.body;
     if (el.closest("input, textarea, select, [data-map]")) return;
     const k = e.key.toLowerCase();
@@ -779,12 +1053,7 @@ const t = lang === "en"
     render("question");
   });
   next.addEventListener("click", () => {
-    if (at === questions.length - 1 && mode === "mock" && answers.includes(null) && !armed) {
-      armed = true;
-      next.textContent = T.sure;
-      return;
-    }
-    if (at === questions.length - 1) finish();
+    if (at === questions.length - 1) end();
     else {
       at++;
       render("question");
@@ -799,14 +1068,54 @@ const t = lang === "en"
     e.preventDefault();
     all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length].focus();
   });
-  // Ending a mock test early takes a second tap: one stray tap must not end it.
-  finishBtn.addEventListener("click", () => {
-    if (mode === "mock" && !armed) {
-      armed = true;
-      finishBtn.textContent = T.sure;
-      return;
-    }
-    finish();
+  finishBtn.addEventListener("click", () => end());
+  markBtn.addEventListener("click", () => {
+    if (marked.has(at)) marked.delete(at);
+    else marked.add(at);
+    render();
+  });
+  clearBtn.addEventListener("click", () => {
+    answers[at] = null;
+    render();
+    options.querySelector<HTMLElement>("button")?.focus();
+  });
+  $("[data-begin]").addEventListener("click", begin);
+  $("[data-cancel]").addEventListener("click", () => {
+    show("menu");
+    menu.scrollIntoView({ block: "start" });
+  });
+
+  /**
+   * Handing in: a mock first shows what is answered, marked, skipped and not
+   * seen, as exam software does, so a stray tap cannot end it. Practice ends at once.
+   */
+  function end() {
+    if (!exam()) return finish();
+    const many = (x: State) => questions.filter((_, i) => stateOf(i).includes(x)).length;
+    const row = (label: string, n: number) => {
+      const div = document.createElement("div");
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = d(n);
+      div.append(dt, dd);
+      return div;
+    };
+    $("[data-confirm-rows]").replaceChildren(...(["answered", "marked", "skipped", "unseen"] as State[]).map((x) => row(T.st[x], many(x))));
+    $<HTMLButtonElement>("[data-first-open]").hidden = !answers.includes(null);
+    stage("confirm");
+    confirmEl.scrollIntoView({ block: "start" });
+    $("[data-confirm-title]").focus();
+  }
+  $("[data-submit]").addEventListener("click", () => finish());
+  $("[data-resume]").addEventListener("click", () => {
+    stage("paper");
+    render("question");
+  });
+  $("[data-first-open]").addEventListener("click", () => {
+    at = Math.max(0, answers.indexOf(null));
+    stage("paper");
+    render("question");
   });
 
   /**
@@ -818,7 +1127,7 @@ const t = lang === "en"
     clearInterval(tick);
     // In a mock test, as in the exam, a question left blank counts as wrong:
     // one the reader saw goes on the list of mistakes, one never reached does not.
-    save(bank.id, review(saved(bank.id), questions, mode === "mock" ? answers.map((a, i) => a ?? (seen.has(i) ? -1 : null)) : answers));
+    save(bank.id, review(saved(bank.id), questions, exam() ? answers.map((a, i) => a ?? (seen.has(i) ? -1 : null)) : answers));
     count();
     const whole = answers.every((a) => a !== null);
     if (instant()) {
@@ -845,7 +1154,7 @@ const t = lang === "en"
       div.append(dt, dd);
       return div;
     };
-    $("[data-totals]").replaceChildren(...(graded ? [row(T.correct, `${d(s.correct)}/${d(s.total)}`), ...(bank.exam.negative ? [row(T.wrongs, `${d(s.wrong)} (−${d(Math.round(s.wrong * bank.exam.negative * bank.exam.marks * 100) / 100)})`)] : []), row(T.marks, `${d(s.marks)}/${d(s.max)}`, true)] : []));
+    $("[data-totals]").replaceChildren(...(graded || exam() ? [row(T.correct, `${d(s.correct)}/${d(s.total)}`), ...(bank.exam.negative ? [row(T.wrongs, `${d(s.wrong)} (−${d(Math.round(s.wrong * bank.exam.negative * bank.exam.marks * 100) / 100)})`)] : []), row(T.marks, `${d(s.marks)}/${d(s.max)}`, true)] : []));
     const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
     $("[data-ring]").style.setProperty("--p", String(pct));
     $("[data-pct]").textContent = `${d(pct)}%`;
@@ -873,12 +1182,10 @@ const t = lang === "en"
         right.textContent = `${"ABCD"[q.answer]}. ${q.options[q.answer]}`;
         p2.append(right);
         li.append(p1, p2);
-        if (a !== null) {
-          const p = document.createElement("p");
-          p.className = "note";
-          p.textContent = `${T.yours}: ${"ABCD"[a]}. ${q.options[a]}`;
-          li.append(p);
-        }
+        const p = document.createElement("p");
+        p.className = "note";
+        p.textContent = a === null ? T.notAnswered : `${T.yours}: ${"ABCD"[a]}. ${q.options[a]}`;
+        li.append(p);
         if (q.why) {
           const p3 = document.createElement("p");
           p3.className = "note";

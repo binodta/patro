@@ -249,6 +249,29 @@ the reader's place always in view, big answers, and a result screen.
   opens the answer; without a script the folded answer works as before.
 - Titles, descriptions, canonicals and structured data are unchanged.
 
+Then the owner asked whether real online MCQ exams had been studied. They
+were (2026-12-27): the computer-based tests of India's NTA, CAT and CUET,
+the GRE and the GED. What they share, and what the mock now does:
+
+- A screen of rules before the clock starts (the exam hall's instructions);
+  the clock runs from Start, cannot be paused, turns red in the last five
+  minutes, and hands the paper in at zero.
+- A question palette: a numbered button per question, its state shown by
+  colour and shape with a key and counts. Answered, marked for review,
+  seen but not answered, and not seen; in practice, right and wrong.
+- Mark for review, and a marked answer still counts, as in NTA's tests;
+  Clear answer, which matters under negative marking.
+- Before handing in, a summary of those four counts with a way back to the
+  first unanswered question (the GRE and GED review screens), in place of
+  the second tap that ended a mock before.
+- Practice keeps showing each answer at once; the exam's hint line says
+  which kind of test it is.
+- A timed test, beside practice, so the exam style can be used before a
+  mock opens: 20 questions drawn as the paper is, in the paper's own pace
+  of time (Kharidar: 45 minutes for 50, so 18 for 20), with no pass mark,
+  since it is not the whole paper.
+
+
 ## Decisions
 
 ### Exams and syllabi
