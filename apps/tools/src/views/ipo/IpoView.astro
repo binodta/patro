@@ -1,6 +1,8 @@
 ---
 /** /ipo: a share's price adjusted for a bonus or right issue, and an IPO's chance of allotment. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { digits, money } from "../../lib/format.ts";
 import { adjustedPrice, allotmentChance } from "../../lib/share/share.ts";
@@ -69,7 +71,8 @@ const n = (x: number) => digits(String(x), lang);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
+  <ToolHead tool={tool} lang={lang} title={t.h1} />
+  <div class="panel">
   <h2>{t.adjustTitle}</h2>
   <form class="form" data-adjust data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <label class="field">{t.price}<input name="price" inputmode="decimal" autocomplete="off" value={n(600)} /></label>
@@ -90,6 +93,8 @@ const n = (x: number) => digits(String(x), lang);
   <div class="result" aria-live="polite">
     <dl class="rows"><div class="total"><dt>{t.chance}</dt><dd><span data-out="chance">{pct(firstChance)} ({t.oneIn} {oneIn(firstChance)})</span></dd></div></dl>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

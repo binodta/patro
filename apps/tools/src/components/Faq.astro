@@ -1,5 +1,7 @@
 ---
-/** Questions and answers under a tool; the same pairs go into its FAQPage data. */
+/** Questions and answers under a tool, as a card; the same pairs go into its FAQPage data. */
+import Icon from "./Icon.astro";
+
 interface Props {
   title: string;
   items: [string, string][];
@@ -7,8 +9,8 @@ interface Props {
 const { title, items } = Astro.props;
 ---
 
-<section aria-labelledby="faq-title">
-  <h2 id="faq-title">{title}</h2>
+<section class="card" aria-labelledby="faq-title">
+  <h2 id="faq-title"><Icon name="faq" />{title}</h2>
   <dl>
     {
       items.map(([q, a]) => (
@@ -30,7 +32,15 @@ const { title, items } = Astro.props;
     padding-top: 0.8rem;
     border-top: 1px solid var(--rule);
   }
+  dt:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
   dd {
     margin: 0.3rem 0 0.8rem;
+    max-width: 42rem;
+  }
+  dd:last-child {
+    margin-bottom: 0;
   }
 </style>

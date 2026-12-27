@@ -1,0 +1,61 @@
+---
+/**
+ * The top of the calendar's tool pages, /converter and /age: the page's icon
+ * on the calendar's sindoor tint beside its name, then the line on what it
+ * does (the slot). The same layout as 400bc.com's other tools (apps/tools'
+ * ToolHead), with the same line drawings (apps/tools/src/lib/icons.ts).
+ */
+interface Props {
+  /** The icon's SVG paths, on a 24-unit square. */
+  icon: string;
+  title: string;
+}
+const { icon, title } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="name">
+    <span class="tile" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false" set:html={icon} />
+    </span>
+    <h1>{title}</h1>
+  </div>
+  <slot />
+</header>
+
+<style>
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 14px;
+    background: hsl(4 70% 93%);
+    color: hsl(4 65% 36%);
+  }
+  :global(:root[data-theme="dark"]) .tile {
+    background: hsl(4 30% 21%);
+    color: hsl(4 70% 76%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tile {
+      background: hsl(4 30% 21%);
+      color: hsl(4 70% 76%);
+    }
+  }
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

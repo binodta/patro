@@ -1,6 +1,8 @@
 ---
 /** /forex: Nepal Rastra Bank's exchange rates today, and a converter at them. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import Guide from "../../components/Guide.astro";
 import { adDate, digits, money } from "../../lib/format.ts";
@@ -114,8 +116,10 @@ const currencies = day?.currencies ?? [];
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro"><span data-date-label hidden={!day}>{t.ratesFor} </span><strong data-date>{day ? adDate(day.date, lang) : t.noDate}</strong></p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro"><span data-date-label hidden={!day}>{t.ratesFor} </span><strong data-date>{day ? adDate(day.date, lang) : t.noDate}</strong></p>
+  </ToolHead>
+  <div class="panel">
   <p class="error" data-stale hidden>{t.stale}</p>
 
   <h2>{t.convert}</h2>
@@ -153,6 +157,8 @@ const currencies = day?.currencies ?? [];
     </table>
   </div>
   <script type="application/json" data-forex-json set:html={JSON.stringify(day)} />
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Guide sections={guide} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>

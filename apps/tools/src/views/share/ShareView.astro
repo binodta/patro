@@ -1,6 +1,8 @@
 ---
 /** /share: NEPSE buy and sell costs, profit and capital gains tax. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { money } from "../../lib/format.ts";
 import { buy, sell } from "../../lib/share/share.ts";
@@ -80,8 +82,10 @@ const sign = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(n), lang);
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <form class="form" data-share data-lang={lang} data-invalid={t.invalid} onsubmit="return false">
     <label class="field">{t.units}<input name="units" inputmode="numeric" autocomplete="off" value={en ? "100" : "१००"} /></label>
     <label class="field">{t.buyPrice}<input name="buy" inputmode="decimal" autocomplete="off" value={en ? "500" : "५००"} /></label>
@@ -113,6 +117,8 @@ const sign = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(n), lang);
       <div class="total"><dt>{t.net}</dt><dd>Rs <span data-out="net">{sign(s.profit - s.tax)}</span></dd></div>
     </dl>
   </div>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 

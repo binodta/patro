@@ -7,6 +7,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import places from "../../lib/kundali/places.json";
 import { toolLd } from "../../lib/seo.ts";
@@ -105,8 +107,10 @@ const t = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, t.faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <p class="trial">{t.trial}</p>
   <form class="form" data-kundali data-lang={lang} data-errors={JSON.stringify(t.errors)} autocomplete="off" onsubmit="return false">
     <label class="field">{t.calendar}<select id="k-cal"><option value="bs">{t.bs}</option><option value="ad">{t.ad}</option></select></label>
@@ -128,6 +132,8 @@ const t = en
 
   <h2>{t.methodTitle}</h2>
   <ul class="method">{t.method.map((line) => <li>{line}</li>)}</ul>
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={t.faq} />
 </Base>
 

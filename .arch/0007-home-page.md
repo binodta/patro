@@ -3,6 +3,34 @@
 Status: **accepted** (2026-12-22), built and deployed. Supersedes the root
 redirect in `.arch/0005`.
 
+## Changed 2026-12-27: an icon per tool, groups in reading order
+
+The owner found the right tool hard to find. Audit: 34 tools in 7 cards,
+plus the calendar's 6 pages and 3 sister sites; no icons, so every row
+looked the same; CSS columns, so on a wide screen the cards read top to
+bottom, then the next column, not in their listed order; the group chips
+had no calendar chip and scrolled out of view; and the sister sites sat
+inside the money and everyday cards, among tools that stay on the site.
+
+Now every row starts with a line icon on a tile tinted by its group's hue
+(`hue` in `groups`, the icons in `apps/tools/src/lib/icons.ts`, held once
+in an inline sprite and drawn in `currentColor`, so both themes need only
+four lightness values). The cards are a grid, read left to right. The
+group chips carry the same icons, start with the calendar, and on a phone
+are one sideways-scrolling row that stays at the top. The groups are in
+the order most readers need them: prices, photos and PDF, exams, Nepali
+writing, money, land and vehicles, everyday. The Patro Android app (its
+Play closed-test opt-in, with the app's own icon) and the sister sites
+have a card of their own, last; the app is also in the calendar's card, each with its own logo, taken from its
+site and kept in `apps/tools/public/sites/` (96 px PNGs, loaded lazily;
+Landscapes of Nepal's white logo sits on a tile of the date card's ink, in both themes). URLs, titles, descriptions and structured
+data are unchanged, and every tool page builds byte for byte as before.
+The first view grows from about 11.7 to 14.7 KB gzipped.
+
+The idea of category chips with an icon each, and rows that carry one
+small label, came from how Awwwards lays out its own directory; nothing
+was copied.
+
 ## Changed 2026-12-23: cards, a search, one language at a time
 
 The page had grown to 33 tools in one ungrouped list, each written twice.
