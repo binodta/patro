@@ -1,6 +1,7 @@
 ---
 /** /license/<category>: every question of one DoTM collection, with its answer, by subject. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
 import { digits } from "../../lib/format.ts";
 import type { Bank } from "../../lib/quiz/quiz.ts";
 import { SITE, href, type Locale } from "../../lib/site.ts";
@@ -49,14 +50,15 @@ const crumbs = {
 ---
 
 <Base lang={lang} tool={tool} path={path} title={t.title} description={t.description} jsonLd={[crumbs]}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1} how={false} faq={false}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
   <p class="more"><a class="button" href={href("license", lang)}>{t.practise}</a></p>
-  <nav class="toc">
+  <nav class="toc card">
     {bank.sections.map((s, i) => <a href={`#s${i + 1}`}>{s[lang]} ({d(s.pool)})</a>)}
   </nav>
   {bank.sections.map((s, i) => (
-    <section>
+    <section class="card">
       <h2 id={`s${i + 1}`}>{s[lang]}</h2>
       <ol class="qs">
         {bank.questions.filter((q) => q.section === i).map((q) => (

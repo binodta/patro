@@ -1,6 +1,8 @@
 ---
 /** /fuel: Nepal Oil Corporation's retail prices, by depot group. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { adDate, money } from "../../lib/format.ts";
 import { FUELS, type Fuel, type FuelGroup } from "../../lib/prices/prices.ts";
@@ -61,8 +63,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro"><span data-date-label hidden={!latest}>{t.since} </span><strong data-date>{latest ? adDate(latest, lang) : t.noDate}</strong></p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro"><span data-date-label hidden={!latest}>{t.since} </span><strong data-date>{latest ? adDate(latest, lang) : t.noDate}</strong></p>
+  </ToolHead>
+  <div class="panel">
   <p class="error" data-stale hidden>{t.stale}</p>
   <div class="groups" data-fuel data-lang={lang}>
     {
@@ -85,6 +89,8 @@ const faq: [string, string][] = en
     }
   </div>
   <script type="application/json" data-fuel-names set:html={JSON.stringify({ fuels: fuelNames, groups: groupNames })} />
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
   <p slot="note">{t.source}</p>
 </Base>

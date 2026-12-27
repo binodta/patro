@@ -1,6 +1,8 @@
 ---
 /** /land/ropani-to-square-feet: the answer, a converter, a table of amounts. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Converter from "./Converter.astro";
 import PairLinks from "./PairLinks.astro";
 import { amount, digits } from "../../lib/format.ts";
@@ -31,11 +33,14 @@ const convert = (x: number) => fromSqft(toSqft(x, pair.from), pair.to);
   description={meta.description}
   jsonLd={[crumbs(lang, [title, `/${pair.slug}`])]}
 >
-  <h1>{title}</h1>
-  <p class="answer">{oneIs(pair, lang)}</p>
-  <Converter lang={lang} sqft={toSqft(1, pair.from)} />
+  <ToolHead tool={toolBySlug("land")} lang={lang} title={title} faq={false}>
+    <p class="answer">{oneIs(pair, lang)}</p>
+  </ToolHead>
+  <div class="panel">
+    <Converter lang={lang} sqft={toSqft(1, pair.from)} />
+  </div>
 
-  <section aria-labelledby="table-title">
+  <section class="card" aria-labelledby="table-title">
     <h2 id="table-title">{title}</h2>
     <table>
       <thead>
@@ -57,6 +62,7 @@ const convert = (x: number) => fromSqft(toSqft(x, pair.from), pair.to);
     </table>
   </section>
 
+  <HowTo tool={toolBySlug("land")} lang={lang} />
   <PairLinks lang={lang} except={pair.slug} />
   <p class="back"><a href={pagePath(lang, "/")}>{t.name}</a></p>
   <p slot="note">{t.lalpurja}</p>

@@ -1,6 +1,8 @@
 ---
 /** /fuel-cost: a trip's fuel and its cost, at Nepal Oil Corporation's price today. */
 import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
 import Faq from "../../components/Faq.astro";
 import { adDate, digits, rupees } from "../../lib/format.ts";
 import type { FuelGroup } from "../../lib/prices/prices.ts";
@@ -73,8 +75,10 @@ const faq: [string, string][] = en
 ---
 
 <Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
-  <h1>{t.h1}</h1>
-  <p class="intro">{t.intro}</p>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel">
   <p class="error" data-stale hidden>{t.stale}</p>
   <form class="form" data-fuel-cost data-lang={lang} onsubmit="return false">
     <label class="field">{t.km}<input name="km" inputmode="decimal" autocomplete="off" value={digits("200", lang)} /></label>
@@ -93,6 +97,8 @@ const faq: [string, string][] = en
   </div>
   <p class="more"><a href={href("fuel", lang)}>{t.prices}</a></p>
   <script type="application/json" data-fuel-json set:html={JSON.stringify(data)} />
+  </div>
+  <HowTo tool={tool} lang={lang} />
   <Faq title={t.faqTitle} items={faq} />
 </Base>
 
