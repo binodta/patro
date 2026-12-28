@@ -14,6 +14,9 @@ export const href = (tool: string, lang: Locale, path = "/") =>
 /** The calendar is its own app (apps/web), at /calendar. */
 export const calendarHref = (lang: Locale, path = "") => (lang === "en" ? "/calendar/en" : "/calendar") + path;
 
+/** Readers' tips, through Kamaucha Nepali: a plain link out, nothing of theirs loaded here. */
+export const TIP = "https://kamaucha.me/binodta";
+
 /** 400bc.com's own home page, in each language. */
 export const homeHref = (lang: Locale) => (lang === "en" ? "/en" : "/");
 

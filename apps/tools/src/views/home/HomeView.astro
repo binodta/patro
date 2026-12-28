@@ -14,7 +14,7 @@ import AppBar from "../../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../../pwa/PwaHead.astro";
 import Theme from "../../components/Theme.astro";
 import ThemeSwitch from "../../components/ThemeSwitch.astro";
-import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
+import { SITE, TIP, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
 import { icons } from "../../lib/icons.ts";
 import { aboutPage, groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
 
@@ -279,6 +279,7 @@ const jsonLd = [
     </main>
     <footer class="page">
       <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>
+      <a href={TIP} rel="noopener">{en ? "Support 400bc.com" : "400bc लाई साथ दिनुहोस्"}</a>
       <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>
       <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
       <a href={kharchapana.href}>{kharchapana.name}</a>

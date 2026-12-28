@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatBSDate, todayBS, type RangeFile } from "@patro/core";
 import Base from "../../layouts/Base.astro";
-import { calendarHref, href, type Locale } from "../../lib/site.ts";
+import { TIP, calendarHref, href, type Locale } from "../../lib/site.ts";
 import { aboutPage, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
 
 interface Props {
@@ -57,6 +57,9 @@ const t = en
       saving: "Saving",
       saved: "Saved for offline use.",
       saveFailed: "pages could not be saved. Try again when you are online.",
+      tipTitle: "Support 400bc.com",
+      tip: "400bc.com is made and run by one person. If it helps you, you can send a small tip through Kamaucha Nepali, with Khalti, eSewa, Fonepay or a card.",
+      tipLink: "Send a tip",
       appTitle: "Android app",
       app: "The Android app adds a home-screen widget, and today's date in the notification bar.",
       appLink: "Join the test on Google Play",
@@ -83,6 +86,9 @@ const t = en
       saving: "सेभ हुँदै",
       saved: "इन्टरनेटबिना चलाउन सेभ भयो।",
       saveFailed: "पेज सेभ हुन सकेनन्। इन्टरनेट हुँदा फेरि प्रयास गर्नुहोस्।",
+      tipTitle: "400bc.com लाई साथ दिनुहोस्",
+      tip: "400bc.com एक जनाले बनाएर चलाएको हो। यसले काम दिएको छ भने कमाउछ नेपाली मार्फत Khalti, eSewa, Fonepay वा कार्डबाट सानो टिप पठाउन सक्नुहुन्छ।",
+      tipLink: "टिप पठाउनुहोस्",
       appTitle: "एन्ड्रोइड एप",
       app: "एन्ड्रोइड एपमा होम स्क्रिन विजेट, र सूचना पट्टीमा आजको मिति पनि छ।",
       appLink: "Google Play मा परीक्षणमा सामेल हुनुहोस्",
@@ -129,6 +135,12 @@ const t = en
   </section>
 
   <section>
+    <h2>{t.tipTitle}</h2>
+    <p>{t.tip}</p>
+    <p><a class="action tip" href={TIP} rel="noopener">{t.tipLink}</a></p>
+  </section>
+
+  <section>
     <h2>{t.appTitle}</h2>
     <p>{t.app} <a href={PLAY}>{t.appLink}</a></p>
   </section>
@@ -166,6 +178,11 @@ const t = en
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+  }
+  a.action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
   .action[hidden] {
     display: none;
