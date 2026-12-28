@@ -65,6 +65,7 @@ export const tools: Tool[] = [
   { slug: "time", group: "daily", ne: "नेपाल र विदेशको समय", en: "Nepal time abroad", neNote: "खाडी, मलेसिया, कोरिया, जापान, अस्ट्रेलिया, अमेरिका", enNote: "Gulf, Malaysia, Korea, Japan, Australia, US" },
   { slug: "units", group: "daily", ne: "तोला, धार्नी, पाथी", en: "Tola, dharni, pathi", neNote: "पुराना नापतौल ग्राम र लिटरमा", enNote: "Old weights and measures in grams and litres" },
   { slug: "bmi", group: "daily", ne: "बीएमआई", en: "BMI calculator", neNote: "किलो र फिट-इन्चमा", enNote: "In kg, and feet and inches" },
+  { slug: "ics", group: "daily", ne: "कार्यक्रम क्यालेन्डरमा", en: "Events to your calendar", neNote: "वि.सं. मितिका बिदा र कार्यक्रम गुगल, आउटलुक र फोनमा", enNote: "BS dates and office holidays to Google, Outlook and your phone" },
   { slug: "phone-numbers", group: "daily", ne: "उपयोगी फोन नम्बर", en: "Useful phone numbers", neNote: "प्रहरी, एम्बुलेन्स, दमकल, अस्पताल र सेवा", enNote: "Police, ambulance, fire, hospitals and services" },
   { slug: "alerts", group: "daily", ne: "विपद् सूचना", en: "Disaster alerts", neNote: "बाढी, वर्षा र सडकका चेतावनी, विपद् पोर्टलबाट", enNote: "Flood, rain and road warnings, from BIPAD" },
   { slug: "kundali", group: "daily", ne: "जन्मकुण्डली", en: "Kundali", neNote: "लग्न, राशि, नक्षत्र र दशा (परीक्षण)", enNote: "Lagna, rashi, nakshatra and dasha (trial)" },
@@ -88,6 +89,7 @@ export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug) a
  */
 export const related: Record<string, string[]> = {
   gold: ["forex", "emi"],
+  ics: ["nepali-date-words", "time"],
   forex: ["remit", "gold"],
   fuel: ["fuel-cost", "vehicle-tax"],
   tax: ["salary", "fd"],

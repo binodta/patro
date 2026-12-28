@@ -12,6 +12,9 @@ import { isRedDay, adMonthName, numeral, redWeekdays, weekdayName, type Locale, 
 import { DAY_PAGES, dayView, eventsFor, pad2 } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 import MonthFestivals from "./MonthFestivals.astro";
+// Built as one standalone file (Vite's worker build, though it runs on the
+// page), so the inline loader below needs no module-preload helper.
+import myEventsSrc from "../scripts/my-events.ts?worker&url";
 
 interface Props {
   info: MonthInfo;
@@ -68,6 +71,7 @@ const redHeads = redWeekdays(info, eventsFor(info.year));
       return (
         <li
           class:list={["cell", { red: d.red, today: d.day === todayDay, selected: d.day === selectedDay }]}
+          data-ad={d.view.ad}
           aria-current={d.day === todayDay ? "date" : undefined}
         >
           {hasDayPages ? <a href={href}>{body}</a> : <div>{body}</div>}
@@ -196,3 +200,11 @@ const redHeads = redWeekdays(info, eventsFor(info.year));
     }
   }
 </style>
+
+{/* The reader's own events (.arch/0024), from /ics on this device: their
+    script loads only when this device has some, so no one else pays for it. */}
+<script is:inline define:vars={{ mine: myEventsSrc }}>
+  try {
+    if (localStorage.getItem("patro.events")) document.head.append(Object.assign(document.createElement("script"), { src: mine }));
+  } catch {}
+</script>

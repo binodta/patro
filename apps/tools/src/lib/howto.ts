@@ -429,6 +429,18 @@ export const howto: Record<string, Steps> = {
       "बीएमआई, त्यसको अर्थ र आफ्नो उचाइका लागि स्वस्थ तौल हेर्नुहोस्।",
     ],
   },
+  ics: {
+    en: [
+      "Write what the event is, then type its BS date or pick it. Tick more than one day for leave.",
+      "Add as many as you need. They stay on this device and show on the calendar here.",
+      "Download or share the .ics file and open it in Google Calendar, Outlook or your phone, or send colleagues the link.",
+    ],
+    ne: [
+      "कार्यक्रम के हो लेख्नुहोस्, अनि वि.सं. मिति लेख्नुहोस् वा छान्नुहोस्। छुट्टीका लागि एक दिनभन्दा बढीमा चिनो लगाउनुहोस्।",
+      "चाहिए जति थप्नुहोस्। यी यही उपकरणमा रहन्छन् र यहाँको पात्रोमा देखिन्छन्।",
+      ".ics फाइल डाउनलोड वा सेयर गरेर गुगल क्यालेन्डर, आउटलुक वा फोनमा खोल्नुहोस्, वा सहकर्मीलाई लिंक पठाउनुहोस्।",
+    ],
+  },
   "phone-numbers": {
     en: [
       "Type a service, place or number in the search box, or tap a category.",

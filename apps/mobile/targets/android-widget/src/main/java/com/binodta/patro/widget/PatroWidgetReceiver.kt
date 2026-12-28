@@ -50,14 +50,18 @@ open class PatroWidgetReceiver : GlanceAppWidgetReceiver() {
             Intent.ACTION_MY_PACKAGE_REPLACED,
             ACTION_RELOAD,
             ACTION_NOTIFICATION_DISMISSED,
+            Reminders.ACTION_REMINDER,
             -> {
                 val widgets = hasWidgets(context)
                 val pending = goAsync()
                 CoroutineScope(Dispatchers.Default).launch {
                     try {
+                        // The reader's event reminders (.arch/0024): post what is due, or set the next alarm.
+                        if (intent.action == Reminders.ACTION_REMINDER) runCatching { Reminders.fire(context) }
+                        else runCatching { Reminders.schedule(context) }
                         // Posts it, or takes it away after the reader turned it off.
                         runCatching { DateNotification.update(context) }
-                        if (widgets && intent.action != ACTION_NOTIFICATION_DISMISSED) glanceAppWidget.updateAll(context)
+                        if (widgets && intent.action != ACTION_NOTIFICATION_DISMISSED && intent.action != Reminders.ACTION_REMINDER) glanceAppWidget.updateAll(context)
                     } finally {
                         if (widgets || DateNotification.enabled(context)) scheduleMidnight(context)
                         else alarms(context).cancel(midnightIntent(context))

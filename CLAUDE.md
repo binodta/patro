@@ -90,10 +90,11 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   or a weekly day off from `festivals/holidays/weekly.json` (Sundays from
   2082-12-23, `.arch/0016`), which the generator marks `day_off`. A day off
   is red but not a public holiday. No client tests `weekday === 6` itself.
-- **No ads, analytics SDKs, personal events, accounts or server.** Each is
+- **No ads, analytics SDKs, accounts or server.** Each is
   out of scope by decision (`.arch/0001` §2). Ask before adding one. The one
   exception is the planned service for readers' Loksewa reports
-  (`.arch/0010`, Phase 2).
+  (`.arch/0010`, Phase 2). A reader's own events exist only on their device
+  (`/ics`, `.arch/0024`): never send, sync or log them.
 - **`/privacy` describes the code as it is** (`apps/tools/src/views/privacy/`).
   Anything that stores, sends or logs something new changes it in the same
   commit.
@@ -160,6 +161,9 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   page with libraries (pdf.js, pdf-lib), loaded when a PDF is opened.
   `/clipper` sends text and files between a reader's own devices over WebRTC,
   paired through PeerJS's public server with STUN only (`.arch/0020`).
+  `/ics` makes .ics files from BS dates and keeps the reader's events in
+  localStorage, read by the month grid too (`@patro/core`'s `ics.ts` and
+  `myevents.ts`, `.arch/0024`).
   `/phone-numbers` lists emergency and service numbers, each with its
   official source and the day it was read (`src/lib/phones/`, `.arch/0021`).
   `/embed/date` and `/embed/gold` are widgets other sites frame, and `/widgets`

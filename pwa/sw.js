@@ -14,6 +14,8 @@
 // - /api/* (live prices and warnings), the ICS feeds, /embed/* (framed by
 //   other sites) and other sites are left to the browser.
 //
+// - An .ics shared to the installed app is posted here and kept for /ics.
+//
 // Nothing here is sent anywhere: the caches are on the reader's device.
 
 const VERSION = "__VERSION__";
@@ -79,6 +81,12 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
+  // An .ics file shared to the installed app (the manifests' share_target):
+  // kept in its own cache on the device, and read by /ics (.arch/0024).
+  if (request.method === "POST" && /^\/ics(\/en)?\/share\/?$/.test(new URL(request.url).pathname)) {
+    event.respondWith(shared(request));
+    return;
+  }
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
@@ -89,6 +97,24 @@ self.addEventListener("fetch", (event) => {
   else if (/\/_astro\/|^\/calendar\/fonts\/|^\/license\/signs\//.test(path)) event.respondWith(kept(request));
   else event.respondWith(refreshed(event, request));
 });
+
+/** The inbox /ics reads a shared file from; not "400bc-", so an update leaves it. */
+const INBOX = "patro-share-inbox";
+
+async function shared(request) {
+  const back = new URL(request.url).pathname.startsWith("/ics/en") ? "/ics/en" : "/ics";
+  try {
+    const form = await request.formData();
+    const file = form.getAll("file").find((f) => typeof f !== "string");
+    if (file && file.size <= 5 * 1024 * 1024) {
+      const cache = await caches.open(INBOX);
+      await cache.put("/ics/shared.ics", new Response(file, { headers: { "Content-Type": "text/calendar; charset=utf-8" } }));
+    }
+  } catch {
+    // Not a form: the page opens with nothing to add.
+  }
+  return Response.redirect(`${back}?shared=1`, 303);
+}
 
 /** Addresses are pages unless they name a file. */
 function isPage(url) {
