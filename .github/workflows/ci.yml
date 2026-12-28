@@ -95,4 +95,10 @@ jobs:
         run: npm run data && npx expo prebuild -p android --no-install
       - name: build, unit tests and lint
         working-directory: apps/mobile/android
-        run: ./gradlew assembleDebug :app:testDebugUnitTest :app:lintDebug -PreactNativeArchitectures=x86_64 --console=plain
+        run: >-
+          ./gradlew assembleDebug :app:testDebugUnitTest :app:lintDebug
+          -PreactNativeArchitectures=x86_64 --continue --console=plain
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
+      - name: lint's findings
+        if: failure()
+        run: cat apps/mobile/android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt || true

@@ -83,9 +83,18 @@ object DateNotification {
         // Some phones refuse a bitmap as the status-bar icon: it is then posted with the app's own.
         val posted = runCatching {
             builder.setSmallIcon(IconCompat.createWithBitmap(icon(context, day, 24, android.graphics.Color.WHITE)))
-            manager.notify(ID, builder.build())
+            post(manager, builder.build())
         }
-        if (posted.isFailure) runCatching { manager.notify(ID, builder.setSmallIcon(context.applicationInfo.icon).build()) }
+        if (posted.isFailure) runCatching { post(manager, builder.setSmallIcon(context.applicationInfo.icon).build()) }
+    }
+
+    /** A permission taken back since areNotificationsEnabled only drops this one; any other failure is thrown. */
+    private fun post(manager: NotificationManagerCompat, notification: android.app.Notification) {
+        try {
+            manager.notify(ID, notification)
+        } catch (e: SecurityException) {
+            return
+        }
     }
 
     /**
