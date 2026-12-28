@@ -54,6 +54,35 @@ export function upcomingFestivals(
   return out;
 }
 
+/** One festival day of a month, with its weekday (Sunday 0). */
+export interface MonthFestival extends DayView {
+  weekday: number;
+}
+
+/**
+ * The days of one BS month that carry a festival, in date order: the list
+ * under each month's grid, so a reader sees the month's festivals and
+ * holidays without opening every day. Empty when the month has no data.
+ */
+export function monthFestivals(
+  range: RangeFile,
+  eventsFor: (year: number) => EventsFile | undefined,
+  year: number,
+  month: number,
+): MonthFestival[] {
+  const info = monthInfo(range, year, month);
+  const events = eventsFor(year);
+  if (!info || !events) return [];
+  const out: MonthFestival[] = [];
+  for (let day = 1; day <= info.days; day++) {
+    const bs = { year, month, day };
+    const event = eventFor(events, bs);
+    if (!event.festival) continue;
+    out.push({ bs, ad: toAD(range, bs) as string, event, weekday: (info.firstWeekday + day - 1) % 7 });
+  }
+  return out;
+}
+
 /**
  * The next public holiday for everyone after the AD day `from`, or null when
  * the bundled years name none. In a year with no official list a Saturday's

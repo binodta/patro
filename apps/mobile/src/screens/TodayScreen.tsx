@@ -1,6 +1,6 @@
 /**
  * The app opens on today, as the web does: the day large, its month below,
- * and the next festivals. Tapping a day, or a festival, shows that day in the
+ * the month's festivals and holidays under the grid, and the next festivals. Tapping a day, or a festival, shows that day in the
  * hero; "back to today" returns.
  */
 import { dictionary, monthInfo, upcomingFestivals, type BSDate, type Locale, type MonthInfo } from "@patro/core";
@@ -8,6 +8,7 @@ import { useMemo, useRef } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { HeroShuttle } from "../components/HeroShuttle";
 import { FestivalRow } from "../components/FestivalRow";
+import { MonthFestivals } from "../components/MonthFestivals";
 import { MonthGrid } from "../components/MonthGrid";
 import { eventsFor, range } from "../data";
 import { dayView } from "../view";
@@ -51,6 +52,16 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
         onPrev={neighbour(-1)}
         onNext={neighbour(1)}
         onToday={showsToday ? null : () => onSelect(today)}
+      />
+      <MonthFestivals
+        info={info}
+        lang={lang}
+        selected={selected}
+        onPress={(date) => {
+          // The day shows in the hero, so the page goes up to it.
+          onSelect(date);
+          page.current?.scrollTo({ y: 0, animated: true });
+        }}
       />
       {upcoming.length > 0 ? (
         <View style={styles.upcoming}>

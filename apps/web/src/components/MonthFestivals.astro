@@ -1,0 +1,115 @@
+---
+/**
+ * The month's festivals and holidays, listed under its grid. On a phone the
+ * grid has room only for the numbers, so this is where the month's festivals
+ * are read; on a wide screen it is the same list at a glance. A public
+ * holiday is red, as on the grid, and says so in words too. Each row links to
+ * its day page. Mirrors the app's MonthFestivals.tsx.
+ */
+import { formatADDate, holidayNote, monthFestivals, numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
+import { DAY_PAGES, eventsFor, pad2, range } from "../lib/data";
+import { dictionary, prefix } from "../lib/i18n";
+
+interface Props {
+  info: MonthInfo;
+  lang: Locale;
+  /** The shown day, on a day page. */
+  selectedDay?: number;
+}
+
+const { info, lang, selectedDay } = Astro.props;
+const t = dictionary[lang];
+const events = eventsFor(info.year);
+const items = monthFestivals(range, eventsFor, info.year, info.month);
+const name = lang === "en" ? info.nameEn : info.nameNe;
+const hasDayPages = info.year >= DAY_PAGES.from && info.year <= DAY_PAGES.to;
+const id = `month-festivals-${info.year}-${info.month}`;
+---
+
+<section class="month-festivals no-print" aria-labelledby={id}>
+  <h2 id={id}>{t.monthFestivals(name)}</h2>
+  {!events && <p class="empty">{t.noEvents}</p>}
+  {
+    items.length > 0 && (
+      <ol role="list">
+        {items.map((f) => {
+          const note = holidayNote(f.event, f.weekday, events, lang);
+          const holiday = note === t.holiday;
+          const href = `${prefix(lang)}/${info.year}/${pad2(info.month)}/${pad2(f.bs.day)}`;
+          return (
+            <li class:list={{ red: holiday, selected: f.bs.day === selectedDay }}>
+              <span class="when">
+                <span class="day">{numeral(f.bs.day, lang)}</span>
+                <span class="weekday">{weekdayName(f.weekday, lang, true)}</span>
+              </span>
+              {hasDayPages ? (
+                <a class="what" href={href} aria-current={f.bs.day === selectedDay ? "page" : undefined}>
+                  {f.event.festival}
+                </a>
+              ) : (
+                <span class="what">{f.event.festival}</span>
+              )}
+              <span class="detail">
+                {note && <span class="note">{note} · </span>}
+                {formatADDate(f.ad, lang)}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    )
+  }
+</section>
+
+<style>
+  .month-festivals {
+    margin-top: 2rem;
+  }
+  ol {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: 1rem;
+    padding: 0.6rem 0.25rem;
+  }
+  li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .selected {
+    background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  }
+  .when {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+  }
+  .day {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .weekday,
+  .detail,
+  .empty {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .red .day,
+  .red .what,
+  .red .note {
+    color: var(--sindoor);
+  }
+  .note {
+    font-weight: 600;
+  }
+  .what {
+    text-decoration: none;
+  }
+  a.what:hover {
+    text-decoration: underline;
+  }
+</style>
