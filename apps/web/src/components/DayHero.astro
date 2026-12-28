@@ -15,6 +15,11 @@
  * when a cached homepage has gone stale (scripts/today.ts).
  */
 import {
+  CITIES,
+  DEFAULT_CITY,
+  cityById,
+  sunLine,
+  sunTimes,
   isRedDay,
   formatADDate,
   formatBSDate,
@@ -46,6 +51,8 @@ const t = dictionary[lang];
 const ns = nepalSambatLine(view.event, lang);
 const tibetan = tibetanLine(view.event, lang, true);
 const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
+const ktm = cityById(DEFAULT_CITY);
+const sun = sunLine(sunTimes(view.ad, ktm.lat, ktm.lon), lang);
 ---
 
 <section class="hero" data-live={live ? "" : undefined}>
@@ -68,6 +75,15 @@ const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
         <dd data-field="ad"><time datetime={view.ad}>{formatADDate(view.ad, lang)}</time></dd>
       </div>
     </dl>
+    <p class="sun" data-sun data-day={view.ad}>
+      <span data-sun-line>{sun}</span>
+      <label>
+        <span class="visually-hidden">{lang === "en" ? "City for sunrise and sunset" : "सूर्योदय र सूर्यास्तका लागि सहर"}</span>
+        <select>
+          {CITIES.map((c) => <option value={c.id} selected={c.id === DEFAULT_CITY}>{c[lang]}</option>)}
+        </select>
+      </label>
+    </p>
     {
       (ns || tibetan) && (
         <details class="calendars">
@@ -115,6 +131,21 @@ const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
 </section>
 
 <script>
+  // Sunrise and sunset are built for Kathmandu. The script that works them out
+  // for another city loads only when one is kept or picked, so a day page
+  // still carries no script file for most readers (.arch/0026).
+  const sun = () => import("../scripts/sun");
+  let city: string | null = null;
+  try {
+    city = localStorage.getItem("patro-city");
+  } catch {
+    // No storage: Kathmandu until a city is picked.
+  }
+  if (city) sun().then((m) => m.watchCity());
+  else
+    for (const select of document.querySelectorAll<HTMLSelectElement>("[data-sun] select"))
+      select.addEventListener("change", () => sun().then((m) => (m.watchCity(), m.choose(select))), { once: true });
+
   // The other-calendar choice: kept, put on <html>, and the panel closed.
   const root = document.documentElement;
   for (const details of document.querySelectorAll<HTMLDetailsElement>(".calendars")) {
@@ -201,6 +232,28 @@ const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
   }
   .facts dd:empty {
     display: none;
+  }
+  /* Sunrise and sunset, worked out for the chosen city (.arch/0026): quiet,
+     under the tithi, with the city as an inline menu. */
+  .sun {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: var(--step-0);
+  }
+  .sun select {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
   }
   .festival {
     margin: 0.75rem 0 0;

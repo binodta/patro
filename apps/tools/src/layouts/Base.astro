@@ -10,6 +10,8 @@
  * (lib/tools.ts) is kept as data but drawn nearly grey (--*-s below), so no
  * page is its own colour.
  */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
@@ -45,7 +47,9 @@ const canonical = SITE + (lang === "en" ? enPath : nePath);
 // carry English words in their title end otherwise.
 const pageTitle = lang === "ne" && tool && title.endsWith(" | 400bc.com") ? `${title.slice(0, -" | 400bc.com".length)} | ${tool.en}` : title;
 const hue = tool ? groups.find((g) => g.id === tool.group)?.hue : undefined;
-const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${lang}.png`;
+// A tool's own share image (scripts/og.mjs), or the calendar's while it has none yet.
+const ogSlug = tool && tools.includes(tool) ? tool.slug : "land";
+const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ? `${SITE}/${ogSlug}/og-${lang}.png` : `${SITE}/calendar/og-${lang}.png`;
 ---
 
 <!doctype html>

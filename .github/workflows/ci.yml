@@ -71,3 +71,27 @@ jobs:
           java-version: 17
       - name: test
         run: gradle -p apps/mobile/widget-test test --console=plain
+
+  android:
+    # The whole Android app, widget included, compiled from a fresh prebuild,
+    # and the widget's unit tests in the app's own build: Kotlin and React
+    # Native code that no other job compiles.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: prebuild
+        working-directory: apps/mobile
+        run: npx expo prebuild -p android --no-install
+      - name: compile and test
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --console=plain

@@ -2,7 +2,8 @@
  * The day, printed large: the BS numeral is the one bold element, as on the
  * web's hero. Red on a Saturday or a public holiday, and the reason is said
  * in words too, never by colour alone. Under the AD date, the day in another
- * calendar if the reader chose one (OtherCalendars, .arch/0017).
+ * calendar if the reader chose one (OtherCalendars, .arch/0017), and the
+ * day's sunrise and sunset for the reader's city (SunTimes, .arch/0026).
  */
 import {
   isRedDay,
@@ -19,6 +20,7 @@ import { StyleSheet, Text, View, useWindowDimensions, type TextProps } from "rea
 import { eventsFor, range } from "../data";
 import { DISPLAY, usePalette } from "../theme";
 import { OtherCalendars } from "./OtherCalendars";
+import { SunTimes } from "./SunTimes";
 
 interface Props {
   view: DayView;
@@ -63,6 +65,7 @@ export function DayHero({ view, lang }: Props) {
             <Line style={[styles.fact, { color: p.ink }]}>{formatADDate(view.ad, lang)}</Line>
           </View>
           <OtherCalendars view={view} lang={lang} />
+          <SunTimes view={view} lang={lang} />
         </View>
       </View>
       {/* The same height whatever the day holds, so the month below never

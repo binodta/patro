@@ -19,6 +19,8 @@ compatible with the MIT project license.
   `tools/festivals/build.py` from Sajilo's `data/calendar-events/` (same MIT
   license and copyright). Sajilo's `THIRD_PARTY_ATTRIBUTIONS.md` records that
   its calendar data comes from the Nepal Panchanga Nirnayak Samiti calendars.
+  The wedding and bratabandha saait (`festivals/saait/`) come from the same
+  files (`.arch/0025`).
 
 - **Calendar data provenance** — Bikram Sambat month lengths and festival dates
   are set and published by the Nepal Panchanga Nirnayak Samiti; they are facts,
