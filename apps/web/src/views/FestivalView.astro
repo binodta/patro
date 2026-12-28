@@ -66,6 +66,8 @@ const heading = `${name} ${numeral(year, lang)}`;
 <Base
   lang={lang}
   path={`/festivals/${festival.slug}`}
+  image={`/festivals/${festival.slug}/og-${lang}.png`}
+  imageAlt={`${heading}: ${mainPart}, ${mainBS}`}
   title={meta.title}
   description={meta.description}
   jsonLd={[festivalCrumbs(lang, festival.slug, name, t.festivalsTitle)]}
@@ -75,9 +77,30 @@ const heading = `${name} ${numeral(year, lang)}`;
     {festival.parts.length > 1 && <span class="part">{mainPart}: </span>}
     <a href={dayHref(main.bs)}>{mainBS}</a>
     <span class="ad">{mainWeekday}, {mainAD}</span>
-    {main.ad >= builtDay && <span class="when" data-countdown={main.ad}>{countdown}</span>}
   </p>
+  {
+    main.ad >= builtDay && (
+      <section class="countdown" aria-labelledby="countdown-title" data-days-left={main.ad}>
+        <h2 id="countdown-title">{t.festivalCountdown(name)}</h2>
+        <p class="count">
+          <span class="n" data-n>{inDays > 1 ? numeral(inDays, lang) : countdown}</span>
+          <span class="unit" data-unit hidden={inDays <= 1}>{t.daysLeft}</span>
+        </p>
+        <p class="on">
+          {festival.parts.length > 1 && `${mainPart}: `}
+          {mainWeekday}, {mainBS} ({mainAD})
+        </p>
+      </section>
+    )
+  }
   <ShareLinks lang={lang} path={`/festivals/${festival.slug}`} text={`${heading}: ${mainPart}, ${mainBS} (${mainAD})`} />
+  {
+    main.ad >= builtDay && (
+      <p class="embed" data-days-left={main.ad}>
+        <a href={`${en ? "/widgets/en" : "/widgets"}?festival=${festival.slug}#countdown`}>{t.embedCountdown} →</a>
+      </p>
+    )
+  }
 
   {
     festival.parts.length > 1 && (
@@ -172,9 +195,40 @@ const heading = `${name} ${numeral(year, lang)}`;
   .lead .ad {
     color: var(--muted);
   }
-  .when {
+  .countdown {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+  }
+  .countdown h2 {
+    margin: 0;
     font-size: var(--step-0);
+  }
+  .count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    color: var(--sindoor);
+    line-height: 1.1;
+  }
+  .count .n {
+    font-size: calc(var(--step-3) * 1.6);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .count .unit {
+    font-size: var(--step-1);
     font-weight: 600;
+  }
+  .on {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+  .embed {
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
   }
   section {
     margin-top: 2.5rem;

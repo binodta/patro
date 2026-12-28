@@ -6,6 +6,7 @@ import type { EventsFile, RangeFile } from "./calendar";
 import { holidayNote } from "./strings";
 import { monthFestivals, nextHoliday, upcomingFestivals } from "./upcoming";
 import { weekdayOf } from "./format";
+import { publicHolidays } from "./holidays";
 
 const data = path.join(__dirname, "../../../../data");
 const range = JSON.parse(readFileSync(path.join(data, "range.json"), "utf8")) as RangeFile;
@@ -82,4 +83,15 @@ test("a month's festivals: every festival day of the month, in order, with its w
 test("a month with no festival data lists nothing", () => {
   assert.deepEqual(monthFestivals(range, eventsFor, 2090, 1), []);
   assert.deepEqual(monthFestivals(range, eventsFor, 2083, 13), []);
+});
+
+test("a year's public holidays: the official list, in date order", () => {
+  const list = publicHolidays(range, eventsFor(2083), 2083, "en");
+  assert.ok(list.length > 20);
+  assert.deepEqual(list[0].bs, { year: 2083, month: 1, day: 1 });
+  assert.equal(list[0].who, "Everyone");
+  for (let i = 1; i < list.length; i++) assert.ok(list[i].ad > list[i - 1].ad);
+  // A weekly Sunday off is not a public holiday.
+  assert.ok(list.every((h) => h.weekday !== 0 || h.name !== "" || h.everyone));
+  assert.equal(publicHolidays(range, eventsFor(2083), 2083, "ne").length, list.length);
 });

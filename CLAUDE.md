@@ -46,6 +46,7 @@ node apps/tools/scripts/check-rates.mjs  # are the yearly tax rates about to run
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
+python3 -I tools/og/festivals.py <dir with Noto Sans TTFs>     # redraw each festival page's share image when a new year's festival data comes in
 python3 tools/fares/build.py <find-rental-rates.html> <notice.txt> <date> <url>  # refresh /bus-fare from a new DoTM notice
 python3 tools/license/build.py <dir with ak-en/ak-ne/b-en/b-ne.pdf>  # rebuild /license's banks from DoTM's question collections
 python3 -I tools/kundali/places.py <NP.txt from GeoNames>   # /kundali's district headquarters
@@ -166,7 +167,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `myevents.ts`, `.arch/0024`).
   `/phone-numbers` lists emergency and service numbers, each with its
   official source and the day it was read (`src/lib/phones/`, `.arch/0021`).
-  `/embed/date` and `/embed/gold` are widgets other sites frame, and `/widgets`
+  `/embed/date`, `/embed/gold`, `/embed/countdown[/<festival>]` and
+  `/embed/holidays` are widgets other sites frame, and `/widgets`
   shows them with the code to paste (`src/lib/widgets/`, `.arch/0019`); only
   `/embed/*` may be framed by another site (`deploy/nginx.conf`).
 - `pwa/`: the installed app, offline first (`.arch/0022`): `sw.js`, which

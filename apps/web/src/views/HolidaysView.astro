@@ -6,14 +6,12 @@
  * Names are the published festival text, verbatim.
  */
 import {
-  eventFor,
   formatADDate,
-  holidayNote,
   monthInfo,
+  publicHolidays,
   numeral,
   toAD,
   weekdayName,
-  weekdayOf,
   type Locale,
   type MonthInfo,
 } from "@patro/core";
@@ -33,28 +31,7 @@ const t = dictionary[lang];
 const events = eventsFor(year);
 const names = lang === "en" ? range.month_names.en : range.month_names.ne;
 
-const rows = [];
-for (let month = 1; month <= 12; month++) {
-  const info = monthInfo(range, year, month) as MonthInfo;
-  for (let day = 1; day <= info.days; day++) {
-    const bs = { year, month, day };
-    const event = eventFor(events, bs);
-    const ad = toAD(range, bs) as string;
-    const weekday = weekdayOf(ad);
-    const note = holidayNote(event, weekday, events, lang);
-    // A Saturday is a day off anyway: listed only when the list names it.
-    // A Sunday off is not a public holiday: the note below the list says so.
-    if (!note || (weekday === 6 && !events?.official_holidays)) continue;
-    if (event.day_off && !event.holiday && !event.holiday_scope) continue;
-    rows.push({
-      bs,
-      ad,
-      weekday,
-      name: event.festival ?? "",
-      who: event.holiday ? t.holidayEveryone : note,
-    });
-  }
-}
+const rows = publicHolidays(range, events, year, lang);
 
 /** The first whole year of the two-day weekend (festivals/holidays/README.md). */
 const SUNDAYS_OFF_FROM = 2083;
@@ -82,6 +59,7 @@ const dayHref = (m: number, d: number) =>
     {year >= SUNDAYS_OFF_FROM && t.holidaysSunday}
   </p>
   <ShareLinks lang={lang} path={`/${year}/holidays`} text={meta.title.split(" | ")[0]} />
+  <p class="embed"><a href={`${lang === "en" ? "/widgets/en" : "/widgets"}#holidays`}>{t.embedHolidays} →</a></p>
   <table>
     <thead>
       <tr>
@@ -113,6 +91,10 @@ const dayHref = (m: number, d: number) =>
 </Base>
 
 <style>
+  .embed {
+    margin: 0.5rem 0 0;
+    font-size: var(--step--1);
+  }
   .intro {
     max-width: 44rem;
     margin: 0.75rem 0 0;
