@@ -2,11 +2,12 @@
 // pwa/build.mjs writes it to apps/tools/dist/sw.js (served at /sw.js, so its
 // scope is the whole site) with VERSION, PRECACHE and PAGES filled in.
 //
-// - Pages answer from the device at once, and are fetched again behind it,
-//   so the next visit has the new copy. A page from an earlier day corrects
-//   its own date (apps/web/src/scripts/today.ts, apps/tools' home.ts).
-//   A page never opened answers from the network; offline, the 404 page,
-//   which renders any calendar day from range.json, or says it is offline.
+// - Pages come from the network, and are kept; offline, or when the network
+//   takes over 2.5 s, the kept copy. (Served from the device first, a fix
+//   reached readers a visit late: 2026-12-28, /clipper.) A kept page from an
+//   earlier day corrects its own date (apps/web/src/scripts/today.ts, the
+//   tools' home.ts). A page never kept, offline, gets the 404 page, which
+//   renders any calendar day from range.json, or says it is offline.
 // - Hashed assets and fonts never change under one name: cache first.
 // - Other files (data/, the licence test's questions, images): the kept copy
 //   at once, refreshed behind it.
@@ -19,6 +20,8 @@ const VERSION = "__VERSION__";
 /** Every hashed script and stylesheet under 200 KB, the data a day needs, the core pages. */
 const PRECACHE = __PRECACHE__;
 const CACHE = `400bc-${VERSION}`;
+/** How long a page may take from the network before the kept copy is shown. */
+const NETWORK_WAIT = 2500;
 /** How many saved pages an update fetches again, at most. */
 const KEEP = 300;
 
@@ -99,11 +102,16 @@ async function save(cache, url) {
   await cache.put(url, response);
 }
 
-/** The kept page at once, refreshed behind it; else the network; else a fallback. */
+/**
+ * The network first, so a fix reaches a reader on their next visit, not the
+ * one after; the kept copy when offline (at once) or when the network is
+ * slower than NETWORK_WAIT; else the 404 page, marked offline.
+ */
 async function page(event, url) {
   const key = url.origin + url.pathname; // a query (?v=, ?from=) is the same page
   const cache = await caches.open(CACHE);
-  const saved = await cache.match(key);
+  const saved = () => cache.match(key);
+  if (self.navigator.onLine === false) return (await saved()) ?? offline(cache, url);
   const fresh = fetch(event.request).then((response) => {
     if (response.ok && response.type === "basic" && !response.redirected) {
       const copy = response.clone();
@@ -111,21 +119,28 @@ async function page(event, url) {
     }
     return response;
   });
-  if (saved) {
-    event.waitUntil(fresh.then(() => undefined, () => undefined));
-    return saved;
-  }
+  // Kept for the page that answers late, after a kept copy was shown.
+  event.waitUntil(fresh.then(() => undefined, () => undefined));
+  let timer;
+  const slow = new Promise((resolve) => (timer = setTimeout(() => resolve("slow"), NETWORK_WAIT)));
   try {
-    return await fresh;
+    const first = await Promise.race([fresh, slow]);
+    if (first !== "slow") return first;
+    return (await saved()) ?? (await fresh);
   } catch {
-    const lost = url.pathname.startsWith("/calendar/en") ? "/calendar/en/404.html" : url.pathname.startsWith("/calendar") ? "/calendar/404.html" : "/404.html";
-    const fallback = await cache.match(lost);
-    if (!fallback) return Response.error();
-    // Marked, so the page says it is offline rather than "not found" even
-    // where the browser still thinks it is online (the server unreachable).
-    const html = (await fallback.text()).replace("<html", "<html data-offline");
-    return new Response(html, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    return (await saved()) ?? offline(cache, url);
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+/** The 404 page, marked so it says "offline" rather than "not found". */
+async function offline(cache, url) {
+  const lost = url.pathname.startsWith("/calendar/en") ? "/calendar/en/404.html" : url.pathname.startsWith("/calendar") ? "/calendar/404.html" : "/404.html";
+  const fallback = await cache.match(lost);
+  if (!fallback) return Response.error();
+  const html = (await fallback.text()).replace("<html", "<html data-offline");
+  return new Response(html, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
 /** Cache first, for files whose name changes with their content. */

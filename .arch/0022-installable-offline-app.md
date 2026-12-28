@@ -28,9 +28,12 @@ to the whole site.
 - **Offline first.** One service worker for the whole site, at `/sw.js`
   (served from `apps/tools/dist`, so its scope is `/` with no extra header),
   written by `pwa/build.mjs` after both builds:
-  - Pages answer from the device at once and are fetched again behind it, so
-    the next visit has the new copy. A calendar page from an earlier day
-    already corrects its own date (`today.ts`, the tools' `home.ts`).
+  - Pages come from the network and are kept; offline, at once, or when the
+    network takes over 2.5 s, the kept copy. (They were first served from the
+    device and refreshed behind it, but then a fix reached a reader one visit
+    late: on 2026-12-28 a reader still had the broken /clipper after its fix
+    was live.) A kept calendar page from an earlier day corrects its own date
+    (`today.ts`, the tools' `home.ts`).
   - Install keeps every hashed script and stylesheet under 200 KB (so a page
     saved later works offline), the fonts, range.json and this BS year's and
     the next's events, and the core pages in both languages: the calendar,
