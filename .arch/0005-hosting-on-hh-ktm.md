@@ -171,6 +171,14 @@ Phase 2: CI deploys (built 2026-12-22).
    node's host keys are in `deploy/known_hosts`, checked against the
    node's own key files, so no secret is needed for them. A step whose
    secret is missing is skipped with a notice.
+   **2026-12-28:** the purge is by host (`400bc.com`), since the home page
+   and the tools live at the root too. Cloudflare's bot check answers the
+   runners with `cf-mitigated: challenge`, which failed every run's live
+   check, so a challenged page is asked of the origin directly
+   (`--resolve` to the node, same certificate), and Lighthouse is skipped
+   when the edge challenged. Only main deploys, the actions are pinned by
+   commit, and no job but `image` can write packages. Setup and rollback
+   steps: `deploy/README.md`.
 4. After the first automatic deploy, the live digest is the source of
    truth. The digest in `deploy/k8s/deployment.yaml` is only the starting
    value for a fresh cluster.
