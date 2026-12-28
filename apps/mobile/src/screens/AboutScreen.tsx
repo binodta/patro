@@ -220,7 +220,7 @@ export function AboutScreen({ lang }: Props) {
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 32 },
+  page: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 32, width: "100%", maxWidth: 640, alignSelf: "center" },
   title: { fontSize: 28, fontWeight: "700" },
   body: { fontSize: 16, lineHeight: 24, marginTop: 6 },
   points: { marginTop: 12, marginBottom: 8, gap: 4 },
