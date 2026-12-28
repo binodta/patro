@@ -309,7 +309,7 @@ const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
     }
     .hero {
       grid-template-columns: 1fr;
-      padding-bottom: 1.25rem;
+      padding-bottom: 0.25rem;
     }
     .facts {
       column-gap: 1rem;
@@ -321,6 +321,13 @@ const tibetanName = tibetanNames(view.event, eventsFor(view.bs.year), lang);
        it stays put from one day to the next. */
     .festival {
       min-height: 5.6rem;
+    }
+    /* A day with no festival and no holiday keeps no empty room: on a phone
+       it left a gap of a third of the screen under the date. Only festival
+       days keep the room, so the month moves by one reserved block at most. */
+    .festival:has(> .note:empty):has(> [data-field="festival"]:empty) {
+      min-height: 0;
+      margin: 0;
     }
   }
 </style>
