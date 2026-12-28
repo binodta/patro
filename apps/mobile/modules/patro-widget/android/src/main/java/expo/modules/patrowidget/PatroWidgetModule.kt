@@ -48,7 +48,7 @@ class PatroWidgetModule : Module() {
       listening = promise
       try {
         activity.startActivityForResult(intent, REQUEST_SPEECH)
-      } catch (_: ActivityNotFoundException) {
+      } catch (e: ActivityNotFoundException) {
         listening = null
         promise.resolve("unavailable")
       }

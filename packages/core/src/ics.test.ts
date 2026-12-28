@@ -262,3 +262,27 @@ test("a credit line and URL go on every event, and are dropped when read back", 
   assert.equal(back[1].description, "Bring the report");
   assert.ok(!unfold(writeIcs([leave], { now, url: "javascript:alert(1)" })).some((l) => l.startsWith("URL:")));
 });
+
+test("a long repeat keeps the dates around now, and says it was cut", () => {
+  const ics = ["BEGIN:VEVENT", "UID:s", "DTSTART;VALUE=DATE:20230101", "RRULE:FREQ=DAILY", "SUMMARY:Stand-up", "END:VEVENT"].join("\n");
+  const r = parseIcs(ics, { from: "1935-04-13", to: "2034-04-13", focus: "2026-12-28" });
+  assert.equal(r.events.length, 1000);
+  assert.equal(r.repeatsCut, 1);
+  assert.ok(r.events.some((e) => e.start === "2026-12-28"));
+  assert.equal(r.events[0].start, "2026-10-29");
+});
+
+test("UNTIL as an instant: a date after it is not kept", () => {
+  // 20:00 New York each day; UNTIL is Dec 30 20:00 New York (01:00 UTC Dec 31).
+  const ics = ["BEGIN:VEVENT", "UID:u2", "DTSTART;TZID=America/New_York:20261228T200000", "RRULE:FREQ=DAILY;UNTIL=20261231T010000Z", "SUMMARY:x", "END:VEVENT"].join("\n");
+  assert.equal(parseIcs(ics).events.length, 3);
+  const early = ["BEGIN:VEVENT", "UID:u3", "DTSTART:20270101T100000", "RRULE:FREQ=DAILY;UNTIL=20270103T000000", "SUMMARY:x", "END:VEVENT"].join("\n");
+  assert.equal(parseIcs(early).events.length, 2);
+});
+
+test("events outside the window are counted", () => {
+  const ics = ["BEGIN:VEVENT", "UID:o", "DTSTART;VALUE=DATE:19200101", "SUMMARY:x", "END:VEVENT", "BEGIN:VEVENT", "UID:i", "DTSTART;VALUE=DATE:20270101", "SUMMARY:y", "END:VEVENT"].join("\n");
+  const r = parseIcs(ics, { from: "1935-01-01", to: "2034-01-01" });
+  assert.equal(r.events.length, 1);
+  assert.equal(r.outside, 1);
+});

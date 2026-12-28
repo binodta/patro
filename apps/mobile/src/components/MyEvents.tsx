@@ -15,6 +15,7 @@ import {
   isProvisional,
   isRedDay,
   leaveDaysUsed,
+  mergeEvents,
   monthInfo,
   numeral,
   parseTypedBS,
@@ -192,7 +193,9 @@ export function MyEvents({ info, lang, today, selected, onPress }: Props) {
     setMessage(w.check);
   };
 
-  const edit = (e: MyEvent) => {
+  const edit = (tapped: MyEvent) => {
+    // A series is changed from its first year, so no earlier year is lost.
+    const e = tapped.series ? events.filter((x) => x.series === tapped.series).sort((a, b) => a.start.localeCompare(b.start))[0] : tapped;
     const sb = toBS(range, e.start);
     const eb = toBS(range, e.end);
     setMessage("");
@@ -253,7 +256,7 @@ export function MyEvents({ info, lang, today, selected, onPress }: Props) {
     const kept = was ? events.filter((x) => (was.series ? x.series !== was.series : x.uid !== was.uid)) : events;
     // A reminder needs the phone's permission to notify; asked only now.
     if (d.remind) await setNotificationPermission();
-    setMyEvents([...kept, ...made]);
+    setMyEvents(mergeEvents(kept, made).events);
     setDraft(null);
     setMessage("");
     onPress(s.bs);

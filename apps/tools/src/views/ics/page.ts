@@ -148,8 +148,22 @@ function start(c: Config) {
   const grid = $("[data-pick-grid]");
   let target: "start" | "end" = "start";
   let view = { year: 0, month: 0 };
+  // The shown year's holidays, for the red days; until it loads, Saturdays alone are red.
+  let pickerEvents: EventsFile | undefined;
+  let pickerYear = 0;
   const drawPicker = () => {
     if (!range) return;
+    if (pickerYear !== view.year) {
+      pickerYear = view.year;
+      pickerEvents = undefined;
+      const year = view.year;
+      void eventsOf(year).then((f) => {
+        if (year === view.year && f) {
+          pickerEvents = f;
+          if (!picker.hidden) drawPicker();
+        }
+      });
+    }
     const info = monthInfo(range, view.year, view.month);
     if (!info) return;
     $("[data-pick-title]").textContent = `${c.shown[view.month - 1]} ${numeral(view.year, lang)}`;
@@ -161,11 +175,12 @@ function start(c: Config) {
     for (let d = 1; d <= info.days; d++) {
       const ad = toAD(range, { year: view.year, month: view.month, day: d })!;
       const wd = weekdayOf(ad);
+      const red = isRedDay(eventFor(pickerEvents, { year: view.year, month: view.month, day: d }), wd);
       const on = typeof chosen === "object" && chosen && chosen.bs.year === view.year && chosen.bs.month === view.month && chosen.bs.day === d;
       const isToday = now && now.year === view.year && now.month === view.month && now.day === d;
       const label = `${formatBSDate(range, { year: view.year, month: view.month, day: d }, lang)}, ${weekdayName(wd, lang)}`;
       cells.push(
-        `<button type="button" data-day="${d}" class="${wd === 6 ? "red" : ""}" aria-pressed="${on}" aria-label="${label}"${isToday ? ' aria-current="date"' : ""}>${numeral(d, lang)}<small>${numeral(Number(ad.slice(8)), lang)}</small></button>`,
+        `<button type="button" data-day="${d}" class="${red ? "red" : ""}" aria-pressed="${on}" aria-label="${label}"${isToday ? ' aria-current="date"' : ""}>${numeral(d, lang)}<small>${numeral(Number(ad.slice(8)), lang)}</small></button>`,
       );
     }
     grid.innerHTML = cells.join("");
@@ -299,7 +314,7 @@ function start(c: Config) {
     if (field("leave").checked) base.leave = true;
     const made: MyEvent[] = [];
     if (field("yearly").checked) {
-      const series = uid();
+      const series = editing?.series ?? uid();
       for (let y = s.bs.year; y < s.bs.year + YEARS && y <= range.last_year; y++) {
         // The same BS day; the month's last day where that year's month is shorter.
         const info = monthInfo(range, y, s.bs.month);
@@ -311,16 +326,20 @@ function start(c: Config) {
         made.push(ev);
       }
     } else {
-      const ev: MyEvent = { ...base, uid: uid(), start: s.ad, end: e2.ad };
+      // A changed event keeps its uid, so a calendar that imports the file again updates it.
+      const old = editing && !editing.series ? events.find((x) => x.uid === editing!.uid) : undefined;
+      const ev: MyEvent = { ...base, uid: old?.uid ?? uid(), start: s.ad, end: e2.ad };
+      if (old?.imported) ev.imported = true;
       if (isProvisional(range, s.bs.year)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
       made.push(ev);
     }
     const was = editing;
     if (was) events = events.filter((x) => (was.series ? x.series !== was.series : x.uid !== was.uid));
-    events = mergeEvents(events, made).events;
+    const merged = mergeEvents(events, made);
+    events = merged.events;
     if (!save()) return;
     render();
-    say(was ? t.saved : one(t.added, made.length));
+    say((was ? t.saved : one(t.added, made.length)) + (merged.dropped ? " " + t.importTruncated : ""));
     stopEditing();
     form.reset();
     endField.hidden = true;
@@ -349,8 +368,10 @@ function start(c: Config) {
   function edit(key: string) {
     if (!range) return;
     const series = key.startsWith("series:") ? key.slice(7) : undefined;
-    const e = series ? events.find((x) => x.series === series) : events.find((x) => x.uid === key);
+    // A series is changed from its first year, so no earlier year is lost.
+    const e = series ? events.filter((x) => x.series === series).sort((a, b) => a.start.localeCompare(b.start))[0] : events.find((x) => x.uid === key);
     if (!e) return;
+    form.reset();
     editing = { uid: e.uid, series };
     const sb = toBS(range, e.start);
     const eb = toBS(range, e.end);
@@ -362,8 +383,8 @@ function start(c: Config) {
     field("end").value = multi && eb ? bsText(eb) : "";
     field("timed").checked = !!e.time;
     times.hidden = !e.time;
-    if (e.time) field("time").value = e.time;
-    if (e.endTime) field("endTime").value = e.endTime;
+    field("time").value = e.time ?? "10:00";
+    field("endTime").value = e.endTime ?? "11:00";
     field("yearly").checked = !!series;
     field("leave").checked = !!e.leave;
     field("description").value = (e.description ?? "").replace("\n" + t.provisional, "").replace(t.provisional, "");
@@ -674,9 +695,8 @@ function start(c: Config) {
     const first = range!.years[String(range!.first_year)][0].start_ad;
     const lastMonth = range!.years[String(range!.last_year)].at(-1)!;
     const last = new Date(Date.parse(lastMonth.start_ad) + (lastMonth.days - 1) * 86_400_000).toISOString().slice(0, 10);
-    const all = parseIcs(text);
     const r = parseIcs(text, { from: first, to: last, max: 3000 });
-    const notes = [r.repeatsCut ? t.importCut.replace("{n}", numeral(r.repeatsCut, lang)) : "", r.truncated ? t.importTruncated : "", all.events.length > r.events.length && !r.truncated ? t.importOutside : ""].filter(Boolean);
+    const notes = [r.repeatsCut ? t.importCut.replace("{n}", numeral(r.repeatsCut, lang)) : "", r.truncated ? t.importTruncated : "", r.outside ? t.importOutside : ""].filter(Boolean);
     if (!r.events.length) return say([t.importNone, ...notes].join(" "));
     showIncoming(r.events, one(t.sharedFile, r.events.length));
     say(notes.join(" "));

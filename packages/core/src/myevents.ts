@@ -75,21 +75,29 @@ export function sortEvents<T extends IcsEvent>(events: T[]): T[] {
 
 /**
  * Adds events, replacing any with the same uid (a second import of one file
- * updates it). Returns the merged list and how many were new, and drops the
- * newest beyond MY_EVENTS_MAX, saying how many.
+ * updates it). Past MY_EVENTS_MAX, the events that ended longest ago go
+ * first, never the ones being added; `dropped` says how many went.
  */
 export function mergeEvents(existing: MyEvent[], incoming: MyEvent[]): { events: MyEvent[]; added: number; updated: number; dropped: number } {
-  const byUid = new Map(existing.map((e) => [e.uid, e]));
+  const byUid = new Map(cleanEvents(existing).map((e) => [e.uid, e]));
+  const fresh = new Set<string>();
   let added = 0;
   let updated = 0;
   for (const e of cleanEvents(incoming)) {
     if (byUid.has(e.uid)) updated++;
     else added++;
     byUid.set(e.uid, e);
+    fresh.add(e.uid);
   }
-  const all = sortEvents([...byUid.values()]);
-  const dropped = Math.max(0, all.length - MY_EVENTS_MAX);
-  return { events: all.slice(0, MY_EVENTS_MAX), added: added - Math.min(dropped, added), updated, dropped };
+  let all = [...byUid.values()];
+  let dropped = 0;
+  if (all.length > MY_EVENTS_MAX) {
+    const old = all.filter((e) => !fresh.has(e.uid)).sort((a, b) => a.end.localeCompare(b.end));
+    const go = new Set(old.slice(0, all.length - MY_EVENTS_MAX).map((e) => e.uid));
+    dropped = go.size;
+    all = all.filter((e) => !go.has(e.uid)).slice(0, MY_EVENTS_MAX);
+  }
+  return { events: sortEvents(all), added, updated, dropped };
 }
 
 /** The events on each AD day from `first` to `last` (inclusive), keyed by day. */

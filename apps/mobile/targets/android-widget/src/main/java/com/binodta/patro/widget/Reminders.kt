@@ -56,23 +56,41 @@ object Reminders {
     /** Nepal's 08:00 on a Nepal day, as an instant. */
     private fun eightAM(day: Long): Long = day * DAY_MS - NEPAL_OFFSET_MS + AT_MS
 
-    /** Sets the one alarm for the next morning that has a reminder, or none. */
+    private fun prefs(context: Context) = context.getSharedPreferences("patro_reminders", Context.MODE_PRIVATE)
+
+    /**
+     * Sets the one alarm for the next morning that has a reminder, or none.
+     * The alarm is inexact, so it can still be waiting after 08:00; and the
+     * phone may have been off at 08:00. When today's reminders are not
+     * posted yet, the alarm is set for now, so none is lost.
+     */
     fun schedule(context: Context, now: Long = System.currentTimeMillis()) {
         val today = PatroCalendar.nepalEpochDay(now)
-        // The reminder for an event is the morning of the day before it.
-        val next = due(context, today + 1).map { it.start - 1 }.filter { eightAM(it) > now }.minOrNull()
+        val reminders = due(context, today + 1)
         val manager = alarms(context)
-        if (next == null) {
+        val todayDone = prefs(context).getLong("posted", Long.MIN_VALUE) >= today
+        val at = when {
+            !todayDone && now >= eightAM(today) && reminders.any { it.start == today + 1 } -> now + 5_000
+            // The reminder for an event is the morning of the day before it.
+            else -> reminders.map { eightAM(it.start - 1) }.filter { it > now }.minOrNull()
+        }
+        if (at == null) {
             manager.cancel(intent(context))
             return
         }
         // Inexact is enough for a morning note, and needs no exact-alarm permission.
-        manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, eightAM(next), intent(context))
+        manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent(context))
     }
 
     /** Posts the reminders for tomorrow's events, then sets the next alarm. */
     fun fire(context: Context, now: Long = System.currentTimeMillis()) {
-        val tomorrow = PatroCalendar.nepalEpochDay(now) + 1
+        val today = PatroCalendar.nepalEpochDay(now)
+        val tomorrow = today + 1
+        // Before 08:00 (an alarm the system ran early) nothing is due yet.
+        if (now < eightAM(today)) {
+            schedule(context, now)
+            return
+        }
         val manager = NotificationManagerCompat.from(context)
         if (manager.areNotificationsEnabled()) {
             val en = runCatching {
@@ -94,7 +112,8 @@ object Reminders {
                 runCatching { manager.notify(FIRST_ID + (e.uid.hashCode() and 0xffff), builder.build()) }
             }
         }
-        schedule(context, now + 60_000)
+        prefs(context).edit().putLong("posted", today).apply()
+        schedule(context, now)
     }
 
     private fun channel(context: Context, en: Boolean) {

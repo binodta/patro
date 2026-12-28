@@ -19,9 +19,11 @@ test("merging replaces by uid and caps the list", () => {
   assert.equal(r.added, 1);
   assert.equal(r.updated, 1);
   assert.equal(r.events[0].title, "Leave (new)");
-  const many = Array.from({ length: MY_EVENTS_MAX + 5 }, (_, i) => ({ ...a, uid: `m${i}` }));
-  const capped = mergeEvents([], many);
+  const many = Array.from({ length: MY_EVENTS_MAX }, (_, i) => ({ ...a, uid: `m${i}`, start: "2020-01-01", end: `2020-01-${String((i % 28) + 1).padStart(2, "0")}` }));
+  const capped = mergeEvents(many, [b]);
   assert.equal(capped.events.length, MY_EVENTS_MAX);
+  assert.equal(capped.dropped, 1);
+  assert.ok(capped.events.some((e) => e.uid === "b"), "the new event is kept");
 });
 
 test("events are spread over each of their days in a month", () => {

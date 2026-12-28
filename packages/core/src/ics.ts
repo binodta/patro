@@ -143,6 +143,9 @@ export interface ReadOptions {
   to?: string;
   /** The most events to return, repeats counted one by one. */
   max?: number;
+  /** The day a long repeat's kept dates centre on (default today): a daily
+   * meeting since 2023 keeps this year's dates, not its first thousand. */
+  focus?: string;
 }
 
 export interface ReadResult {
@@ -153,6 +156,8 @@ export interface ReadResult {
   repeatsCut: number;
   /** True when `max` cut the list short. */
   truncated: boolean;
+  /** Events, or dates of a repeat, that fall outside the window and were left out. */
+  outside: number;
 }
 
 interface Prop {
@@ -369,6 +374,8 @@ export function parseIcs(text: string, options: ReadOptions = {}): ReadResult {
   const max = options.max ?? 5000;
   const from = options.from ?? "1900-01-01";
   const to = options.to ?? "2100-12-31";
+  const focus = options.focus ?? new Date().toISOString().slice(0, 10);
+  let outside = 0;
   const lines = contentLines(text);
 
   // Split into components; only VEVENT and VTIMEZONE matter here.
@@ -420,7 +427,10 @@ export function parseIcs(text: string, options: ReadOptions = {}): ReadResult {
   }
 
   const push = (e: IcsEvent) => {
-    if (e.end < from || e.start > to) return true;
+    if (e.end < from || e.start > to) {
+      outside++;
+      return true;
+    }
     if (out.length >= max) {
       truncated = true;
       return false;
@@ -455,8 +465,9 @@ export function parseIcs(text: string, options: ReadOptions = {}): ReadResult {
       const rid = readDateValue(first(o, "RECURRENCE-ID") as Prop, zones);
       if (rid) replaced.set(occKey(rid.wall, rid.zone), o);
     }
-    const walls = expand(read.wall, rrule.value, read.zone, from, to);
-    if (!walls) repeatsCut++;
+    const spread = expand(read.wall, rrule.value, read.zone, from, to, focus);
+    const walls = spread?.walls ?? null;
+    if (!walls || spread?.cut) repeatsCut++;
     const list = walls ?? [read.wall];
     let stop = false;
     for (const wall of list) {
@@ -476,7 +487,7 @@ export function parseIcs(text: string, options: ReadOptions = {}): ReadResult {
     }
     if (stop) break;
   }
-  return { events: out, skipped, repeatsCut, truncated };
+  return { events: out, skipped, repeatsCut, truncated, outside };
 }
 
 function first(e: RawEvent, name: string): Prop | undefined {
@@ -561,12 +572,15 @@ const MAX_REPEATS = 1000;
  * for any other rule part, so only the first date is kept and the reader
  * is told.
  */
-export function expandRule(startDay: string, rule: string, from: string, to: string): string[] | null {
-  const walls = expand({ day: startDay, minutes: null }, rule, nepalZone, from, to);
-  return walls && walls.map((w) => w.day);
+export function expandRule(startDay: string, rule: string, from: string, to: string, focus?: string): string[] | null {
+  const spread = expand({ day: startDay, minutes: null }, rule, nepalZone, from, to, focus ?? from);
+  return spread && spread.walls.map((w) => w.day);
 }
 
-function expand(start: Wall, rule: string, zone: Zone, from: string, to: string): Wall[] | null {
+/** How many dates a repeat is spread over before MAX_REPEATS are picked from them. */
+const MAX_GENERATED = 50_000;
+
+function expand(start: Wall, rule: string, zone: Zone, from: string, to: string, focus: string): { walls: Wall[]; cut: boolean } | null {
   const parts: Record<string, string> = {};
   for (const p of rule.trim().split(";")) {
     const eq = p.indexOf("=");
@@ -580,11 +594,17 @@ function expand(start: Wall, rule: string, zone: Zone, from: string, to: string)
   const count = parts.COUNT ? Number(parts.COUNT) : Infinity;
   if (Number.isNaN(count)) return null;
   let until = "9999-12-31";
+  /** A date-time UNTIL, as an instant: each date's own start is compared with it. */
+  let untilMs = Infinity;
   if (parts.UNTIL) {
     const u = readDateValue({ name: "UNTIL", params: {}, value: parts.UNTIL }, new Map());
     if (!u) return null;
-    // A UTC UNTIL is compared in the event's wall time, near enough by its day.
-    until = u.wall.minutes === null ? u.wall.day : toNepal(u.zone(u.wall)).day;
+    if (u.wall.minutes === null) until = u.wall.day;
+    else {
+      // A floating UNTIL is in the event's own zone; one with Z is UTC.
+      untilMs = /Z$/i.test(parts.UNTIL) ? u.zone(u.wall) : zone(u.wall);
+      until = addDays(toNepal(untilMs).day, 1); // a coarse bound; untilMs decides
+    }
   }
   const byDay: { n: number; wd: number }[] = [];
   if (parts.BYDAY) {
@@ -660,19 +680,25 @@ function expand(start: Wall, rule: string, zone: Zone, from: string, to: string)
     let ended = false;
     for (const day of candidates) {
       if (day < start.day) continue;
-      if (day > lastDay || produced >= count) {
+      if (day > lastDay || produced >= count || zone({ day, minutes: start.minutes ?? 0 }) > untilMs) {
         ended = true;
         break;
       }
       produced++;
       if (day >= addDays(from, -366)) out.push({ day, minutes: start.minutes });
-      if (out.length >= MAX_REPEATS) return out;
+      if (out.length >= MAX_GENERATED) {
+        ended = true;
+        break;
+      }
     }
     if (ended) break;
     // Stop once periods are past the window, even with no candidates in them.
     const periodStart = freq === "DAILY" ? addDays(start.day, period * interval) : freq === "WEEKLY" ? addDays(start.day, period * 7 * interval) : freq === "MONTHLY" ? dayStr(sy + Math.floor((sm - 1 + period * interval) / 12), ((sm - 1 + period * interval) % 12) + 1, 1) : dayStr(sy + period * interval, 1, 1);
     if (periodStart > lastDay) break;
   }
-  void zone;
-  return out;
+  if (out.length <= MAX_REPEATS) return { walls: out, cut: false };
+  // Too many to keep: the MAX_REPEATS dates from a little before `focus` on.
+  const idx = out.findIndex((w) => w.day >= addDays(focus, -60));
+  const begin = Math.min(idx === -1 ? out.length : idx, out.length - MAX_REPEATS);
+  return { walls: out.slice(begin, begin + MAX_REPEATS), cut: true };
 }
