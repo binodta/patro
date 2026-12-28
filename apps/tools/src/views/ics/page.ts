@@ -376,7 +376,8 @@ function start(c: Config) {
       say(t.nothing);
       return null;
     }
-    const text = writeIcs([...list, ...extra], { name: t.calName });
+    // Every event says where it was made, with a link back: the file travels to people who never saw the page.
+    const text = writeIcs([...list, ...extra], { name: t.calName, credit: t.credit, url: `${location.origin}${c.page}` });
     if (extra.length) say(one(t.holidays, extra.length));
     if (new Blob([text]).size > 1_000_000) say(t.overGoogle);
     return new File([text], "400bc-events.ics", { type: "text/calendar" });
@@ -413,14 +414,15 @@ function start(c: Config) {
   });
 
   // ─── A link for colleagues ───
+  const linkFor = () => `${location.origin}${c.page}#${packEvents(events)}`;
   $("[data-link]").addEventListener("click", async () => {
     if (!events.length) return say(t.nothing);
-    const url = `${location.origin}${c.page}#${packEvents(events)}`;
+    const url = linkFor();
     const note = events.length > LINK_MAX ? " " + t.linkTooMany.replace(/\{n\}/g, numeral(LINK_MAX, lang)) : "";
     // On a phone the share sheet (any chat app); elsewhere the clipboard.
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {
-        await navigator.share({ title: t.calName, url });
+        await navigator.share({ title: t.calName, text: t.shareText, url });
         if (note) say(note.trim());
         return;
       } catch (err) {
@@ -432,6 +434,19 @@ function start(c: Config) {
       say(t.linkCopied + note);
     } catch {
       history.replaceState(null, "", url);
+      say(t.linkFailed);
+    }
+  });
+
+  // A plain HTML link for an office's own site: a public link to 400bc.com, carrying the events.
+  $("[data-site]").addEventListener("click", async () => {
+    if (!events.length) return say(t.nothing);
+    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const code = `<a href="${esc(linkFor())}">${esc(t.siteLink)}</a>`;
+    try {
+      await navigator.clipboard.writeText(code);
+      say(t.siteCopied);
+    } catch {
       say(t.linkFailed);
     }
   });

@@ -34,6 +34,10 @@ export interface WriteOptions {
   name?: string;
   /** DTSTAMP; the moment the file is written. */
   now?: Date;
+  /** A line added at the end of every event's description, like "Made with 400bc.com/ics". */
+  credit?: string;
+  /** A URL property on every event: the page the file came from. */
+  url?: string;
 }
 
 const DAY = 86_400_000;
@@ -120,8 +124,10 @@ export function writeIcs(events: IcsEvent[], options: WriteOptions = {}): string
       lines.push(`DTSTART;VALUE=DATE:${e.start.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${addDays(e.end, 1).replace(/-/g, "")}`);
     }
     lines.push(`SUMMARY:${escapeText(clean(e.title))}`);
-    if (e.description && clean(e.description)) lines.push(`DESCRIPTION:${escapeText(clean(e.description))}`);
+    const description = [e.description && clean(e.description), options.credit && clean(options.credit)].filter(Boolean).join("\n\n");
+    if (description) lines.push(`DESCRIPTION:${escapeText(description)}`);
     if (e.location && clean(e.location)) lines.push(`LOCATION:${escapeText(clean(e.location))}`);
+    if (options.url && /^https:\/\/[^\s]+$/.test(options.url)) lines.push(`URL:${options.url}`);
     lines.push("END:VEVENT");
   }
   lines.push("END:VCALENDAR");
@@ -202,6 +208,11 @@ function parseLine(line: string): Prop | null {
     if (eq > 0) params[p.slice(0, eq).trim().toUpperCase()] = p.slice(eq + 1).replace(/^"|"$/g, "");
   }
   return { name, params, value };
+}
+
+/** Our own credit line ("… 400bc.com/ics"), dropped on import so a file passed around does not gather copies. */
+function stripCredit(text: string): string {
+  return text.replace(/(\n\n)?[^\n]*400bc\.com\/ics[^\n]*$/, "");
 }
 
 /** TEXT unescaping. */
@@ -498,7 +509,7 @@ function readEvent(raw: RawEvent, zones: Map<string, Zone>): ReadEvent | null {
   const dur = first(raw, "DURATION");
   const uid = first(raw, "UID")?.value.trim() ?? "";
   const title = clean(unescapeText(first(raw, "SUMMARY")?.value ?? "")).slice(0, 300) || "(no title)";
-  const description = clean(unescapeText(first(raw, "DESCRIPTION")?.value ?? "")).slice(0, 2000) || undefined;
+  const description = clean(stripCredit(unescapeText(first(raw, "DESCRIPTION")?.value ?? ""))).slice(0, 2000) || undefined;
   const location = clean(unescapeText(first(raw, "LOCATION")?.value ?? "")).slice(0, 300) || undefined;
   let length: number;
   if (start.wall.minutes === null) {

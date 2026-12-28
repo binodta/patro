@@ -250,3 +250,15 @@ test("the window and the cap", () => {
   const all = parseIcs(ics, { from: "2027-01-01", to: "2027-01-31" });
   assert.equal(all.events.length, 31);
 });
+
+test("a credit line and URL go on every event, and are dropped when read back", () => {
+  const ics = writeIcs([leave, { ...meeting, description: "Bring the report" }], { now, credit: "Made with 400bc.com/ics, the Nepali calendar", url: "https://400bc.com/ics" });
+  const lines = unfold(ics);
+  assert.ok(lines.includes("DESCRIPTION:Made with 400bc.com/ics\\, the Nepali calendar"));
+  assert.ok(lines.includes("DESCRIPTION:Bring the report\\n\\nMade with 400bc.com/ics\\, the Nepali calendar"));
+  assert.equal(lines.filter((l) => l === "URL:https://400bc.com/ics").length, 2);
+  const back = parseIcs(ics).events;
+  assert.equal(back[0].description, undefined);
+  assert.equal(back[1].description, "Bring the report");
+  assert.ok(!unfold(writeIcs([leave], { now, url: "javascript:alert(1)" })).some((l) => l.startsWith("URL:")));
+});
