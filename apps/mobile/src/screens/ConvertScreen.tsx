@@ -183,7 +183,7 @@ function AnswerView(props: { label: string; answer: Answer; p: Palette; openLabe
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 20, paddingBottom: 40 },
+  page: { paddingHorizontal: 20, paddingBottom: 40, width: "100%", maxWidth: 640, alignSelf: "center" },
   title: { fontSize: 28, fontWeight: "700", paddingTop: 8 },
   modes: { flexDirection: "row", borderWidth: 1.5, borderRadius: 999, marginTop: 16, overflow: "hidden" },
   mode: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },

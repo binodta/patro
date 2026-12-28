@@ -84,7 +84,7 @@ export function TodayScreen({ lang, todayAD, today, selected, shown, onSelect, o
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 20, paddingBottom: 32 },
+  page: { paddingHorizontal: 20, paddingBottom: 32, width: "100%", maxWidth: 640, alignSelf: "center" },
   link: { fontSize: 15, textDecorationLine: "underline" },
   upcoming: { marginTop: 32 },
   privacy: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 24 },
