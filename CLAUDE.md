@@ -76,6 +76,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 - **Tithi and festival text are published data, passed through verbatim.**
   Nothing is computed from an ephemeris, and nothing is reworded. `/kundali` alone
   computes positions (`.arch/0011`), and nothing from it feeds the calendar.
+  Sunrise and sunset are worked out on the device for a picked city
+  (`packages/core/src/sun.ts`, `.arch/0026`), and feed nothing else.
   The two lunar dates beside each day are the exceptions, made in the
   generator (`.arch/0017`): Nepal Sambat renames the published tithi
   (`nepalsambat/`), and the Tibetan (Phugpa) date is the Kalachakra's integer

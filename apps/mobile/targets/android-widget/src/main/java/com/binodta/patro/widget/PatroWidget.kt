@@ -60,6 +60,10 @@ class PatroWidget : GlanceAppWidget() {
         private val SMALL = DpSize(110.dp, 110.dp)
         private val WIDE = DpSize(250.dp, 110.dp)
 
+        /** From this height the wide widget has room for the holiday's date and the sun line both. */
+        private val TALL = 150.dp
+        private val WIDE_TALL = DpSize(250.dp, TALL)
+
         // One row high: roomy on most phones, compact on small ones and
         // sideways, and too low for a second line under STRIP_COMPACT.
         private val STRIP_WIDTHS = listOf(110.dp, 250.dp, 330.dp)
@@ -69,7 +73,7 @@ class PatroWidget : GlanceAppWidget() {
         private val STRIPS = STRIP_WIDTHS.flatMap { listOf(STRIP_LOW, STRIP_COMPACT, STRIP_ROOMY).map { height -> DpSize(it, height) } }
     }
 
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE) + STRIPS)
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE, WIDE_TALL) + STRIPS)
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = withContext(Dispatchers.IO) { WidgetData.snapshot(context, System.currentTimeMillis()) }
@@ -108,7 +112,7 @@ class PatroWidget : GlanceAppWidget() {
             Day(today, withYear = wide)
             if (wide && today.next != null) {
                 Spacer(GlanceModifier.width(16.dp))
-                Next(today.next, today.en, today.colors, GlanceModifier.defaultWeight())
+                Next(today.next, today.en, today.colors, today.sun, GlanceModifier.defaultWeight())
             }
         }
     }
@@ -188,7 +192,7 @@ class PatroWidget : GlanceAppWidget() {
     }
 
     @Composable
-    private fun Next(next: WidgetData.NextHoliday, en: Boolean, colors: Colors, modifier: GlanceModifier) {
+    private fun Next(next: WidgetData.NextHoliday, en: Boolean, colors: Colors, sun: SunTimes.Times, modifier: GlanceModifier) {
         val digits = digitsFor(en)
         Column(modifier.fillMaxHeight()) {
             Text(if (en) "Next public holiday" else "अर्को सार्वजनिक बिदा", style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
@@ -196,7 +200,12 @@ class PatroWidget : GlanceAppWidget() {
             Text(next.name, style = TextStyle(color = colors.sindoor, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 2)
             Spacer(GlanceModifier.defaultWeight())
             Text(whenText(next, en), style = TextStyle(color = colors.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-            Text("${next.monthName} ${digits(next.date.day)}", style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
+            // The holiday's date where the widget is tall enough, then today's
+            // sunrise and sunset for the app's city (.arch/0026).
+            if (LocalSize.current.height >= TALL) {
+                Text("${next.monthName} ${digits(next.date.day)}", style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
+            }
+            Text(sunText(sun, en), style = TextStyle(color = colors.muted, fontSize = 13.sp), maxLines = 1)
         }
     }
 }
@@ -237,6 +246,12 @@ internal fun adText(today: WidgetData.Snapshot, withYear: Boolean): String {
     val digits = digitsFor(today.en)
     val month = (if (today.en) PatroCalendar.AD_MONTHS_EN else PatroCalendar.AD_MONTHS_NE)[today.ad.month - 1]
     return if (withYear) "${digits(today.ad.day)} $month ${digits(today.ad.year)}" else "${digits(today.ad.day)} $month"
+}
+
+/** "☀ 6:53–5:17": today's sunrise and sunset, on a 12-hour clock as the app writes them. */
+internal fun sunText(sun: SunTimes.Times, en: Boolean): String {
+    val clock = { m: Int? -> if (m == null) "–" else SunTimes.clock(m, en) }
+    return "☀ ${clock(sun.rise)}–${clock(sun.set)}"
 }
 
 private fun whenText(next: WidgetData.NextHoliday, en: Boolean): String = when {
@@ -286,6 +301,8 @@ object WidgetData {
         val festival: String?,
         val red: Boolean,
         val next: NextHoliday?,
+        /** Today's sunrise and sunset at the app's city, Kathmandu until one is picked. */
+        val sun: SunTimes.Times,
     )
 
     data class NextHoliday(val name: String, val date: BSDate, val monthName: String, val inDays: Int)
@@ -358,7 +375,16 @@ object WidgetData {
             // A Sunday off (day_off) is red too, but it is not the "next holiday".
             red = weekday == 6 || event?.dayOff == true || PatroCalendar.isPublicHoliday(event, events, weekday),
             next = nextHoliday(source, range, todayDay, en),
+            sun = sun(settings, todayDay),
         )
+    }
+
+    /** settings.json's "sun": {"city", "lat", "lon"}, written by the app; Kathmandu without it. */
+    private fun sun(settings: JSONObject, day: Long): SunTimes.Times {
+        val place = settings.optJSONObject("sun")
+        val lat = place?.optDouble("lat")?.takeIf { it in 26.0..31.0 } ?: SunTimes.KATHMANDU_LAT
+        val lon = place?.optDouble("lon")?.takeIf { it in 80.0..89.0 } ?: SunTimes.KATHMANDU_LON
+        return SunTimes.on(day, lat, lon)
     }
 
     private fun monthName(range: PatroCalendar.Range, date: BSDate, en: Boolean): String =

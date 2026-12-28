@@ -20,12 +20,13 @@ def sources = "src/%s/java/com/binodta/patro/widget"
 
 sourceSets {
     test.kotlin.srcDirs = [new File(widget, String.format(sources, "main")), new File(widget, String.format(sources, "test"))]
-    test.kotlin.include "PatroCalendar.kt", "PatroCalendarTest.kt"
+    test.kotlin.include "PatroCalendar.kt", "PatroCalendarTest.kt", "SunTimes.kt", "SunTimesTest.kt"
 }
 
 test {
     // Four levels below the repo root, where the test looks for data/.
     workingDir = widget
     inputs.dir file("../../../data")
+    inputs.file file("../../../packages/core/fixtures/sun.json")
     testLogging.events "passed", "failed"
 }

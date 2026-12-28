@@ -59,6 +59,12 @@ if (document.documentElement.dataset.builtDay !== day) {
   correctHero().catch(hideStaleDate);
 }
 
+/** The hero's sunrise and sunset, for today in the reader's city (scripts/sun.ts, loaded only now). */
+function redrawSun(hero: HTMLElement): void {
+  for (const el of hero.querySelectorAll<HTMLElement>("[data-sun]")) el.dataset.day = day;
+  import("./sun").then((m) => m.paintSun(true));
+}
+
 /** With no data to correct it, another day's date must not stand as today's. */
 function hideStaleDate(): void {
   const hero = document.querySelector<HTMLElement>("[data-live]");
@@ -69,6 +75,7 @@ function hideStaleDate(): void {
   set("ad", formatADDate(day, lang));
   set("label", t.todayFailed);
   set("festival", t.todayFailed);
+  redrawSun(hero);
   document.querySelector('[aria-current="date"]')?.classList.remove("today");
   document.querySelector('[aria-current="date"]')?.removeAttribute("aria-current");
 }
@@ -101,6 +108,7 @@ async function correctHero(): Promise<void> {
   set("ns", nepalSambatLine(event, lang));
   set("tibetan", tibetanLine(event, lang, true));
   set("tibetan-names", tibetanNames(event, events, lang));
+  redrawSun(hero);
 
   // Move the grid's today mark when today is still in the month on the page.
   const old = document.querySelector('[aria-current="date"]');

@@ -3,7 +3,7 @@
  * app's filesDir, which the widget reads too; .arch/0004):
  *
  *   settings.json            {"lang": "ne" | "en", "theme"?: "light" | "dark", "notification"?: true,
- *                             "calendar"?: "ns" | "tibetan"}
+ *                             "calendar"?: "ns" | "tibetan", "sun"?: {"city", "lat", "lon"}}
  *   data/current.json        {"version", "base", "revision"}: the downloaded set in use
  *   data/<version>/          a verified copy of manifest.json, range.json, events/
  *   data/checked.json        {"at"}: when the last update check finished
@@ -11,7 +11,7 @@
  * Every read here falls back quietly: a missing or broken file means the
  * default language or the bundled data, never an error on screen.
  */
-import type { Locale } from "@patro/core";
+import { DEFAULT_CITY, cityById, type City, type Locale } from "@patro/core";
 import { Directory, File, Paths } from "expo-file-system";
 
 export function patroDir(...parts: string[]): Directory {
@@ -52,6 +52,8 @@ interface Settings {
   notification?: boolean;
   /** The other calendar shown under the day, if any (.arch/0017). */
   calendar?: string;
+  /** The city for sunrise and sunset (.arch/0026), with its place so the widget needs no list. */
+  sun?: { city?: string; lat?: number; lon?: number };
 }
 
 const readSettings = (): Settings => readJSON<Settings>(patroFile("settings.json")) ?? {};
@@ -103,4 +105,14 @@ export function savedCalendar(): OtherCalendar | null {
 
 export function saveCalendar(calendar: OtherCalendar | null): void {
   saveSetting({ calendar: calendar ?? undefined });
+}
+
+/** The city the reader picked for sunrise and sunset, or Kathmandu. */
+export function savedCity(): City {
+  return cityById(readSettings().sun?.city);
+}
+
+/** Kathmandu is the default, so it is not written. */
+export function saveCity(city: City): void {
+  saveSetting({ sun: city.id === DEFAULT_CITY ? undefined : { city: city.id, lat: city.lat, lon: city.lon } });
 }
