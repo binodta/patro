@@ -10,6 +10,7 @@
 //	range.json          every BS month 1992-2090: its AD start date and length
 //	events/<year>.json  tithi, festival text and holiday flag, per covered year
 //	festivals.json      each major festival's days, per covered year (web pages)
+//	saait.json          the published wedding and bratabandha days, per year (web pages)
 //	manifest.json       the two above with their sha256, for app updates
 //	golden/days.json    every AD day in the range and its BS date, for tests
 //	ics/holidays.ics    public holidays, for calendar subscriptions
@@ -51,6 +52,9 @@ func run(out string) error {
 	if err := festivals.Check(); err != nil {
 		return err
 	}
+	if err := festivals.CheckSaait(); err != nil {
+		return err
+	}
 	if _, err := nepalSambatDays(); err != nil {
 		return err
 	}
@@ -68,6 +72,9 @@ func run(out string) error {
 		}
 	}
 	if err := writeJSON(filepath.Join(out, "festivals.json"), buildFestivals()); err != nil {
+		return err
+	}
+	if err := writeJSON(filepath.Join(out, "saait.json"), buildSaait()); err != nil {
 		return err
 	}
 	m.seal(old)
@@ -339,6 +346,34 @@ func buildFestivals() festivalsFile {
 			e.Years[strconv.Itoa(year)] = days
 		}
 		f.Festivals = append(f.Festivals, e)
+	}
+	return f
+}
+
+// saaitFile is saait.json: per BS year, each kind's days as [month, day], in
+// date order (.arch/0025). Only the web reads it, at build time.
+type saaitFile struct {
+	Schema int                  `json:"schema"`
+	Years  map[string]saaitYear `json:"years"`
+}
+
+type saaitYear struct {
+	Marriage    [][2]int `json:"marriage"`
+	Bratabandha [][2]int `json:"bratabandha"`
+}
+
+func buildSaait() saaitFile {
+	f := saaitFile{Schema: schema, Years: map[string]saaitYear{}}
+	pairs := func(days []bsdate.Date) [][2]int {
+		out := [][2]int{}
+		for _, d := range days {
+			out = append(out, [2]int{d.Month, d.Day})
+		}
+		return out
+	}
+	for _, year := range festivals.SaaitYears() {
+		s, _ := festivals.SaaitFor(year)
+		f.Years[strconv.Itoa(year)] = saaitYear{Marriage: pairs(s.Marriage), Bratabandha: pairs(s.Bratabandha)}
 	}
 	return f
 }

@@ -129,10 +129,11 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   decides the days a sign entry falls on an औंसी.
 - `festivals/` + `seed/`: the bundled tithi/festival/holiday data (BS 2075–2083,
   the day-page window so far; the ICS feeds start at 2082). `holidays/`: the
-  official public-holiday lists.
+  official public-holiday lists. `saait/`: each year's published wedding and
+  bratabandha days (`.arch/0025`), from the same source as the seed.
 - `cmd/patro-gen/`: writes `data/`.
 - `data/`: generated: `range.json`, `events/<year>.json`, `festivals.json`
-  (the major festivals' days, from `festivals/major.go`), `manifest.json`
+  (the major festivals' days, from `festivals/major.go`), `saait.json`, `manifest.json`
   (their sha256, for app updates), `golden/days.json`, `ics/`.
 - `tools/festivals/build.py`: builds `festivals/seed/` from Sajilo's dataset.
 - `packages/core/`: the TS lookup (`toBS`, `toAD`, `todayBS`, `monthInfo`) and
@@ -165,6 +166,8 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `/ics` makes .ics files from BS dates and keeps the reader's events in
   localStorage, read by the month grid too (`@patro/core`'s `ics.ts` and
   `myevents.ts`, `.arch/0024`).
+  `/saait` lists the year's wedding and bratabandha days from
+  `data/saait.json` (`.arch/0025`).
   `/phone-numbers` lists emergency and service numbers, each with its
   official source and the day it was read (`src/lib/phones/`, `.arch/0021`).
   `/embed/date`, `/embed/gold`, `/embed/countdown[/<festival>]` and

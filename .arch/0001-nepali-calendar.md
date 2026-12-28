@@ -389,8 +389,8 @@ track, because BS 2084 starts on 2027-04-14)
   - Next check: early February 2027. Check Sajilo first, then the
     Samiti's publication.
   - `build.py` already refuses data that disagrees with the engine.
-- Extend `build.py`: keep saait (marriage and bratabandha). BS 2075–2083 are
-  built; 2066–2074 can follow if the fallback page gains festival text.
+- Extend `build.py`: keep saait (marriage and bratabandha). Done for BS
+  2075–2083 (`.arch/0025`); 2066–2074 can follow if the fallback page gains festival text.
 
 **Phase 2: the app and widgets**
 - `apps/mobile/`: Expo app with today, month and converter screens, reusing

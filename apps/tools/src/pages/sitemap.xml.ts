@@ -25,13 +25,16 @@ const extra: Record<string, string[]> = {
 /** A tool's view folder, where its name differs from the slug. */
 const views: Record<string, string> = { "nepali-numbers": "numbers", "nepali-date-words": "datewords", "unicode-to-preeti": "preeti" };
 
+/** Generated data a tool's pages are built from, by path from the repo root. */
+const data: Record<string, string[]> = { saait: ["data/saait.json"] };
+
 const app = "apps/tools/";
 /** The frame around every page: layouts, shared components and site.ts. */
 const frame = () => lastChanged(`${app}src/layouts/`, `${app}src/components/`, `${app}src/lib/site.ts`);
 /** The files one tool's pages are built from. */
 const toolFiles = (slug: string) => {
   const view = views[slug] ?? slug.replace(/-/g, "");
-  return [`${app}src/pages/${slug}/`, `${app}src/views/${view}/`, `${app}src/lib/${slug}/`, `${app}public/${slug}/`, `${app}content/${slug}/`];
+  return [`${app}src/pages/${slug}/`, `${app}src/views/${view}/`, `${app}src/lib/${slug}/`, `${app}public/${slug}/`, `${app}content/${slug}/`, ...(data[slug] ?? [])];
 };
 
 /** Every page of the sitemap, with its lastmod when git knows it. */

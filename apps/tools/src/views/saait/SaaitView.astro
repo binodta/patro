@@ -1,0 +1,258 @@
+---
+/** /saait: the year's published wedding and bratabandha days (.arch/0025). */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { bsPath, daysBetween, formatADDate, formatBSDate, nepalDay, numeral, toAD, toBS, weekdayName, type RangeFile } from "@patro/core";
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import Faq from "../../components/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import { kinds, monthsWithout, nextDay, saaitMonths, saaitYears, type Kind, type SaaitDay, type SaaitFile } from "../../lib/saait/saait.ts";
+import { toolLd } from "../../lib/seo.ts";
+import { calendarHref, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("saait");
+const en = lang === "en";
+const read = (name: string) => JSON.parse(readFileSync(join(process.cwd(), "../../data", name), "utf8"));
+const range = read("range.json") as RangeFile;
+const file = read("saait.json") as SaaitFile;
+const year = saaitYears(file)[0];
+const n = (x: number) => numeral(x, lang);
+const names = en ? range.month_names.en : range.month_names.ne;
+const lists = Object.fromEntries(kinds.map((k) => [k, saaitMonths(file, (bs) => toAD(range, bs), year, k)])) as Record<Kind, ReturnType<typeof saaitMonths>>;
+const today = nepalDay(Date.now());
+const bsLabel = (d: SaaitDay) => `${names[d.bs.month - 1]} ${n(d.bs.day)}, ${weekdayName(d.weekday, lang)}`;
+const label = (d: SaaitDay) => `${bsLabel(d)} (${formatADDate(d.ad, lang)})`;
+const inDays = (days: number) => (days === 0 ? (en ? "today" : "आज") : days === 1 ? (en ? "tomorrow" : "भोलि") : en ? `in ${days} days` : `${n(days)} दिनपछि`);
+const kindName: Record<Kind, string> = en ? { marriage: "Wedding (bibaha)", bratabandha: "Bratabandha" } : { marriage: "विवाह", bratabandha: "व्रतबन्ध" };
+const none = (k: Kind) => monthsWithout(lists[k]).map((m) => names[m - 1]);
+const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ${en ? "and" : "र"} ${items[items.length - 1]}`);
+const count = (k: Kind) => lists[k].reduce((s, m) => s + m.days.length, 0);
+const y = n(year);
+const ny = n(year + 1);
+const sajilo = "https://github.com/adarshaacharya/sajilo";
+const hamro = "https://www.hamropatro.com/sahit";
+/** The day this year's list was checked against Hamro Patro's (.arch/0025); move it with every new check. */
+const checked = "2026-12-28";
+const checkedBS = toBS(range, checked)!;
+/** Falgun of a BS year falls in February of this AD year. */
+const febOf = (bsYear: number) => bsYear - 56;
+const t = en
+  ? {
+      title: `Wedding Saait ${year} (Bibaha Sahit) and Bratabandha Saait Dates | 400bc.com`,
+      description: `Every wedding (bibaha) and bratabandha saait of BS ${year}, month by month, with the AD date and weekday, from the Panchanga Samiti's calendar.`,
+      h1: `Wedding and bratabandha saait ${year}`,
+      intro: `The days that BS ${year}'s calendar gives for a wedding and for a bratabandha: ${count("marriage")} wedding days and ${count("bratabandha")} bratabandha days. Tap a day to open it in the calendar.`,
+      next: "Next",
+      past: "All of this year's days have passed.",
+      noneLine: (k: Kind) => `No ${k === "marriage" ? "wedding" : "bratabandha"} saait in ${list(none(k))}.`,
+      nextYear: `BS ${year + 1}'s saait come with its calendar, which is expected around February ${febOf(year)}. They will be added here then.`,
+      sourcesTitle: "Sources",
+      source: `BS ${year}'s calendar of the Nepal Panchanga Nirnayak Bikas Samiti, as in Sajilo's open calendar data`,
+      check: `Checked day by day against it on ${formatADDate(checked, "en")}: every day matches.`,
+      faqTitle: "Questions",
+    }
+  : {
+      title: `विवाह साइत ${y} र व्रतबन्ध साइत: बिहे र ब्रतबन्धका शुभ दिन | 400bc.com`,
+      description: `वि.सं. ${y} का सबै विवाह (बिहे) र व्रतबन्ध (ब्रतबन्ध) साइत, महिनाअनुसार, अंग्रेजी मिति र बारसहित, नेपाल पञ्चाङ्ग निर्णायक विकास समितिको पात्रोबाट।`,
+      h1: `विवाह र व्रतबन्ध साइत ${y}`,
+      intro: `वि.सं. ${y} को पात्रोले विवाह र व्रतबन्धका लागि दिएका दिन: विवाहका ${n(count("marriage"))} र व्रतबन्धका ${n(count("bratabandha"))} दिन। पात्रोमा हेर्न मितिमा थिच्नुहोस्।`,
+      next: "अर्को साइत",
+      past: "यस वर्षका सबै साइत बितिसके।",
+      noneLine: (k: Kind) => `${list(none(k))} मा ${k === "marriage" ? "विवाह" : "व्रतबन्ध"}को साइत छैन।`,
+      nextYear: `वि.सं. ${ny} का साइत त्यस वर्षको पात्रोसँगै आउँछन्, जुन फागुन ${y} तिर आउने अनुमान छ। आएपछि यहाँ थपिनेछन्।`,
+      sourcesTitle: "स्रोतहरू",
+      source: `नेपाल पञ्चाङ्ग निर्णायक विकास समितिको वि.सं. ${y} को पात्रो, साजिलोको खुला पात्रो डेटामा भएअनुसार`,
+      check: `${formatBSDate(range, checkedBS, "ne")} (${formatADDate(checked, "ne")}) मा दिनदिनै मिलाइएको: सबै दिन मिल्छन्।`,
+      faqTitle: "प्रश्नहरू",
+    };
+const faq: [string, string][] = en
+  ? [
+      ["Where do these dates come from?", `From BS ${year}'s calendar of the Nepal Panchanga Nirnayak Bikas Samiti, the body that settles Nepal's festival dates, as carried in Sajilo's open calendar data. On ${formatADDate(checked, "en")} we checked every day against Hamro Patro's list, and they match. Nothing here is calculated.`],
+      [`Which months of ${year} have no wedding saait?`, `${list(none("marriage"))}. For a bratabandha: ${list(none("bratabandha"))}.`],
+      [`When will the ${year + 1} saait be out?`, `With BS ${year + 1}'s calendar. ${year}'s went on sale in Falgun ${year - 1}, so ${year + 1}'s is expected around Falgun ${year} (February ${febOf(year)}). This page will add it then.`],
+      ["Does the list give the time of the ceremony?", "No. It gives the day. The exact time (lagna) for your ceremony is set by your family's purohit."],
+    ]
+  : [
+      ["यी मिति कहाँबाट आए?", `नेपालका चाडपर्वको मिति तय गर्ने नेपाल पञ्चाङ्ग निर्णायक विकास समितिको वि.सं. ${y} को पात्रोबाट, साजिलोको खुला पात्रो डेटामा भएअनुसार। ${formatADDate(checked, "ne")} मा हाम्रो पात्रोको सूचीसँग हरेक दिन मिलाइयो, र सबै मिल्छन्। यहाँ केही पनि गणना गरिएको छैन।`],
+      [`${y} मा कुन महिनामा विवाहको साइत छैन?`, `${list(none("marriage"))}। व्रतबन्धका लागि: ${list(none("bratabandha"))}।`],
+      [`${ny} को साइत कहिले आउँछ?`, `वि.सं. ${ny} को पात्रोसँगै। ${y} को पात्रो फागुन ${n(year - 1)} मा बजारमा आएको थियो, त्यसैले ${ny} को फागुन ${y} तिर आउने अनुमान छ। आएपछि यो पृष्ठमा थपिनेछ।`],
+      ["सूचीमा विवाहको समय (लग्न) पनि हुन्छ?", "हुँदैन। यसले दिन मात्र दिन्छ। समारोहको ठ्याक्कै समय (लग्न) परिवारका पुरोहितले तय गर्नुहुन्छ।"],
+    ];
+const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today)])) as Record<Kind, SaaitDay | null>;
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+  <div class="panel" data-saait data-today={en ? "today" : "आज"} data-tomorrow={en ? "tomorrow" : "भोलि"} data-in={en ? "in {n} days" : "{n} दिनपछि"} data-past={t.past}>
+    <ul class="next">
+      {kinds.map((k) => {
+        const d = upcoming[k];
+        return (
+          <li data-next={k}>
+            <span class="what">{t.next}: {kindName[k]}</span>
+            <strong data-next-label>{d ? label(d) : t.past}</strong>
+            <span class="when" data-next-when>{d ? inDays(daysBetween(today, d.ad)) : ""}</span>
+          </li>
+        );
+      })}
+    </ul>
+    {kinds.map((k) => (
+      <section class="kind">
+        <h2><span class="tile"><Icon name="calendar" /></span>{kindName[k]} {en ? "saait" : "साइत"} {y}</h2>
+        {lists[k].map((m) => (
+          <div class="month">
+            <h3>{names[m.month - 1]} {y}</h3>
+            <ul class="days">
+              {m.days.map((d) => (
+                <li data-ad={d.ad} data-kind={k} data-label={label(d)}>
+                  <a href={calendarHref(lang, bsPath(d.bs))}>
+                    <span class="bs">{names[d.bs.month - 1]} {n(d.bs.day)}</span>
+                    <span class="wd">{weekdayName(d.weekday, lang)}</span>
+                    <span class="ad">{formatADDate(d.ad, lang)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="none">{t.noneLine(k)}</p>
+      </section>
+    ))}
+    <p class="note">{t.nextYear}</p>
+  </div>
+  <HowTo tool={tool} lang={lang} />
+  <section class="card">
+    <h2><Icon name="guide" />{t.sourcesTitle}</h2>
+    <ul class="sources">
+      <li><a href={sajilo} rel="noopener">{t.source}</a></li>
+      <li><a href={hamro} rel="noopener">{en ? "Hamro Patro's saait list" : "हाम्रो पात्रोको साइत सूची"}</a>: {t.check}</li>
+    </ul>
+  </section>
+  <Faq title={t.faqTitle} items={faq} />
+</Base>
+
+<style>
+  .next {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .next li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: var(--hue-soft);
+    border: 1px solid var(--rule);
+  }
+  .what,
+  .when {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .next strong {
+    color: var(--hue-ink);
+    font-size: 1.1rem;
+  }
+  .kind h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.2rem;
+    margin: 1.75rem 0 0.4rem;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: var(--hue-tile);
+    color: var(--hue-ink);
+  }
+  .tile :global(.i) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .month h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.4rem;
+  }
+  .days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .days a {
+    display: flex;
+    flex-direction: column;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .bs {
+    font-weight: 700;
+  }
+  .wd,
+  .ad {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .days li[data-past] a {
+    opacity: 0.5;
+  }
+  .none,
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .sources {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+</style>
+
+<script>
+  import { daysBetween, nepalDay, numeral } from "@patro/core";
+
+  // The page is built once a day and kept offline, so the past days and the
+  // next saait are worked out again for the reader's own Nepal day.
+  const box = document.querySelector<HTMLElement>("[data-saait]");
+  if (box) {
+    const today = nepalDay(Date.now());
+    const days = [...box.querySelectorAll<HTMLElement>("[data-ad]")];
+    for (const li of days) li.toggleAttribute("data-past", li.dataset.ad! < today);
+    for (const next of box.querySelectorAll<HTMLElement>("[data-next]")) {
+      const first = days.find((li) => li.dataset.kind === next.dataset.next && li.dataset.ad! >= today);
+      const labelEl = next.querySelector<HTMLElement>("[data-next-label]")!;
+      const whenEl = next.querySelector<HTMLElement>("[data-next-when]")!;
+      if (!first) {
+        labelEl.textContent = box.dataset.past ?? "";
+        whenEl.textContent = "";
+        continue;
+      }
+      const n = daysBetween(today, first.dataset.ad!);
+      labelEl.textContent = first.dataset.label ?? "";
+      whenEl.textContent =
+        n === 0 ? box.dataset.today! : n === 1 ? box.dataset.tomorrow! : box.dataset.in!.replace("{n}", numeral(n, document.documentElement.lang === "en" ? "en" : "ne"));
+    }
+  }
+</script>

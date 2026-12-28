@@ -16,12 +16,19 @@ text and the holiday flag — for the years that matter rather than all 18 bundl
 years. The output is one file per year under `festivals/seed/`,
 the directory the Go package embeds, keyed by month then day.
 
+Each month file also carries that month's saait: the days for a wedding
+(`marriage`) and for a bratabandha (`bratabandha`), as one line of text such
+as "७, ८, २२ र ३१ गते", or a line saying the month has none. Those go to
+`festivals/saait/<year>.json` as day numbers, each checked against the
+engine's month length (.arch/0025).
+
 Usage:
     python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]
 """
 import datetime
 import json
 import os
+import re
 import sys
 
 # Same Devanagari-digit map the Go side uses.
@@ -127,6 +134,44 @@ def read_year(src, year):
     return out
 
 
+# The kinds of saait the source lists, and the words its "none this month" line ends with.
+SAAIT = ("marriage", "bratabandha")
+NO_SAAIT = "मुर्हुत छैन"
+
+
+def saait_days(text, year, month, kind, length):
+    """The day numbers in one saait line, or [] where it says the month has none."""
+    text = text.strip()
+    if text.endswith(NO_SAAIT) or text.endswith(NO_SAAIT + " ।"):
+        return []
+    rest = re.sub(r"[०-९]+|,|र|गते|\s", "", text)
+    if rest:
+        sys.exit(f"BS {year}/{month}: cannot read the {kind} saait {text!r}")
+    days = [int(to_ascii_digits(n)) for n in re.findall(r"[०-९]+", text)]
+    if not days or days != sorted(set(days)) or not all(1 <= d <= length for d in days):
+        sys.exit(f"BS {year}/{month}: the {kind} saait {days} is out of order or outside the month")
+    return days
+
+
+def read_saait(src, year):
+    """{kind: {month: [day, ...]}} for one BS year; months with none are left out."""
+    engine = engine_months(year)
+    out = {kind: {} for kind in SAAIT}
+    for month in range(1, 13):
+        path = os.path.join(src, "data", "calendar-events", str(year), f"{month}.json")
+        if not os.path.exists(path):
+            continue
+        payload = json.load(open(path))
+        for kind in SAAIT:
+            lines = payload.get(kind)
+            if not isinstance(lines, list) or len(lines) != 1:
+                sys.exit(f"BS {year}/{month}: expected one {kind} line, found {lines!r}")
+            days = saait_days(lines[0], year, month, kind, engine[month][1])
+            if days:
+                out[kind][str(month)] = days
+    return out
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -145,6 +190,13 @@ def main():
             f.write("\n")
         days = sum(len(m) for m in data.values())
         print(f"BS {year}: {len(data)} months, {days} days -> {path}")
+        saait = read_saait(src, year)
+        spath = os.path.join(root, "..", "saait", f"{year}.json")
+        os.makedirs(os.path.dirname(spath), exist_ok=True)
+        with open(spath, "w") as f:
+            json.dump(saait, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        print(f"BS {year}: saait " + ", ".join(f"{k} {sum(map(len, v.values()))} days" for k, v in saait.items()))
 
 
 if __name__ == "__main__":
