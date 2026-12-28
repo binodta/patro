@@ -43,6 +43,7 @@ export const dictionary = {
     navSubscribe: "आफ्नो क्यालेन्डरमा",
     navHome: "400bc.com गृहपृष्ठ",
     navPrivacy: "गोपनीयता",
+    navSupport: "400bc लाई साथ दिनुहोस्",
     navWidgets: "वेबसाइटका लागि विजेट",
     /** The Android app's closed test on Google Play (apps/web's footer). */
     navApp: "एन्ड्रोइड एप (परीक्षण)",
@@ -175,6 +176,7 @@ export const dictionary = {
     navSubscribe: "Add to your calendar",
     navHome: "400bc.com home",
     navPrivacy: "Privacy",
+    navSupport: "Support 400bc",
     navWidgets: "Widgets for your website",
     /** The Android app's closed test on Google Play (apps/web's footer). */
     navApp: "Android app (test)",

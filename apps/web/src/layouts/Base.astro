@@ -4,7 +4,7 @@
  * the one preloaded display font, header and footer.
  */
 import { numeral, type Locale } from "@patro/core";
-import { BASE, dictionary, pagePath, prefix } from "../lib/i18n";
+import { BASE, TIP, dictionary, pagePath, prefix } from "../lib/i18n";
 import { builtDay, eventsFor, today } from "../lib/data";
 import { SITE } from "../lib/seo";
 import "../styles/global.css";
@@ -117,6 +117,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
         <a href={lang === "en" ? "/en" : "/"}>{t.navHome}</a>
         <a href={lang === "en" ? "/widgets/en" : "/widgets"}>{t.navWidgets}</a>
         <a href={lang === "en" ? "/privacy/en" : "/privacy"}>{t.navPrivacy}</a>
+        <a class="support" href={TIP} rel="noopener"><span class="heart" aria-hidden="true">♥</span> {t.navSupport}</a>
         <a href="https://play.google.com/apps/testing/com.binodta.patro">{t.navApp}</a>
       </nav>
       <p>{t.credit}</p>
@@ -263,5 +264,12 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     display: inline-block;
     padding-block: 0.35rem;
     color: var(--ink);
+  }
+  /* Readers' tips: there for anyone who looks, never in the way. */
+  .tools .support {
+    color: var(--muted);
+  }
+  .heart {
+    color: var(--sindoor);
   }
 </style>

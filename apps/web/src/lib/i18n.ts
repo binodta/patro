@@ -10,6 +10,9 @@ export { dictionary, holidayNote, type Dictionary } from "@patro/core";
 /** Where the calendar sits on 400bc.com; astro.config.mjs `base` must match. */
 export const BASE = "/calendar";
 
+/** Readers' tips, through Kamaucha Nepali: a plain link out (as apps/tools/src/lib/site.ts TIP). */
+export const TIP = "https://kamaucha.me/binodta";
+
 /** The path prefix for a language: "/calendar" for Nepali, "/calendar/en" for English. */
 export function prefix(lang: Locale): string {
   return lang === "en" ? `${BASE}/en` : BASE;

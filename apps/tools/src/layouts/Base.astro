@@ -14,7 +14,7 @@ import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
 import AppBar from "../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../pwa/PwaHead.astro";
-import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
+import { SITE, TIP, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
 import { aboutPage, groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
@@ -134,6 +134,10 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
         {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
         {tool !== aboutPage && <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
+        <a class="support" href={TIP} rel="noopener">
+          <svg class="i heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" /></svg>
+          {lang === "en" ? "Support 400bc" : "400bc लाई साथ दिनुहोस्"}
+        </a>
       </nav>
     </footer>
     <AppBar lang={lang} active={tool === aboutPage ? "about" : "tools"} />
@@ -582,5 +586,12 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     width: 1rem;
     height: 1rem;
     color: var(--hue-ink);
+  }
+  /* Readers' tips: there for anyone who looks, never in the way. */
+  footer nav .support {
+    color: var(--muted);
+  }
+  footer nav .support .heart {
+    color: var(--sindoor);
   }
 </style>
