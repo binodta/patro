@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import type { EventsFile, RangeFile } from "./calendar";
-import { nextHoliday, upcomingFestivals } from "./upcoming";
+import { holidayNote } from "./strings";
+import { monthFestivals, nextHoliday, upcomingFestivals } from "./upcoming";
+import { weekdayOf } from "./format";
 
 const data = path.join(__dirname, "../../../../data");
 const range = JSON.parse(readFileSync(path.join(data, "range.json"), "utf8")) as RangeFile;
@@ -59,4 +61,25 @@ test("a year with no official list does not count its Saturdays", () => {
 
 test("no next holiday past the last year with data", () => {
   assert.equal(nextHoliday(range, eventsFor, "2030-01-01"), null);
+});
+
+test("a month's festivals: every festival day of the month, in order, with its weekday", () => {
+  const list = monthFestivals(range, eventsFor, 2083, 11); // Falgun 2083
+  const events = eventsFor(2083)!;
+  const expected = Object.keys(events.days)
+    .filter((k) => k.startsWith("11-") && events.days[k].festival)
+    .map((k) => Number(k.slice(3)))
+    .sort((a, b) => a - b);
+  assert.deepEqual(list.map((f) => f.bs.day), expected);
+  for (const f of list) assert.equal(f.weekday, weekdayOf(f.ad));
+  // Maha Shivaratri, Falgun 22 = Saturday 2027-03-06, a public holiday.
+  const shivaratri = list.find((f) => f.bs.day === 22)!;
+  assert.equal(shivaratri.ad, "2027-03-06");
+  assert.equal(shivaratri.weekday, 6);
+  assert.equal(holidayNote(shivaratri.event, shivaratri.weekday, events, "en"), "Public holiday");
+});
+
+test("a month with no festival data lists nothing", () => {
+  assert.deepEqual(monthFestivals(range, eventsFor, 2090, 1), []);
+  assert.deepEqual(monthFestivals(range, eventsFor, 2083, 13), []);
 });
