@@ -4,6 +4,12 @@
  * sites: the manifest in the page's language, the home-screen icon for iOS,
  * and the service worker (/sw.js, pwa/build.mjs), registered after the page
  * has loaded so it never competes with the page for the network.
+ *
+ * The speculation rules ask Chromium browsers to fetch a page of this site
+ * as a reader is about to open it (a finger or pointer on its link), so it
+ * opens at once. Fetched only, never run (prefetch, not prerender): a page
+ * such as /clipper connects to others when it runs. Not /api/*, /embed/* or
+ * the feeds. Other browsers ignore the rules.
  */
 interface Props {
   lang: "ne" | "en";
@@ -19,4 +25,19 @@ const { lang } = Astro.props;
     addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
     });
+</script>
+<script is:inline type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/api/*", "/embed/*", "/*.ics"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
 </script>

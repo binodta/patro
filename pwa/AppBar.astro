@@ -4,6 +4,11 @@
  * tool and About, at the bottom of every page on both sites. It shows only
  * when 400bc.com runs as an installed app (display-mode: standalone); in a
  * browser tab the page is as it was.
+ *
+ * Its style also opts every page of both sites into cross-document view
+ * transitions, so moving between the calendar and the tools fades rather
+ * than flashing white, and the bar itself holds still while the page
+ * under it changes.
  */
 interface Props {
   lang: "ne" | "en";
@@ -53,10 +58,35 @@ const tabs = [
 </nav>
 
 <style is:global>
+  @view-transition {
+    navigation: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.18s;
+  }
   .appbar {
     display: none;
+    view-transition-name: appbar;
+  }
+  /* The bar is the same on both pages: no fade, no movement. */
+  ::view-transition-group(appbar),
+  ::view-transition-old(appbar),
+  ::view-transition-new(appbar) {
+    animation: none;
   }
   @media (display-mode: standalone) {
+    /* The bar's tabs answer a tap themselves (:active, below), with no
+       grey box or text selection. */
+    .appbar {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
     body {
       padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
     }
@@ -81,6 +111,9 @@ const tabs = [
       font-size: 0.75rem;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
+    }
+    .appbar a:active {
+      background: var(--rule);
     }
     .appbar a[aria-current="page"] {
       color: var(--sindoor);
