@@ -55,7 +55,8 @@ and holiday data for KharchaPana.
 
 ## 2. Scope boundaries: what this is NOT
 
-- It is **NOT a personal calendar.** There are no user events, reminders,
+- It is **NOT a personal calendar** (changed in part by `.arch/0024`: a
+  reader's own events, kept only on their device). There are no reminders,
   accounts or sync. That was deferred by the owner on 2026-12-22. So there
   are no user data, no auth and no backend database.
 - It does **NOT compute the panchanga.** Tithi, festivals and saait are

@@ -1,0 +1,341 @@
+---
+/**
+ * /ics: a reader's own events in BS dates (office holidays, leave, meetings),
+ * kept on their device, as an .ics file for Google Calendar, Outlook and
+ * phone calendars, or as a link for colleagues (.arch/0024). Nothing is sent
+ * to 400bc.com: the file is made in the browser, and a link carries its
+ * events after the #, which browsers never send.
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../../layouts/Base.astro";
+import ToolHead from "../../components/ToolHead.astro";
+import HowTo from "../../components/HowTo.astro";
+import Faq from "../../components/Faq.astro";
+import { digits } from "../../lib/format.ts";
+import { toolLd } from "../../lib/seo.ts";
+import { calendarHref, href, type Locale } from "../../lib/site.ts";
+import { toolBySlug } from "../../lib/tools.ts";
+import { strings } from "./strings.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tool = toolBySlug("ics");
+const en = lang === "en";
+const t = strings[lang];
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as { month_names: Record<Locale, string[]> };
+// Years whose public holidays are the government's own list (.arch/0002):
+// only those are offered, since the fallback flag is wrong on some days.
+const holidayYears = readdirSync(join(data, "events"))
+  .map((f) => Number(f.replace(".json", "")))
+  .filter((y) => (JSON.parse(readFileSync(join(data, "events", `${y}.json`), "utf8")) as { official_holidays?: boolean }).official_holidays)
+  .sort((a, b) => a - b);
+const faq: [string, string][] = t.faq;
+const config = {
+  lang,
+  months: [range.month_names.ne, range.month_names.en],
+  shown: range.month_names[lang],
+  holidayYears,
+  calendar: calendarHref(lang),
+  page: href("ics", lang),
+  t: t.js,
+};
+---
+
+<Base lang={lang} tool={tool} title={t.title} description={t.description} jsonLd={toolLd(tool, lang, faq)}>
+  <ToolHead tool={tool} lang={lang} title={t.h1}>
+    <p class="intro">{t.intro}</p>
+  </ToolHead>
+
+  <section class="panel shared" data-incoming hidden aria-labelledby="incoming-title">
+    <h2 id="incoming-title" data-incoming-title></h2>
+    <ul class="events" role="list" data-incoming-list></ul>
+    <div class="actions">
+      <button class="button" type="button" data-incoming-add>{t.addThese}</button>
+      <button class="button quiet" type="button" data-incoming-file>{t.fileOfThese}</button>
+      <button class="button quiet" type="button" data-incoming-close>{t.notNow}</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="add-title">
+    <h2 id="add-title">{t.addTitle}</h2>
+    <form class="add" data-add novalidate>
+      <label class="field wide">{t.name}<input name="title" maxlength="200" autocomplete="off" placeholder={t.namePlaceholder} required /></label>
+      <div class="field date">
+        <label for="ics-start">{t.date}</label>
+        <div class="with-pick">
+          <input id="ics-start" name="start" autocomplete="off" placeholder={digits("2083/09/15", lang)} aria-describedby="ics-start-hint" />
+          <button class="button quiet pick" type="button" data-pick="start" aria-expanded="false" aria-controls="ics-picker">{t.pick}</button>
+        </div>
+        <p class="hint" id="ics-start-hint" data-hint="start">{t.dateHint}</p>
+      </div>
+      <div class="field date" data-end-field hidden>
+        <label for="ics-end">{t.lastDay}</label>
+        <div class="with-pick">
+          <input id="ics-end" name="end" autocomplete="off" placeholder={digits("2083/09/17", lang)} aria-describedby="ics-end-hint" />
+          <button class="button quiet pick" type="button" data-pick="end" aria-expanded="false" aria-controls="ics-picker">{t.pick}</button>
+        </div>
+        <p class="hint" id="ics-end-hint" data-hint="end"></p>
+      </div>
+      <div class="picker wide" id="ics-picker" data-picker hidden>
+        <div class="picker-head">
+          <button class="button quiet" type="button" data-pick-prev aria-label={t.prevMonth}>‹</button>
+          <strong data-pick-title aria-live="polite"></strong>
+          <button class="button quiet" type="button" data-pick-next aria-label={t.nextMonth}>›</button>
+        </div>
+        <div class="picker-grid" data-pick-grid role="grid"></div>
+      </div>
+      <div class="options wide">
+        <label class="check"><input type="checkbox" name="multi" />{t.multi}</label>
+        <label class="check"><input type="checkbox" name="timed" />{t.timed}</label>
+        <label class="check"><input type="checkbox" name="yearly" />{t.yearly}</label>
+      </div>
+      <div class="times wide" data-times hidden>
+        <label class="field">{t.from}<input type="time" name="time" value="10:00" /></label>
+        <label class="field">{t.to}<input type="time" name="endTime" value="11:00" /></label>
+        <p class="hint">{t.nepalTime}</p>
+      </div>
+      <label class="field wide">{t.note}<input name="description" maxlength="500" autocomplete="off" /></label>
+      <p class="error wide" data-add-error role="alert" hidden></p>
+      <div class="wide"><button class="button" type="submit">{t.add}</button></div>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="list-title">
+    <h2 id="list-title">{t.yours} <span class="count" data-count></span></h2>
+    <p class="muted">{t.kept} <a href={calendarHref(lang)}>{t.keptLink}</a></p>
+    <p class="empty" data-empty>{t.empty}</p>
+    <ul class="events" role="list" data-list></ul>
+    {
+      holidayYears.length > 0 && (
+        <label class="check holidays">
+          <input type="checkbox" data-holidays />
+          <span>
+            {t.withHolidays}
+            {holidayYears.length > 1 ? (
+              <select data-holiday-year aria-label={t.year}>
+                {holidayYears.map((y) => <option value={y} selected={y === holidayYears.at(-1)}>{digits(String(y), lang)}</option>)}
+              </select>
+            ) : (
+              <span data-holiday-year data-value={holidayYears[0]}>{digits(String(holidayYears[0]), lang)}</span>
+            )}
+          </span>
+        </label>
+      )
+    }
+    <div class="actions">
+      <button class="button" type="button" data-share hidden>{t.share}</button>
+      <button class="button" type="button" data-download>{t.download}</button>
+      <button class="button quiet" type="button" data-link>{t.link}</button>
+      <label class="button quiet file">{t.import}<input type="file" accept=".ics,text/calendar" data-import /></label>
+      <button class="button quiet danger" type="button" data-clear hidden>{t.clear}</button>
+    </div>
+    <p class="status" data-status role="status" aria-live="polite"></p>
+  </section>
+
+  <HowTo tool={tool} lang={lang} />
+  <Faq title={t.faqTitle} items={faq} />
+  <script type="application/json" id="ics-config" set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
+</Base>
+
+<script>
+  import "./page.ts";
+</script>
+
+<style>
+  .add {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .with-pick {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .with-pick input {
+    flex: 1;
+  }
+  .pick {
+    flex-shrink: 0;
+    padding-inline: 1rem;
+  }
+  .hint {
+    margin: 0.2rem 0 0;
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .hint.ok {
+    color: var(--ink);
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  .times {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1rem;
+    align-items: end;
+  }
+  .times[hidden],
+  .picker[hidden],
+  [data-end-field][hidden] {
+    display: none;
+  }
+  .picker {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 0.75rem;
+    max-width: 24rem;
+  }
+  .picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .picker-head .button {
+    min-height: 2.5rem;
+    padding-inline: 0.9rem;
+  }
+  .picker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+  .picker-grid :global(.wd) {
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 0.2rem 0;
+  }
+  .picker-grid :global(button) {
+    min-height: 2.6rem;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .picker-grid :global(button small) {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .picker-grid :global(button.red) {
+    color: var(--sindoor);
+  }
+  .picker-grid :global(button:hover),
+  .picker-grid :global(button:focus-visible) {
+    border-color: var(--rule);
+  }
+  .picker-grid :global(button[aria-pressed="true"]) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .picker-grid :global(button[aria-pressed="true"] small) {
+    color: inherit;
+  }
+  .events {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .events :global(li) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .events :global(li:last-child) {
+    border-bottom: 1px solid var(--rule);
+  }
+  .events :global(.what) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .events :global(.when) {
+    grid-column: 1;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .events :global(.remove) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    font: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .empty {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+  .count {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .holidays {
+    margin-top: 1rem;
+  }
+  .holidays select {
+    margin-inline-start: 0.4rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.2rem 0.3rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .file {
+    position: relative;
+    overflow: hidden;
+  }
+  .file input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+  }
+  .file:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .danger {
+    color: var(--sindoor);
+  }
+  .status {
+    margin: 0.75rem 0 0;
+    min-height: 1.4em;
+  }
+  .shared {
+    border-color: var(--ink);
+  }
+</style>

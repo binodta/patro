@@ -51,9 +51,16 @@ const feeds = [
       <li>{t.howOutlook}</li>
     </ul>
   </section>
+  <p class="own">
+    {lang === "en" ? "Office holidays, leave or your own events on BS dates? " : "कार्यालयको बिदा, छुट्टी वा आफ्नै कार्यक्रम वि.सं. मितिमा? "}
+    <a href={lang === "en" ? "/ics/en" : "/ics"}>{lang === "en" ? "Make your own calendar file" : "आफ्नै क्यालेन्डर फाइल बनाउनुहोस्"}</a>
+  </p>
 </Base>
 
 <style>
+  .own {
+    margin-top: 2rem;
+  }
   .intro {
     padding-top: 1.5rem;
     max-width: 40rem;
