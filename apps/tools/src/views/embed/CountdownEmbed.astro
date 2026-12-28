@@ -1,0 +1,142 @@
+---
+/**
+ * /embed/countdown/<festival>: days to a festival's main day, for other
+ * sites' pages (.arch/0019). /embed/countdown alone counts to whichever
+ * major festival comes next. The page holds the coming days, made at build
+ * time from festivals.json, and the script below counts from today in Nepal
+ * (+05:45), so a copy cached anywhere stays right without asking for
+ * anything. Past the last day it holds, it links to the festival's page.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { daysBetween, festivalDays, nepalDay, nextFestivalDays, numeral, type RangeFile } from "@patro/core";
+import EmbedFrame from "./EmbedFrame.astro";
+import { majorFestivals } from "../../lib/widgets/festivals.ts";
+import { calendarHref, SITE, type Locale } from "../../lib/site.ts";
+import { widgetTitle } from "../../lib/widgets/widgets.ts";
+
+interface Props {
+  lang: Locale;
+  /** One festival's slug, or none for the next major festival. */
+  slug?: string;
+}
+const { lang, slug } = Astro.props;
+const en = lang === "en";
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as RangeFile;
+const festivals = majorFestivals();
+const festival = slug ? festivals.find((f) => f.slug === slug) : undefined;
+if (slug && !festival) throw new Error(`embed/countdown: no festival ${slug}`);
+// From yesterday: a day's slack for a reader's clock.
+const yesterday = nepalDay(Date.now() - 86_400_000);
+const days = (festival ? festivalDays(range, festival, yesterday, lang) : nextFestivalDays(range, festivals, yesterday, lang)).map((d) => ({
+  ...d,
+  href: SITE + calendarHref(lang, `/festivals/${d.slug}`),
+}));
+const t = en
+  ? { next: "Next festival", left: "days to go", day1: "Tomorrow", day0: "Today", by: "Festival countdown", open: "See the festival dates" }
+  : { next: "अर्को चाड", left: "दिन बाँकी", day1: "भोलि", day0: "आज", by: "चाडपर्व काउन्टडाउन", open: "चाडपर्वका मिति हेर्नुहोस्" };
+const today = nepalDay(Date.now());
+const first = days.find((d) => d.ad >= today);
+const n = first ? daysBetween(today, first.ad) : 0;
+const goneHref = festival ? SITE + calendarHref(lang, `/festivals/${festival.slug}`) : SITE + calendarHref(lang, "/festivals");
+const title = festival ? `${en ? festival.en : festival.ne}: ${widgetTitle("countdown", lang)}` : widgetTitle("countdown", lang);
+const words = { left: t.left, day1: t.day1, day0: t.day0, digits: en ? "" : "०१२३४५६७८९" };
+---
+
+<EmbedFrame lang={lang} title={title}>
+  <div class="widget">
+    <a class="body" href={first?.href ?? goneHref} target="_blank" rel="noopener" data-card hidden={!first}>
+      {!festival && <span class="label">{t.next}</span>}
+      <strong class="name one-line" data-f="name">{first?.name}</strong>
+      <span class="count"><span class="n" data-f="n">{n > 1 ? numeral(n, lang) : n === 1 ? t.day1 : t.day0}</span> <span class="unit" data-f="unit">{n > 1 ? t.left : ""}</span></span>
+      <span class="when one-line muted"><span data-f="part">{first?.part ? `${first.part} · ` : ""}</span><span data-f="when">{first?.when}</span></span>
+      <span class="when one-line muted" data-f="adText">{first?.adText}</span>
+    </a>
+    <a class="body gone" href={goneHref} target="_blank" rel="noopener" data-gone hidden={!!first}>{t.open} →</a>
+    <p class="credit"><span>{t.by}</span><a href={goneHref} target="_blank" rel="noopener">400bc.com ↗</a></p>
+  </div>
+  <script type="application/json" id="days" set:html={JSON.stringify({ days, words }).replace(/</g, "\\u003c")} />
+  <script is:inline>
+    (function () {
+      var data = JSON.parse(document.getElementById("days").textContent);
+      var card = document.querySelector("[data-card]");
+      var gone = document.querySelector("[data-gone]");
+      var w = data.words;
+      function f(name) {
+        return card.querySelector('[data-f="' + name + '"]');
+      }
+      function digits(n) {
+        var s = String(n);
+        return w.digits ? s.replace(/[0-9]/g, function (c) { return w.digits[c]; }) : s;
+      }
+      // Today in Nepal: a fixed +05:45 for every reader, abroad too.
+      function show() {
+        var today = Math.floor((Date.now() + 20700000) / 86400000);
+        var d = null, n = 0;
+        for (var i = 0; i < data.days.length && !d; i++) {
+          n = Date.parse(data.days[i].ad + "T00:00:00Z") / 86400000 - today;
+          if (n >= 0) d = data.days[i];
+        }
+        card.hidden = !d;
+        gone.hidden = !!d;
+        if (!d) return;
+        card.href = d.href;
+        f("name").textContent = d.name;
+        f("n").textContent = n > 1 ? digits(n) : n === 1 ? w.day1 : w.day0;
+        f("unit").textContent = n > 1 ? w.left : "";
+        f("part").textContent = d.part ? d.part + " · " : "";
+        f("when").textContent = d.when;
+        f("adText").textContent = d.adText;
+      }
+      show();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) show();
+      });
+      (function midnight() {
+        var day = 86400000, off = 20700000, now = Date.now();
+        setTimeout(function () {
+          show();
+          midnight();
+        }, (Math.floor((now + off) / day) + 1) * day - off - now + 1000);
+      })();
+    })();
+  </script>
+</EmbedFrame>
+
+<style>
+  .body:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .name {
+    font-size: 17px;
+  }
+  .count {
+    margin: 2px 0 4px;
+    color: var(--sindoor);
+    line-height: 1.05;
+  }
+  .n {
+    font-size: 44px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .when {
+    font-size: 13px;
+  }
+  .gone:not([hidden]) {
+    justify-content: center;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+</style>

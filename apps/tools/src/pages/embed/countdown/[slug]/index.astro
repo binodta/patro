@@ -1,0 +1,9 @@
+---
+import CountdownEmbed from "../../../../views/embed/CountdownEmbed.astro";
+import { festivalSlugs } from "../../../../lib/widgets/festivals.ts";
+
+export const getStaticPaths = () => festivalSlugs().map((slug) => ({ params: { slug } }));
+const { slug } = Astro.params;
+---
+
+<CountdownEmbed lang="ne" slug={slug} />

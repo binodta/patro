@@ -84,17 +84,9 @@ export function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-/** festivals.json: the major festivals and each part's day per year (.arch/0006). */
-export interface MajorFestival {
-  slug: string;
-  en: string;
-  ne: string;
-  /** The part that dates the festival, such as Dashain's tika. */
-  main: number;
-  parts: { en: string; ne: string }[];
-  /** Per BS year, each part's [month, day], or null where the text names none. */
-  years: Record<string, ([number, number] | null)[]>;
-}
+/** festivals.json: the major festivals (.arch/0006), typed in @patro/core. */
+export type { MajorFestival } from "@patro/core";
+import type { MajorFestival } from "@patro/core";
 
 export const majorFestivals = readJSON<{ festivals: MajorFestival[] }>("festivals.json").festivals;
 

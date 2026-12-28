@@ -7,3 +7,5 @@ export * from "./upcoming";
 export * from "./ics";
 export * from "./myevents";
 export * from "./typed";
+export * from "./holidays";
+export * from "./countdown";

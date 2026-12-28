@@ -39,6 +39,19 @@ for (const el of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
   el.textContent = n === 0 ? t.today : n === 1 ? t.tomorrow : t.inDays(numeral(n, lang));
 }
 
+// A festival page's big countdown: the number alone, or today / tomorrow.
+for (const el of document.querySelectorAll<HTMLElement>("[data-days-left]")) {
+  const n = daysBetween(day, el.dataset.daysLeft as string);
+  if (n < 0) {
+    el.remove();
+    continue;
+  }
+  const count = el.querySelector<HTMLElement>("[data-n]");
+  if (!count) continue;
+  count.textContent = n > 1 ? numeral(n, lang) : n === 1 ? t.tomorrow : t.today;
+  el.querySelector<HTMLElement>("[data-unit]")!.hidden = n <= 1;
+}
+
 if (document.documentElement.dataset.builtDay !== day) {
   // Text that names the build day (the home page's first question) would be
   // wrong now; the hero is corrected, the rest is hidden.

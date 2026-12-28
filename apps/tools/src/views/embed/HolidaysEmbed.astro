@@ -1,0 +1,170 @@
+---
+/**
+ * /embed/holidays: the year's public holidays for offices', schools' and
+ * other sites' pages (.arch/0019), the same list as the calendar's
+ * /<year>/holidays page (@patro/core publicHolidays). The page holds this BS
+ * year and next year once its data is out; the script below shows the year
+ * that today in Nepal falls in, greys the days gone and brings the next one
+ * into view. Names are the published text, verbatim.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { nepalDay, toBS, type EventsFile, type RangeFile } from "@patro/core";
+import EmbedFrame from "./EmbedFrame.astro";
+import { holidayYears } from "../../lib/widgets/holidays.ts";
+import { SITE, calendarHref, type Locale } from "../../lib/site.ts";
+import { widgetTitle } from "../../lib/widgets/widgets.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const data = join(process.cwd(), "../../data");
+const range = JSON.parse(readFileSync(join(data, "range.json"), "utf8")) as RangeFile;
+const eventsOf = (year: number) => {
+  const file = join(data, `events/${year}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as EventsFile) : undefined;
+};
+const today = nepalDay(Date.now());
+const thisYear = toBS(range, today)?.year;
+if (!thisYear) throw new Error("embed/holidays: today is outside data/range.json");
+// This year and next, once their data is out. With this year's not out yet,
+// last year's list stays, and the page says this year's is still to come.
+const held = holidayYears(range, eventsOf, [thisYear - 1, thisYear, thisYear + 1], lang);
+const years = (held.some((y) => y.year >= thisYear) ? held.filter((y) => y.year >= thisYear) : held.slice(-1)).map((y) => ({ ...y, href: SITE + y.href }));
+if (!years.length) throw new Error(`embed/holidays: no events for ${thisYear - 1}–${thisYear}`);
+const t = en
+  ? { title: (y: string) => `Public holidays ${y}`, by: "Public holidays", next: "Next", later: "This year's list is not out yet. See the calendar" }
+  : { title: (y: string) => `सार्वजनिक बिदा ${y}`, by: "सार्वजनिक बिदा", next: "अर्को", later: "यस वर्षको बिदाको सूची अझै आएको छैन। पात्रो हेर्नुहोस्" };
+const shown = years[0];
+---
+
+<EmbedFrame lang={lang} title={widgetTitle("holidays", lang)}>
+  <div class="widget">
+    {
+      years.map((y, i) => (
+        <section class="year" data-year={y.year} data-first={y.first} data-last={y.last} hidden={i > 0}>
+          <a class="head" href={y.href} target="_blank" rel="noopener">
+            {t.title(y.yearText)}
+          </a>
+          <ol class="list" tabindex="0" aria-label={t.title(y.yearText)}>
+            {y.rows.map((r) => (
+              <li data-ad={r.ad} class:list={{ past: r.ad < today }}>
+                <span class="date">
+                  <strong>{r.date}</strong>
+                  <span class="muted">{r.detail}</span>
+                </span>
+                <span class="name" lang="ne">
+                  {r.name}
+                  {r.scope && <span class="muted"> · {r.scope}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+    <a class="later" href={SITE + calendarHref(lang)} target="_blank" rel="noopener" data-later hidden>{t.later} →</a>
+    <p class="credit"><span>{t.by}</span><a href={shown.href} target="_blank" rel="noopener" data-credit>400bc.com ↗</a></p>
+  </div>
+  <script is:inline define:vars={{ next: t.next }}>
+    (function () {
+      // Today in Nepal: a fixed +05:45 for every reader, abroad too.
+      function show() {
+        var today = new Date(Date.now() + 20700000).toISOString().slice(0, 10);
+        var years = document.querySelectorAll("[data-year]");
+        var shown = years[0];
+        for (var i = 0; i < years.length; i++) if (years[i].dataset.first <= today) shown = years[i];
+        // Past the last year it holds, the page says so rather than show an old list.
+        var later = shown.dataset.last < today;
+        document.querySelector("[data-later]").hidden = !later;
+        for (var j = 0; j < years.length; j++) years[j].hidden = later || years[j] !== shown;
+        if (later) return;
+        document.querySelector("[data-credit]").href = shown.querySelector(".head").href;
+        var rows = shown.querySelectorAll("[data-ad]");
+        var first = null;
+        for (var k = 0; k < rows.length; k++) {
+          var past = rows[k].dataset.ad < today;
+          rows[k].classList.toggle("past", past);
+          rows[k].classList.remove("next");
+          if (!past && !first) first = rows[k];
+        }
+        if (first) {
+          first.classList.add("next");
+          first.querySelector(".date strong").dataset.next = next;
+          var list = shown.querySelector(".list");
+          list.scrollTop = first.offsetTop - list.offsetTop - 4;
+        }
+      }
+      show();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) show();
+      });
+      (function midnight() {
+        var day = 86400000, off = 20700000, now = Date.now();
+        setTimeout(function () {
+          show();
+          midnight();
+        }, (Math.floor((now + off) / day) + 1) * day - off - now + 1000);
+      })();
+    })();
+  </script>
+</EmbedFrame>
+
+<style>
+  .year:not([hidden]) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .head {
+    font-size: 16px;
+    font-weight: 700;
+    padding-bottom: 6px;
+  }
+  .list {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    border-top: 1px solid var(--rule);
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 2px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .date {
+    display: flex;
+    flex-direction: column;
+  }
+  .date .muted {
+    font-size: 11px;
+  }
+  .past {
+    opacity: 0.55;
+  }
+  .next .date strong {
+    color: var(--sindoor);
+  }
+  .next .date strong::after {
+    content: " · " attr(data-next);
+  }
+  .credit {
+    margin: 0;
+  }
+  .later:not([hidden]) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+</style>
