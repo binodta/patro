@@ -9,7 +9,8 @@
 # patro-web at a digest (hh-ktm-cluster scripts/patro-deploy/deploy.sh).
 # The cache purge uses CLOUDFLARE_PURGE_TOKEN and CLOUDFLARE_ZONE_ID (Zone,
 # Cache Purge, 400bc.com only). A step whose secret is missing is skipped
-# with a note, so the build never fails for want of one.
+# with a note, so the build never fails for want of one. Setup, the key and
+# rollback: deploy/README.md.
 name: image
 
 on:
@@ -19,9 +20,9 @@ on:
     - cron: "16 18 * * *"
   workflow_dispatch:
 
+# Each job asks for what it needs; the deploy and its checks need no write.
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: image
@@ -46,16 +47,17 @@ jobs:
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       # The merges earlier runs found reviewed, for when GitHub's API is down.
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .loksewa-reviewed
           key: loksewa-reviewed-${{ github.run_id }}-${{ github.run_attempt }}
@@ -88,62 +90,109 @@ jobs:
 
   deploy:
     needs: image
+    # Only main goes live. A run started by hand on another branch still
+    # builds and tests, but never deploys.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      edge: ${{ steps.live.outputs.edge }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - name: roll out on hh-ktm
+        id: roll
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DIGEST: ${{ needs.image.outputs.digest }}
         run: |
           if [ -z "$DEPLOY_SSH_KEY" ]; then
-            echo "::notice::DEPLOY_SSH_KEY is not set; the image is pushed but not deployed"
+            echo "::notice::DEPLOY_SSH_KEY is not set; the image is pushed but not deployed (deploy/README.md)"
+            echo "Not deployed: DEPLOY_SSH_KEY is not set" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          case "$DIGEST" in
+            sha256:*) ;;
+            *) echo "::error::no image digest from the image job"; exit 1 ;;
+          esac
           key=$(mktemp)
           trap 'rm -f "$key"' EXIT
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
           ssh -i "$key" -p 22222 -o BatchMode=yes -o IdentitiesOnly=yes \
             -o UserKnownHostsFile=deploy/known_hosts -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
             bomzzn@110.44.116.144 "$DIGEST"
-          echo "Deployed \`$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
-      - name: purge the Cloudflare cache for /calendar and /loksewa
+          echo "deployed=yes" >> "$GITHUB_OUTPUT"
+          echo "Deployed \`$DIGEST\` (commit $GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+      - name: purge the Cloudflare cache for 400bc.com
+        # Only after a new image went out.
+        if: steps.roll.outputs.deployed == 'yes'
         env:
           TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
           ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
         run: |
           if [ -z "$TOKEN" ] || [ -z "$ZONE" ]; then
-            echo "::notice::CLOUDFLARE_PURGE_TOKEN or CLOUDFLARE_ZONE_ID is not set; the edge cache expires by itself"
+            echo "::notice::CLOUDFLARE_PURGE_TOKEN or CLOUDFLARE_ZONE_ID is not set; the edge cache expires by itself (5 minutes for pages)"
             exit 0
           fi
+          # The whole host: the home page and the tools live at the root too,
+          # not only under /calendar and /loksewa. Other hosts in the zone
+          # keep their cache. /api/* is never cached, so nothing is lost.
           curl -sf -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
             -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-            --data '{"prefixes":["400bc.com/calendar","400bc.com/loksewa"]}' -o /dev/null \
+            --data '{"hosts":["400bc.com"]}' -o /dev/null \
             || echo "::warning::the cache purge failed; pages refresh when their edge TTL ends"
       - name: live check
+        id: live
+        # Cloudflare's bot check answers GitHub's runners with a challenge
+        # (cf-mitigated: challenge), which says nothing about the site. Then
+        # the same path is asked of the origin directly, which has the same
+        # certificate. Only a real error fails the run.
         run: |
           fail=0
-          for p in "" /en /2083/09 /data/manifest.json; do
-            headers=$(curl -s -D - -o /dev/null --retry 3 --retry-all-errors "$SITE$p" || true)
-            code=$(head -1 <<<"$headers" | awk '{print $2}')
+          edge=ok
+          check() {
+            local url=$1 headers code mitigated
+            headers=$(curl -s -D - -o /dev/null --max-time 20 --retry 3 --retry-all-errors "$url" || true)
+            code=$(head -1 <<<"$headers" | tr -d '\r' | awk '{print $2}')
             mitigated=$(grep -i '^cf-mitigated:' <<<"$headers" | tr -d '\r' || true)
-            echo "$SITE$p -> ${code:-no answer} $mitigated"
-            if [ "$code" != 200 ]; then
-              echo "::error::$SITE$p answered ${code:-nothing}${mitigated:+ ($mitigated: Cloudflare challenged this runner)}"
-              fail=1
+            echo "$url -> ${code:-no answer} $mitigated"
+            if [ "$code" = 200 ]; then return; fi
+            if [ -n "$mitigated" ]; then
+              edge=challenged
+              origin=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 \
+                --resolve 400bc.com:443:110.44.116.144 "$url" || true)
+              echo "  origin -> $origin"
+              if [ "$origin" = 200 ]; then return; fi
+              if [ "$origin" = 000 ]; then
+                echo "::warning::$url: Cloudflare challenged this runner and the origin did not answer it directly, so this page was not checked"
+                return
+              fi
+              echo "::error::$url answered $origin at the origin"
+            else
+              echo "::error::$url answered ${code:-nothing}"
             fi
-          done
+            fail=1
+          }
+          for p in "" /en /2083/09 /data/manifest.json; do check "$SITE$p"; done
+          check https://400bc.com/
+          echo "edge=$edge" >> "$GITHUB_OUTPUT"
           exit $fail
 
   lighthouse:
-    # The timing budget of .arch/0001 §3b, measured on the live site.
+    # The timing budget of .arch/0001 §3b, measured on the live site. Not
+    # when Cloudflare challenged the runner: Lighthouse would time the
+    # challenge page.
     needs: deploy
+    if: needs.deploy.outputs.edge == 'ok'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
       - name: lighthouse
