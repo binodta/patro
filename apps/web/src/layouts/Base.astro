@@ -20,12 +20,15 @@ interface Props {
   noindex?: boolean;
   /** Structured data (.arch/0006), one <script type="application/ld+json"> each. */
   jsonLd?: Record<string, unknown>[];
+  /** This page's own share image under /calendar, 1200 × 630, and what it shows. */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { lang, title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+const { lang, title, description, path, noindex = false, jsonLd = [], image, imageAlt } = Astro.props;
 const t = dictionary[lang];
 const site = SITE;
-const shareImage = `${SITE}${BASE}/og-${lang}.png`;
+const shareImage = `${SITE}${BASE}${image ?? `/og-${lang}.png`}`;
 const nePath = pagePath("ne", path);
 const enPath = pagePath("en", path);
 const here = lang === "en" ? enPath : nePath;
@@ -58,7 +61,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={lang === "en" ? "Nepali Patro: Nepali calendar" : "नेपाली पात्रो"} />
+    <meta property="og:image:alt" content={imageAlt ?? (lang === "en" ? "Nepali Patro: Nepali calendar" : "नेपाली पात्रो")} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
     <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
@@ -114,6 +117,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
           )
         }
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
+        <a href={lang === "en" ? "/saait/en" : "/saait"}>{t.navSaait}</a>
         <a href={lang === "en" ? "/en" : "/"}>{t.navHome}</a>
         <a href={lang === "en" ? "/widgets/en" : "/widgets"}>{t.navWidgets}</a>
         <a href={lang === "en" ? "/privacy/en" : "/privacy"}>{t.navPrivacy}</a>

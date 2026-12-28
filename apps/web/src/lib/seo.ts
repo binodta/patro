@@ -171,12 +171,12 @@ export function festivalMeta(
   if (lang === "en") {
     return {
       title: `${name} ${y} (${adYear}) Date: ${bsText}, ${adText} | Nepali Patro`,
-      description: `${name} ${y} BS: ${part} is on ${weekday}, ${adText} (${bsText}). All its days in BS and AD, and other years.`,
+      description: `${name} ${y} BS: ${part} is on ${weekday}, ${adText} (${bsText}). All its days in BS and AD, days to go, and other years.`,
     };
   }
   return {
     title: `${name} ${y} कहिले? ${part}: ${bsText} | ${nameEn} ${year} Date`,
-    description: `${name} ${y}: ${part} ${bsText}, ${weekday} (ई.सं. ${adText}) मा। चाडका सबै दिनका बि.सं. र ई.सं. मिति, र अरू वर्षका मिति।`,
+    description: `${name} ${y}: ${part} ${bsText}, ${weekday} (ई.सं. ${adText}) मा। कति दिन बाँकी, चाडका सबै दिनका मिति र अरू वर्षका मिति।`,
   };
 }
 

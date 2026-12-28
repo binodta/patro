@@ -74,6 +74,8 @@ export const icons: Record<string, string> = {
   ics: calendarFrame + '<path d="M12 12v6M9 15l3 3 3-3"/>',
   "phone-numbers": '<path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
   alerts: '<path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  // Two rings, for a wedding.
+  saait: '<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="10" r="5.5"/>',
   // The North Indian kundali chart itself: a square, its diagonals and a diamond.
   kundali: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/>',
 

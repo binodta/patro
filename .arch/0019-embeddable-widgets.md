@@ -47,3 +47,32 @@ fast box of our own puts a link to 400bc.com on each page that shows it.
   cache it.
 - More widgets (exchange rates, fuel) follow the same pattern: an embed page,
   its size in `widgetSize`, and a card on /widgets.
+
+## Amendment, 2026-12-28: a festival countdown and the holiday list
+
+Two more widgets, for sites that put dates in front of readers: news sites
+before Dashain or Tihar, and offices, schools and colleges that post the
+year's holidays.
+
+- **`/embed/countdown/<festival>`** counts the days to a major festival's
+  main day (Dashain's tika, Tihar's Bhai Tika), one page per festival in
+  `festivals.json`. **`/embed/countdown`** alone counts to whichever major
+  festival comes next. Each holds the coming main days, made at build time by
+  `@patro/core`'s `festivalDays` and `nextFestivalDays`, and counts from today
+  in Nepal (+05:45) with plain date arithmetic, so a cached copy stays right.
+  When the days it holds have all gone (a year's festival data not out yet),
+  it links to the festival's page instead of counting to a wrong day. Its
+  credit links to the festival's page on the calendar.
+- **`/embed/holidays`** lists the BS year's public holidays: the calendar's
+  own `/<year>/holidays` list, from `@patro/core`'s `publicHolidays`, which
+  that page now reads too, so the two cannot disagree. It holds this year and
+  next year once its data is out, shows the year today is in, greys the days
+  gone and scrolls the next one into view. Its credit links to the year's list
+  as it stood when the code was copied; that page stays.
+- **The calendar's festival pages** lead with a large countdown ("How many
+  days until Dashain?"), have their own share image
+  (`apps/web/public/festivals/<slug>/og-<lang>.png`, drawn by
+  `tools/og/festivals.py`, redrawn when a year's festival data comes in), and
+  link to `/widgets?festival=<slug>#countdown`. The holiday list links to
+  `/widgets#holidays`. No new script loads on those pages: the countdown is
+  `scripts/today.ts`, which they already run.

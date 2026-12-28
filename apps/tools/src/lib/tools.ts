@@ -68,6 +68,7 @@ export const tools: Tool[] = [
   { slug: "ics", group: "daily", ne: "कार्यक्रम क्यालेन्डरमा", en: "Events to your calendar", neNote: "वि.सं. मितिका बिदा र कार्यक्रम गुगल, आउटलुक र फोनमा", enNote: "BS dates and office holidays to Google, Outlook and your phone" },
   { slug: "phone-numbers", group: "daily", ne: "उपयोगी फोन नम्बर", en: "Useful phone numbers", neNote: "प्रहरी, एम्बुलेन्स, दमकल, अस्पताल र सेवा", enNote: "Police, ambulance, fire, hospitals and services" },
   { slug: "alerts", group: "daily", ne: "विपद् सूचना", en: "Disaster alerts", neNote: "बाढी, वर्षा र सडकका चेतावनी, विपद् पोर्टलबाट", enNote: "Flood, rain and road warnings, from BIPAD" },
+  { slug: "saait", group: "daily", ne: "विवाह र व्रतबन्ध साइत", en: "Wedding and bratabandha saait", neNote: "यस वर्षका शुभ दिन, पात्रोबाट", enNote: "This year's auspicious days, from the calendar" },
   { slug: "kundali", group: "daily", ne: "जन्मकुण्डली", en: "Kundali", neNote: "लग्न, राशि, नक्षत्र र दशा (परीक्षण)", enNote: "Lagna, rashi, nakshatra and dasha (trial)" },
 ];
 
@@ -116,6 +117,7 @@ export const related: Record<string, string[]> = {
   "fuel-cost": ["fuel", "bus-fare"],
   "bus-fare": ["fuel-cost", "time"],
   kundali: ["nepali-date-words", "time"],
+  saait: ["kundali", "nepali-date-words"],
   alerts: ["phone-numbers", "bus-fare"],
   "phone-numbers": ["alerts", "time"],
 };

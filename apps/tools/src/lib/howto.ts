@@ -465,6 +465,18 @@ export const howto: Record<string, Steps> = {
       "आपत्मा प्रहरी १००, दमकल १०१ वा एम्बुलेन्स १०२ मा फोन गर्नुहोस्, र स्थानीय प्रशासनको निर्देशन मान्नुहोस्।",
     ],
   },
+  saait: {
+    en: [
+      "Read the next wedding and bratabandha saait at the top.",
+      "Scroll down for every day of the year, month by month, with its weekday and AD date. Days already past are greyed.",
+      "Tap a day to open it in the calendar, with its tithi and festivals.",
+    ],
+    ne: [
+      "माथि अर्को विवाह र व्रतबन्धको साइत हेर्नुहोस्।",
+      "तल वर्षभरिका सबै दिन, महिनाअनुसार, बार र अंग्रेजी मितिसहित हेर्नुहोस्। बितिसकेका दिन धमिला देखिन्छन्।",
+      "तिथि र चाडपर्वसहित पात्रोमा हेर्न कुनै दिनमा थिच्नुहोस्।",
+    ],
+  },
   kundali: {
     en: [
       "Choose BS or AD, and type the birth date.",

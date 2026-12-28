@@ -11,6 +11,10 @@ import { toolLd } from "../../lib/seo.ts";
 import type { Locale } from "../../lib/site.ts";
 import { widgetsPage } from "../../lib/tools.ts";
 import { WIDGET_KINDS, embedCode, embedPath, widgetSize, widgetTitle, type WidgetKind } from "../../lib/widgets/widgets.ts";
+import { majorFestivals } from "../../lib/widgets/festivals.ts";
+import { festivalDays, nepalDay, toBS, type RangeFile } from "@patro/core";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 interface Props {
   lang: Locale;
@@ -20,14 +24,18 @@ const en = lang === "en";
 const tool = widgetsPage;
 const t = en
   ? {
-      title: "Free Nepali Date and Gold Price Widgets for Your Website | 400bc.com",
-      description: "Free widgets for any website: today's Nepali date (BS) with tithi, and today's gold and silver price in Nepal. Copy the code.",
+      title: "Free Nepali Date, Festival Countdown and Holiday Widgets | 400bc.com",
+      description: "Free widgets for any website: today's Nepali date, gold price, a festival countdown and Nepal's public holidays. Copy the code.",
       h1: "Free widgets for your website",
-      intro: "Show today's Nepali date or today's gold price on your site. Copy the code into your page and the widget keeps itself up to date.",
+      intro: "Show today's Nepali date, the gold price, a festival countdown or this year's public holidays on your site. Copy the code into your page and the widget keeps itself up to date.",
       kinds: {
         date: ["Today's Nepali date", "The BS date, weekday and AD date, with the tithi and any festival. It turns over at midnight in Nepal, for every visitor."],
         gold: ["Today's gold and silver price", "Fine gold per tola and per 10 grams, and silver per tola, with the change from yesterday, as the Federation of Nepal Gold and Silver Dealers' Association publishes them."],
+        countdown: ["Festival countdown", "Days to go until a major festival whose date is published, or to whichever comes next. It counts from today in Nepal, for every visitor, and moves on to next year's date once it is out."],
+        holidays: ["Public holidays this year", "This year's public holidays from the government's list, with the days gone greyed and the next one in view. Good for an office, school or college site."],
       } as Record<WidgetKind, [string, string]>,
+      festival: "Festival",
+      nextFestival: "Whichever comes next",
       language: "Language",
       ne: "Nepali",
       enName: "English",
@@ -48,14 +56,18 @@ const t = en
       faqTitle: "Questions",
     }
   : {
-      title: "वेबसाइटका लागि नेपाली मिति र सुनको भाउ विजेट | Free Widgets – 400bc",
-      description: "कुनै पनि वेबसाइटमा राख्न मिल्ने निःशुल्क विजेट: तिथिसहित आजको नेपाली मिति र आजको सुन चाँदीको भाउ। कोड कपी गर्नुहोस्।",
+      title: "वेबसाइटका लागि नेपाली मिति, चाडपर्व काउन्टडाउन र बिदा विजेट | 400bc",
+      description: "कुनै पनि वेबसाइटमा राख्न मिल्ने निःशुल्क विजेट: आजको नेपाली मिति, सुनको भाउ, चाडपर्व काउन्टडाउन र सार्वजनिक बिदा। कोड कपी गर्नुहोस्।",
       h1: "तपाईंको वेबसाइटका लागि निःशुल्क विजेट",
-      intro: "आफ्नो साइटमा आजको नेपाली मिति वा आजको सुनको भाउ देखाउनुहोस्। कोड आफ्नो पेजमा राख्नुहोस्, विजेट आफैं ताजा रहन्छ।",
+      intro: "आफ्नो साइटमा आजको नेपाली मिति, सुनको भाउ, चाडपर्व आउन कति दिन बाँकी वा यस वर्षका सार्वजनिक बिदा देखाउनुहोस्। कोड आफ्नो पेजमा राख्नुहोस्, विजेट आफैं ताजा रहन्छ।",
       kinds: {
         date: ["आजको नेपाली मिति", "वि.सं. मिति, बार र ई.सं. मिति, तिथि र चाडपर्वसहित। नेपालको मध्यरातमा सबै पाठकका लागि बदलिन्छ।"],
         gold: ["आजको सुन चाँदीको भाउ", "छापावाल सुन प्रति तोला र प्रति १० ग्राम, चाँदी प्रति तोला, हिजोभन्दा कति फरक सहित, नेपाल सुनचाँदी व्यवसायी महासंघले प्रकाशित गरेअनुसार।"],
+        countdown: ["चाडपर्व काउन्टडाउन", "मिति प्रकाशित भएको कुनै पनि मुख्य चाड आउन कति दिन बाँकी, वा जुन चाड पहिले आउँछ त्यसको। नेपालको आजको मितिबाट सबै पाठकका लागि गन्छ, र अर्को वर्षको मिति आएपछि त्यतै सर्छ।"],
+        holidays: ["यस वर्षका सार्वजनिक बिदा", "सरकारको सूचीअनुसार यस वर्षका सार्वजनिक बिदा, बितेका दिन धमिलो र अर्को बिदा अगाडि। कार्यालय, विद्यालय र कलेजका साइटका लागि।"],
       } as Record<WidgetKind, [string, string]>,
+      festival: "चाड",
+      nextFestival: "जुन पहिले आउँछ",
       language: "भाषा",
       ne: "नेपाली",
       enName: "English",
@@ -75,6 +87,18 @@ const t = en
       privacy: "गोपनीयता नीति",
       faqTitle: "प्रश्नहरू",
     };
+const range = JSON.parse(readFileSync(join(process.cwd(), "../../data/range.json"), "utf8")) as RangeFile;
+// Only festivals with a day still ahead in the data: a countdown to nothing
+// is not offered. The others come back when their next year's data is out.
+const festivals = majorFestivals()
+  .map((f) => ({ f, next: festivalDays(range, f, nepalDay(Date.now()), "en")[0] }))
+  .filter((x) => x.next)
+  .sort((a, b) => (a.next.ad < b.next.ad ? -1 : 1))
+  .map((x) => x.f);
+// The holiday list's credit names the year it is copied in (lib/widgets/widgets.ts):
+// the latest year up to this one whose list is out, so the link never 404s.
+let year = (toBS(range, nepalDay(Date.now())) as { year: number }).year;
+while (!existsSync(join(process.cwd(), `../../data/events/${year}.json`))) year--;
 const faq: [string, string][] = en
   ? [
       ["How do I add a widget to WordPress or Blogger?", "In WordPress, add a Custom HTML block (or a Custom HTML widget in a sidebar) and paste the code. In Blogger, go to Layout, add an HTML/JavaScript gadget and paste the code."],
@@ -95,7 +119,7 @@ const faq: [string, string][] = en
     WIDGET_KINDS.map((kind) => {
       const { width, height } = widgetSize[kind];
       return (
-        <section class="widget-card" data-widget={kind} data-lang={lang} aria-labelledby={`w-${kind}`}>
+        <section class="widget-card" id={kind} data-widget={kind} data-lang={lang} data-year={year} aria-labelledby={`w-${kind}`}>
           <h2 id={`w-${kind}`}>{t.kinds[kind][0]}</h2>
           <p class="intro">{t.kinds[kind][1]}</p>
           <div class="pair">
@@ -104,6 +128,17 @@ const faq: [string, string][] = en
             </div>
             <div class="controls">
               <div class="form">
+                {kind === "countdown" && (
+                  <label class="field">
+                    {t.festival}
+                    <select data-choose="festival">
+                      <option value="">{t.nextFestival}</option>
+                      {festivals.map((f) => (
+                        <option value={f.slug}>{en ? f.en : f.ne}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <label class="field">
                   {t.language}
                   <select data-choose="lang">
@@ -122,7 +157,7 @@ const faq: [string, string][] = en
               </div>
               <label class="field code">
                 {t.code}
-                <textarea id={`code-${kind}`} readonly spellcheck="false" data-code>{embedCode(kind, lang, "auto")}</textarea>
+                <textarea id={`code-${kind}`} readonly spellcheck="false" data-code>{embedCode(kind, lang, "auto", { year })}</textarea>
               </label>
               <button class="button" type="button" data-copy={`code-${kind}`} data-copied={t.copied} hidden>{t.copy}</button>
             </div>
