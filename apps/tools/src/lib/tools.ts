@@ -73,6 +73,9 @@ export const tools: Tool[] = [
 /** The privacy policy: a page in the tools' frame, not a tool, so not in the list. */
 export const privacyPage: Tool = { slug: "privacy", group: "daily", ne: "गोपनीयता", en: "Privacy", neNote: "", enNote: "" };
 
+/** About 400bc.com and its installed app (.arch/0022): a page in the tools' frame, not a tool. */
+export const aboutPage: Tool = { slug: "about", group: "daily", ne: "बारेमा", en: "About", neNote: "", enNote: "" };
+
 /** Widgets for other sites to paste (.arch/0019): a page in the tools' frame, not a tool. */
 export const widgetsPage: Tool = { slug: "widgets", group: "daily", ne: "वेबसाइटका लागि विजेट", en: "Widgets for your website", neNote: "", enNote: "" };
 

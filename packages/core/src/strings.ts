@@ -127,6 +127,8 @@ export const dictionary = {
     nextYear: "अर्को वर्ष",
     notFoundTitle: "यो पृष्ठ भेटिएन",
     notFoundBody: "ठेगाना जाँच्नुहोस्, वा आजको पात्रो हेर्नुहोस्।",
+    offlineTitle: "इन्टरनेट छैन",
+    offlineBody: "यो पेज अहिलेसम्म यो उपकरणमा सेभ भएको छैन। इन्टरनेट जोडेर फेरि खोल्नुहोस्, वा आजको पात्रो हेर्नुहोस्।",
     seeMonth: "पूरा महिना हेर्नुहोस्",
     holidayScope: {
       valley: "काठमाडौं उपत्यकामा मात्र बिदा",
@@ -257,6 +259,8 @@ export const dictionary = {
     nextYear: "Next year",
     notFoundTitle: "This page doesn't exist",
     notFoundBody: "Check the address, or go to today's calendar.",
+    offlineTitle: "You're offline",
+    offlineBody: "This page isn't saved on this device yet. Connect to the internet and open it again, or go to today's calendar.",
     seeMonth: "See the whole month",
     holidayScope: {
       valley: "Holiday in Kathmandu Valley only",

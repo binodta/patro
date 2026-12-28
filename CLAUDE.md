@@ -31,7 +31,7 @@ npm install                # once
 npm test                   # packages/core against data/golden/days.json
 npm run dev                # the site at localhost:4321/calendar
 npm run dev:tools          # the home page and tools at localhost:4322
-npm run build              # apps/web/dist: ~14k static pages in ~15 s
+npm run build              # apps/web/dist and apps/tools/dist (~14k static pages), then /sw.js
 npm run typecheck          # tsc + astro check
 npm run budget             # after build: gzipped bytes per page vs .arch/0001 §3b
 npm run mobile             # the Expo app's dev server (press w for a browser preview)
@@ -165,6 +165,13 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `/embed/date` and `/embed/gold` are widgets other sites frame, and `/widgets`
   shows them with the code to paste (`src/lib/widgets/`, `.arch/0019`); only
   `/embed/*` may be framed by another site (`deploy/nginx.conf`).
+- `pwa/`: the installed app, offline first (`.arch/0022`): `sw.js`, which
+  `build.mjs` writes to `apps/tools/dist/sw.js` (served at `/sw.js`) after
+  both builds, with the files to keep; `PwaHead.astro` (manifest link and
+  registration) and `AppBar.astro` (the tab bar, only when installed), in
+  every page of both sites. The manifests and icons are in
+  `apps/tools/public/` (`pwa/icons.sh` draws the icons). `/about` is the
+  app's About tab, with "save for offline".
 - `brand/`: the logo's files, and `mascot/`: the yeti (`Yeti.astro`, `yeti.ts`),
   on both sites' 404 pages and the app's About tab (`Yeti.tsx`); `web.py` makes its web pictures (`.arch/0007`).
 - `apps/web/`: Astro. `src/lib/data.ts` reads `data/` at build time;

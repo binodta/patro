@@ -8,6 +8,8 @@ import { BASE, dictionary, pagePath, prefix } from "../lib/i18n";
 import { builtDay, eventsFor, today } from "../lib/data";
 import { SITE } from "../lib/seo";
 import "../styles/global.css";
+import AppBar from "../../../../pwa/AppBar.astro";
+import PwaHead from "../../../../pwa/PwaHead.astro";
 
 interface Props {
   lang: Locale;
@@ -70,6 +72,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       } catch (e) {}
     </script>
     <link rel="icon" href={`${BASE}/favicon.svg`} type="image/svg+xml" />
+    <PwaHead lang={lang} />
     <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin />
     {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
@@ -118,6 +121,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       </nav>
       <p>{t.credit}</p>
     </footer>
+    <AppBar lang={lang} active={path.startsWith("/festivals") ? "festivals" : "calendar"} />
     <script is:inline>
       // The light/dark switch: shown only with JavaScript; without it the page
       // follows the system. Choosing what the system already shows forgets the

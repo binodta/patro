@@ -10,11 +10,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { dictionary, formatADDate, isProvisional, numeral, todayBS, toAD, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
 import Logo from "../../components/Logo.astro";
+import AppBar from "../../../../../pwa/AppBar.astro";
+import PwaHead from "../../../../../pwa/PwaHead.astro";
 import Theme from "../../components/Theme.astro";
 import ThemeSwitch from "../../components/ThemeSwitch.astro";
 import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
 import { icons } from "../../lib/icons.ts";
-import { groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
+import { aboutPage, groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -193,6 +195,7 @@ const jsonLd = [
     <meta name="twitter:card" content="summary_large_image" />
     <Theme />
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
+    <PwaHead lang={lang} />
     <link rel="preload" href={`/calendar/fonts/patro-display-${en ? "latin" : "deva"}.woff2`} as="font" type="font/woff2" crossorigin />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
@@ -275,12 +278,14 @@ const jsonLd = [
       </div>
     </main>
     <footer class="page">
+      <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>
       <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>
       <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
       <a href={kharchapana.href}>{kharchapana.name}</a>
       <a href={wishparcel.href}>{wishparcel.name}</a>
       <a href={landscapes.href}>{landscapes.name}</a>
     </footer>
+    <AppBar lang={lang} active="tools" />
     <script is:inline type="application/json" id="near" data-lang={lang} data-none={t.none} set:html={JSON.stringify(near)} />
     <script>
       import "../../scripts/home.ts";

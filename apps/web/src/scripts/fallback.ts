@@ -3,7 +3,9 @@
  * pre-rendered window is rendered here from range.json: both dates and the
  * weekday. There is no festival data for those years, so no tithi. An unpadded
  * month or day path is sent to its canonical URL. Anything else stays
- * "not found".
+ * "not found". Offline, the service worker answers any page it has not saved
+ * with this one (.arch/0022): a day is rendered as above, and any other
+ * page says it is offline.
  */
 import {
   bsPath,
@@ -19,13 +21,29 @@ import {
 } from "@patro/core";
 import { BASE, dictionary } from "../lib/i18n";
 
+// The service worker answers a page never saved with this one when offline,
+// marked data-offline (.arch/0022): say so, rather than "not found".
+const offline = !navigator.onLine || document.documentElement.hasAttribute("data-offline");
+if (offline) {
+  const t = dictionary[document.documentElement.lang === "en" ? "en" : "ne"];
+  const title = document.querySelector<HTMLElement>('[data-field="title"]');
+  const body = document.querySelector<HTMLElement>('[data-field="body"]');
+  if (title && body) {
+    title.textContent = t.offlineTitle;
+    body.textContent = t.offlineBody;
+  }
+  // Its pictures are not saved for offline use.
+  const yeti = document.querySelector<HTMLElement>("[data-yeti]");
+  if (yeti) yeti.hidden = true;
+}
+
 const match = /^\/calendar(\/en)?\/(\d{4})\/(\d{1,2})(?:\/(\d{1,2}))?\/?$/.exec(location.pathname);
 if (match) {
   // The mascot is for pages that do not exist, not for a day rendered here.
   const yeti = document.querySelector<HTMLElement>("[data-yeti]")!;
   yeti.hidden = true;
   void render(match).finally(() => {
-    yeti.hidden = !document.querySelector<HTMLElement>('[data-field="details"]')!.hidden;
+    yeti.hidden = offline || !document.querySelector<HTMLElement>('[data-field="details"]')!.hidden;
   });
 }
 
@@ -49,11 +67,13 @@ async function render([, en, y, m, d]: RegExpExecArray): Promise<void> {
   const bs = { year, month, day };
   const from = Number(root.dataset.dayFrom);
   const to = Number(root.dataset.dayTo);
-  if (year >= from && year <= to) {
+  if (year >= from && year <= to && (m.length === 1 || d.length === 1)) {
     // A pre-rendered day reached by an unpadded link.
-    if (m.length === 1 || d.length === 1) location.replace(pagePrefix + bsPath(bs));
+    location.replace(pagePrefix + bsPath(bs));
     return;
   }
+  // Otherwise a day outside the pre-rendered window, or, offline, one the
+  // service worker has not saved (.arch/0022): rendered here.
 
   const lang: Locale = en ? "en" : "ne";
   const t = dictionary[lang];

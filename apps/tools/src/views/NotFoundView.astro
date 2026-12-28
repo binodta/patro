@@ -1,5 +1,5 @@
 ---
-/** 404 for every path outside the calendar, in both languages. */
+/** 404 for every path outside the calendar, in both languages; offline, the page for one never saved. */
 import Yeti from "../../../../brand/mascot/Yeti.astro";
 import Base from "../layouts/Base.astro";
 ---
@@ -8,12 +8,25 @@ import Base from "../layouts/Base.astro";
   <div class="lost">
     <Yeti lang="ne" />
     <div>
-      <h1>404</h1>
-      <p>यो पेज भेटिएन। <span lang="en">This page was not found.</span></p>
+      <h1 data-lost-title>404</h1>
+      <p data-lost-body>यो पेज भेटिएन। <span lang="en">This page was not found.</span></p>
       <p><a href="/">400bc.com</a> · <a href="/calendar">नेपाली पात्रो</a></p>
     </div>
   </div>
 </Base>
+
+<script is:inline>
+  // Offline, the service worker answers a page never saved with this one
+  // (.arch/0022): say so, rather than "not found".
+  if (!navigator.onLine || document.documentElement.hasAttribute("data-offline")) {
+    document.querySelector("[data-lost-title]").textContent = "इन्टरनेट छैन · You're offline";
+    document.querySelector("[data-lost-body]").textContent =
+      "यो पेज अहिलेसम्म यो उपकरणमा सेभ भएको छैन। This page isn't saved on this device yet.";
+    // Its pictures are not saved for offline use.
+    var yeti = document.querySelector("[data-yeti]");
+    if (yeti) yeti.hidden = true;
+  }
+</script>
 
 <style>
   .lost {

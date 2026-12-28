@@ -1,0 +1,22 @@
+---
+/**
+ * The installed app's links (.arch/0022), in every page's <head> on both
+ * sites: the manifest in the page's language, the home-screen icon for iOS,
+ * and the service worker (/sw.js, pwa/build.mjs), registered after the page
+ * has loaded so it never competes with the page for the network.
+ */
+interface Props {
+  lang: "ne" | "en";
+}
+const { lang } = Astro.props;
+---
+
+<link rel="manifest" href={lang === "en" ? "/manifest-en.webmanifest" : "/manifest.webmanifest"} />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content={lang === "en" ? "Patro" : "पात्रो"} />
+<script is:inline>
+  if ("serviceWorker" in navigator)
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+</script>

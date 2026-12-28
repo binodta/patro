@@ -12,8 +12,10 @@ import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
+import AppBar from "../../../../pwa/AppBar.astro";
+import PwaHead from "../../../../pwa/PwaHead.astro";
 import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
-import { groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
+import { aboutPage, groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -30,7 +32,7 @@ interface Props {
 
 const { lang, tool, path = "/", langs = ["ne", "en"], title, description, jsonLd = [], noindex = false } = Astro.props;
 const c = common[lang];
-const related = tool && tool !== privacyPage ? tools.filter((t) => t.group === tool.group && t !== tool) : [];
+const related = tool && tool !== privacyPage && tool !== aboutPage ? tools.filter((t) => t.group === tool.group && t !== tool) : [];
 const also = tool ? (relatedSlugs[tool.slug] ?? []).map((s) => tools.find((t) => t.slug === s) as Tool) : [];
 const other: Locale = lang === "en" ? "ne" : "en";
 const nePath = tool ? href(tool.slug, "ne", path) : "/";
@@ -69,6 +71,7 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
     <meta name="twitter:card" content="summary_large_image" />
     <Theme />
     <link rel="icon" href="/calendar/favicon.svg" type="image/svg+xml" />
+    <PwaHead lang={lang} />
     {!noindex && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
   </head>
   <body style={hue === undefined ? undefined : `--h:${hue}`}>
@@ -129,9 +132,11 @@ const og = `${SITE}/${tool && tools.includes(tool) ? tool.slug : "land"}/og-${la
           </a>
         ))}
         {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
+        {tool !== aboutPage && <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>}
         {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
       </nav>
     </footer>
+    <AppBar lang={lang} active={tool === aboutPage ? "about" : "tools"} />
   </body>
 </html>
 

@@ -1,0 +1,180 @@
+---
+/**
+ * /about: what 400bc.com is, how to install it as an app, and saving it for
+ * offline use (.arch/0022). The installed app's About tab (pwa/AppBar.astro).
+ * "Save for offline" asks the service worker (pwa/sw.js) to keep every
+ * tool's page and this year's months in this language; it fetches only
+ * 400bc.com's own pages.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { formatBSDate, todayBS, type RangeFile } from "@patro/core";
+import Base from "../../layouts/Base.astro";
+import { calendarHref, href, type Locale } from "../../lib/site.ts";
+import { aboutPage, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const range = JSON.parse(readFileSync(join(process.cwd(), "../../data/range.json"), "utf8")) as RangeFile;
+const day = todayBS(range, new Date());
+if (!day) throw new Error("today is outside data/range.json");
+const built = formatBSDate(range, day, lang);
+const PLAY = "https://play.google.com/apps/testing/com.binodta.patro";
+const ISSUES = "https://github.com/binodta/patro/issues";
+
+// What "save for offline" keeps: every tool, this BS year's months, and the
+// calendar's and site's own pages, in this language.
+const months = Array.from({ length: 12 }, (_, i) => calendarHref(lang, `/${day.year}/${String(i + 1).padStart(2, "0")}`));
+const save = [
+  calendarHref(lang),
+  calendarHref(lang, "/converter"),
+  calendarHref(lang, "/festivals"),
+  calendarHref(lang, "/age"),
+  ...(existsSync(join(process.cwd(), `../../data/events/${day.year}.json`)) ? [calendarHref(lang, `/${day.year}/holidays`)] : []),
+  ...months,
+  ...tools.map((t) => href(t.slug, lang)),
+  href(privacyPage.slug, lang),
+];
+
+const t = en
+  ? {
+      title: "About 400bc.com: install the Nepali calendar app | 400bc.com",
+      description: "About 400bc.com: the Nepali calendar and everyday tools for Nepal. Install it as an app on Android or iPhone, and use it offline.",
+      h1: "About",
+      intro: "400bc.com is the Nepali calendar (Bikram Sambat) and everyday tools for Nepal, in Nepali and English, on one fast site.",
+      installTitle: "Install it as an app",
+      installed: "You are using the installed app. It opens from your home screen, without the browser's address bar.",
+      installButton: "Install the app",
+      android: "Android (Chrome): open the browser menu ⋮ and choose Install app, or Add to Home screen.",
+      iphone: "iPhone and iPad (Safari): tap Share, then Add to Home Screen.",
+      desktop: "Computer (Chrome or Edge): click the install icon at the end of the address bar.",
+      offlineTitle: "Without internet",
+      offline: "Once opened, the calendar, the date converter, the festivals and every page you have visited open without internet. A calendar page from an earlier day corrects itself to today. Live prices, exchange rates and disaster alerts need the internet.",
+      saveButton: "Save all tools for offline use",
+      saving: "Saving",
+      saved: "Saved for offline use.",
+      saveFailed: "pages could not be saved. Try again when you are online.",
+      appTitle: "Android app",
+      app: "The Android app adds a home-screen widget, and today's date in the notification bar.",
+      appLink: "Join the test on Google Play",
+      moreTitle: "More",
+      privacy: "Privacy",
+      widgets: "Widgets for your website",
+      report: "Report a mistake or suggest a tool",
+      updated: `Updated ${built}.`,
+    }
+  : {
+      title: "400bc.com बारेमा: नेपाली पात्रो एप इन्स्टल गर्नुहोस् | 400bc.com",
+      description: "400bc.com बारेमा: नेपाली पात्रो र नेपालका लागि दैनिक औजार। एन्ड्रोइड वा आइफोनमा एपझैँ इन्स्टल गर्नुहोस्, इन्टरनेट नभए पनि चलाउनुहोस्।",
+      h1: "बारेमा",
+      intro: "400bc.com नेपाली पात्रो (विक्रम संवत्) र नेपालका लागि दैनिक औजार हो, नेपाली र अङ्ग्रेजीमा, एउटै छिटो साइटमा।",
+      installTitle: "एपझैँ इन्स्टल गर्नुहोस्",
+      installed: "तपाईं इन्स्टल गरिएको एप चलाउँदै हुनुहुन्छ। यो होम स्क्रिनबाट ब्राउजरको ठेगाना पट्टीबिना खुल्छ।",
+      installButton: "एप इन्स्टल गर्नुहोस्",
+      android: "एन्ड्रोइड (Chrome): ब्राउजरको मेनु ⋮ खोलेर Install app वा Add to Home screen छान्नुहोस्।",
+      iphone: "आइफोन र आइप्याड (Safari): Share थिचेर Add to Home Screen छान्नुहोस्।",
+      desktop: "कम्प्युटर (Chrome वा Edge): ठेगाना पट्टीको अन्तिममा रहेको इन्स्टल चिह्न थिच्नुहोस्।",
+      offlineTitle: "इन्टरनेटबिना",
+      offline: "एक पटक खोलेपछि पात्रो, मिति रूपान्तरण, चाडपर्व र तपाईंले हेरेका सबै पेज इन्टरनेटबिना खुल्छन्। अघिल्लो दिनको पात्रो पेज आफैँ आजको मितिमा मिल्छ। सुनको भाउ, विदेशी मुद्रा दर र विपद् सूचनालाई इन्टरनेट चाहिन्छ।",
+      saveButton: "सबै औजार इन्टरनेटबिना चलाउन सेभ गर्नुहोस्",
+      saving: "सेभ हुँदै",
+      saved: "इन्टरनेटबिना चलाउन सेभ भयो।",
+      saveFailed: "पेज सेभ हुन सकेनन्। इन्टरनेट हुँदा फेरि प्रयास गर्नुहोस्।",
+      appTitle: "एन्ड्रोइड एप",
+      app: "एन्ड्रोइड एपमा होम स्क्रिन विजेट, र सूचना पट्टीमा आजको मिति पनि छ।",
+      appLink: "Google Play मा परीक्षणमा सामेल हुनुहोस्",
+      moreTitle: "अरू",
+      privacy: "गोपनीयता",
+      widgets: "वेबसाइटका लागि विजेट",
+      report: "गल्ती देखाउनुहोस् वा नयाँ औजार सुझाउनुहोस्",
+      updated: `${built} मा अद्यावधिक।`,
+    };
+---
+
+<Base lang={lang} tool={aboutPage} title={t.title} description={t.description}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+
+  <section data-install>
+    <h2>{t.installTitle}</h2>
+    <p data-installed hidden>{t.installed}</p>
+    <div data-how>
+      <p><button type="button" class="action" data-install-button hidden>{t.installButton}</button></p>
+      <ul>
+        <li>{t.android}</li>
+        <li>{t.iphone}</li>
+        <li>{t.desktop}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>{t.offlineTitle}</h2>
+    <p>{t.offline}</p>
+    <p>
+      <button
+        type="button"
+        class="action"
+        data-save={JSON.stringify(save)}
+        data-saving={t.saving}
+        data-saved={t.saved}
+        data-failed={t.saveFailed}
+        hidden>{t.saveButton}</button
+      >
+    </p>
+    <p class="status" role="status" data-save-status></p>
+  </section>
+
+  <section>
+    <h2>{t.appTitle}</h2>
+    <p>{t.app} <a href={PLAY}>{t.appLink}</a></p>
+  </section>
+
+  <section>
+    <h2>{t.moreTitle}</h2>
+    <ul>
+      <li><a href={href(privacyPage.slug, lang)}>{t.privacy}</a></li>
+      <li><a href={href(widgetsPage.slug, lang)}>{t.widgets}</a></li>
+      <li><a href={ISSUES}>{t.report}</a></li>
+    </ul>
+    <p class="muted">{t.updated}</p>
+  </section>
+</Base>
+
+<script>
+  import "./about.ts";
+</script>
+
+<style>
+  p,
+  ul {
+    max-width: 40rem;
+  }
+  li + li {
+    margin-top: 0.4rem;
+  }
+  .action {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--paper);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action[hidden] {
+    display: none;
+  }
+  .action:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .muted {
+    color: var(--muted);
+  }
+</style>

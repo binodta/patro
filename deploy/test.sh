@@ -50,6 +50,12 @@ check /calendar/festivals   200 "$html" "text/html"
 check /calendar/2099/01/01  404 "$html" "text/html" 'lang="ne"'
 check /calendar/en/nope     404 "$html" "text/html" 'lang="en"'
 check /calendar/data/manifest.json 200 "$hour" "application/json"
+# The installed app (.arch/0022): its worker is never cached; its manifests.
+check /sw.js                200 "no-cache" "application/javascript" "const PRECACHE"
+check /manifest.webmanifest 200 "$html" "application/manifest+json" '"start_url": "/calendar"'
+check /manifest-en.webmanifest 200 "$html" "application/manifest+json" '"start_url": "/calendar/en"'
+check /about                200 "$html" "text/html" 'lang="ne"'
+check /about/en             200 "$html" "text/html" "data-save"
 check /calendar/data/range.json    200 "$hour" "application/json"
 check /calendar/festivals.ics      200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
 check /calendar/holidays.ics       200 "$hour" "text/calendar; charset=utf-8" "BEGIN:VCALENDAR"
@@ -131,13 +137,13 @@ redirect /patro             301 /calendar
 redirect /patro/2083/09     301 /calendar/2083/09
 # The earlier site's addresses, still in search engines (.arch/0006).
 redirect /ne                301 /
-redirect /ne/about          301 /
+redirect /ne/about          301 /about
 redirect /ne/status         301 /
 redirect /ne/crawler        301 /
 redirect "/ne/search?q=x"   301 /
 redirect /ne/privacy        301 /privacy
 redirect /en/privacy        301 /privacy/en
-redirect /en/about          301 /en
+redirect /en/about          301 /about/en
 redirect /en/status         301 /en
 redirect /en/crawler        301 /en
 redirect "/en/search?q=x"   301 /en
