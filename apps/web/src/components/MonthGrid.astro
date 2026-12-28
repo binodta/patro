@@ -5,11 +5,13 @@
  *
  * Saturdays and holidays are red, as on a printed patro, and each red day
  * also says why in words for screen readers. A day with a festival carries its
- * text in the cell (clamped) and in full on its own page.
+ * text in the cell (clamped), in full on its own page, and in the month's
+ * list under the grid (MonthFestivals), which is where a phone shows it.
  */
 import { isRedDay, adMonthName, numeral, redWeekdays, weekdayName, type Locale, type MonthInfo } from "@patro/core";
 import { DAY_PAGES, dayView, eventsFor, pad2 } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
+import MonthFestivals from "./MonthFestivals.astro";
 
 interface Props {
   info: MonthInfo;
@@ -75,6 +77,7 @@ const redHeads = redWeekdays(info, eventsFor(info.year));
     {Array.from({ length: trailing }, () => <li class="blank" aria-hidden="true" />)}
   </ol>
 </section>
+<MonthFestivals info={info} lang={lang} selectedDay={selectedDay} />
 
 <style>
   .grid {
