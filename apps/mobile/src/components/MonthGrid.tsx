@@ -43,6 +43,8 @@ interface Props {
   onNext: (() => void) | null;
   /** Back to today, or null when today is already the day and month shown. */
   onToday: (() => void) | null;
+  /** AD days with the reader's own events (.arch/0024), marked under the numbers. */
+  mine?: Set<string>;
 }
 
 const same = (a: BSDate, b: BSDate) => a.year === b.year && a.month === b.month && a.day === b.day;
@@ -54,7 +56,7 @@ const SHIFT = 36;
 const OUT_MS = 110;
 const IN_MS = 220;
 
-export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNext, onToday }: Props) {
+export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNext, onToday, mine }: Props) {
   const p = usePalette();
   const t = dictionary[lang];
   const reduce = useReduceMotion();
@@ -84,7 +86,7 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
         style={({ pressed }) => [styles.cell, { borderColor: p.rule }, (isSelected || pressed) && { backgroundColor: p.rule }]}
         accessibilityRole="button"
         accessibilityState={{ selected: isSelected }}
-        accessibilityLabel={`${numeral(date.day, lang)}, ${weekdayName(weekday, lang)}${red ? `, ${t.redDay}` : ""}${event.festival ? `, ${event.festival}` : ""}`}
+        accessibilityLabel={`${numeral(date.day, lang)}, ${weekdayName(weekday, lang)}${red ? `, ${t.redDay}` : ""}${event.festival ? `, ${event.festival}` : ""}${mine?.has(ad) ? (lang === "en" ? ", your event" : ", तपाईंको कार्यक्रम") : ""}`}
       >
         <Text style={[styles.bs, { color: red ? p.sindoor : p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
           {numeral(date.day, lang)}
@@ -93,6 +95,7 @@ export function MonthGrid({ info, lang, today, selected, onSelect, onPrev, onNex
           {adLabel}
         </Text>
         {event.festival ? <View style={[styles.dot, { backgroundColor: red ? p.sindoor : p.muted }]} /> : null}
+        {mine?.has(ad) ? <View style={[styles.mine, { backgroundColor: p.ink }]} /> : null}
         {/* Today's ring is drawn over the cell, as the web's inset shadow: a
             thicker border would push this cell's numbers out of line. */}
         {isToday ? <View pointerEvents="none" style={[styles.ring, { borderColor: p.ink }]} /> : null}
@@ -287,4 +290,5 @@ const styles = StyleSheet.create({
   ad: { fontSize: 10, marginTop: 1 },
   ring: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, borderWidth: 2 },
   dot: { position: "absolute", right: 5, bottom: 5, width: 5, height: 5, borderRadius: 3 },
+  mine: { position: "absolute", left: 4, bottom: 4, width: 12, height: 3, borderRadius: 2 },
 });

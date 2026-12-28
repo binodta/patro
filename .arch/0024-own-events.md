@@ -17,7 +17,7 @@ same events.
 ## What it is
 
 - `/ics` (and `/ics/en`) in `apps/tools`: type a BS date ("2083/09/15",
-  "15 Poush 2083", "पुष १५", in either script; `lib/ics/bsinput.ts`) or pick
+  "15 Poush 2083", "पुष १५", in either script; `@patro/core`'s `typed.ts`) or pick
   it from a small BS month, with the AD day shown. An event is all day by
   default, or timed (Nepal time), one day or several (leave), and can repeat
   every year on its BS date: that is written as one event per year, each on
@@ -88,6 +88,27 @@ Checked on 2026-12-28 against Google Calendar's import help (files up to
 an import is a copy that never refreshes), Chromium's list of shareable file
 types (no `.ics`), and Python's `icalendar` parser, which reads the output
 back as written. Not checked on a real phone yet.
+
+## The Android app
+
+The same events, in `<document>/patro/events.json` (the web's format), on the
+Today tab: marks on the grid, and under the month's festivals a large Speak
+an event button, Add, the month's events (tap to change), Share and the leave
+counter (`src/components/MyEvents.tsx`, `src/events.ts`).
+
+- Speaking uses Android's own speech input (`RecognizerIntent`, through
+  `modules/patro-widget`): no microphone permission, and the app gets only
+  the words, which `findTypedBS` reads a date from. The reader checks the
+  form before Save.
+- Reminders, when the reader turns one on (on by default for a new event):
+  a notification at 08:00 Nepal time the day before. The widget's receiver
+  reads events.json after the app's RELOAD broadcast and on boot, clock and
+  time-zone changes, and sets one inexact alarm for the next morning with a
+  reminder (`Reminders.kt`). The permission to notify is asked only then.
+- An .ics opened with the app (Files, Gmail, WhatsApp: "Open with") is read
+  from its content:// address and added after the reader says so.
+- Share sends the 400bc.com link with the events after the #: the app keeps
+  no file-sharing library, and the colleague gets the .ics file on the site.
 
 ## Not done
 

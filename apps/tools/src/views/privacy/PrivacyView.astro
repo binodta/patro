@@ -31,7 +31,7 @@ const t =
             "The website keeps four things in your browser's storage: the light or dark theme, if you change it, which other calendar you chose to see beside the date, the practice questions you got wrong, so you can try them again, and the events you add or import in the calendar events tool, which the calendar on the same device also shows.",
             "A file shared to the installed app from another app is kept on your device until the calendar events tool opens it.",
             "So that the site opens without internet, your browser also keeps copies of its pages, scripts and calendar data: the main pages when you first visit, each page you open, and every tool's page if you press Save for offline use on the About page. They are fetched from 400bc.com like any page, and are replaced when the site changes.",
-            "The app keeps your language, the light or dark theme if you change it, whether you turned on the date in the notification bar, which other calendar you chose to see, and the latest calendar data on your phone.",
+            "The app keeps your language, the light or dark theme if you change it, whether you turned on the date in the notification bar, which other calendar you chose to see, the events you add or open in it, your leave days if you set them, and the latest calendar data on your phone.",
             "We cannot see any of this. Clear the site's data in your browser, or uninstall the app, to remove it.",
           ]],
           ["What our servers see", [
@@ -54,7 +54,8 @@ const t =
           ]],
           ["What the app may do on your phone", [
             "It uses the internet for calendar updates, and an alarm and starting after a reboot so the widget changes soon after midnight in Nepal.",
-            "If you turn on today's date in the notification bar, it asks to show notifications. That notification is made on your phone and sends nothing anywhere.",
+            "If you turn on today's date in the notification bar, or a reminder for one of your events, it asks to show notifications. Those notifications are made on your phone and send nothing anywhere.",
+            "If you tap Speak an event, the phone's own speech input (usually Google's) listens and gives the app only the words. The app itself does not ask for the microphone.",
             "It does not ask for your location, contacts, camera, microphone or files.",
           ]],
           ["Children", ["The site and the app are for everyone and do not knowingly collect personal information from children, or from anyone else, beyond the server log above."]],
@@ -79,7 +80,7 @@ const t =
             "वेबसाइटले ब्राउजरमा चार कुरा राख्छ: तपाईंले बदलेको उज्यालो वा गाढा रङ, मितिसँगै हेर्न छानेको अरू पात्रो, अभ्यासमा नमिलेका प्रश्न, ताकि फेरि प्रयास गर्न सकियोस्, र कार्यक्रम क्यालेन्डरमा औजारमा थपेका वा ल्याएका कार्यक्रम, जुन त्यही उपकरणको पात्रोमा पनि देखिन्छन्।",
             "अर्को एपबाट इन्स्टल गरिएको एपमा सेयर गरेको फाइल कार्यक्रम क्यालेन्डरमा औजारले नखोलेसम्म तपाईंकै उपकरणमा रहन्छ।",
             "इन्टरनेटबिना खुलोस् भनेर ब्राउजरले साइटका पेज, स्क्रिप्ट र पात्रोको डेटाको प्रति पनि राख्छ: पहिलो पटक आउँदा मुख्य पेज, तपाईंले खोलेका हरेक पेज, र बारेमा पेजमा सेभ थिच्नुभयो भने सबै औजारका पेज। ती अरू पेजजस्तै 400bc.com बाटै आउँछन्, र साइट बदलिँदा नयाँले बदलिन्छन्।",
-            "एपले तपाईंको भाषा, तपाईंले बदलेको उज्यालो वा गाढा रङ, सूचना पट्टीमा मिति देखाउने कि नदेखाउने, तपाईंले छानेको अरू पात्रो, र पात्रोको पछिल्लो डेटा फोनमा राख्छ।",
+            "एपले तपाईंको भाषा, तपाईंले बदलेको उज्यालो वा गाढा रङ, सूचना पट्टीमा मिति देखाउने कि नदेखाउने, तपाईंले छानेको अरू पात्रो, तपाईंले थपेका वा खोलेका कार्यक्रम, राख्नुभएको वार्षिक छुट्टी, र पात्रोको पछिल्लो डेटा फोनमा राख्छ।",
             "यी हामी देख्न सक्दैनौँ। हटाउन ब्राउजरबाट यो साइटको डेटा मेटाउनुहोस्, वा एप हटाउनुहोस्।",
           ]],
           ["हाम्रो सर्भरले के देख्छ", [
@@ -102,7 +103,8 @@ const t =
           ]],
           ["एपले फोनमा के गर्न सक्छ", [
             "पात्रो अद्यावधिक गर्न इन्टरनेट, र नेपालको मध्यरातपछि विजेट बदल्न अलार्म तथा फोन खुलेपछि सुरु हुने अनुमति प्रयोग गर्छ।",
-            "सूचना पट्टीमा आजको मिति खोल्नुभयो भने सूचना देखाउने अनुमति माग्छ। त्यो सूचना तपाईंकै फोनमा बन्छ, कतै केही पठाउँदैन।",
+            "सूचना पट्टीमा आजको मिति वा आफ्नो कार्यक्रमको सम्झना खोल्नुभयो भने सूचना देखाउने अनुमति माग्छ। ती सूचना तपाईंकै फोनमा बन्छन्, कतै केही पठाउँदैनन्।",
+            "बोलेर थप्नुहोस् थिच्दा फोनको आफ्नै बोली सेवाले (प्रायः Google को) सुन्छ र एपलाई अक्षर मात्र दिन्छ। एपले आफैँ माइकको अनुमति माग्दैन।",
             "यसले स्थान, सम्पर्क, क्यामेरा, माइक वा फाइलको अनुमति माग्दैन।",
           ]],
           ["बालबालिका", ["साइट र एप सबैका लागि हुन्। माथिको सर्भर लगबाहेक बालबालिका वा अरू कसैको व्यक्तिगत विवरण जानाजान लिइँदैन।"]],

@@ -17,6 +17,8 @@ export interface MyEvent extends IcsEvent {
   imported?: boolean;
   /** Leave the reader takes: counted against their yearly leave days. */
   leave?: boolean;
+  /** A reminder the day before, at 8 in the morning Nepal time (the Android app). */
+  remind?: boolean;
 }
 
 interface Stored {
@@ -45,6 +47,7 @@ export function cleanEvents(list: unknown): MyEvent[] {
     if (typeof o.series === "string" && o.series) ev.series = o.series.slice(0, 100);
     if (o.imported === true) ev.imported = true;
     if (o.leave === true) ev.leave = true;
+    if (o.remind === true) ev.remind = true;
     out.push(ev);
     if (out.length >= MY_EVENTS_MAX) break;
   }

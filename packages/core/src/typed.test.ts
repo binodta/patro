@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findTypedBS, monthFromWord, parseTypedBS } from "./bsinput.ts";
+import { findTypedBS, monthFromWord, parseTypedBS } from "./typed";
 
 const names = [
   ["बैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कार्तिक", "मंसिर", "पुष", "माघ", "फागुन", "चैत"],

@@ -6,6 +6,8 @@
 import {
   convertBSInput,
   eventFor,
+  findTypedBS,
+  parseTypedBS,
   isRedDay,
   LEAVE_KEY,
   leaveDaysUsed,
@@ -35,7 +37,7 @@ import {
   type MyEvent,
   type RangeFile,
 } from "@patro/core";
-import { findTypedBS, parseTypedBS } from "../../lib/ics/bsinput.ts";
+
 import type { strings } from "./strings.ts";
 
 type Locale = "ne" | "en";
