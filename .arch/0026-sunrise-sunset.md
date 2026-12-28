@@ -52,7 +52,10 @@ the kundali (`.arch/0011`), and feed nothing else.
 
 ## Cost (`npm run budget`, before → after)
 
-- Home page: JS 8.7 → 10.2 KB, first view 24.4 → 26.4 KB.
+Measured on 2026-12-28 against main at 91cc8a3, gzipped:
+
+- Home page: JS 8.9 → 10.4 KB, first view 25.0 → 27.0 KB.
 - A day page: JS 0 → 1.4 KB (the loader and the bundler's preload helper,
-  one file shared by every day page), first view 13.6 → 15.6 KB.
-- The festival pages share the helper: JS 7.5 → 8.5 KB.
+  one file shared by every day page), first view 14.1 → 16.0 KB.
+- The festival pages share the helper: JS 7.8 → 8.8 KB, first view
+  18.5 → 19.6 KB.
