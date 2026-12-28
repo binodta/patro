@@ -71,3 +71,28 @@ jobs:
           java-version: 17
       - name: test
         run: gradle -p apps/mobile/widget-test test --console=plain
+
+  android:
+    # The whole Android app, compiled: the Kotlin of the widget, the
+    # reminders and the local module (patro-widget) never builds anywhere
+    # else before a phone. Only x86_64, to keep the native build short.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - run: npm ci
+      - name: generate android/
+        working-directory: apps/mobile
+        run: npm run data && npx expo prebuild -p android --no-install
+      - name: build, unit tests and lint
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleDebug :app:testDebugUnitTest :app:lintDebug -PreactNativeArchitectures=x86_64 --console=plain
