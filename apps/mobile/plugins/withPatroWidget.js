@@ -193,6 +193,20 @@ const withReceiver = (config) =>
     // The date in the notification bar, only once the reader turns it on (.arch/0015).
     add("android.permission.POST_NOTIFICATIONS");
 
+    // A .ics file opened from another app (Files, Gmail) comes to the app
+    // (.arch/0024). Written here, not in app.json's intentFilters, whose
+    // filter carries a data-generated attribute that lint stops the build at.
+    const activity = AndroidConfig.Manifest.getMainActivityOrThrow(config.modResults);
+    const isIcs = (f) => (f.data ?? []).some((d) => d.$["android:mimeType"] === "text/calendar");
+    activity["intent-filter"] = [
+      ...(activity["intent-filter"] ?? []).filter((f) => !isIcs(f)),
+      {
+        action: [{ $: { "android:name": "android.intent.action.VIEW" } }],
+        category: [{ $: { "android:name": "android.intent.category.DEFAULT" } }],
+        data: ["content", "file"].map((scheme) => ({ $: { "android:scheme": scheme, "android:mimeType": "text/calendar" } })),
+      },
+    ];
+
     const application = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
     application.receiver = (application.receiver ?? []).filter((r) => !WIDGETS.some((w) => w.receiver === r.$["android:name"]));
     WIDGETS.forEach(({ receiver, label, info }, i) => {

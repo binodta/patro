@@ -109,7 +109,14 @@ object Reminders {
                 context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { open ->
                     builder.setContentIntent(PendingIntent.getActivity(context, 3, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
                 }
-                runCatching { manager.notify(FIRST_ID + (e.uid.hashCode() and 0xffff), builder.build()) }
+                // A permission taken back since areNotificationsEnabled only drops this one.
+                try {
+                    manager.notify(FIRST_ID + (e.uid.hashCode() and 0xffff), builder.build())
+                } catch (x: SecurityException) {
+                    continue
+                } catch (x: RuntimeException) {
+                    continue
+                }
             }
         }
         prefs(context).edit().putLong("posted", today).apply()

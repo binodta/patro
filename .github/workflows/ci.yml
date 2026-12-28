@@ -73,11 +73,12 @@ jobs:
         run: gradle -p apps/mobile/widget-test test --console=plain
 
   android:
-    # The whole Android app, widget included, compiled from a fresh prebuild,
-    # and the widget's unit tests in the app's own build: Kotlin and React
-    # Native code that no other job compiles.
+    # The whole Android app, widget included, built from a fresh prebuild,
+    # with the widget's unit tests in the app's own build and lint: Kotlin
+    # and React Native code that no other job compiles. Only x86_64, to keep
+    # the native build short.
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -88,10 +89,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
       - run: npm ci
-      - name: prebuild
+      - name: generate android/
         working-directory: apps/mobile
-        run: npx expo prebuild -p android --no-install
-      - name: compile and test
+        run: npm run data && npx expo prebuild -p android --no-install
+      - name: build, unit tests and lint
         working-directory: apps/mobile/android
-        run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --console=plain
+        run: >-
+          ./gradlew assembleDebug :app:testDebugUnitTest :app:lintDebug
+          -PreactNativeArchitectures=x86_64 --continue --console=plain
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
+      - name: lint's findings
+        if: failure()
+        run: cat apps/mobile/android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt || true

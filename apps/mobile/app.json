@@ -25,24 +25,6 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE"
-      ],
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "category": [
-            "DEFAULT"
-          ],
-          "data": [
-            {
-              "scheme": "content",
-              "mimeType": "text/calendar"
-            },
-            {
-              "scheme": "file",
-              "mimeType": "text/calendar"
-            }
-          ]
-        }
       ]
     },
     "web": {
