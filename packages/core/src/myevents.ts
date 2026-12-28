@@ -15,6 +15,8 @@ export interface MyEvent extends IcsEvent {
   series?: string;
   /** Whether it was imported from a file or a link, rather than typed here. */
   imported?: boolean;
+  /** Leave the reader takes: counted against their yearly leave days. */
+  leave?: boolean;
 }
 
 interface Stored {
@@ -42,6 +44,7 @@ export function cleanEvents(list: unknown): MyEvent[] {
     if (typeof o.location === "string" && o.location) ev.location = o.location.slice(0, 300);
     if (typeof o.series === "string" && o.series) ev.series = o.series.slice(0, 100);
     if (o.imported === true) ev.imported = true;
+    if (o.leave === true) ev.leave = true;
     out.push(ev);
     if (out.length >= MY_EVENTS_MAX) break;
   }
@@ -99,6 +102,37 @@ export function eventsByDay(events: MyEvent[], first: string, last: string): Map
     }
   }
   return out;
+}
+
+// ─── Leave ───
+export const LEAVE_KEY = "patro.leave";
+
+export interface LeaveSettings {
+  /** Leave days a year. */
+  days: number;
+  /** The BS month the leave year starts in: 1 (Baisakh) or 4 (Shrawan, the fiscal year). */
+  startMonth: number;
+}
+
+export function readLeave(raw: string | null): LeaveSettings | null {
+  try {
+    const o = JSON.parse(raw ?? "null") as Partial<LeaveSettings> | null;
+    if (!o || typeof o.days !== "number" || !(o.days > 0 && o.days <= 366)) return null;
+    return { days: Math.round(o.days * 2) / 2, startMonth: o.startMonth === 4 ? 4 : 1 };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Leave days taken from `first` to `last` (AD days, inclusive): each day of a
+ * leave event counts once, however many events cover it, unless `off` says it
+ * is a day off anyway (a Saturday or a public holiday), which no office counts.
+ */
+export function leaveDaysUsed(events: MyEvent[], first: string, last: string, off: (adDay: string) => boolean = () => false): number {
+  const days = new Set<string>();
+  for (const [day] of eventsByDay(events.filter((e) => e.leave), first, last)) if (!off(day)) days.add(day);
+  return days.size;
 }
 
 // ─── Share links ─────────────────────────────────────────────────────────

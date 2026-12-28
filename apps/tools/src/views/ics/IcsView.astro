@@ -62,8 +62,18 @@ const config = {
 
   <section class="panel" aria-labelledby="add-title">
     <h2 id="add-title">{t.addTitle}</h2>
+    <div class="voice" data-voice-box hidden>
+      <button class="button mic" type="button" data-voice aria-pressed="false" aria-describedby="ics-voice-hint">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" /></svg>
+        <span>{t.speak}</span>
+      </button>
+      <p class="hint" id="ics-voice-hint" data-voice-hint>{t.speakHint}</p>
+    </div>
     <form class="add" data-add novalidate>
-      <label class="field wide">{t.name}<input name="title" maxlength="200" autocomplete="off" placeholder={t.namePlaceholder} required /></label>
+      <div class="field wide">
+        <label for="ics-title">{t.name}</label>
+        <input id="ics-title" name="title" maxlength="200" autocomplete="off" placeholder={t.namePlaceholder} required />
+      </div>
       <div class="field date">
         <label for="ics-start">{t.date}</label>
         <div class="with-pick">
@@ -92,6 +102,7 @@ const config = {
         <label class="check"><input type="checkbox" name="multi" />{t.multi}</label>
         <label class="check"><input type="checkbox" name="timed" />{t.timed}</label>
         <label class="check"><input type="checkbox" name="yearly" />{t.yearly}</label>
+        <label class="check"><input type="checkbox" name="leave" />{t.isLeave}</label>
       </div>
       <div class="times wide" data-times hidden>
         <label class="field">{t.from}<input type="time" name="time" value="10:00" /></label>
@@ -100,7 +111,7 @@ const config = {
       </div>
       <label class="field wide">{t.note}<input name="description" maxlength="500" autocomplete="off" /></label>
       <p class="error wide" data-add-error role="alert" hidden></p>
-      <div class="wide"><button class="button" type="submit">{t.add}</button></div>
+      <div class="wide buttons"><button class="button" type="submit" data-submit>{t.add}</button><button class="button quiet" type="button" data-cancel hidden>{t.cancel}</button></div>
     </form>
   </section>
 
@@ -126,6 +137,13 @@ const config = {
         </label>
       )
     }
+    <div class="leave" data-leave>
+      <p class="leave-line" data-leave-line aria-live="polite"></p>
+      <div class="leave-set">
+        <label class="field">{t.leaveDays}<input type="number" min="0" max="366" step="0.5" inputmode="decimal" data-leave-days /></label>
+        <label class="field">{t.leaveYear}<select data-leave-start><option value="1">{t.fromBaisakh}</option><option value="4">{t.fromShrawan}</option></select></label>
+      </div>
+    </div>
     <div class="actions">
       <button class="button" type="button" data-share hidden>{t.share}</button>
       <button class="button" type="button" data-download>{t.download}</button>
@@ -331,6 +349,59 @@ const config = {
   }
   .danger {
     color: var(--sindoor);
+  }
+  .voice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+  }
+  .voice[hidden] {
+    display: none;
+  }
+  .mic {
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    padding-inline: 1.5rem 1.75rem;
+    font-size: 1.15rem;
+  }
+  .mic[aria-pressed="true"] {
+    background: var(--sindoor);
+  }
+  .voice .hint {
+    flex: 1 1 14rem;
+    margin: 0;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .events :global(.edit) {
+    grid-column: 3;
+  }
+  .events :global(li) {
+    grid-template-columns: 1fr auto auto;
+  }
+  .events :global(.leave-tag) {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .leave {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .leave-line {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+  }
+  .leave-set {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
   }
   .status {
     margin: 0.75rem 0 0;

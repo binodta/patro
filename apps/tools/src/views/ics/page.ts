@@ -5,6 +5,11 @@
  */
 import {
   convertBSInput,
+  eventFor,
+  isRedDay,
+  LEAVE_KEY,
+  leaveDaysUsed,
+  readLeave,
   formatADDate,
   formatBSDate,
   isProvisional,
@@ -30,7 +35,7 @@ import {
   type MyEvent,
   type RangeFile,
 } from "@patro/core";
-import { parseTypedBS } from "../../lib/ics/bsinput.ts";
+import { findTypedBS, parseTypedBS } from "../../lib/ics/bsinput.ts";
 import type { strings } from "./strings.ts";
 
 type Locale = "ne" | "en";
@@ -73,6 +78,8 @@ function start(c: Config) {
   let range: RangeFile | null = null;
   let events: MyEvent[] = load();
   let incoming: IcsEvent[] = [];
+  /** The event (or "every year" series) the form is changing, if any. */
+  let editing: { uid: string; series?: string } | null = null;
 
   function load(): MyEvent[] {
     try {
@@ -100,6 +107,7 @@ function start(c: Config) {
   });
 
   // ─── Dates ───
+  const ascii = (x: string) => x.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966));
   const today = () => (range ? todayBS(range) : null);
   const typed = (s: string): { bs: BSDate; ad: string } | "bad" | null => {
     if (!range || !s.trim()) return null;
@@ -205,6 +213,53 @@ function start(c: Config) {
     }
   });
 
+  // ─── Speaking an event (where the browser has speech recognition) ───
+  type Recognition = { lang: string; interimResults: boolean; maxAlternatives: number; start(): void; stop(): void; onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null };
+  const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+  const Speech = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  const voice = $<HTMLButtonElement>("[data-voice]");
+  const voiceHint = $("[data-voice-hint]");
+  if (Speech) {
+    $("[data-voice-box]").hidden = false;
+    let rec: Recognition | null = null;
+    let heard = false;
+    voice.addEventListener("click", () => {
+      if (rec) return rec.stop();
+      rec = new Speech();
+      rec.lang = lang === "ne" ? "ne-NP" : "en-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      heard = false;
+      rec.onresult = (e) => {
+        heard = true;
+        const text = (e.results[0]?.[0]?.transcript ?? "").trim();
+        const found = range ? findTypedBS(text, c.months, today()?.year) : null;
+        field("title").value = (found?.rest || text).slice(0, 200);
+        if (found) {
+          field("start").value = bsText(found.date);
+          hint("start");
+        }
+        voiceHint.textContent = `${t.heard} ${t.voiceNote}`;
+      };
+      rec.onerror = () => {
+        voiceHint.textContent = t.voiceFailed;
+      };
+      rec.onend = () => {
+        if (!heard && voiceHint.textContent === t.listening) voiceHint.textContent = t.voiceFailed;
+        voice.setAttribute("aria-pressed", "false");
+        rec = null;
+      };
+      voiceHint.textContent = t.listening;
+      voice.setAttribute("aria-pressed", "true");
+      try {
+        rec.start();
+      } catch {
+        voiceHint.textContent = t.voiceFailed;
+        rec = null;
+      }
+    });
+  }
+
   // ─── Adding ───
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`) + "@400bc.com";
   form.addEventListener("submit", (e) => {
@@ -239,6 +294,7 @@ function start(c: Config) {
     }
     const note = field("description").value.trim();
     if (note) base.description = note;
+    if (field("leave").checked) base.leave = true;
     const made: MyEvent[] = [];
     if (field("yearly").checked) {
       const series = uid();
@@ -257,10 +313,13 @@ function start(c: Config) {
       if (isProvisional(range, s.bs.year)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
       made.push(ev);
     }
+    const was = editing;
+    if (was) events = events.filter((x) => (was.series ? x.series !== was.series : x.uid !== was.uid));
     events = mergeEvents(events, made).events;
     if (!save()) return;
     render();
-    say(one(t.added, made.length));
+    say(was ? t.saved : one(t.added, made.length));
+    stopEditing();
     form.reset();
     endField.hidden = true;
     times.hidden = true;
@@ -268,6 +327,51 @@ function start(c: Config) {
     hint("end");
     field("title").focus();
   });
+
+  const submitBtn = $<HTMLButtonElement>("[data-submit]");
+  const addLabel = submitBtn.textContent ?? "";
+  const cancelBtn = $<HTMLButtonElement>("[data-cancel]");
+  function stopEditing() {
+    editing = null;
+    submitBtn.textContent = addLabel;
+    cancelBtn.hidden = true;
+  }
+  cancelBtn.addEventListener("click", () => {
+    stopEditing();
+    form.reset();
+    endField.hidden = true;
+    times.hidden = true;
+    hint("start");
+    hint("end");
+  });
+  function edit(key: string) {
+    if (!range) return;
+    const series = key.startsWith("series:") ? key.slice(7) : undefined;
+    const e = series ? events.find((x) => x.series === series) : events.find((x) => x.uid === key);
+    if (!e) return;
+    editing = { uid: e.uid, series };
+    const sb = toBS(range, e.start);
+    const eb = toBS(range, e.end);
+    field("title").value = e.title;
+    field("start").value = sb ? bsText(sb) : "";
+    const multi = e.end !== e.start;
+    field("multi").checked = multi;
+    endField.hidden = !multi;
+    field("end").value = multi && eb ? bsText(eb) : "";
+    field("timed").checked = !!e.time;
+    times.hidden = !e.time;
+    if (e.time) field("time").value = e.time;
+    if (e.endTime) field("endTime").value = e.endTime;
+    field("yearly").checked = !!series;
+    field("leave").checked = !!e.leave;
+    field("description").value = (e.description ?? "").replace("\n" + t.provisional, "").replace(t.provisional, "");
+    hint("start");
+    hint("end");
+    submitBtn.textContent = t.save;
+    cancelBtn.hidden = false;
+    form.scrollIntoView({ block: "start" });
+    field("title").focus();
+  }
 
   // ─── The list ───
   const when = (e: IcsEvent) => {
@@ -287,11 +391,24 @@ function start(c: Config) {
     const what = document.createElement("span");
     what.className = "what";
     what.textContent = e.title;
+    if ((e as MyEvent).leave) {
+      const tag = document.createElement("span");
+      tag.className = "leave-tag";
+      tag.textContent = ` · ${t.leaveTag}`;
+      what.append(tag);
+    }
     const at = document.createElement("span");
     at.className = "when";
     at.textContent = when(e) + extra;
     li.append(what, at);
     if (removable) {
+      const ed = document.createElement("button");
+      ed.type = "button";
+      ed.className = "remove edit";
+      ed.dataset.edit = key;
+      ed.textContent = t.edit;
+      ed.setAttribute("aria-label", `${t.edit}: ${e.title}`);
+      li.append(ed);
       const x = document.createElement("button");
       x.type = "button";
       x.className = "remove";
@@ -316,8 +433,73 @@ function start(c: Config) {
     $("[data-empty]").hidden = events.length > 0;
     $("[data-count]").textContent = events.length ? `(${numeral(seen.size + events.filter((e) => !e.series).length, lang)})` : "";
     $("[data-clear]").hidden = events.length === 0;
+    void showLeave();
+  }
+
+  // ─── Leave counter ───
+  const leaveDaysEl = $<HTMLInputElement>("[data-leave-days]");
+  const leaveStartEl = $<HTMLSelectElement>("[data-leave-start]");
+  const loadLeave = () => {
+    try {
+      return readLeave(localStorage.getItem(LEAVE_KEY));
+    } catch {
+      return null;
+    }
+  };
+  const settings = loadLeave();
+  if (settings) {
+    leaveDaysEl.value = String(settings.days);
+    leaveStartEl.value = String(settings.startMonth);
+  }
+  const saveLeave = () => {
+    const days = Number(ascii(leaveDaysEl.value));
+    try {
+      if (days > 0) localStorage.setItem(LEAVE_KEY, JSON.stringify({ days, startMonth: Number(leaveStartEl.value) }));
+      else localStorage.removeItem(LEAVE_KEY);
+    } catch {
+      say(t.storage);
+    }
+    void showLeave();
+  };
+  leaveDaysEl.addEventListener("change", saveLeave);
+  leaveStartEl.addEventListener("change", saveLeave);
+  const eventsFiles = new Map<number, Promise<EventsFile | undefined>>();
+  const eventsOf = (year: number) => {
+    if (!eventsFiles.has(year)) eventsFiles.set(year, fetch(`/calendar/data/events/${year}.json`).then((r) => (r.ok ? (r.json() as Promise<EventsFile>) : undefined)).catch(() => undefined));
+    return eventsFiles.get(year)!;
+  };
+  async function showLeave() {
+    const line = $("[data-leave-line]");
+    const now = today();
+    if (!range || !now) return;
+    const s = loadLeave();
+    const startMonth = s?.startMonth ?? 1;
+    const y0 = now.month >= startMonth ? now.year : now.year - 1;
+    const from = toAD(range, { year: y0, month: startMonth, day: 1 });
+    const nextStart = toAD(range, { year: y0 + 1, month: startMonth, day: 1 });
+    if (!from || !nextStart) return;
+    const to = new Date(Date.parse(nextStart) - 86_400_000).toISOString().slice(0, 10);
+    const hasLeave = events.some((e) => e.leave);
+    if (!hasLeave && !s) {
+      line.textContent = "";
+      return;
+    }
+    // Saturdays always; public holidays and days off from the calendar's data.
+    const files = new Map<number, EventsFile | undefined>();
+    for (const y of [y0, y0 + 1]) files.set(y, await eventsOf(y));
+    const off = (ad: string) => {
+      const bs = toBS(range!, ad);
+      return !!bs && isRedDay(eventFor(files.get(bs.year), bs), weekdayOf(ad));
+    };
+    const used = leaveDaysUsed(events, from, to, off);
+    const f = formatBSDate(range, toBS(range, from)!, lang);
+    const tEnd = formatBSDate(range, toBS(range, to)!, lang);
+    const fill = (x: string) => x.replace("{u}", numeral(used, lang)).replace("{n}", s ? (lang === "ne" ? String(s.days).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]) : String(s.days)) : "").replace("{f}", f).replace("{t}", tEnd);
+    line.textContent = (s ? fill(t.leaveUsed) : fill(t.leaveTaken)) + " " + t.leaveNote;
   }
   list.addEventListener("click", (e) => {
+    const ed = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-edit]");
+    if (ed) return edit(ed.dataset.edit ?? "");
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-remove]");
     if (!b) return;
     const key = b.dataset.remove ?? "";
@@ -539,6 +721,20 @@ function start(c: Config) {
     .then((r) => r.json())
     .then((data: RangeFile) => {
       range = data;
+      // From the calendar's "Add your own event": ?date=2083-09-15 or ?month=2083-09.
+      const q = new URLSearchParams(location.search);
+      const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get("date") ?? "");
+      const m = /^(\d{4})-(\d{2})$/.exec(q.get("month") ?? "");
+      if (d && monthInfo(data, Number(d[1]), Number(d[2]))) {
+        field("start").value = bsText({ year: Number(d[1]), month: Number(d[2]), day: Number(d[3]) });
+        field("title").focus();
+      } else if (m && monthInfo(data, Number(m[1]), Number(m[2]))) {
+        view = { year: Number(m[1]), month: Number(m[2]) };
+        target = "start";
+        picker.hidden = false;
+        drawPicker();
+        field("title").focus();
+      }
       render();
       hint("start");
       void arrived();

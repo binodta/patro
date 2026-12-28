@@ -45,6 +45,24 @@ same events.
   built as one standalone file (`?worker&url`), so pages need no preload
   helper and a reader with no events loads nothing new.
 
+- Events can be edited (an "every year" series as one), marked as leave, and
+  spoken: where the browser has speech recognition, a large Speak button
+  fills the title and finds a BS date in the sentence ("पुष १५ गते बैठक",
+  `findTypedBS`); the reader checks both before Add. The browser's own speech
+  service does the work (Google's in Chrome), which `/privacy` says; 400bc.com
+  gets neither the sound nor the text. Where there is none, no button.
+- A leave counter: the reader sets leave days a year and whether the leave
+  year starts in Baisakh or Shrawan; days of leave events in that year are
+  counted, without Saturdays, public holidays and weekly days off
+  (`isRedDay`), against it (`patro.leave` in localStorage).
+- Each month's festival list on the calendar ends with "+ Add your own event",
+  a plain link to `/ics` with the day (`?date=`) or month (`?month=`) filled
+  in, so the calendar pages gain no script.
+- Shared files and links credit the site: each event's description ends with
+  "Made with 400bc.com/ics" and carries `URL:` back to the page (the line is
+  dropped again on import), and "Code for a website" copies the colleague
+  link as an HTML link for an office's own site.
+
 ## How a file is written, and why
 
 - All-day events are DATE values with an exclusive DTEND (the day after the
@@ -72,6 +90,11 @@ types (no `.ics`), and Python's `icalendar` parser, which reads the output
 back as written. Not checked on a real phone yet.
 
 ## Not done
+
+Reminders: a browser can show a notification only while the page is open, or
+through a push service, which needs a server; so the web app shows no
+reminder it cannot keep. In the Android app they are local notifications
+(planned with the app's personal events, after a test on a phone).
 
 A shared office calendar that updates by itself needs a hosted feed: a server,
 storage, edit rights and abuse controls. That is a separate decision for the

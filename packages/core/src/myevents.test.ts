@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { eventsByDay, LINK_MAX, MY_EVENTS_MAX, mergeEvents, packEvents, readMyEvents, serializeMyEvents, unpackEvents, type MyEvent } from "./myevents";
+import { eventsByDay, leaveDaysUsed, readLeave, LINK_MAX, MY_EVENTS_MAX, mergeEvents, packEvents, readMyEvents, serializeMyEvents, unpackEvents, type MyEvent } from "./myevents";
 
 const a: MyEvent = { uid: "a", title: "Leave", start: "2027-01-02", end: "2027-01-04" };
 const b: MyEvent = { uid: "b", title: "Meeting", start: "2027-01-03", end: "2027-01-03", time: "10:00", endTime: "11:00" };
@@ -52,4 +52,17 @@ test("a broken or hostile link gives nothing", () => {
   assert.deepEqual(unpackEvents("#e=" + Buffer.from('[["x","2027-13-01"],[1,2,3],["<b>ok</b>","2027-01-01"]]').toString("base64url")).map((e) => e.title), ["<b>ok</b>"]);
   const many = Array.from({ length: LINK_MAX + 10 }, (_, i) => ({ ...a, uid: String(i) }));
   assert.equal(unpackEvents(packEvents(many)).length, LINK_MAX);
+});
+
+test("leave days: each day once, days off left out, only leave events", () => {
+  const l1: MyEvent = { uid: "l1", title: "Leave", start: "2027-01-08", end: "2027-01-11", leave: true }; // Fri to Mon
+  const l2: MyEvent = { uid: "l2", title: "Leave again", start: "2027-01-11", end: "2027-01-12", leave: true };
+  const saturday = (d: string) => new Date(d + "T00:00:00Z").getUTCDay() === 6;
+  assert.equal(leaveDaysUsed([l1, l2, a], "2027-01-01", "2027-12-31"), 5);
+  assert.equal(leaveDaysUsed([l1, l2, a], "2027-01-01", "2027-12-31", saturday), 4);
+  assert.equal(leaveDaysUsed([l1], "2027-01-10", "2027-12-31"), 2);
+  assert.deepEqual(readLeave('{"days":18,"startMonth":4}'), { days: 18, startMonth: 4 });
+  assert.equal(readLeave('{"days":0}'), null);
+  assert.equal(readLeave("nope"), null);
+  assert.equal(readMyEvents(serializeMyEvents([l1]))[0].leave, true);
 });

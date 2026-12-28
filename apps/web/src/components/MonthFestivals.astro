@@ -24,6 +24,10 @@ const items = monthFestivals(range, eventsFor, info.year, info.month);
 const name = lang === "en" ? info.nameEn : info.nameNe;
 const hasDayPages = info.year >= DAY_PAGES.from && info.year <= DAY_PAGES.to;
 const id = `month-festivals-${info.year}-${info.month}`;
+// The reader's own events are added at /ics (.arch/0024): a plain link, with the
+// shown day (or month) filled in, so no script is needed here.
+const p2 = (n: number) => String(n).padStart(2, "0");
+const add = `${lang === "en" ? "/ics/en" : "/ics"}?${selectedDay ? `date=${info.year}-${p2(info.month)}-${p2(selectedDay)}` : `month=${info.year}-${p2(info.month)}`}`;
 ---
 
 <section class="month-festivals no-print" aria-labelledby={id}>
@@ -59,11 +63,19 @@ const id = `month-festivals-${info.year}-${info.month}`;
       </ol>
     )
   }
+  <p class="add"><a href={add}>{lang === "en" ? "+ Add your own event" : "+ आफ्नो कार्यक्रम थप्नुहोस्"}</a></p>
 </section>
 
 <style>
   .month-festivals {
     margin-top: 2rem;
+  }
+  .add {
+    margin: 0.75rem 0 0;
+  }
+  .add a {
+    display: inline-block;
+    padding-block: 0.5rem;
   }
   ol {
     list-style: none;

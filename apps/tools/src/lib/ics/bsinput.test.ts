@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { monthFromWord, parseTypedBS } from "./bsinput.ts";
+import { findTypedBS, monthFromWord, parseTypedBS } from "./bsinput.ts";
 
 const names = [
   ["बैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कार्तिक", "मंसिर", "पुष", "माघ", "फागुन", "चैत"],
@@ -35,4 +35,11 @@ test("no year: the given one", () => {
 
 test("what it cannot read", () => {
   for (const s of ["", "tomorrow", "2083", "2083/13/01", "2083/09/40", "Magh Poush 5 2083", "5 6 7", "12345/1/1"]) assert.equal(parseTypedBS(s, names, 2083), null, s);
+});
+
+test("a date inside a spoken sentence", () => {
+  assert.deepEqual(findTypedBS("पुष १५ गते कार्यालयको बैठक", names, 2083), { date: d(2083, 9, 15), rest: "कार्यालयको बैठक" });
+  assert.deepEqual(findTypedBS("Board meeting on Magh 5 2083", names), { date: d(2083, 10, 5), rest: "Board meeting" });
+  assert.deepEqual(findTypedBS("leave from 3 Falgun", names, 2083), { date: d(2083, 11, 3), rest: "leave from" });
+  assert.equal(findTypedBS("call the bank tomorrow", names, 2083), null);
 });

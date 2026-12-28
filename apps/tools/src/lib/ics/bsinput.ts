@@ -92,3 +92,29 @@ export function parseTypedBS(text: string, names: string[][], year?: number): Ty
   if (y === undefined || d === undefined || !isYear(y) || month < 1 || month > 12 || d < 1 || d > 32) return null;
   return { year: y, month, day: d };
 }
+
+/**
+ * Finds a BS date inside a sentence, as speech gives it: "पुष १५ गते कार्यालयको
+ * बैठक", "board meeting on Magh 5 2083". Returns the date and the sentence
+ * without it, or null when it names no month with a day.
+ */
+export function findTypedBS(text: string, names: string[][], year?: number): { date: TypedBS; rest: string } | null {
+  const tokens = toAscii(text).split(/\s+/).filter(Boolean);
+  const bare = (t: string) => t.replace(/[.,।!?]+$/g, "");
+  for (let i = 0; i < tokens.length; i++) {
+    if (!monthFromWord(bare(tokens[i]), names)) continue;
+    // The longest run around the month that reads as a date: day before or after, a year after.
+    for (const [a, b] of [[i - 1, i + 2], [i, i + 3], [i - 1, i + 1], [i, i + 2]]) {
+      if (a < 0 || b > tokens.length) continue;
+      let end = b;
+      // Swallow a following "गते" or "gate".
+      if (end < tokens.length && /^(गते|gate)$/i.test(bare(tokens[end]))) end++;
+      const date = parseTypedBS(tokens.slice(a, end).map(bare).join(" "), names, year);
+      if (date) {
+        const rest = [...tokens.slice(0, a), ...tokens.slice(end)].join(" ").replace(/^(on|at|मा)\s+/i, "").replace(/\s+(on|मा)$/i, "").trim();
+        return { date, rest };
+      }
+    }
+  }
+  return null;
+}

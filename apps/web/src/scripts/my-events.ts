@@ -83,7 +83,9 @@ function show() {
     a.textContent = t.manage;
     p.append(a);
     box.append(h, ul, p);
-    board.after(box);
+    // After the month's festival list, where there is one.
+    const after = board.nextElementSibling?.classList.contains("month-festivals") ? board.nextElementSibling : board;
+    after.after(box);
   }
 }
 
