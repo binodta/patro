@@ -62,6 +62,8 @@ function start(root: HTMLElement) {
   let pc: RTCPeerConnection | null = null;
   let dc: RTCDataChannel | null = null;
   let other = "";
+  /** The pairing service's name for the current offer and its answer. */
+  let connectionId = "";
   let verified = false;
   let timer = 0;
   let tries = 0;
@@ -145,8 +147,19 @@ function start(root: HTMLElement) {
     socket?.close();
   }
 
-  function signal(type: "OFFER" | "ANSWER", to: string, payload: unknown) {
-    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type, dst: brokerId(to), payload }));
+  /**
+   * An offer or answer, through the pairing service. Since late 2026 the
+   * service relays only messages shaped as the PeerJS library sends them, and
+   * closes the socket of a client that sends anything less: an offer needs
+   * type "data", a connectionId, a label, reliable and serialization beside
+   * its sdp; an answer, the type and the offer's connectionId.
+   */
+  function signal(type: "OFFER" | "ANSWER", to: string, sdp: RTCSessionDescription | null) {
+    const payload =
+      type === "OFFER"
+        ? { sdp, type: "data", connectionId, label: connectionId, reliable: true, serialization: "binary" }
+        : { sdp, type: "data", connectionId };
+    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type, payload, dst: brokerId(to) }));
   }
 
   // --- The connection -----------------------------------------------------
@@ -184,10 +197,11 @@ function start(root: HTMLElement) {
     if (to === code) return status("ready", w.ready, w.self);
     status("connecting", w.connecting.replace("{code}", showCode(to)));
     const conn = newConnection(to);
+    connectionId = `dc_${Math.random().toString(36).slice(2, 12)}`;
     attach(conn.createDataChannel("clip", { ordered: true }));
     await conn.setLocalDescription(await conn.createOffer());
     const sdp = await gathered(conn);
-    if (pc === conn) signal("OFFER", to, { sdp });
+    if (pc === conn) signal("OFFER", to, sdp);
   }
 
   async function relayed(type: string, from: string, payload: any) {
@@ -200,12 +214,13 @@ function start(root: HTMLElement) {
       if (verified || root.dataset.status === "connecting") return;
       status("connecting", w.connecting.replace("{code}", showCode(from)));
       const conn = newConnection(from);
+      connectionId = typeof payload?.connectionId === "string" ? payload.connectionId : `dc_${Math.random().toString(36).slice(2, 12)}`;
       conn.ondatachannel = (e) => attach(e.channel);
       try {
         await conn.setRemoteDescription(payload.sdp);
         await conn.setLocalDescription(await conn.createAnswer());
         const sdp = await gathered(conn);
-        if (pc === conn) signal("ANSWER", from, { sdp });
+        if (pc === conn) signal("ANSWER", from, sdp);
       } catch {
         fail(w.blocked, w.blockedHint);
       }
@@ -501,17 +516,29 @@ function start(root: HTMLElement) {
     if (ui.files.files?.length) sendFiles([...ui.files.files]);
     ui.files.value = "";
   });
-  ui.drop.addEventListener("dragover", (e) => {
-    if (!verified) return;
+  // A file dropped anywhere on the page is the page's, paired or not. Left
+  // to the browser, a dropped file is opened as a file:/// address, which a
+  // website may not do: Firefox shows a security error instead.
+  const carriesFiles = (e: DragEvent) => e.dataTransfer?.types.includes("Files") ?? false;
+  addEventListener("dragover", (e) => {
+    if (!carriesFiles(e)) return;
     e.preventDefault();
-    ui.drop.classList.add("over");
+    e.dataTransfer!.dropEffect = "copy";
+    ui.drop.classList.toggle("over", verified);
   });
-  ui.drop.addEventListener("dragleave", () => ui.drop.classList.remove("over"));
-  ui.drop.addEventListener("drop", (e) => {
-    ui.drop.classList.remove("over");
-    if (!verified || !e.dataTransfer?.files.length) return;
+  addEventListener("dragleave", (e) => {
+    if (!e.relatedTarget) ui.drop.classList.remove("over");
+  });
+  addEventListener("drop", (e) => {
+    if (!carriesFiles(e)) return;
     e.preventDefault();
-    sendFiles([...e.dataTransfer.files]);
+    ui.drop.classList.remove("over");
+    if (!verified) {
+      ui.hint.textContent = w.pairFirst;
+      ui.hint.hidden = false;
+      return;
+    }
+    if (e.dataTransfer?.files.length) sendFiles([...e.dataTransfer.files]);
   });
   ui.clear.addEventListener("click", () => {
     ui.list.querySelectorAll("li").forEach((li) => {
