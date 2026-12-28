@@ -1,0 +1,99 @@
+---
+/**
+ * The installed app's tab bar (.arch/0022): the calendar, festivals, every
+ * tool and About, at the bottom of every page on both sites. It shows only
+ * when 400bc.com runs as an installed app (display-mode: standalone); in a
+ * browser tab the page is as it was.
+ */
+interface Props {
+  lang: "ne" | "en";
+  active: "calendar" | "festivals" | "tools" | "about";
+}
+const { lang, active } = Astro.props;
+const en = lang === "en";
+const tabs = [
+  {
+    id: "calendar",
+    href: en ? "/calendar/en" : "/calendar",
+    label: en ? "Calendar" : "पात्रो",
+    icon: "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4",
+  },
+  {
+    id: "festivals",
+    href: en ? "/calendar/en/festivals" : "/calendar/festivals",
+    label: en ? "Festivals" : "चाडपर्व",
+    icon: "M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z",
+  },
+  {
+    id: "tools",
+    href: en ? "/en" : "/",
+    label: en ? "Tools" : "औजार",
+    icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  },
+  {
+    id: "about",
+    href: en ? "/about/en" : "/about",
+    label: en ? "About" : "बारेमा",
+    icon: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5",
+  },
+] as const;
+---
+
+<nav class="appbar" aria-label={en ? "App" : "एप"}>
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} aria-current={tab.id === active ? "page" : undefined}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d={tab.icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{tab.label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style is:global>
+  .appbar {
+    display: none;
+  }
+  @media (display-mode: standalone) {
+    body {
+      padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+    }
+    .appbar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 10;
+      display: flex;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--paper);
+      border-top: 1px solid var(--rule);
+    }
+    .appbar a {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      min-height: 3.75rem;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .appbar a[aria-current="page"] {
+      color: var(--sindoor);
+      font-weight: 600;
+    }
+    .appbar a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -4px;
+    }
+    @media print {
+      .appbar {
+        display: none;
+      }
+    }
+  }
+</style>

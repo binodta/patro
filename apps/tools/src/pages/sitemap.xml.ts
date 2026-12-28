@@ -39,6 +39,7 @@ function entries(): [string, string | undefined][] {
   const shared = frame();
   const home = latest(shared, lastChanged(`${app}src/views/home/`, `${app}src/lib/tools.ts`, `${app}src/pages/index.astro`, `${app}src/pages/en/`));
   const privacy = latest(shared, lastChanged(...toolFiles("privacy")));
+  const about = latest(shared, lastChanged(...toolFiles("about")));
   // The widgets page shows the embeds, so their files count too.
   const widgets = latest(shared, lastChanged(...toolFiles("widgets"), `${app}src/views/embed/`));
   const ofTool = (slug: string) => latest(shared, lastChanged(...toolFiles(slug)));
@@ -46,6 +47,8 @@ function entries(): [string, string | undefined][] {
   return [
     [`${SITE}/`, home],
     [`${SITE}/en`, home],
+    [`${SITE}/about`, about],
+    [`${SITE}/about/en`, about],
     [`${SITE}/privacy`, privacy],
     [`${SITE}/privacy/en`, privacy],
     [`${SITE}/widgets`, widgets],

@@ -1,0 +1,158 @@
+// 400bc.com's service worker (.arch/0022): the installed app, offline first.
+// pwa/build.mjs writes it to apps/tools/dist/sw.js (served at /sw.js, so its
+// scope is the whole site) with VERSION, PRECACHE and PAGES filled in.
+//
+// - Pages answer from the device at once, and are fetched again behind it,
+//   so the next visit has the new copy. A page from an earlier day corrects
+//   its own date (apps/web/src/scripts/today.ts, apps/tools' home.ts).
+//   A page never opened answers from the network; offline, the 404 page,
+//   which renders any calendar day from range.json, or says it is offline.
+// - Hashed assets and fonts never change under one name: cache first.
+// - Other files (data/, the licence test's questions, images): the kept copy
+//   at once, refreshed behind it.
+// - /api/* (live prices and warnings), the ICS feeds, /embed/* (framed by
+//   other sites) and other sites are left to the browser.
+//
+// Nothing here is sent anywhere: the caches are on the reader's device.
+
+const VERSION = "__VERSION__";
+/** Every hashed script and stylesheet under 200 KB, the data a day needs, the core pages. */
+const PRECACHE = __PRECACHE__;
+const CACHE = `400bc-${VERSION}`;
+/** How many saved pages an update fetches again, at most. */
+const KEEP = 300;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // From the server, not the browser's HTTP cache, which may hold the
+      // previous build's pages for minutes and its data for an hour.
+      await cache.addAll(PRECACHE.map((path) => new Request(path, { cache: "reload" })));
+      // Pages kept by an earlier version, saved again with this one's assets.
+      const core = new Set(PRECACHE.map((p) => new URL(p, location.origin).href));
+      for (const name of await caches.keys()) {
+        if (!name.startsWith("400bc-") || name === CACHE) continue;
+        const old = await caches.open(name);
+        const pages = (await old.keys()).filter((r) => isPage(new URL(r.url)) && !core.has(r.url)).slice(-KEEP);
+        await Promise.all(pages.map((r) => save(cache, r.url).catch(() => undefined)));
+      }
+      await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const name of await caches.keys()) if (name.startsWith("400bc-") && name !== CACHE) await caches.delete(name);
+      await self.clients.claim();
+    })(),
+  );
+});
+
+// "Save for offline" on /about: the page sends the addresses to keep.
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "save" || !Array.isArray(data.urls)) return;
+  const port = event.ports[0];
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      let done = 0;
+      let failed = 0;
+      for (const url of data.urls.slice(0, KEEP)) {
+        if (new URL(url, location.origin).origin !== location.origin) continue;
+        try {
+          await save(cache, url);
+        } catch {
+          failed++;
+        }
+        port?.postMessage({ done: ++done, failed, total: data.urls.length });
+      }
+    })(),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== location.origin) return;
+  const path = url.pathname;
+  if (path.startsWith("/api/") || path.startsWith("/embed/") || path.endsWith(".ics") || path === "/sw.js") return;
+
+  if (request.mode === "navigate") event.respondWith(page(event, url));
+  else if (/\/_astro\/|^\/calendar\/fonts\/|^\/license\/signs\//.test(path)) event.respondWith(kept(request));
+  else event.respondWith(refreshed(event, request));
+});
+
+/** Addresses are pages unless they name a file. */
+function isPage(url) {
+  return !/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.endsWith(".html");
+}
+
+/** Fetches a page into the cache. Its scripts and styles are precached. */
+async function save(cache, url) {
+  const response = await fetch(url, { credentials: "same-origin", cache: "no-cache" });
+  if (!response.ok) throw new Error(`${response.status} ${url}`);
+  await cache.put(url, response);
+}
+
+/** The kept page at once, refreshed behind it; else the network; else a fallback. */
+async function page(event, url) {
+  const key = url.origin + url.pathname; // a query (?v=, ?from=) is the same page
+  const cache = await caches.open(CACHE);
+  const saved = await cache.match(key);
+  const fresh = fetch(event.request).then((response) => {
+    if (response.ok && response.type === "basic" && !response.redirected) {
+      const copy = response.clone();
+      event.waitUntil(cache.put(key, copy));
+    }
+    return response;
+  });
+  if (saved) {
+    event.waitUntil(fresh.then(() => undefined, () => undefined));
+    return saved;
+  }
+  try {
+    return await fresh;
+  } catch {
+    const lost = url.pathname.startsWith("/calendar/en") ? "/calendar/en/404.html" : url.pathname.startsWith("/calendar") ? "/calendar/404.html" : "/404.html";
+    const fallback = await cache.match(lost);
+    if (!fallback) return Response.error();
+    // Marked, so the page says it is offline rather than "not found" even
+    // where the browser still thinks it is online (the server unreachable).
+    const html = (await fallback.text()).replace("<html", "<html data-offline");
+    return new Response(html, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+}
+
+/** Cache first, for files whose name changes with their content. */
+async function kept(request) {
+  const saved = await caches.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) {
+    const copy = response.clone();
+    caches.open(CACHE).then((cache) => cache.put(request, copy));
+  }
+  return response;
+}
+
+/** The kept copy at once, and a fresh one fetched behind it. */
+async function refreshed(event, request) {
+  const saved = await caches.match(request);
+  const fresh = fetch(request).then((response) => {
+    if (response.ok && response.type === "basic") {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+    }
+    return response;
+  });
+  if (saved) {
+    event.waitUntil(fresh.then(() => undefined, () => undefined));
+    return saved;
+  }
+  return fresh;
+}
