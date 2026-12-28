@@ -1,6 +1,5 @@
 ---
-/** Questions and answers under a tool, as a card; the same pairs go into its FAQPage data. */
-import Icon from "./Icon.astro";
+/** Questions and answers under a tool, under a rule; the same pairs go into its FAQPage data. */
 
 interface Props {
   title: string;
@@ -10,7 +9,7 @@ const { title, items } = Astro.props;
 ---
 
 <section class="card" aria-labelledby="faq-title">
-  <h2 id="faq-title"><Icon name="faq" />{title}</h2>
+  <h2 id="faq-title">{title}</h2>
   <dl>
     {
       items.map(([q, a]) => (

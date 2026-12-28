@@ -12,6 +12,8 @@ bottom, then the next column, not in their listed order; the group chips
 had no calendar chip and scrolled out of view; and the sister sites sat
 inside the money and everyday cards, among tools that stay on the site.
 
+(Superseded in part by `.arch/0023`, 2026-12-28: the icons and tints are gone; bold names, rules and the search carry the rows.)
+
 Now every row starts with a line icon on a tile tinted by its group's hue
 (`hue` in `groups`, the icons in `apps/tools/src/lib/icons.ts`, held once
 in an inline sprite and drawn in `currentColor`, so both themes need only

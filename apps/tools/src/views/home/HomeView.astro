@@ -1,7 +1,8 @@
 ---
 /**
  * 400bc.com's home page (.arch/0007): today's Nepali date and the calendar
- * first, then every tool in a card per group, with a search over both
+ * first, then every tool, listed by group as plain names and notes (no icon
+ * tiles, no colour per group, no boxes: the calendar's look), with a search over both
  * languages' names. Nepali at /, English at /en. The date is corrected on the
  * phone, from the months in the page (src/scripts/home.ts), because a saved
  * copy can be from another day.
@@ -15,7 +16,6 @@ import PwaHead from "../../../../../pwa/PwaHead.astro";
 import Theme from "../../components/Theme.astro";
 import ThemeSwitch from "../../components/ThemeSwitch.astro";
 import { SITE, TIP, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
-import { icons } from "../../lib/icons.ts";
 import { aboutPage, groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
 
 interface Props {
@@ -63,8 +63,6 @@ const t = en
     };
 
 interface Row {
-  /** Its key in lib/icons.ts. */
-  icon: string;
   /**
    * A sister site's own logo, taken from its site, in public/sites/; with
    * dark, a white-on-clear logo on a dark tile, so it shows in both themes.
@@ -76,19 +74,18 @@ interface Row {
   /** What the search looks through: both languages. */
   find: string;
 }
-type Words = [icon: string, path: string, ne: string, en: string, neNote: string, enNote: string];
+type Words = [path: string, ne: string, en: string, neNote: string, enNote: string];
 const calendar: Row[] = (
   [
-    ["converter", "/converter", "मिति परिवर्तक", "Date converter", "बि.सं. ↔ ई.सं.", "BS to AD and back"],
-    ["age", "/age", "उमेर गणना", "Age calculator", "वर्ष, महिना र दिनमा", "In BS years, months and days"],
+    ["/converter", "मिति परिवर्तक", "Date converter", "बि.सं. ↔ ई.सं.", "BS to AD and back"],
+    ["/age", "उमेर गणना", "Age calculator", "वर्ष, महिना र दिनमा", "In BS years, months and days"],
     ...(existsSync(join(data, `events/${day.year}.json`))
-      ? [["holidays", `/${day.year}/holidays`, `सार्वजनिक बिदा ${numeral(day.year, "ne")}`, `Public holidays ${day.year}`, "पूरा सूची", "The full list"] as Words]
+      ? [[`/${day.year}/holidays`, `सार्वजनिक बिदा ${numeral(day.year, "ne")}`, `Public holidays ${day.year}`, "पूरा सूची", "The full list"] as Words]
       : []),
-    ["festivals", "/festivals", "चाडपर्व", "Festivals", "दशैं, तिहार, छठ…", "Dashain, Tihar, Chhath…"],
-    ["subscribe", "/subscribe", "आफ्नो क्यालेन्डरमा", "In your calendar app", "बिदा र चाडपर्व", "Holidays and festivals"],
+    ["/festivals", "चाडपर्व", "Festivals", "दशैं, तिहार, छठ…", "Dashain, Tihar, Chhath…"],
+    ["/subscribe", "आफ्नो क्यालेन्डरमा", "In your calendar app", "बिदा र चाडपर्व", "Holidays and festivals"],
   ] as Words[]
-).map(([icon, path, ne, enName, neNote, enNote]) => ({
-  icon,
+).map(([path, ne, enName, neNote, enNote]) => ({
   href: calendarHref(lang, path),
   name: en ? enName : ne,
   note: en ? enNote : neNote,
@@ -100,7 +97,6 @@ const calendar: Row[] = (
  * and it is in no structured data as a published app.
  */
 const app: Row = {
-  icon: "app",
   // The app's own icon: the eyes on red, the same file as the calendar's tab icon.
   logo: { src: "/calendar/favicon.svg" },
   href: "https://play.google.com/apps/testing/com.binodta.patro",
@@ -111,7 +107,6 @@ const app: Row = {
 calendar.push(app);
 /** Our sister site: spending, the one money job no tool here does. */
 const kharchapana: Row = {
-  icon: "sites",
   logo: { src: "/sites/kharchapana.png" },
   href: en ? "https://kharchapana.com/" : "https://kharchapana.com/ne/",
   name: en ? "KharchaPana" : "खर्चपाना",
@@ -120,7 +115,6 @@ const kharchapana: Row = {
 };
 /** And another: digital wishes, for the birthdays and weddings of everyday life. Its site is in English only. */
 const wishparcel: Row = {
-  icon: "sites",
   logo: { src: "/sites/wishparcel.png" },
   href: "https://wishparcel.com/",
   name: "WishParcel",
@@ -129,7 +123,6 @@ const wishparcel: Row = {
 };
 /** And a guide to the country itself: treks, regions and seasons. In English only. */
 const landscapes: Row = {
-  icon: "sites",
   logo: { src: "/sites/landscapes.png", dark: true },
   href: "https://landscapesofnepal.com/",
   name: "Landscapes of Nepal",
@@ -139,32 +132,24 @@ const landscapes: Row = {
 interface Card {
   id: string;
   name: string;
-  /** The HSL hue of its icons; none for the sister sites, which are plain. */
-  hue?: number;
   rows: Row[];
 }
 const cards: Card[] = groups.map((g) => ({
   id: g.id,
   name: g[lang],
-  hue: g.hue,
   rows: tools
     .filter((tool) => tool.group === g.id)
     .map((tool): Row => ({
-      icon: tool.slug,
       href: href(tool.slug, lang),
       name: tool[lang],
       note: en ? tool.enNote : tool.neNote,
       find: [tool.slug, tool.ne, tool.en, tool.neNote, tool.enNote, g.ne, g.en].join(" ").toLowerCase(),
     })),
 }));
-// The Android app and the sister sites in a card of their own, last, so no
-// tool group mixes in a link that leaves the site. The app is also in the
-// calendar's card, at the top.
+// The Android app and the sister sites in a group of their own, last, so no
+// tool group mixes in a link that leaves the site. The app is also with the
+// calendar, at the top.
 cards.push({ id: "sites", name: t.sites, rows: [app, kharchapana, wishparcel, landscapes] });
-/** The calendar's card is first, and has its own hue: the sindoor red. */
-const patroHue = 4;
-const used = new Set(["patro", ...cards.map((c) => c.id), ...calendar.filter((r) => !r.logo).map((r) => r.icon), ...cards.flatMap((c) => c.rows.filter((r) => !r.logo).map((r) => r.icon))]);
-for (const name of used) if (!icons[name]) throw new Error(`home: no icon "${name}"`);
 const url = SITE + homeHref(lang);
 // The site's name in search results (WebSite), and who stands behind it.
 const jsonLd = [
@@ -200,9 +185,6 @@ const jsonLd = [
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <svg class="sprite" aria-hidden="true" focusable="false">
-      {[...used].map((name) => <symbol id={`i-${name}`} viewBox="0 0 24 24" set:html={icons[name]} />)}
-    </svg>
     <header class="page top">
       <a class="logo-link" href={homeHref(lang)}><Logo /></a>
       <div class="switches">
@@ -218,12 +200,12 @@ const jsonLd = [
         <input id="find" type="search" autocomplete="off" placeholder={t.hint} />
       </search>
       <nav class="jump" aria-label={t.jump}>
-        <a href="#patro-card" style={`--h:${patroHue}`}><svg class="i" aria-hidden="true" focusable="false"><use href="#i-patro" /></svg>{t.patro}</a>
-        {cards.map((c) => <a href={`#${c.id}`} style={c.hue === undefined ? undefined : `--h:${c.hue}`} class={c.hue === undefined ? "plain" : undefined}><svg class="i" aria-hidden="true" focusable="false"><use href={`#i-${c.id}`} /></svg>{c.name}</a>)}
+        <a href="#patro-card">{t.patro}</a>
+        {cards.map((c) => <a href={`#${c.id}`}>{c.name}</a>)}
       </nav>
       <p class="none" role="status"></p>
 
-      <section class="patro" id="patro-card" data-card aria-labelledby="patro" style={`--h:${patroHue}`}>
+      <section class="patro" id="patro-card" data-card aria-labelledby="patro">
         <a class="today" href={calendarHref(lang)}>
           <span class="numeral" data-today="day">{numeral(day.day, lang)}</span>
           <span class="date">
@@ -235,16 +217,11 @@ const jsonLd = [
           <span class="open">{t.open}</span>
         </a>
         <div class="also">
-          <h2 id="patro"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-patro" /></svg>{t.patro}</h2>
+          <h2 id="patro">{t.patro}</h2>
           <ul role="list">
             {calendar.map((r) => (
               <li data-find={r.find}>
                 <a href={r.href}>
-                  {r.logo ? (
-                    <span class="tile logo" aria-hidden="true"><img src={r.logo.src} width="40" height="40" alt="" decoding="async" /></span>
-                  ) : (
-                    <span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span>
-                  )}
                   <span class="text"><b>{r.name}</b> <span>{r.note}</span></span>
                 </a>
               </li>
@@ -256,17 +233,13 @@ const jsonLd = [
       <div class="cards">
         {
           cards.map((c) => (
-            <section class={c.hue === undefined ? "card plain" : "card"} id={c.id} data-card aria-labelledby={`${c.id}-name`} style={c.hue === undefined ? undefined : `--h:${c.hue}`}>
-              <h2 id={`${c.id}-name`}><svg class="i" aria-hidden="true" focusable="false"><use href={`#i-${c.id}`} /></svg>{c.name}</h2>
+            <section class="group" id={c.id} data-card aria-labelledby={`${c.id}-name`}>
+              <h2 id={`${c.id}-name`}>{c.name}</h2>
               <ul role="list">
                 {c.rows.map((r) => (
                   <li data-find={r.find}>
                     <a href={r.href}>
-                      {r.logo ? (
-                        <span class={r.logo.dark ? "tile logo dark" : "tile logo"} aria-hidden="true"><img src={r.logo.src} width="40" height="40" alt="" loading="lazy" decoding="async" /></span>
-                      ) : (
-                        <span class="tile" aria-hidden="true"><svg class="i"><use href={`#i-${r.icon}`} /></svg></span>
-                      )}
+                      {r.logo && <span class={r.logo.dark ? "logo dark" : "logo"} aria-hidden="true"><img src={r.logo.src} width="28" height="28" alt="" loading="lazy" decoding="async" /></span>}
                       <span class="text"><b>{r.name}</b> <span>{r.note}</span></span>
                     </a>
                   </li>
@@ -309,16 +282,12 @@ const jsonLd = [
   }
   :root {
     --paper: #fafaf8; --card: #fff; --ink: #22223b; --muted: #6b6a7a; --rule: #e3e2dc; --line: #8b8a99; --sindoor: #d0201a; --focus: #2f5bd3;
-    /* The date's card is ink in the light theme, and lifted paper in the dark. */
-    --night: #22223b; --on-night: #fafaf8; --soft: #c3c1d0;
-    /* Each group's icons: its hue (--h, set on the card) at these saturations and lightnesses. */
-    --tile-s: 70%; --tile-l: 93%; --icon-s: 65%; --icon-l: 33%;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; --night: #2b2a28; --tile-s: 30%; --tile-l: 21%; --icon-s: 70%; --icon-l: 76%; }
+    :root:not([data-theme="light"]) { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; }
   }
-  :root[data-theme="dark"] { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; --night: #2b2a28; --tile-s: 30%; --tile-l: 21%; --icon-s: 70%; --icon-l: 76%; color-scheme: dark; }
+  :root[data-theme="dark"] { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; color-scheme: dark; }
   :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   body {
@@ -330,9 +299,6 @@ const jsonLd = [
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   [hidden] { display: none !important; }
-  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-  /* Every icon: a line drawing in the colour of what holds it. */
-  .i { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* Wide enough that a desktop shows the tool cards four across, and no wider:
      past 90rem the rows would get too long to scan. */
@@ -354,6 +320,7 @@ const jsonLd = [
   @keyframes blink { 0%, 33%, 39%, 100% { transform: none; } 36% { transform: scaleY(0.08); } }
 
   h1 { margin: 0.5rem 0 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; text-wrap: balance; }
+  ::selection { background: color-mix(in srgb, var(--sindoor) 22%, transparent); }
   .find { display: block; max-width: 34rem; margin-top: clamp(1rem, 3vw, 1.5rem); }
   .find label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
   .find input {
@@ -363,93 +330,82 @@ const jsonLd = [
     font: inherit;
     font-size: 1.1rem;
     color: var(--ink);
+    caret-color: var(--sindoor);
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
   }
   .find input::placeholder { color: var(--muted); opacity: 1; }
-  /* The groups as chips, each with its icon. On a phone they are one row
-     that scrolls sideways and stays at the top, so any group is one tap away. */
+  /* The groups as plain links. On a phone they are one row that scrolls
+     sideways and stays at the top, so any group is one tap away. */
   .jump {
     position: sticky;
     top: 0;
     z-index: 1;
     display: flex;
-    gap: 0.5rem;
-    margin: 1rem calc(-1 * clamp(1rem, 4vw, 2.5rem)) 0;
-    padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+    column-gap: 1.25rem;
+    margin: 0.75rem calc(-1 * clamp(1rem, 4vw, 2.5rem)) 0;
+    padding: 0 clamp(1rem, 4vw, 2.5rem);
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     background: var(--paper);
+    border-bottom: 1px solid var(--rule);
   }
-  .jump a { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.4rem 0.9rem 0.4rem 0.7rem; background: var(--card); border: 1px solid var(--rule); border-radius: 999px; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
-  .jump a .i { width: 1.1rem; height: 1.1rem; color: hsl(var(--h) var(--icon-s) var(--icon-l)); }
-  .jump a.plain .i { color: var(--muted); }
-  .jump a:hover { border-color: var(--ink); }
+  .jump a { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; font-size: 0.95rem; color: var(--muted); text-underline-offset: 0.25em; white-space: nowrap; }
+  .jump a:hover { color: var(--ink); }
   @media (min-width: 48rem) {
-    .jump { position: static; flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; background: none; }
+    .jump { position: static; flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; background: none; border-bottom: 0; }
   }
   /* While searching, only what matches: no date, no jump links. */
   :root[data-searching] .jump, :root[data-searching] .today { display: none; }
-  :root[data-searching] .patro { grid-template-columns: 1fr; }
+  :root[data-searching] .patro { grid-template-columns: 1fr; border-bottom: 0; }
   .none { margin: 1.5rem 0 0; }
   .none:empty { display: none; }
 
-  .patro { display: grid; margin-top: 1rem; scroll-margin-top: 4rem; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+  /* Today, as the calendar shows it: the day in the display face, large, on
+     the page itself; the calendar's own links beside it. */
+  .patro { display: grid; gap: 1.75rem 3rem; margin-top: 1.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 4rem; }
   .today {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 1rem 1.5rem;
-    padding: 1.25rem;
-    background: var(--night);
-    color: var(--on-night);
+    align-self: start;
     text-decoration: none;
   }
-  .today:focus-visible { outline-color: var(--on-night); outline-offset: -5px; }
-  .numeral { min-width: 1ch; font-family: "Patro Display", "Noto Serif Devanagari", serif; font-size: clamp(5rem, 24vw, 9.5rem); line-height: 1; }
-  .date { display: grid; gap: 0.1rem; color: var(--soft); }
-  .date strong { font-size: 1.5rem; line-height: 1.3; color: var(--on-night); }
-  .open { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.3rem; border-radius: 999px; background: var(--on-night); color: #22223b; font-weight: 600; }
+  .numeral { min-width: 1ch; font-family: "Patro Display", "Noto Serif Devanagari", serif; font-size: clamp(6rem, 26vw, 10.5rem); line-height: 0.95; color: var(--ink); }
+  .date { display: grid; gap: 0.1rem; color: var(--muted); }
+  .date strong { font-size: 1.6rem; line-height: 1.3; color: var(--ink); }
+  .open { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.25rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; }
   .today:hover .open { text-decoration: underline; text-underline-offset: 0.2em; }
-  .also { padding: 1.1rem 0.6rem 0.6rem; }
 
-  /* Columns, so cards of different lengths pack without gaps: one across on
+  /* Columns, so groups of different lengths pack without gaps: one across on
      a phone, two on a tablet, three on a laptop, four on a wide desktop. They
      read down each column, in the jump links' order. */
-  .cards { columns: 4 19rem; column-gap: 1rem; margin-top: 1rem; }
-  .card { break-inside: avoid; margin-bottom: 1rem; padding: 1.1rem 0.6rem 0.6rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; scroll-margin-top: 4rem; }
-  .card:target { border-color: var(--ink); }
-  h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.35rem; padding-inline: 0.65rem; font-size: 1.2rem; line-height: 1.3; }
-  h2 .i { color: hsl(var(--h) var(--icon-s) var(--icon-l)); }
-  .plain h2 .i { color: var(--muted); }
+  .cards { columns: 4 17rem; column-gap: 3rem; margin-top: 2rem; }
+  .group { break-inside: avoid; margin-bottom: 2.25rem; scroll-margin-top: 4rem; }
+  h2 { margin: 0 0 0.25rem; font-size: 1.15rem; line-height: 1.3; }
+  .group:target h2 { color: var(--sindoor); }
   ul { margin: 0; padding: 0; list-style: none; }
-  li a { display: flex; align-items: center; gap: 0.8rem; min-height: 3.5rem; padding: 0.5rem 0.65rem; border-radius: 10px; text-decoration: none; }
-  li a { -webkit-tap-highlight-color: transparent; }
-  li a:is(:hover, :active) { background: var(--paper); }
-  /* Each tool's icon on a tile of its group's tint, so a group reads as one at a glance. */
-  .tile { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 10px; background: hsl(var(--h) var(--tile-s) var(--tile-l)); color: hsl(var(--h) var(--icon-s) var(--icon-l)); }
-  .plain .tile { background: var(--paper); color: var(--muted); border: 1px solid var(--rule); }
-  /* A sister site's own logo, at the tile's size; a white one on the date card's ink. */
-  .tile.logo, .plain .tile.logo { background: none; border: 0; border-radius: 0; }
-  .tile.logo img { display: block; width: 100%; height: 100%; border-radius: 10px; }
-  .tile.logo.dark, .plain .tile.logo.dark { padding: 0.3rem; background: #22223b; border-radius: 10px; }
+  li + li { border-top: 1px solid var(--rule); }
+  li a { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding-block: 0.55rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  /* A sister site's own logo: theirs, small, beside their name. */
+  .logo { flex: none; width: 1.75rem; height: 1.75rem; }
+  .logo img { display: block; width: 100%; height: 100%; border-radius: 6px; }
+  .logo.dark { padding: 0.2rem; background: #22223b; border-radius: 6px; }
   .text { min-width: 0; }
   li b { display: block; font-weight: 600; }
-  li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+  li a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: 0.2em; }
   .text > span { display: block; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
   @media (min-width: 48rem) {
-    .patro { grid-template-columns: 5fr 6fr; }
+    .patro { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
     .patro:has(.today[hidden]) { grid-template-columns: 1fr; }
-    .today { padding: 2rem; }
-    .also { padding: 1.5rem 1rem 1rem; }
-    .also ul { display: grid; grid-template-columns: 1fr 1fr; }
+    .also ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .also li:nth-child(2) { border-top: 0; }
   }
-  /* On a wide desktop the calendar's links go three across, so its card is
-     no taller than the date beside it. */
   @media (min-width: 88rem) {
-    .patro { grid-template-columns: 2fr 3fr; }
     .also ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .also li:nth-child(3) { border-top: 0; }
   }
   footer { margin-top: 2rem; padding-block: 1.5rem 2.5rem; font-size: 0.875rem; color: var(--muted); }
   footer { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }

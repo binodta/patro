@@ -194,28 +194,42 @@ const guide = en
 </script>
 
 <style>
+  /* Today's price for a tola of fine gold leads, the way the calendar leads
+     with today's date; the other three follow under a rule, smaller. */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 2rem;
   }
   .rate {
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    min-width: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rate:first-child {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    border-top: 0;
   }
   .rate .note {
     margin: 0;
   }
   .price {
-    margin: 0.2rem 0;
-    font-size: 1.6rem;
+    margin: 0.15rem 0;
+    font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.25;
     font-variant-numeric: tabular-nums;
   }
-  .fine .price {
-    color: var(--accent);
+  .rate:first-child .price {
+    font-size: clamp(2.4rem, 9vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 34rem) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
   }
   .sums {
     display: flex;

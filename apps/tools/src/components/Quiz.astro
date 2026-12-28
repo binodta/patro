@@ -567,11 +567,9 @@ const t = lang === "en"
     padding: 0.9rem 1rem;
     line-height: 1.55;
     border-radius: 12px;
-    border-inline-start: 4px solid var(--accent);
     background: color-mix(in srgb, var(--accent) 9%, transparent);
   }
   .feedback.no {
-    border-inline-start-color: var(--sindoor);
     background: color-mix(in srgb, var(--sindoor) 8%, transparent);
   }
   .feedback :global(strong) {
@@ -679,11 +677,8 @@ const t = lang === "en"
     counter-reset: review;
   }
   .review :global(li) {
-    padding: 0.9rem 1rem;
-    background: var(--field);
-    border: 1px solid var(--rule);
-    border-inline-start: 4px solid var(--sindoor);
-    border-radius: 12px;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
   }
   .review :global(p) {
     margin: 0.3rem 0 0;

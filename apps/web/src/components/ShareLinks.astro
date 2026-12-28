@@ -60,10 +60,11 @@ const links = [
   .label {
     color: var(--muted);
   }
+  /* Plain links, as in the footer: sharing is offered, not pressed. */
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    column-gap: 1.1rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -72,18 +73,19 @@ const links = [
   button {
     display: inline-flex;
     align-items: center;
-    min-height: 2.25rem;
-    padding: 0 0.95rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
     background: none;
     color: var(--ink);
     font: inherit;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.25em;
     cursor: pointer;
   }
   a:hover,
   button:hover {
-    border-color: var(--ink);
+    text-decoration-color: currentColor;
   }
 </style>
