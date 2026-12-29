@@ -12,12 +12,14 @@
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import "../../../../design/tokens.css";
 import Theme from "../components/Theme.astro";
 import ThemeSwitch from "../components/ThemeSwitch.astro";
 import Logo from "../components/Logo.astro";
 import AppBar from "../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../pwa/PwaHead.astro";
-import { SITE, TIP, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
+import SiteLinks from "../../../../design/SiteLinks.astro";
+import { SITE, calendarHref, common, homeHref, href, type Locale } from "../lib/site.ts";
 import { aboutPage, groups, privacyPage, related as relatedSlugs, tools, widgetsPage, type Tool } from "../lib/tools.ts";
 
 interface Props {
@@ -112,57 +114,30 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     }
     <footer class="page">
       <slot name="note" />
-      <nav aria-label={c.tools}>
-        <a href={homeHref(lang)}>{c.home}</a>
+      <nav class="related" aria-label={c.tools}>
         <a href={calendarHref(lang)}>{c.calendar}</a>
         {related.map((t) => <a href={href(t.slug, lang)}>{t[lang]}</a>)}
-        {tool !== widgetsPage && <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>}
-        {tool !== aboutPage && <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>}
-        {tool !== privacyPage && <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>}
-        <a class="support" href={TIP} rel="noopener">
-          <svg class="i heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" /></svg>
-          {lang === "en" ? "Support 400bc" : "400bc लाई साथ दिनुहोस्"}
-        </a>
       </nav>
+      <SiteLinks lang={lang} here={tool === widgetsPage ? "widgets" : tool === aboutPage ? "about" : tool === privacyPage ? "privacy" : undefined} />
     </footer>
     <AppBar lang={lang} active={tool === aboutPage ? "about" : "tools"} />
   </body>
 </html>
 
 <style is:global>
+  /* The colours, type, corners and widths are design/tokens.css's, shared
+     with the calendar. A group's or subject's tint (its hue, --h) is kept
+     nearly grey, so the page reads as one site rather than a colour per part. */
   :root {
-    --paper: #fafaf8;
-    --ink: #22223b;
-    --muted: #6b6a7a;
-    --rule: #e3e2dc;
-    --field: #ffffff;
-    --accent: #0f6b5c;
-    --sindoor: #d0201a;
-    --focus: #2f5bd3;
-    --card: #ffffff;
-    /* A group's or subject's tint (its hue, --h): kept nearly grey, so the
-       page reads as one site rather than a colour per part. */
     --tile-s: 8%;
     --tile-l: 94%;
     --icon-s: 12%;
     --icon-l: 30%;
     --soft-s: 0%;
     --soft-l: 97.5%;
-    color-scheme: light dark;
   }
-  /* Dark follows the system unless the reader chose otherwise (ThemeSwitch).
-     The calendar's dark palette (apps/web/src/styles/global.css says why). */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #121212;
-      --ink: #e6e3dc;
-      --muted: #a3a09a;
-      --rule: #33322f;
-      --field: #1e1e1d;
-      --accent: #72c8b4;
-      --sindoor: #f0776b;
-      --focus: #94b3f5;
-      --card: #1e1e1d;
       --tile-s: 6%;
       --tile-l: 19%;
       --icon-s: 10%;
@@ -172,35 +147,12 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     }
   }
   :root[data-theme="dark"] {
-    --paper: #121212;
-    --ink: #e6e3dc;
-    --muted: #a3a09a;
-    --rule: #33322f;
-    --field: #1e1e1d;
-    --accent: #72c8b4;
-    --sindoor: #f0776b;
-    --focus: #94b3f5;
-    --card: #1e1e1d;
     --tile-s: 6%;
     --tile-l: 19%;
     --icon-s: 10%;
     --icon-l: 78%;
     --soft-s: 0%;
     --soft-l: 14%;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-  * {
-    box-sizing: border-box;
-  }
-  ::selection {
-    background: color-mix(in srgb, var(--sindoor) 22%, transparent);
-  }
-  input,
-  textarea {
-    caret-color: var(--sindoor);
   }
   body,
   [style*="--h"] {
@@ -210,32 +162,21 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
   }
   body {
     --h: 215;
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 1rem/1.55 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
   }
   .page {
-    max-width: 52rem;
+    max-width: var(--w-tool);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
-  }
-  a {
-    color: inherit;
-    text-underline-offset: 0.2em;
-  }
-  :focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    padding-inline: var(--gutter);
   }
   h1 {
     margin: 0;
-    font-size: clamp(1.6rem, 5vw, 2.2rem);
-    line-height: 1.2;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    text-wrap: balance;
   }
   h2 {
     margin: 2.75rem 0 0.75rem;
-    font-size: 1.2rem;
+    font-size: var(--fs-lg);
     line-height: 1.3;
     text-wrap: balance;
   }
@@ -254,7 +195,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
   thead th {
     border-top: 0;
     font-weight: 400;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   /* What the tools share: an intro line, a form of labelled fields, buttons,
@@ -274,7 +215,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     flex-direction: column;
     gap: 0.25rem;
     min-width: 0;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   .field input,
@@ -285,7 +226,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     min-height: 2.75rem;
     padding: 0.4rem 0.6rem;
     font: inherit;
-    font-size: 1.1rem;
+    font-size: var(--fs-md);
     color: var(--ink);
     background: var(--field);
     border: 1px solid var(--rule);
@@ -324,7 +265,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     color: var(--paper);
     background: var(--ink);
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     cursor: pointer;
     text-decoration: none;
   }
@@ -360,7 +301,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
   .rows .total {
     border-top: 1px solid var(--rule);
     padding-top: 0.5rem;
-    font-size: 1.25rem;
+    font-size: var(--fs-lg);
   }
   .rows .total dt {
     color: inherit;
@@ -381,7 +322,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     margin-top: 1.5rem;
     padding: 1.1rem 1.25rem;
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   .big {
     margin: 0;
@@ -392,18 +333,12 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  .muted {
-    color: var(--muted);
-  }
   .note {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   .error {
     color: var(--sindoor);
-  }
-  [hidden] {
-    display: none !important;
   }
   /* Every icon: a line drawing in the colour of what holds it. */
   .i {
@@ -433,7 +368,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     padding: clamp(1rem, 3.5vw, 1.75rem);
     background: var(--card);
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   .card {
     margin-top: 2.75rem;
@@ -476,7 +411,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 1.25rem;
-    padding-block: 1.25rem 1.75rem;
+    padding-block: var(--s-4) var(--s-5);
   }
   .domain {
     padding-block: 0.35rem;
@@ -505,7 +440,7 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     border-top: 1px solid var(--rule);
   }
   .also h2 {
-    font-size: 1rem;
+    font-size: var(--fs-base);
     margin: 0 0 0.5rem;
   }
   .also ul {
@@ -530,39 +465,29 @@ const og = existsSync(join(process.cwd(), "public", ogSlug, `og-${lang}.png`)) ?
     text-underline-offset: 0.2em;
   }
   .also .muted {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
   }
   footer {
     margin-top: 3.5rem;
     padding-block: 2rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   footer :global(p) {
     max-width: 40rem;
     margin: 0 0 1rem;
   }
-  /* Plain links, as in the calendar's footer. */
-  footer nav {
+  /* The page's own links in ink, the site's quieter under them: the same
+     footer as the calendar's. */
+  footer .related {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 1.25rem;
+    column-gap: var(--s-5);
   }
-  footer nav a {
+  footer .related a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 2.75rem;
+    min-height: var(--tap);
     color: var(--ink);
-    text-underline-offset: 0.2em;
-  }
-  footer nav .support {
-    color: var(--muted);
-  }
-  footer nav .support .heart {
-    width: 0.9rem;
-    height: 0.9rem;
-    stroke: none;
-    color: var(--sindoor);
   }
 </style>

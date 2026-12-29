@@ -1,0 +1,49 @@
+---
+/**
+ * The site's own links, the same row at the foot of every page of both
+ * sites (design/system.md): 400bc.com's home, the widgets, About, Privacy,
+ * the Android app and the tip jar, in that order, quiet under the page's
+ * own links. The page you are on is left out.
+ */
+interface Props {
+  lang: "ne" | "en";
+  /** The page this row sits on, left out of it. */
+  here?: "home" | "widgets" | "about" | "privacy";
+}
+const { lang, here } = Astro.props;
+const en = lang === "en";
+const links = [
+  { id: "home", href: en ? "/en" : "/", label: en ? "All tools" : "सबै औजार" },
+  { id: "widgets", href: en ? "/widgets/en" : "/widgets", label: en ? "Widgets for your website" : "वेबसाइटका लागि विजेट" },
+  { id: "about", href: en ? "/about/en" : "/about", label: en ? "About" : "बारेमा" },
+  { id: "privacy", href: en ? "/privacy/en" : "/privacy", label: en ? "Privacy" : "गोपनीयता" },
+  { id: "app", href: "https://play.google.com/apps/testing/com.binodta.patro", label: en ? "Android app (test)" : "एन्ड्रोइड एप (परीक्षण)" },
+].filter((l) => l.id !== here);
+---
+
+<nav class="site-links no-print" aria-label="400bc.com">
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <a href="https://kamaucha.me/binodta" rel="noopener">
+    <svg class="heart" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"></path></svg>
+    {en ? "Support 400bc" : "400bc लाई साथ दिनुहोस्"}
+  </a>
+</nav>
+
+<style>
+  .site-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .site-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: var(--tap);
+  }
+  .heart {
+    color: var(--sindoor);
+  }
+</style>

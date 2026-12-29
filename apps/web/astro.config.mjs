@@ -8,8 +8,10 @@ export default defineConfig({
   base: "/calendar",
   output: "static",
   trailingSlash: "never",
-  build: { format: "directory" },
-  // Astro inlines small stylesheets and scripts, so a page is one request
-  // plus fonts.
+  // Every page's CSS is inlined, whatever its size: a page is one request
+  // before it can paint, with no stylesheet to wait for (design/system.md).
+  // Each page's CSS is a few KB gzipped, less than one round trip costs on a
+  // phone in Nepal.
+  build: { format: "directory", inlineStylesheets: "always" },
   compressHTML: true,
 });

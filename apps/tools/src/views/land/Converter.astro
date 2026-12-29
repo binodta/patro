@@ -116,12 +116,12 @@ const groups: { id: string; whole?: Unit[]; legend: string; fields: { unit: Unit
     margin: 0;
     padding: 1rem 1rem 1.1rem;
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   legend {
     padding: 0 0.35rem;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
   .fields {
     display: grid;
@@ -158,7 +158,7 @@ const groups: { id: string; whole?: Unit[]; legend: string; fields: { unit: Unit
     min-width: 0;
   }
   .label {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   input {
@@ -167,7 +167,7 @@ const groups: { id: string; whole?: Unit[]; legend: string; fields: { unit: Unit
     min-height: 2.75rem;
     padding: 0.3rem 0.5rem;
     font: inherit;
-    font-size: 1.25rem;
+    font-size: var(--fs-lg);
     font-variant-numeric: tabular-nums;
     color: var(--ink);
     background: var(--field);

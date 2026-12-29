@@ -1,0 +1,159 @@
+/*
+ * 400bc.com's one design system (design/system.md): every page of both
+ * sites, the calendar (apps/web) and the home page and tools (apps/tools),
+ * imports this file, so a colour, a size or a corner is decided once.
+ *
+ * Ink on paper, red for the days off: the printed patro's own convention.
+ * Text uses the reader's system Devanagari font, so it costs no download.
+ * Astro inlines it into each page (build.inlineStylesheets), so it adds no
+ * request.
+ */
+
+:root {
+  /* Colour. sindoor is only for what is red in a patro (holidays,
+     Saturdays) and the brand; accent only where a figure is good or right. */
+  --paper: #fafaf8;
+  --card: #ffffff;
+  --field: #ffffff;
+  --ink: #22223b;
+  --muted: #5f5e6e;
+  --rule: #e3e2dc;
+  --line: #8b8a99;
+  --sindoor: #d0201a;
+  --accent: #0f6b5c;
+  --focus: #2f5bd3;
+
+  /* Type: the reader's own face, one scale on 1.125 near the body size,
+     wider steps above it. Devanagari needs the taller line. */
+  --text: system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  --display: "Patro Display", "Noto Serif Devanagari", serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-h1: clamp(1.75rem, 5vw, 2.5rem);
+  --lh: 1.6;
+  --lh-tight: 1.25;
+
+  /* Space: a 4px rhythm. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  /* Corners: three, no more. */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-pill: 999px;
+
+  /* Widths: a tool, the calendar, the home page's tool index. */
+  --w-tool: 52rem;
+  --w-wide: 72rem;
+  --w-index: 90rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* Every tap target is at least this tall (WCAG 2.5.5, 44px). */
+  --tap: 2.75rem;
+
+  color-scheme: light dark;
+}
+
+/* Dark follows the system unless the reader chose with the header switch,
+   which sets data-theme on <html> before first paint. A dark grey, not
+   black or navy, a touch warm like the paper; raised surfaces a step
+   lighter; the red and accents lighter and less saturated. Every text
+   colour is at least 4.5:1 on every surface (WCAG AA). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212;
+    --card: #1e1e1d;
+    --field: #1e1e1d;
+    --ink: #e6e3dc;
+    --muted: #a3a09a;
+    --rule: #33322f;
+    --line: #6e6c67;
+    --sindoor: #f0776b;
+    --accent: #72c8b4;
+    --focus: #94b3f5;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212;
+  --card: #1e1e1d;
+  --field: #1e1e1d;
+  --ink: #e6e3dc;
+  --muted: #a3a09a;
+  --rule: #33322f;
+  --line: #6e6c67;
+  --sindoor: #f0776b;
+  --accent: #72c8b4;
+  --focus: #94b3f5;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+/* One focus ring everywhere: visible on every surface in both themes. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sindoor) 22%, transparent);
+}
+
+input,
+textarea {
+  caret-color: var(--sindoor);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}

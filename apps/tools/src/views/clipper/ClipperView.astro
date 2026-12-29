@@ -271,7 +271,7 @@ const faq: [string, string][] = en
     align-items: center;
     gap: 0.55rem;
     margin: 0 0 0.85rem;
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
   }
   .clip h2 .i {
     color: var(--hue-ink);
@@ -279,7 +279,7 @@ const faq: [string, string][] = en
   :global(.clip .button.small) {
     min-height: 2.5rem;
     padding: 0.3rem 0.9rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
   .button .i {
     margin-inline-end: 0.45rem;
@@ -291,7 +291,7 @@ const faq: [string, string][] = en
     align-items: center;
     gap: 0.85rem;
     padding: 0.85rem 1rem;
-    border-radius: 12px;
+    border-radius: var(--r);
     background: var(--hue-soft);
     border: 1px solid var(--rule);
   }
@@ -305,7 +305,7 @@ const faq: [string, string][] = en
   }
   .hint {
     margin: 0.15rem 0 0;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   .dot {
@@ -353,7 +353,7 @@ const faq: [string, string][] = en
     gap: 0.75rem;
     padding: 1.1rem;
     border: 1px solid var(--rule);
-    border-radius: 14px;
+    border-radius: var(--r);
   }
   .side h2 {
     margin: 0;
@@ -364,7 +364,7 @@ const faq: [string, string][] = en
     width: 1.6rem;
     height: 1.6rem;
     border-radius: 50%;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     background: var(--hue-tile);
     color: var(--hue-ink);
   }
@@ -374,7 +374,7 @@ const faq: [string, string][] = en
     font: 700 clamp(1.9rem, 8vw, 2.4rem) / 1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     letter-spacing: 0.12em;
     text-align: center;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     background: var(--hue-soft);
     color: var(--hue-ink);
     user-select: all;
@@ -392,11 +392,11 @@ const faq: [string, string][] = en
     min-height: 2.75rem;
     padding: 0.3rem 0.6rem;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--ink);
     background: transparent;
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     cursor: pointer;
   }
   .chip:hover,
@@ -414,18 +414,18 @@ const faq: [string, string][] = en
     height: auto;
     padding: 0.4rem;
     background: #fff;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
   }
   .qr :global(path) {
     fill: #000;
   }
   .qr :global(.qr-note) {
     margin: 0.5rem 0 0;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   .side .field input {
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
   }
   .peer {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
@@ -437,7 +437,7 @@ const faq: [string, string][] = en
   }
   .side .note {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
   .go {
     margin-top: auto;
@@ -472,7 +472,7 @@ const faq: [string, string][] = en
     gap: 0.75rem;
     padding: 1.1rem;
     border: 1px solid var(--rule);
-    border-radius: 14px;
+    border-radius: var(--r);
   }
   .box-head {
     display: flex;
@@ -485,7 +485,7 @@ const faq: [string, string][] = en
   }
   .box textarea {
     min-height: 8rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     border-bottom-width: 1px;
   }
   .send-row {
@@ -497,7 +497,7 @@ const faq: [string, string][] = en
   }
   .keys {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
   }
   @media (hover: none) {
     .keys {
@@ -530,7 +530,7 @@ const faq: [string, string][] = en
     place-items: center;
     width: 3rem;
     height: 3rem;
-    border-radius: 12px;
+    border-radius: var(--r);
     background: var(--hue-tile);
     color: var(--hue-ink);
   }
@@ -555,7 +555,7 @@ const faq: [string, string][] = en
   }
   .auto {
     min-height: 2.5rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
   .history [data-empty] {
     margin: 0.25rem 0 0;
@@ -573,7 +573,7 @@ const faq: [string, string][] = en
     gap: 0.75rem;
     padding: 0.75rem 0.85rem;
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   .list :global(.item.in) {
     background: var(--hue-soft);
@@ -587,7 +587,7 @@ const faq: [string, string][] = en
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 9px;
+    border-radius: var(--r-sm);
     background: var(--hue-tile);
     color: var(--hue-ink);
   }
@@ -597,7 +597,7 @@ const faq: [string, string][] = en
   }
   .list :global(.meta) {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
   .list :global(.text),

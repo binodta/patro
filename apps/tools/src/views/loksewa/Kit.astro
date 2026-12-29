@@ -67,14 +67,14 @@ for (const name of names) if (!icons[name]) throw new Error(`loksewa: no icon "$
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 12px;
+    border-radius: var(--r);
     background: hsl(var(--h, 320) var(--tile-s) var(--tile-l));
     color: hsl(var(--h, 320) var(--icon-s) var(--icon-l));
   }
   .tile.sm {
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
   }
   .tile.sm .i {
     width: 1.1rem;
@@ -83,7 +83,7 @@ for (const name of names) if (!icons[name]) throw new Error(`loksewa: no icon "$
   .ls-card {
     background: var(--ls-card);
     border: 1px solid var(--rule);
-    border-radius: 16px;
+    border-radius: var(--r);
   }
   /* Cards in a grid that reads left to right, then down. */
   .ls-grid {
@@ -103,7 +103,7 @@ for (const name of names) if (!icons[name]) throw new Error(`loksewa: no icon "$
     margin: -0.75rem 0 0.75rem;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   .ls-trail li + li::before {
@@ -126,9 +126,9 @@ for (const name of names) if (!icons[name]) throw new Error(`loksewa: no icon "$
   }
   .ls-facts li {
     padding: 0.2rem 0.65rem;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     font-variant-numeric: tabular-nums;
   }
   .ls-facts b {
@@ -167,11 +167,11 @@ for (const name of names) if (!icons[name]) throw new Error(`loksewa: no icon "$
   .ls-badge {
     display: inline-block;
     padding: 0.05rem 0.5rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--paper);
     background: var(--sindoor);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     font-variant-numeric: tabular-nums;
   }
 </style>
