@@ -5,19 +5,23 @@
  * reminders the day before (Reminders.kt). Nothing here uses the network.
  */
 import {
+  csvEvents,
   mergeEvents,
   packEvents,
+  parseEventsCsv,
   parseIcs,
   readLeave,
   readMyEvents,
   serializeMyEvents,
+  todayBS,
   type LeaveSettings,
   type MyEvent,
 } from "@patro/core";
+import { getDocumentAsync } from "expo-document-picker";
 import { File } from "expo-file-system";
 import { requireOptionalNativeModule } from "expo";
 import { useSyncExternalStore } from "react";
-import { Platform, Share } from "react-native";
+import { Alert, Linking, Platform, Share } from "react-native";
 import { reloadWidget } from "../modules/patro-widget";
 import { range } from "./data";
 import { patroFile, readJSON, writeJSONAtomic } from "./storage";
@@ -89,20 +93,103 @@ function calWindow(): { from: string; to: string } {
   return { from: first, to };
 }
 
+/** What a file held: its events, and the lines of a .csv's rows it could not read. */
+export interface FileEvents {
+  events: MyEvent[];
+  bad: number[];
+}
+
 /**
- * Reads an .ics file the app was opened with (Open with Patro, from Files,
- * Gmail or WhatsApp): a content:// address from the intent. Null when it
- * cannot be read or holds no event.
+ * Reads an .ics or a .csv of events (@patro/core's csv.ts, the same format as
+ * 400bc.com/ics): a file the app was opened with (Open with Patro, from
+ * Files, Gmail or WhatsApp; a content:// address from the intent) or one
+ * picked in the app. Null when it cannot be read or holds no event.
  */
-export async function readIcsFrom(uri: string): Promise<MyEvent[] | null> {
+export async function readEventsFrom(uri: string, name = "", provisional = ""): Promise<FileEvents | null> {
   try {
-    const text = await new File(uri).text();
-    if (!/BEGIN:VEVENT/i.test(text) || text.length > 5 * 1024 * 1024) return null;
-    const r = parseIcs(text, { ...calWindow(), max: 3000 });
-    return r.events.length ? r.events.map((e) => ({ ...e, imported: true })) : null;
+    const f = new File(uri);
+    if (f.size > 5 * 1024 * 1024) return null;
+    const text = await f.text();
+    if (/BEGIN:VEVENT/i.test(text) && !/\.(csv|tsv)$/i.test(name)) {
+      const r = parseIcs(text, { ...calWindow(), max: 3000 });
+      return r.events.length ? { events: r.events.map((e) => ({ ...e, imported: true })), bad: [] } : null;
+    }
+    const today = todayBS(range);
+    const rows = parseEventsCsv(text, [range.month_names.ne, range.month_names.en], today?.year);
+    const r = csvEvents(range, rows.events, provisional);
+    const bad = [...r.bad, ...rows.problems.map((p) => p.line)].sort((a, b) => a - b);
+    return r.events.length ? { events: r.events, bad } : null;
   } catch {
     return null;
   }
+}
+
+/** Has the reader pick an .ics or .csv file; null when they cancel. */
+export async function pickEventsFile(provisional: string): Promise<FileEvents | null | "cancelled"> {
+  const r = await getDocumentAsync({ type: ["text/calendar", "text/csv", "text/comma-separated-values", "application/csv", "text/plain", "application/octet-stream"], copyToCacheDirectory: true });
+  if (r.canceled || !r.assets?.[0]) return "cancelled";
+  const a = r.assets[0];
+  return readEventsFrom(a.uri, a.name, provisional);
+}
+
+const PROVISIONAL = {
+  en: "Provisional date: this year's calendar is not published yet.",
+  ne: "अनुमानित मिति: यो वर्षको पात्रो अझै प्रकाशित भएको छैन।",
+};
+
+/**
+ * Asks before adding a file's events (nothing is added unless the reader
+ * says so), naming the .csv rows left out; when none could be read, says
+ * what a .csv needs and offers the full format on 400bc.com/ics.
+ */
+export function offerEvents(found: FileEvents | null, lang: "ne" | "en", onAdded?: () => void): void {
+  const en = lang === "en";
+  const digits = (n: number) => (en ? String(n) : String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]));
+  if (!found) {
+    Alert.alert(
+      en ? "No events could be read from this file." : "यो फाइलबाट कुनै कार्यक्रम पढ्न सकिएन।",
+      en
+        ? "An .ics from a calendar app works, or a .csv with a title and a BS date on each row:\n\ntitle,start,end,time,end_time,note,leave,yearly\nOffice day,2083/09/15,,,,,,"
+        : "क्यालेन्डर एपको .ics, वा हरेक पङ्क्तिमा शीर्षक र वि.सं. मिति भएको .csv चल्छ:\n\ntitle,start,end,time,end_time,note,leave,yearly\nकार्यालय दिवस,2083/09/15,,,,,,",
+      [
+        { text: en ? "OK" : "ठीक छ", style: "cancel" },
+        { text: en ? "See the format" : "ढाँचा हेर्नुहोस्", onPress: () => void Linking.openURL(`https://400bc.com/ics${en ? "/en" : ""}`) },
+      ],
+    );
+    return;
+  }
+  const n = found.events.length;
+  const lines = found.bad.slice(0, 10).map(digits).join(", ") + (found.bad.length > 10 ? "…" : "");
+  const left = found.bad.length
+    ? en
+      ? `\n\nRows left out (lines ${lines}): each needs a title and a BS date in the calendar.`
+      : `\n\nछोडिएका पङ्क्ति (${lines}): हरेकमा शीर्षक र पात्रोमा भएको वि.सं. मिति चाहिन्छ।`
+    : "";
+  Alert.alert(en ? `Add ${n} events?` : `${digits(n)} कार्यक्रम थप्ने?`, (en ? "They are kept on this phone only." : "यी यही फोनमा मात्र राखिन्छन्।") + left, [
+    { text: en ? "Not now" : "अहिले होइन", style: "cancel" },
+    {
+      text: en ? "Add" : "थप्नुहोस्",
+      onPress: () => {
+        addEvents(found.events);
+        onAdded?.();
+      },
+    },
+  ]);
+}
+
+/** Has the reader pick an .ics or .csv, then asks before adding its events. */
+export async function importEvents(lang: "ne" | "en", onAdded?: () => void): Promise<void> {
+  try {
+    const found = await pickEventsFile(PROVISIONAL[lang]);
+    if (found !== "cancelled") offerEvents(found, lang, onAdded);
+  } catch {
+    offerEvents(null, lang);
+  }
+}
+
+/** A file the app was opened with, in the reader's language. */
+export async function openedFile(uri: string, lang: "ne" | "en"): Promise<void> {
+  offerEvents(await readEventsFrom(uri, decodeURIComponent(uri.split("/").pop() ?? ""), PROVISIONAL[lang]), lang);
 }
 
 /**

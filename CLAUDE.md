@@ -168,7 +168,7 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   paired through PeerJS's public server with STUN only (`.arch/0020`).
   `/ics` makes .ics files from BS dates and keeps the reader's events in
   localStorage, read by the month grid too (`@patro/core`'s `ics.ts` and
-  `myevents.ts`, `.arch/0024`).
+  `myevents.ts`, `.arch/0024`); it and the app also import a .csv (`csv.ts`).
   `/saait` lists the year's wedding and bratabandha days from
   `data/saait.json` (`.arch/0025`).
   `/phone-numbers` lists emergency and service numbers, each with its
@@ -187,7 +187,7 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 - `design/`: the one design system both sites import (`tokens.css`,
   `SiteLinks.astro`, the rules in `system.md`, `.arch/0027`), and `theme.ts`,
   the light/dark scripts every page inlines: a choice is kept until the
-  reader switches again (`.arch/0028`). Use its tokens,
+  reader switches again (`.arch/0028`), and `lang.ts`, the same for the language (`.arch/0029`). Use its tokens,
   never a raw colour or size, in a page.
 - `brand/`: the logo's files, and `mascot/`: the yeti (`Yeti.astro`, `yeti.ts`),
   on both sites' 404 pages and the app's About tab (`Yeti.tsx`); `web.py` makes its web pictures (`.arch/0007`).
