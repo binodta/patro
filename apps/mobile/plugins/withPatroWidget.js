@@ -207,6 +207,13 @@ const withReceiver = (config) =>
       },
     ];
 
+    // The theme switch tells Android the reader's choice (src/theme.ts,
+    // modules/patro-widget), which changes the app's uiMode: the activity
+    // takes that in place rather than restarting. Expo's template already
+    // lists it; this keeps it so if the template changes.
+    const changes = (activity.$["android:configChanges"] ?? "").split("|").filter(Boolean);
+    if (!changes.includes("uiMode")) activity.$["android:configChanges"] = [...changes, "uiMode"].join("|");
+
     const application = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
     application.receiver = (application.receiver ?? []).filter((r) => !WIDGETS.some((w) => w.receiver === r.$["android:name"]));
     WIDGETS.forEach(({ receiver, label, info }, i) => {

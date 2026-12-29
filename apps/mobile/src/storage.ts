@@ -46,7 +46,7 @@ export type Theme = "light" | "dark";
 
 interface Settings {
   lang?: string;
-  /** Only when the reader chose other than the phone's. */
+  /** Only once the reader chose; kept until they switch again. */
   theme?: string;
   /** Today's date in the notification bar (Android; .arch/0015). */
   notification?: boolean;

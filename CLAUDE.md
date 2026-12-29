@@ -185,7 +185,9 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
   `apps/tools/public/` (`pwa/icons.sh` draws the icons). `/about` is the
   app's About tab, with "save for offline".
 - `design/`: the one design system both sites import (`tokens.css`,
-  `SiteLinks.astro`, the rules in `system.md`, `.arch/0027`). Use its tokens,
+  `SiteLinks.astro`, the rules in `system.md`, `.arch/0027`), and `theme.ts`,
+  the light/dark scripts every page inlines: a choice is kept until the
+  reader switches again (`.arch/0028`). Use its tokens,
   never a raw colour or size, in a page.
 - `brand/`: the logo's files, and `mascot/`: the yeti (`Yeti.astro`, `yeti.ts`),
   on both sites' 404 pages and the app's About tab (`Yeti.tsx`); `web.py` makes its web pictures (`.arch/0007`).

@@ -12,6 +12,7 @@ import "../styles/global.css";
 import AppBar from "../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../pwa/PwaHead.astro";
 import SiteLinks from "../../../../design/SiteLinks.astro";
+import { themeColorMeta, themeHead, themeSwitch } from "../../../../design/theme";
 
 interface Props {
   lang: Locale;
@@ -66,12 +67,10 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     <meta property="og:image:alt" content={imageAlt ?? (lang === "en" ? "Nepali Patro: Nepali calendar" : "नेपाली पात्रो")} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
-    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    {themeColorMeta.map((meta) => <meta name="theme-color" content={meta.content} media={meta.media} />)}
+    <script is:inline set:html={themeHead}></script>
     <script is:inline>
       try {
-        var theme = localStorage.getItem("patro-theme");
-        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
         var calendar = localStorage.getItem("patro-calendar");
         if (calendar === "ns" || calendar === "tibetan") document.documentElement.dataset.calendar = calendar;
       } catch (e) {}
@@ -126,45 +125,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       <p>{t.credit}</p>
     </footer>
     <AppBar lang={lang} active={path.startsWith("/festivals") ? "festivals" : "calendar"} />
-    <script is:inline>
-      // The light/dark switch: shown only with JavaScript; without it the page
-      // follows the system. Choosing what the system already shows forgets the
-      // choice, so the page follows the system again.
-      (function () {
-        var button = document.querySelector(".theme-switch");
-        var root = document.documentElement;
-        var system = matchMedia("(prefers-color-scheme: dark)");
-        if (!button) return;
-        function isDark() {
-          return root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-        }
-        function show() {
-          var dark = isDark();
-          button.setAttribute("aria-pressed", String(dark));
-          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-            meta.content = dark ? "#121212" : "#fafaf8";
-          });
-        }
-        button.addEventListener("click", function () {
-          var want = isDark() ? "light" : "dark";
-          try {
-            if ((want === "dark") === system.matches) {
-              delete root.dataset.theme;
-              localStorage.removeItem("patro-theme");
-            } else {
-              root.dataset.theme = want;
-              localStorage.setItem("patro-theme", want);
-            }
-          } catch (e) {
-            root.dataset.theme = want;
-          }
-          show();
-        });
-        system.addEventListener("change", show);
-        button.hidden = false;
-        show();
-      })();
-    </script>
+    <script is:inline set:html={themeSwitch}></script>
   </body>
 </html>
 
