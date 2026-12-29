@@ -10,13 +10,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { dictionary, formatADDate, isProvisional, numeral, todayBS, toAD, weekdayName, weekdayOf, type RangeFile } from "@patro/core";
+import "../../../../../design/tokens.css";
 import Logo from "../../components/Logo.astro";
 import AppBar from "../../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../../pwa/PwaHead.astro";
+import SiteLinks from "../../../../../design/SiteLinks.astro";
 import Theme from "../../components/Theme.astro";
 import ThemeSwitch from "../../components/ThemeSwitch.astro";
-import { SITE, TIP, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
-import { aboutPage, groups, privacyPage, tools, widgetsPage } from "../../lib/tools.ts";
+import { SITE, calendarHref, homeHref, href, type Locale } from "../../lib/site.ts";
+import { groups, tools } from "../../lib/tools.ts";
 
 interface Props {
   lang: Locale;
@@ -251,13 +253,7 @@ const jsonLd = [
       </div>
     </main>
     <footer class="page">
-      <a href={href(aboutPage.slug, lang)}>{aboutPage[lang]}</a>
-      <a href={TIP} rel="noopener">{en ? "Support 400bc.com" : "400bc लाई साथ दिनुहोस्"}</a>
-      <a href={href(widgetsPage.slug, lang)}>{widgetsPage[lang]}</a>
-      <a href={href(privacyPage.slug, lang)}>{privacyPage[lang]}</a>
-      <a href={kharchapana.href}>{kharchapana.name}</a>
-      <a href={wishparcel.href}>{wishparcel.name}</a>
-      <a href={landscapes.href}>{landscapes.name}</a>
+      <SiteLinks lang={lang} here="home" />
     </footer>
     <AppBar lang={lang} active="tools" />
     <script is:inline type="application/json" id="near" data-lang={lang} data-none={t.none} set:html={JSON.stringify(near)} />
@@ -280,30 +276,10 @@ const jsonLd = [
     font-display: swap;
     unicode-range: U+0030-0039;
   }
-  :root {
-    --paper: #fafaf8; --card: #fff; --ink: #22223b; --muted: #6b6a7a; --rule: #e3e2dc; --line: #8b8a99; --sindoor: #d0201a; --focus: #2f5bd3;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; }
-  }
-  :root[data-theme="dark"] { --paper: #121212; --card: #1e1e1d; --ink: #e6e3dc; --muted: #a3a09a; --rule: #33322f; --line: #6e6c67; --sindoor: #f0776b; --focus: #94b3f5; color-scheme: dark; }
-  :root[data-theme="light"] { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 1rem/1.5 system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* Wide enough that a desktop shows the tool cards four across, and no wider:
      past 90rem the rows would get too long to scan. */
-  .page { max-width: 90rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; }
+  .page { max-width: var(--w-index); margin-inline: auto; padding-inline: var(--gutter); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: var(--s-4); }
   .logo-link :global(.logo) { display: block; width: auto; height: clamp(2.25rem, 7vw, 2.75rem); }
   .switches { display: flex; align-items: center; gap: 0.5rem; }
   .lang { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; text-underline-offset: 0.2em; }
@@ -319,8 +295,7 @@ const jsonLd = [
   @keyframes look { 0%, 100% { transform: none; } 12%, 30% { transform: translate(-16px, 0); } 42%, 60% { transform: translate(0, -11px); } 72%, 84% { transform: translate(-8px, 2px); } }
   @keyframes blink { 0%, 33%, 39%, 100% { transform: none; } 36% { transform: scaleY(0.08); } }
 
-  h1 { margin: 0.5rem 0 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; text-wrap: balance; }
-  ::selection { background: color-mix(in srgb, var(--sindoor) 22%, transparent); }
+  h1 { margin: 0.5rem 0 0; font-size: var(--fs-h1); line-height: var(--lh-tight); text-wrap: balance; }
   .find { display: block; max-width: 34rem; margin-top: clamp(1rem, 3vw, 1.5rem); }
   .find label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
   .find input {
@@ -328,12 +303,12 @@ const jsonLd = [
     min-height: 3.25rem;
     padding: 0.5rem 1rem;
     font: inherit;
-    font-size: 1.1rem;
+    font-size: var(--fs-md);
     color: var(--ink);
     caret-color: var(--sindoor);
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   .find input::placeholder { color: var(--muted); opacity: 1; }
   /* The groups as plain links. On a phone they are one row that scrolls
@@ -344,14 +319,14 @@ const jsonLd = [
     z-index: 1;
     display: flex;
     column-gap: 1.25rem;
-    margin: 0.75rem calc(-1 * clamp(1rem, 4vw, 2.5rem)) 0;
-    padding: 0 clamp(1rem, 4vw, 2.5rem);
+    margin: 0.75rem calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
     background: var(--paper);
     border-bottom: 1px solid var(--rule);
   }
-  .jump a { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; font-size: 0.95rem; color: var(--muted); text-underline-offset: 0.25em; white-space: nowrap; }
+  .jump a { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; font-size: var(--fs-base); color: var(--muted); text-underline-offset: 0.25em; white-space: nowrap; }
   .jump a:hover { color: var(--ink); }
   @media (min-width: 48rem) {
     .jump { position: static; flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; background: none; border-bottom: 0; }
@@ -373,10 +348,10 @@ const jsonLd = [
     align-self: start;
     text-decoration: none;
   }
-  .numeral { min-width: 1ch; font-family: "Patro Display", "Noto Serif Devanagari", serif; font-size: clamp(6rem, 26vw, 10.5rem); line-height: 0.95; color: var(--ink); }
+  .numeral { min-width: 1ch; font-family: var(--display); font-size: clamp(6rem, 26vw, 10.5rem); line-height: 0.95; color: var(--ink); }
   .date { display: grid; gap: 0.1rem; color: var(--muted); }
-  .date strong { font-size: 1.6rem; line-height: 1.3; color: var(--ink); }
-  .open { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.25rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; }
+  .date strong { font-size: var(--fs-xl); line-height: 1.3; color: var(--ink); }
+  .open { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.25rem; border-radius: var(--r-pill); background: var(--ink); color: var(--paper); font-weight: 600; }
   .today:hover .open { text-decoration: underline; text-underline-offset: 0.2em; }
 
   /* Columns, so groups of different lengths pack without gaps: one across on
@@ -384,19 +359,19 @@ const jsonLd = [
      read down each column, in the jump links' order. */
   .cards { columns: 4 17rem; column-gap: 3rem; margin-top: 2rem; }
   .group { break-inside: avoid; margin-bottom: 2.25rem; scroll-margin-top: 4rem; }
-  h2 { margin: 0 0 0.25rem; font-size: 1.15rem; line-height: 1.3; }
+  h2 { margin: 0 0 0.25rem; font-size: var(--fs-md); line-height: 1.3; }
   .group:target h2 { color: var(--sindoor); }
   ul { margin: 0; padding: 0; list-style: none; }
   li + li { border-top: 1px solid var(--rule); }
   li a { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding-block: 0.55rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   /* A sister site's own logo: theirs, small, beside their name. */
   .logo { flex: none; width: 1.75rem; height: 1.75rem; }
-  .logo img { display: block; width: 100%; height: 100%; border-radius: 6px; }
-  .logo.dark { padding: 0.2rem; background: #22223b; border-radius: 6px; }
+  .logo img { display: block; width: 100%; height: 100%; border-radius: var(--r-sm); }
+  .logo.dark { padding: 0.2rem; background: #22223b; border-radius: var(--r-sm); }
   .text { min-width: 0; }
   li b { display: block; font-weight: 600; }
   li a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: 0.2em; }
-  .text > span { display: block; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+  .text > span { display: block; font-size: var(--fs-sm); line-height: 1.4; color: var(--muted); }
   @media (min-width: 48rem) {
     .patro { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
     .patro:has(.today[hidden]) { grid-template-columns: 1fr; }
@@ -407,7 +382,5 @@ const jsonLd = [
     .also ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .also li:nth-child(3) { border-top: 0; }
   }
-  footer { margin-top: 2rem; padding-block: 1.5rem 2.5rem; font-size: 0.875rem; color: var(--muted); }
-  footer { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
-  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  footer { margin-top: 2rem; padding-block: 1.5rem 2.5rem; }
 </style>

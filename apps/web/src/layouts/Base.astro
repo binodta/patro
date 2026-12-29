@@ -4,12 +4,14 @@
  * the one preloaded display font, header and footer.
  */
 import { numeral, type Locale } from "@patro/core";
-import { BASE, TIP, dictionary, pagePath, prefix } from "../lib/i18n";
+import { BASE, dictionary, pagePath, prefix } from "../lib/i18n";
 import { builtDay, eventsFor, today } from "../lib/data";
 import { SITE } from "../lib/seo";
+import "../../../../design/tokens.css";
 import "../styles/global.css";
 import AppBar from "../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../pwa/PwaHead.astro";
+import SiteLinks from "../../../../design/SiteLinks.astro";
 
 interface Props {
   lang: Locale;
@@ -118,12 +120,9 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
         }
         <a href={`${prefix(lang)}/festivals`}>{t.navFestivals}</a>
         <a href={lang === "en" ? "/saait/en" : "/saait"}>{t.navSaait}</a>
-        <a href={lang === "en" ? "/en" : "/"}>{t.navHome}</a>
-        <a href={lang === "en" ? "/widgets/en" : "/widgets"}>{t.navWidgets}</a>
-        <a href={lang === "en" ? "/privacy/en" : "/privacy"}>{t.navPrivacy}</a>
-        <a class="support" href={TIP} rel="noopener"><span class="heart" aria-hidden="true">♥</span> {t.navSupport}</a>
-        <a href="https://play.google.com/apps/testing/com.binodta.patro">{t.navApp}</a>
+        <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
       </nav>
+      <SiteLinks lang={lang} />
       <p>{t.credit}</p>
     </footer>
     <AppBar lang={lang} active={path.startsWith("/festivals") ? "festivals" : "calendar"} />
@@ -175,7 +174,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 1.25rem;
+    padding-block: var(--s-4);
     flex: 0;
     /* Above the hero: the big numeral's box reaches up over the wordmark. */
     position: relative;
@@ -246,7 +245,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
       margin: 0;
       justify-content: space-between;
       gap: 0.25rem 0.75rem;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
     }
     .site-nav a {
       padding-block: 0.4rem;
@@ -261,19 +260,15 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
   .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin-bottom: 1rem;
+    column-gap: var(--s-5);
   }
   .tools a {
-    display: inline-block;
-    padding-block: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
     color: var(--ink);
   }
-  /* Readers' tips: there for anyone who looks, never in the way. */
-  .tools .support {
-    color: var(--muted);
-  }
-  .heart {
-    color: var(--sindoor);
+  .colophon p {
+    margin: var(--s-4) 0 0;
   }
 </style>

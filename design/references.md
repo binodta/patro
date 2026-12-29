@@ -1,7 +1,8 @@
 # Design references and tokens
 
 The design direction is in `.arch/0001` §3c. This file records what was taken
-from where, and the tokens the web uses (`apps/web/src/styles/global.css`).
+from where. The tokens themselves are in `design/tokens.css`, shared by both
+sites, and `design/system.md` says how to use them (`.arch/0027`).
 
 ## References (Awwwards, read 2026-12-22)
 

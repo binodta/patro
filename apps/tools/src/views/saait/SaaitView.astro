@@ -189,24 +189,24 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
     flex-direction: column;
     gap: 0.15rem;
     padding: 0.8rem 1rem;
-    border-radius: 12px;
+    border-radius: var(--r);
     background: var(--hue-soft);
     border: 1px solid var(--rule);
   }
   .what,
   .when {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
   .next strong {
     color: var(--hue-ink);
-    font-size: 1.1rem;
+    font-size: var(--fs-md);
   }
   .kind h2 {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    font-size: 1.2rem;
+    font-size: var(--fs-lg);
     margin: 1.75rem 0 0.4rem;
   }
   .tile {
@@ -214,7 +214,7 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
     place-items: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     background: var(--hue-tile);
     color: var(--hue-ink);
   }
@@ -223,7 +223,7 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
     height: 1.15rem;
   }
   .month h3 {
-    font-size: 1rem;
+    font-size: var(--fs-base);
     margin: 1rem 0 0.4rem;
   }
   .days {
@@ -239,7 +239,7 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
     flex-direction: column;
     padding: 0.55rem 0.75rem;
     border: 1px solid var(--rule);
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     color: var(--ink);
     text-decoration: none;
   }
@@ -249,7 +249,7 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
   .wd,
   .ad {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
   .days li[data-past] a {
     opacity: 0.5;
@@ -257,7 +257,7 @@ const upcoming = Object.fromEntries(kinds.map((k) => [k, nextDay(lists[k], today
   .none,
   .note {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
   .sources {
     margin: 0;

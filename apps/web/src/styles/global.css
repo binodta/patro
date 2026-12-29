@@ -1,6 +1,6 @@
 /*
- * Ink on paper, red for the days off: the printed patro's own convention.
- * One display face (Eczar ExtraBold, subset to numerals and the wordmark) and the
+ * The calendar's own rules, on top of design/tokens.css (the colours, the
+ * type scale, the corners, shared with every tool). One display face (Eczar ExtraBold, subset to numerals and the wordmark) and the
  * reader's system Devanagari face for everything else, so text costs no font
  * download at all (.arch/0001 §3b, §3c).
  */
@@ -19,59 +19,12 @@
 }
 
 :root {
-  --paper: #fafaf8;
-  --card: #ffffff;
-  --ink: #22223b;
-  --muted: #6b6a7a;
-  --rule: #e3e2dc;
-  --sindoor: #d0201a;
-  --focus: #2f5bd3;
-
-  --display: "Patro Display", "Noto Serif Devanagari", serif;
-  --text: system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
-
-  /* A modular scale on 1.25, from the body size. */
-  --step--1: 0.8rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
+  /* The calendar's display steps, above design/tokens.css's text scale. */
+  --step--1: var(--fs-xs);
+  --step-0: var(--fs-base);
+  --step-1: var(--fs-lg);
   --step-2: 1.563rem;
   --step-3: 1.953rem;
-
-  --gutter: clamp(1rem, 4vw, 3rem);
-  color-scheme: light dark;
-}
-
-/* Dark follows the system unless the reader chose with the header switch,
-   which sets data-theme on <html> before first paint (Base.astro).
-   The dark palette follows the usual dark-theme guidance (Material Design,
-   Apple's HIG, WCAG): a dark gray rather than black or a coloured navy, a
-   touch warm like the light theme's paper; raised surfaces a step lighter;
-   off-white text; the red and the accents lighter and less saturated than
-   in the light theme, so they stay clear without glaring. Every text colour
-   is at least 4.5:1 on every surface (WCAG AA). Keep apps/tools in step. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #121212;
-    --card: #1e1e1d;
-    --ink: #e6e3dc;
-    --muted: #a3a09a;
-    --rule: #33322f;
-    --sindoor: #f0776b;
-    --focus: #94b3f5;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #121212;
-  --card: #1e1e1d;
-  --ink: #e6e3dc;
-  --muted: #a3a09a;
-  --rule: #33322f;
-  --sindoor: #f0776b;
-  --focus: #94b3f5;
-  color-scheme: dark;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
 }
 
 /* Changing month morphs the shared elements instead of flashing a new page,
@@ -80,33 +33,18 @@
   navigation: auto;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--text);
   font-size: 100%;
-  line-height: 1.6;
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-a {
-  color: inherit;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.2em;
-}
 /* A link standing alone in its paragraph is a target, not a word in a
    sentence: at least 24px tall (WCAG 2.5.8). */
 p > a:only-child {
@@ -114,24 +52,9 @@ p > a:only-child {
   padding-block: 0.25rem;
 }
 
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .page {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--w-wide);
   margin: 0 auto;
   padding: 0 var(--gutter);
   flex: 1;
@@ -152,8 +75,8 @@ h2 {
 .card {
   background: var(--card);
   border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 1.1rem 1.25rem;
+  border-radius: var(--r);
+  padding: var(--s-4) var(--s-5);
 }
 
 .red {

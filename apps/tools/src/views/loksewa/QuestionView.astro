@@ -188,11 +188,11 @@ const jsonLd = [
     gap: 0.65rem;
     margin: 0 0 1rem;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
   }
   .of {
     display: block;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 400;
     color: var(--muted);
   }
@@ -202,7 +202,7 @@ const jsonLd = [
   }
   h2 {
     margin: 1.25rem 0 0.25rem;
-    font-size: 1rem;
+    font-size: var(--fs-base);
   }
   .tap {
     margin: 0.75rem 0 0;
@@ -213,7 +213,7 @@ const jsonLd = [
     list-style: none;
     display: grid;
     gap: 0.6rem;
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
   }
   .opts li,
   .opts :global(button) {
@@ -224,7 +224,7 @@ const jsonLd = [
     padding: 0.6rem 0.9rem 0.6rem 0.6rem;
     background: var(--paper);
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   .opts li:has(button) {
     padding: 0;
@@ -250,7 +250,7 @@ const jsonLd = [
     place-items: center;
     width: 2rem;
     height: 2rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--muted);
     border: 1px solid var(--rule);
     border-radius: 50%;
@@ -260,7 +260,7 @@ const jsonLd = [
   }
   .opts :global(.mark) {
     flex: none;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
   }
   .opts :global(.is-right) {
@@ -289,7 +289,7 @@ const jsonLd = [
     padding: 0.25rem 1.1rem;
     background: var(--paper);
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--r);
   }
   details[open] {
     padding-bottom: 1rem;
@@ -331,7 +331,7 @@ const jsonLd = [
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
   .steps .next .label {

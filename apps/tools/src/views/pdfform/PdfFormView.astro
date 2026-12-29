@@ -124,7 +124,7 @@ const faq: [string, string][] = en
     margin: 0;
   }
   .wide input[type="file"] {
-    font-size: 1rem;
+    font-size: var(--fs-base);
     border-bottom-width: 1px;
   }
   [data-status]:empty {
@@ -149,7 +149,7 @@ const faq: [string, string][] = en
     color: var(--ink);
     background: transparent;
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -186,7 +186,7 @@ const faq: [string, string][] = en
   [data-editor] :global(.sheet .num) {
     position: absolute;
     top: 100%;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
   [data-editor] :global(.field-box),
@@ -256,7 +256,7 @@ const faq: [string, string][] = en
     color: var(--paper);
     background: var(--ink);
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     cursor: pointer;
   }
 </style>
