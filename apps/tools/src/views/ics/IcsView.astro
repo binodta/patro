@@ -16,6 +16,7 @@ import { digits } from "../../lib/format.ts";
 import { toolLd } from "../../lib/seo.ts";
 import { calendarHref, href, type Locale } from "../../lib/site.ts";
 import { toolBySlug } from "../../lib/tools.ts";
+import { CSV_TEMPLATE } from "@patro/core";
 import { strings } from "./strings.ts";
 
 interface Props {
@@ -149,10 +150,20 @@ const config = {
       <button class="button" type="button" data-download>{t.download}</button>
       <button class="button quiet" type="button" data-link>{t.link}</button>
       <button class="button quiet" type="button" data-site>{t.siteCode}</button>
-      <label class="button quiet file">{t.import}<input type="file" accept=".ics,text/calendar" data-import /></label>
+      <label class="button quiet file">{t.import}<input type="file" accept=".ics,.csv,text/calendar,text/csv" data-import /></label>
       <button class="button quiet danger" type="button" data-clear hidden>{t.clear}</button>
     </div>
     <p class="status" data-status role="status" aria-live="polite"></p>
+    <details class="csv">
+      <summary>{t.csvTitle}</summary>
+      <p>{t.csvIntro}</p>
+      <table>
+        <tbody>{t.csvColumns.map(([col, what]) => <tr><th scope="row"><code>{col}</code></th><td>{what}</td></tr>)}</tbody>
+      </table>
+      <p>{t.csvHeader}</p>
+      <pre lang="en"><code>{CSV_TEMPLATE}</code></pre>
+      <a class="button quiet" href={"data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + CSV_TEMPLATE)} download="400bc-events-sample.csv">{t.csvSample}</a>
+    </details>
   </section>
 
   <HowTo tool={tool} lang={lang} />
@@ -409,5 +420,34 @@ const config = {
   }
   .shared {
     border-color: var(--ink);
+  }
+  .csv {
+    margin-top: 1.25rem;
+  }
+  .csv summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .csv table {
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+  }
+  .csv th,
+  .csv td {
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+  }
+  .csv th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .csv pre {
+    overflow-x: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    font-size: var(--fs-sm);
   }
 </style>

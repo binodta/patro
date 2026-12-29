@@ -5,6 +5,8 @@
  */
 import {
   convertBSInput,
+  CSV_MAX_ROWS,
+  csvEvents,
   eventFor,
   findTypedBS,
   parseTypedBS,
@@ -21,6 +23,7 @@ import {
   numeral,
   packEvents,
   LINK_MAX,
+  parseEventsCsv,
   parseIcs,
   readMyEvents,
   serializeMyEvents,
@@ -230,17 +233,49 @@ function start(c: Config) {
     }
   });
 
-  // ─── Speaking an event (where the browser has speech recognition) ───
-  type Recognition = { lang: string; interimResults: boolean; maxAlternatives: number; start(): void; stop(): void; onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null };
+  // ─── Speaking an event ───
+  // The browser's speech recognition where it works. An installed app on an
+  // iPhone has the API but it never listens there, so it gets no button at
+  // all. Where it fails otherwise (Safari has no Nepali), the keyboard's own
+  // microphone (dictation) is the way, and the date is taken out of what it
+  // typed into the title.
+  type Recognition = { lang: string; interimResults: boolean; maxAlternatives: number; start(): void; stop(): void; onresult: ((e: { results: { 0: { transcript: string } }[] }) => void) | null; onerror: ((e: { error?: string }) => void) | null; onend: (() => void) | null };
   const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
   const Speech = w.SpeechRecognition ?? w.webkitSpeechRecognition;
   const voice = $<HTMLButtonElement>("[data-voice]");
   const voiceHint = $("[data-voice-hint]");
-  if (Speech) {
+  const iosApp = (navigator as { standalone?: boolean }).standalone === true;
+  let keyboard = !Speech;
+  /** Whether the title may hold a dictated date, still to be taken out. */
+  let dictated = false;
+  const takeDate = (text: string) => {
+    const found = range ? findTypedBS(text, c.months, today()?.year) : null;
+    field("title").value = (found?.rest || text).slice(0, 200);
+    if (found) {
+      field("start").value = bsText(found.date);
+      hint("start");
+    }
+    return !!found;
+  };
+  const useKeyboard = (focus: boolean) => {
+    keyboard = true;
+    dictated = true;
+    voiceHint.textContent = t.dictate;
+    if (focus) field("title").focus();
+  };
+  field("title").addEventListener("change", () => {
+    if (!dictated || field("start").value.trim()) return;
+    if (takeDate(field("title").value.trim())) {
+      dictated = false;
+      voiceHint.textContent = `${t.heard} ${t.voiceNote}`;
+    }
+  });
+  if (!iosApp && (Speech || matchMedia("(pointer: coarse)").matches)) {
     $("[data-voice-box]").hidden = false;
     let rec: Recognition | null = null;
     let heard = false;
     voice.addEventListener("click", () => {
+      if (keyboard || !Speech) return useKeyboard(true);
       if (rec) return rec.stop();
       rec = new Speech();
       rec.lang = lang === "ne" ? "ne-NP" : "en-IN";
@@ -249,17 +284,13 @@ function start(c: Config) {
       heard = false;
       rec.onresult = (e) => {
         heard = true;
-        const text = (e.results[0]?.[0]?.transcript ?? "").trim();
-        const found = range ? findTypedBS(text, c.months, today()?.year) : null;
-        field("title").value = (found?.rest || text).slice(0, 200);
-        if (found) {
-          field("start").value = bsText(found.date);
-          hint("start");
-        }
+        takeDate((e.results[0]?.[0]?.transcript ?? "").trim());
         voiceHint.textContent = `${t.heard} ${t.voiceNote}`;
       };
-      rec.onerror = () => {
-        voiceHint.textContent = t.voiceFailed;
+      rec.onerror = (e) => {
+        // Blocked, or no speech service for this language: the keyboard from now on.
+        if (e.error && e.error !== "no-speech" && e.error !== "aborted") useKeyboard(false);
+        else voiceHint.textContent = t.voiceFailed;
       };
       rec.onend = () => {
         if (!heard && voiceHint.textContent === t.listening) voiceHint.textContent = t.voiceFailed;
@@ -271,8 +302,9 @@ function start(c: Config) {
       try {
         rec.start();
       } catch {
-        voiceHint.textContent = t.voiceFailed;
         rec = null;
+        voice.setAttribute("aria-pressed", "false");
+        useKeyboard(true);
       }
     });
   }
@@ -294,13 +326,11 @@ function start(c: Config) {
     if (s === null) return fail(t.needDate, "start");
     if (s === "bad") return fail(t.badDate, "start");
     let e2 = s;
-    let days = 0;
     if (field("multi").checked && field("end").value.trim()) {
       const v = typed(field("end").value);
       if (v === null || v === "bad") return fail(t.badDate, "end");
       if (v.ad < s.ad) return fail(t.endBefore, "end");
-      days = Math.round((Date.parse(v.ad) - Date.parse(s.ad)) / 86_400_000);
-      if (days > 366) return fail(t.tooLong, "end");
+      if (Date.parse(v.ad) - Date.parse(s.ad) > 366 * 86_400_000) return fail(t.tooLong, "end");
       e2 = v;
     }
     const timed = field("timed").checked && /^\d\d:\d\d$/.test(field("time").value);
@@ -312,27 +342,9 @@ function start(c: Config) {
     const note = field("description").value.trim();
     if (note) base.description = note;
     if (field("leave").checked) base.leave = true;
-    const made: MyEvent[] = [];
-    if (field("yearly").checked) {
-      const series = editing?.series ?? uid();
-      for (let y = s.bs.year; y < s.bs.year + YEARS && y <= range.last_year; y++) {
-        // The same BS day; the month's last day where that year's month is shorter.
-        const info = monthInfo(range, y, s.bs.month);
-        if (!info) break;
-        const startAD = toAD(range, { year: y, month: s.bs.month, day: Math.min(s.bs.day, info.days) })!;
-        const endAD = new Date(Date.parse(startAD) + days * 86_400_000).toISOString().slice(0, 10);
-        const ev: MyEvent = { ...base, uid: `${y}-${series}`, start: startAD, end: endAD, series };
-        if (isProvisional(range, y)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
-        made.push(ev);
-      }
-    } else {
-      // A changed event keeps its uid, so a calendar that imports the file again updates it.
-      const old = editing && !editing.series ? events.find((x) => x.uid === editing!.uid) : undefined;
-      const ev: MyEvent = { ...base, uid: old?.uid ?? uid(), start: s.ad, end: e2.ad };
-      if (old?.imported) ev.imported = true;
-      if (isProvisional(range, s.bs.year)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
-      made.push(ev);
-    }
+    // A changed event keeps its uid, so a calendar that imports the file again updates it.
+    const old = editing && !editing.series ? events.find((x) => x.uid === editing!.uid) : undefined;
+    const made = build(base, s, e2.ad, field("yearly").checked ? (editing?.series ?? uid()) : undefined, old);
     const was = editing;
     if (was) events = events.filter((x) => (was.series ? x.series !== was.series : x.uid !== was.uid));
     const merged = mergeEvents(events, made);
@@ -340,6 +352,7 @@ function start(c: Config) {
     if (!save()) return;
     render();
     say((was ? t.saved : one(t.added, made.length)) + (merged.dropped ? " " + t.importTruncated : ""));
+    dictated = false;
     stopEditing();
     form.reset();
     endField.hidden = true;
@@ -348,6 +361,34 @@ function start(c: Config) {
     hint("end");
     field("title").focus();
   });
+
+  /**
+   * The events one entry makes: one, or a series of YEARS on the same BS day
+   * when `series` is given. `s` is its first day, `endAD` its last.
+   */
+  function build(base: Omit<MyEvent, "uid" | "start" | "end">, s: { bs: BSDate; ad: string }, endAD: string, series?: string, old?: MyEvent): MyEvent[] {
+    const r = range!;
+    const days = Math.round((Date.parse(endAD) - Date.parse(s.ad)) / 86_400_000);
+    const made: MyEvent[] = [];
+    if (series) {
+      for (let y = s.bs.year; y < s.bs.year + YEARS && y <= r.last_year; y++) {
+        // The same BS day; the month's last day where that year's month is shorter.
+        const info = monthInfo(r, y, s.bs.month);
+        if (!info) break;
+        const startAD = toAD(r, { year: y, month: s.bs.month, day: Math.min(s.bs.day, info.days) })!;
+        const end = new Date(Date.parse(startAD) + days * 86_400_000).toISOString().slice(0, 10);
+        const ev: MyEvent = { ...base, uid: `${y}-${series}`, start: startAD, end, series };
+        if (isProvisional(r, y)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
+        made.push(ev);
+      }
+    } else {
+      const ev: MyEvent = { ...base, uid: old?.uid ?? uid(), start: s.ad, end: endAD };
+      if (old?.imported) ev.imported = true;
+      if (isProvisional(r, s.bs.year)) ev.description = [base.description, t.provisional].filter(Boolean).join("\n");
+      made.push(ev);
+    }
+    return made;
+  }
 
   const submitBtn = $<HTMLButtonElement>("[data-submit]");
   const addLabel = submitBtn.textContent ?? "";
@@ -701,13 +742,27 @@ function start(c: Config) {
     showIncoming(r.events, one(t.sharedFile, r.events.length));
     say(notes.join(" "));
   };
+  /** A spreadsheet's rows (@patro/core's csv.ts), made into events as the form makes them. */
+  const readCsv = (text: string) => {
+    const r = parseEventsCsv(text, c.months, today()?.year);
+    const { events: made, bad } = csvEvents(range!, r.events, t.provisional);
+    bad.push(...r.problems.map((p) => p.line));
+    bad.sort((a, b) => a - b);
+    const lines = bad.slice(0, 10).map((n) => numeral(n, lang)).join(", ") + (bad.length > 10 ? "…" : "");
+    const notes = [bad.length ? one(t.csvBad, bad.length).replace("{l}", lines) : "", r.truncated ? t.csvMany.replace("{n}", numeral(CSV_MAX_ROWS, lang)) : ""].filter(Boolean).join(" ");
+    if (!made.length) return say([t.csvNone, notes].filter(Boolean).join(" "));
+    showIncoming(made, one(t.sharedFile, made.length));
+    say(notes);
+  };
   const input = $<HTMLInputElement>("[data-import]");
   input.addEventListener("change", async () => {
     const f = input.files?.[0];
     input.value = "";
     if (!f || !range) return;
     if (f.size > MAX_FILE) return say(t.tooBig);
-    readFile(await f.text());
+    const text = await f.text();
+    if (/\.(csv|tsv|txt)$/i.test(f.name) || /csv|tab-separated/i.test(f.type) || !/BEGIN:VCALENDAR|BEGIN:VEVENT/i.test(text)) readCsv(text);
+    else readFile(text);
   });
   async function arrived() {
     const fromLink = location.hash.includes("e=") ? unpackEvents(location.hash) : null;

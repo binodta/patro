@@ -9,11 +9,11 @@ import { dictionary, toBS, type BSDate, type Locale } from "@patro/core";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Alert, AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { reloadWidget } from "./modules/patro-widget";
 import { range, useNepalToday } from "./src/data";
-import { addEvents, readIcsFrom } from "./src/events";
+import { openedFile } from "./src/events";
 import { AboutScreen } from "./src/screens/AboutScreen";
 import { ConvertScreen } from "./src/screens/ConvertScreen";
 import { FestivalsScreen } from "./src/screens/FestivalsScreen";
@@ -48,25 +48,12 @@ export default function App() {
     setLastToday(todayAD);
   }, [todayAD]);
 
-  // An .ics file opened with the app (Open with पात्रो, from Files, Gmail or
-  // WhatsApp): its events, added only after the reader says so (.arch/0024).
+  // An .ics or .csv opened with the app (Open with पात्रो, from Files, Gmail
+  // or WhatsApp): its events, added only after the reader says so (.arch/0024).
   useEffect(() => {
     const opened = async (url: string | null | undefined) => {
       if (!url || !/^(content|file):\/\//.test(url)) return;
-      const found = await readIcsFrom(url);
-      const en = savedLang() === "en";
-      if (!found) {
-        Alert.alert(en ? "No events could be read from this file." : "यो फाइलबाट कुनै कार्यक्रम पढ्न सकिएन।");
-        return;
-      }
-      Alert.alert(
-        en ? `Add ${found.length} events?` : `${found.length} कार्यक्रम थप्ने?`,
-        en ? "They are kept on this phone only." : "यी यही फोनमा मात्र राखिन्छन्।",
-        [
-          { text: en ? "Not now" : "अहिले होइन", style: "cancel" },
-          { text: en ? "Add" : "थप्नुहोस्", onPress: () => void addEvents(found) },
-        ],
-      );
+      await openedFile(url, savedLang());
       setTab("today");
     };
     Linking.getInitialURL().then(opened).catch(() => {});

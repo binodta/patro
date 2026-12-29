@@ -50,7 +50,29 @@ same events.
   fills the title and finds a BS date in the sentence ("पुष १५ गते बैठक",
   `findTypedBS`); the reader checks both before Add. The browser's own speech
   service does the work (Google's in Chrome), which `/privacy` says; 400bc.com
-  gets neither the sound nor the text. Where there is none, no button.
+  gets neither the sound nor the text. Where it cannot listen, the button
+  asks for the keyboard's microphone instead (the phone's own dictation) and
+  the date is taken out of the dictated title when the reader taps Done:
+  Safari's service has no Nepali (`language-not-supported`), so any error
+  other than no speech does this. An installed app on an iPhone
+  (`navigator.standalone`) has `webkitSpeechRecognition` but it never
+  listens there (Dec 2026), so it shows no Speak button at all (the owner's
+  call, 2026-12-29). A touch device with no speech API gets the button
+  for the keyboard too; a computer with none gets no button.
+- In: a `.csv` from a spreadsheet (added 2026-12-29, asked by the owner), one
+  event a row with BS dates, read by `@patro/core`'s `csv.ts`: columns
+  `title,start,end,time,end_time,note,leave,yearly`, only the first two
+  needed, in any order under a header (English or Nepali names), or in that
+  order without one; commas, semicolons or tabs. Rows become events as the
+  form makes them (a `yearly` row is a ten-year series), are shown before
+  Add like an `.ics`, and rows it cannot read are named by line. The page
+  describes the format and offers a sample file. Rows become events in `@patro/core`'s
+  `csvEvents`, shared by the web and the app, with an id from each row's
+  content, so importing the same file again updates its events rather than
+  adding them twice. The Android app takes the same files: an Import button
+  (Android's file picker, `expo-document-picker`, which needs no storage
+  permission) and Open with for `.csv` as for `.ics`
+  (`plugins/withPatroWidget.js`), asking before it adds anything.
 - A leave counter: the reader sets leave days a year and whether the leave
   year starts in Baisakh or Shrawan; days of leave events in that year are
   counted, without Saturdays, public holidays and weekly days off

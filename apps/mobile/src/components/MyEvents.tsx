@@ -31,7 +31,7 @@ import {
 import { useMemo, useState } from "react";
 import { Modal, PermissionsAndroid, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { eventsFor, range } from "../data";
-import { canSpeak, listen, savedLeave, saveLeave, setMyEvents, shareEvents, useMyEvents } from "../events";
+import { canSpeak, importEvents, listen, savedLeave, saveLeave, setMyEvents, shareEvents, useMyEvents } from "../events";
 import { usePalette, type Palette } from "../theme";
 
 const words = {
@@ -41,6 +41,7 @@ const words = {
     speakHint: "Say what it is and when, like “board meeting Poush 15”.",
     add: "+ Add",
     share: "Share",
+    import: "Import .ics or .csv",
     none: "No events this month.",
     what: "What",
     date: "Date (BS)",
@@ -73,6 +74,7 @@ const words = {
     speakHint: "के र कहिले भन्नुहोस्, जस्तै “पुष १५ गते बैठक”।",
     add: "+ थप्नुहोस्",
     share: "सेयर",
+    import: ".ics वा .csv ल्याउनुहोस्",
     none: "यो महिना कुनै कार्यक्रम छैन।",
     what: "के",
     date: "मिति (वि.सं.)",
@@ -301,6 +303,7 @@ export function MyEvents({ info, lang, today, selected, onPress }: Props) {
       <View style={styles.buttons}>
         <Quiet p={p} label={w.add} onPress={() => (setMessage(""), setDraft(blank(selected)))} />
         {rows.length ? <Quiet p={p} label={w.share} onPress={() => void shareEvents(rows, lang)} /> : null}
+        <Quiet p={p} label={w.import} onPress={() => void importEvents(lang)} />
       </View>
       {rows.length === 0 ? <Text style={[styles.hint, { color: p.muted }]}>{w.none}</Text> : null}
       {rows.map((e) => (

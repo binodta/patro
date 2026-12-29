@@ -13,6 +13,7 @@ import AppBar from "../../../../pwa/AppBar.astro";
 import PwaHead from "../../../../pwa/PwaHead.astro";
 import SiteLinks from "../../../../design/SiteLinks.astro";
 import { themeColorMeta, themeHead, themeSwitch } from "../../../../design/theme";
+import { langHead } from "../../../../design/lang";
 
 interface Props {
   lang: Locale;
@@ -35,6 +36,8 @@ const shareImage = `${SITE}${BASE}${image ?? `/og-${lang}.png`}`;
 const nePath = pagePath("ne", path);
 const enPath = pagePath("en", path);
 const here = lang === "en" ? enPath : nePath;
+// The not-found page stands for any path, so it has no one twin.
+const twin = path === "/404" ? null : lang === "en" ? nePath : enPath;
 const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro-display-deva"}.woff2`;
 ---
 
@@ -68,6 +71,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "ne_NP"} />
     {themeColorMeta.map((meta) => <meta name="theme-color" content={meta.content} media={meta.media} />)}
+    <script is:inline set:html={langHead(lang, twin)}></script>
     <script is:inline set:html={themeHead}></script>
     <script is:inline>
       try {
@@ -94,7 +98,7 @@ const fontFile = `${BASE}/fonts/${lang === "en" ? "patro-display-latin" : "patro
         <a href={`${prefix(lang)}/subscribe`}>{t.navSubscribe}</a>
       </nav>
       <div class="switches">
-        <a href={lang === "en" ? nePath : enPath} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"}>
+        <a href={lang === "en" ? nePath : enPath} hreflang={lang === "en" ? "ne" : "en"} lang={lang === "en" ? "ne" : "en"} data-lang={lang === "en" ? "ne" : "en"}>
           {t.switchLang}
         </a>
         <button class="theme-switch" type="button" aria-pressed="false" aria-label={t.darkTheme} title={t.darkTheme} hidden>

@@ -1,10 +1,22 @@
 ---
 /**
  * The reader's saved light or dark theme, applied before first paint, and the
- * browser's bar colour to match (design/theme.ts, shared with the calendar).
+ * browser's bar colour to match (design/theme.ts, shared with the calendar);
+ * before it, the saved language (design/lang.ts), which may send the reader
+ * to this page's twin in the other language.
  */
+import { langHead } from "../../../../design/lang.ts";
 import { themeColorMeta, themeHead } from "../../../../design/theme.ts";
+
+interface Props {
+  lang: "ne" | "en";
+  /** This page in the other language; null when it has none. */
+  twin: string | null;
+}
+const { lang, twin } = Astro.props;
 ---
+
+<script is:inline set:html={langHead(lang, twin)}></script>
 
 {themeColorMeta.map((meta) => <meta name="theme-color" content={meta.content} media={meta.media} />)}
 <script is:inline set:html={themeHead}></script>

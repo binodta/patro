@@ -193,17 +193,19 @@ const withReceiver = (config) =>
     // The date in the notification bar, only once the reader turns it on (.arch/0015).
     add("android.permission.POST_NOTIFICATIONS");
 
-    // A .ics file opened from another app (Files, Gmail) comes to the app
-    // (.arch/0024). Written here, not in app.json's intentFilters, whose
-    // filter carries a data-generated attribute that lint stops the build at.
+    // An .ics or .csv file opened from another app (Files, Gmail, WhatsApp)
+    // comes to the app (.arch/0024). Written here, not in app.json's
+    // intentFilters, whose filter carries a data-generated attribute that
+    // lint stops the build at. Apps send a .csv under any of these types.
     const activity = AndroidConfig.Manifest.getMainActivityOrThrow(config.modResults);
-    const isIcs = (f) => (f.data ?? []).some((d) => d.$["android:mimeType"] === "text/calendar");
+    const TYPES = ["text/calendar", "text/csv", "text/comma-separated-values", "application/csv"];
+    const isOurs = (f) => (f.data ?? []).some((d) => TYPES.includes(d.$["android:mimeType"]));
     activity["intent-filter"] = [
-      ...(activity["intent-filter"] ?? []).filter((f) => !isIcs(f)),
+      ...(activity["intent-filter"] ?? []).filter((f) => !isOurs(f)),
       {
         action: [{ $: { "android:name": "android.intent.action.VIEW" } }],
         category: [{ $: { "android:name": "android.intent.category.DEFAULT" } }],
-        data: ["content", "file"].map((scheme) => ({ $: { "android:scheme": scheme, "android:mimeType": "text/calendar" } })),
+        data: ["content", "file"].flatMap((scheme) => TYPES.map((type) => ({ $: { "android:scheme": scheme, "android:mimeType": type } }))),
       },
     ];
 
