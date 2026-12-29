@@ -1,9 +1,11 @@
 package expo.modules.patrowidget
 
 import android.app.Activity
+import android.app.UiModeManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import android.os.Build
 import android.speech.RecognizerIntent
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.Exceptions
@@ -21,6 +23,11 @@ import expo.modules.kotlin.modules.ModuleDefinition
  * It also opens Android's own speech input for "Speak an event" (.arch/0024):
  * the phone's speech app listens and returns the words, so the app needs no
  * microphone permission and never sees the sound.
+ *
+ * And it tells Android 12 and later the reader's light or dark choice
+ * (src/theme.ts), which the system keeps for this app, so the launch screen,
+ * drawn before any of the app runs, opens in that theme too. Older Android
+ * draws it as the phone is.
  */
 class PatroWidgetModule : Module() {
   private var listening: Promise? = null
@@ -32,6 +39,19 @@ class PatroWidgetModule : Module() {
       val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
       val intent = Intent(ACTION_RELOAD).setComponent(ComponentName(context.packageName, RECEIVER))
       context.sendBroadcast(intent)
+    }
+
+    /** "light", "dark", or "auto" to follow the phone. */
+    Function("setNightMode") { theme: String ->
+      val context = appContext.reactContext
+      if (context != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val mode = when (theme) {
+          "light" -> UiModeManager.MODE_NIGHT_NO
+          "dark" -> UiModeManager.MODE_NIGHT_YES
+          else -> UiModeManager.MODE_NIGHT_AUTO
+        }
+        context.getSystemService(UiModeManager::class.java)?.setApplicationNightMode(mode)
+      }
     }
 
     /** The words heard, "" for none, or "unavailable" when the phone has no speech input. */

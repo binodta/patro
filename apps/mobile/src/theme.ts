@@ -3,11 +3,12 @@
  * (design/references.md, apps/web/src/styles/global.css): ink on paper,
  * sindoor only for red days. The dark one is a near-neutral dark gray with
  * off-white text and a softer red, every text colour at least 4.5:1. It is
- * light or dark as the phone is, or as the reader chose in the masthead.
+ * light or dark as the reader chose in the masthead, or as the phone is until
+ * they choose.
  */
 import { useSyncExternalStore } from "react";
 import { useColorScheme } from "react-native";
-import { reloadWidget } from "../modules/patro-widget";
+import { reloadWidget, setNightMode } from "../modules/patro-widget";
 import { savedTheme, saveTheme, type Theme } from "./storage";
 
 const palettes = {
@@ -18,6 +19,9 @@ const palettes = {
 export type Palette = typeof palettes.light;
 
 let chosen = savedTheme();
+// Android 12+ draws the launch screen before any of the app runs; telling it
+// the choice now means the next launch opens in it too (modules/patro-widget).
+setNightMode(chosen);
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -25,16 +29,18 @@ const subscribe = (listener: () => void) => {
 };
 
 /**
- * The theme on screen, and its switch. As on the web, choosing what the phone
- * already shows forgets the choice, so the app follows the phone again.
+ * The theme on screen, and its switch. As on the web (design/theme.ts), a
+ * choice is kept until the reader switches again, whatever the phone does
+ * later; until the first choice, the app follows the phone.
  */
 export function useTheme(): { theme: Theme; switchTheme: () => void } {
   const phone: Theme = useColorScheme() === "dark" ? "dark" : "light";
   const theme = useSyncExternalStore(subscribe, () => chosen, () => chosen) ?? phone;
   const switchTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    chosen = next === phone ? null : next;
-    saveTheme(chosen);
+    chosen = next;
+    saveTheme(next);
+    setNightMode(next);
     reloadWidget();
     for (const listener of listeners) listener();
   };

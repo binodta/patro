@@ -1,15 +1,14 @@
 ---
 /**
  * The light/dark switch, the same as the calendar's header switch
- * (apps/web/src/layouts/Base.astro): the same storage key ("patro-theme"),
- * so a choice made here holds on the calendar and every tool, and the other
- * way round. Theme.astro applies the choice before first paint.
- *
- * Shown only with JavaScript; without it the page follows the system.
- * Choosing what the system already shows forgets the choice, so the page
- * follows the system again.
+ * (apps/web/src/layouts/Base.astro), with the same script (design/theme.ts):
+ * a choice made here holds on the calendar and every tool, and the other way
+ * round, until the reader switches again. Theme.astro applies it before
+ * first paint. Shown only with JavaScript; without it the page follows the
+ * device.
  */
 import { dictionary } from "@patro/core";
+import { themeSwitch } from "../../../../design/theme.ts";
 import type { Locale } from "../lib/site.ts";
 
 interface Props {
@@ -25,38 +24,7 @@ const label = dictionary[Astro.props.lang].darkTheme;
   </svg>
 </button>
 
-<script is:inline>
-  (function () {
-    var button = document.querySelector(".theme-switch");
-    var root = document.documentElement;
-    var system = matchMedia("(prefers-color-scheme: dark)");
-    if (!button) return;
-    function isDark() {
-      return root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-    }
-    function show() {
-      button.setAttribute("aria-pressed", String(isDark()));
-    }
-    button.addEventListener("click", function () {
-      var want = isDark() ? "light" : "dark";
-      try {
-        if ((want === "dark") === system.matches) {
-          delete root.dataset.theme;
-          localStorage.removeItem("patro-theme");
-        } else {
-          root.dataset.theme = want;
-          localStorage.setItem("patro-theme", want);
-        }
-      } catch (e) {
-        root.dataset.theme = want;
-      }
-      show();
-    });
-    system.addEventListener("change", show);
-    button.hidden = false;
-    show();
-  })();
-</script>
+<script is:inline set:html={themeSwitch}></script>
 
 <style>
   .theme-switch {
