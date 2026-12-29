@@ -4,7 +4,7 @@ import { monthInfo, numeral, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
 import MonthBar from "../components/MonthBar.astro";
 import MonthGrid from "../components/MonthGrid.astro";
-import { pad2, range, today } from "../lib/data";
+import { eventsFor, pad2, range, today } from "../lib/data";
 import { dictionary } from "../lib/i18n";
 import { breadcrumbs, monthMeta } from "../lib/seo";
 
@@ -19,7 +19,7 @@ const t = dictionary[lang];
 const info = monthInfo(range, year, month) as MonthInfo;
 const name = lang === "en" ? info.nameEn : info.nameNe;
 const isThisMonth = year === today.year && month === today.month;
-const meta = monthMeta(info, lang);
+const meta = monthMeta(info, lang, eventsFor(year) !== undefined);
 ---
 
 <Base

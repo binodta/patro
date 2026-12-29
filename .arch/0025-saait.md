@@ -32,7 +32,8 @@ has none. Nothing is computed (`.arch/0001` §2).
 
 ## The page
 
-`/saait` and `/saait/en`: the newest year with saait. At the top, the next
+`/saait` and `/saait/en`: this year's saait, and the next year's once it is
+out (see A new year below). At the top, the next
 wedding and next bratabandha day, with a countdown; then every day of the
 year by month, with its weekday and AD date, each linking to its day in the
 calendar. The months with none are named in a line, from the data. A short
@@ -43,8 +44,13 @@ of JS, about 13 KB in all (`npm run budget`).
 
 ## A new year
 
-BS 2084's saait comes with its calendar, expected around Falgun 2083
-(February 2027), when Sajilo or the Samiti's publication has it
-(`.arch/0001` Phase 1b). Then: run `build.py` for 2084, check the list
-against a second published one, move `checked`, regenerate. The page then
-shows 2084, and says so in its title.
+BS 2084's saait comes with its calendar, expected by Magh 2083 (late January
+2027), when Sajilo or the Samiti's publication has it (`.arch/0001` Phase
+1b). Then: run `build.py` for 2084, check the list against a second
+published one, add the year to `checked`, regenerate.
+
+A new year's list arrives months before the year starts, while the busiest
+wedding month, Falgun, is still ahead. So the page lists this year while any
+of its days is ahead, and the next year beside it once that is out
+(`shownYears`), both in its title. A year without a `checked` date stops the
+build, so no list goes up unchecked.

@@ -17,7 +17,10 @@ package bsdate
 // and this table give 2025-05-15), so it is NOT the source here.
 //
 // Re-verify each year against the official calendar as it is published, and
-// extend the range only with the same check.
+// extend the range only with the same check. BS 2084's row was checked on
+// 2026-12-29, before the Samiti's approved calendar was out, against Hamro
+// Patro's month pages and the tables in nepali-datetime 1.0.8.5 and
+// nepali-date-converter 3.4.2: all three agree (TestBS2084MonthStarts).
 
 // firstYear and lastYear bound the supported range: BS 1992-2090, roughly
 // AD 1935-2034.

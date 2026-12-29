@@ -60,18 +60,24 @@ export function homeMeta(range: RangeFile, today: BSDate, ad: string, tithi: str
 }
 
 /** /calendar/2083/09: "Poush 2083 calendar", with its AD months. */
-export function monthMeta(info: MonthInfo, lang: Locale): Meta {
+export function monthMeta(info: MonthInfo, lang: Locale, hasEvents: boolean): Meta {
   const year = numeral(info.year, lang);
   const span = adSpan(info, lang);
+  // A year with no festival data yet (BS 2084 until its calendar is approved)
+  // promises only what the page has: every day's English date.
   if (lang === "en") {
     return {
       title: `${info.nameEn} ${year} Calendar (${span}) | Nepali Patro`,
-      description: `${info.nameEn} ${year} BS (${span}) Nepali calendar with the tithi, festivals and public holidays of every day.`,
+      description: hasEvents
+        ? `${info.nameEn} ${year} BS (${span}) Nepali calendar with the tithi, festivals and public holidays of every day.`
+        : `${info.nameEn} ${year} BS (${span}) Nepali calendar with the English date of every day.`,
     };
   }
   return {
     title: `${info.nameNe} ${year} को पात्रो (${span}) | ${info.nameEn} ${info.year}`,
-    description: `${info.nameNe} ${year} (${span}) को नेपाली पात्रो: हरेक दिनको तिथि, चाडपर्व र सार्वजनिक बिदा।`,
+    description: hasEvents
+      ? `${info.nameNe} ${year} (${span}) को नेपाली पात्रो: हरेक दिनको तिथि, चाडपर्व र सार्वजनिक बिदा।`
+      : `${info.nameNe} ${year} (${span}) को नेपाली पात्रो: हरेक दिनको अंग्रेजी मिति।`,
   };
 }
 
@@ -93,18 +99,28 @@ export function dayMeta(range: RangeFile, bs: BSDate, ad: string, extra: string,
 }
 
 /** /calendar/2083: the whole year. */
-export function yearMeta(year: number, lang: Locale): Meta {
+export function yearMeta(year: number, lang: Locale, hasEvents: boolean): Meta {
   const y = numeral(year, lang);
   if (lang === "en") {
-    return {
-      title: `Nepali Calendar ${y} BS – All Months, Festivals & Holidays | Nepali Patro`,
-      description: `Nepali calendar ${y} BS: all twelve months, with festivals and public holidays.`,
-    };
+    return hasEvents
+      ? {
+          title: `Nepali Calendar ${y} BS – All Months, Festivals & Holidays | Nepali Patro`,
+          description: `Nepali calendar ${y} BS: all twelve months, with festivals and public holidays.`,
+        }
+      : {
+          title: `Nepali Calendar ${y} BS – All 12 Months with English Dates | Nepali Patro`,
+          description: `Nepali calendar ${y} BS: all twelve months, with the English date of every day.`,
+        };
   }
-  return {
-    title: `नेपाली पात्रो ${y} | Nepali Calendar ${year} with Tithi and Holidays`,
-    description: `बि.सं. ${y} को नेपाली पात्रो: बाह्रै महिना, चाडपर्व र सार्वजनिक बिदा।`,
-  };
+  return hasEvents
+    ? {
+        title: `नेपाली पात्रो ${y} | Nepali Calendar ${year} with Tithi and Holidays`,
+        description: `बि.सं. ${y} को नेपाली पात्रो: बाह्रै महिना, चाडपर्व र सार्वजनिक बिदा।`,
+      }
+    : {
+        title: `नेपाली पात्रो ${y} | Nepali Calendar ${year}, All 12 Months`,
+        description: `बि.सं. ${y} को नेपाली पात्रो: बाह्रै महिना, हरेक दिनको अंग्रेजी मितिसहित।`,
+      };
 }
 
 /** /calendar/converter: "nepali date converter", "bs to ad", "miti converter". */

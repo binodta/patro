@@ -389,6 +389,49 @@ track, because BS 2084 starts on 2027-04-14)
   - Next check: early February 2027. Check Sajilo first, then the
     Samiti's publication.
   - `build.py` already refuses data that disagrees with the engine.
+  - **Status on 2026-12-29:** still no 2084 festivals anywhere published.
+    The Samiti's chair said on 2026-12-22 (nepalkhabar.com,
+    radionepalonline.com) that the approved 2084 calendar reaches the market
+    by the second week of Magh 2083 (late January 2027), and that festival,
+    wedding and bratabandha dates were still being decided. Sajilo stops at
+    2083, and Hamro Patro shows no 2084 festivals. The month lengths were
+    checked: all twelve 2084 month starts agree in Hamro Patro and in the
+    tables of nepali-datetime 1.0.8.5 and nepali-date-converter 3.4.2
+    (`bsdate.TestBS2084MonthStarts`). None of the three is the approved
+    calendar, so they are checked again when it is out.
+  - **Until it is out,** every 2084 page and the app say that the year's
+    festivals, tithi and holidays come once the Samiti approves its
+    calendar (`noEvents`), and the year and month pages promise only the
+    English dates in their search titles. Sundays in 2084 are not red yet
+    (`.arch/0016`, Limits).
+  - **Reminder:** `.github/workflows/calendar.yml` runs
+    `tools/festivals/check-year.mjs` weekly. It fails, so GitHub emails,
+    when Sajilo has the next year, when the next year starts within 75
+    days with no seed or saait, and within 30 days with no holiday list.
+  - **When the data comes** (tried on 2026-12-29 with a stand-in 2084 seed
+    built from 2081-2083's tithi: the generator and both sites take a new
+    year with no code change; the app's update code takes a new
+    `events/<year>.json` by reading the manifest, which was read, not run on
+    a phone):
+    1. `python3 tools/festivals/build.py <sajilo> 2084`, or, if only the
+       Samiti's publication has it, an importer into the same seed and
+       saait format. Either way the generator refuses tithi that break the
+       lunar run across the year boundary (`nepalsambat`), and
+       `festivals/major_test.go` fails on a major festival the new text
+       names differently.
+    2. Check a sample of days and every saait against a second published
+       calendar, add the year to `checked` in `SaaitView.astro` (the
+       build fails without it), and re-check `TestBS2084MonthStarts`.
+    3. `go run ./cmd/patro-gen`, commit `data/`. The Dashain and Tihar
+       countdowns, `/2084/holidays`, the ICS feeds and `/saait` (beside
+       the rest of 2083) turn on by themselves; installed apps fetch
+       `events/2084.json` on their next daily check (`.arch/0004`).
+    4. `python3 -I tools/og/festivals.py <Noto Sans TTFs>` for the festival
+       share images.
+    5. The Ministry's list, when it comes: `festivals/holidays/2084.json`,
+       checked as 2083's was. Until then the holiday page says the list is
+       not on file.
+    6. The Play listing's "BS 2075 to 2083" (`.arch/0012`).
 - Extend `build.py`: keep saait (marriage and bratabandha). Done for BS
   2075–2083 (`.arch/0025`); 2066–2074 can follow if the fallback page gains festival text.
 

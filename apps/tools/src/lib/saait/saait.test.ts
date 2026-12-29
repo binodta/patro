@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { monthsWithout, nextDay, saaitMonths, saaitYears } from "./saait.ts";
+import { monthsWithout, nextDay, saaitMonths, saaitYears, shownYears, type SaaitFile } from "./saait.ts";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../../../data/${p}`, import.meta.url), "utf8"));
 const range = read("range.json");
@@ -56,4 +56,19 @@ test("the next day is the first on or after today", () => {
   const first = months[3].days[0];
   assert.equal(nextDay(months, first.ad), first);
   assert.equal(nextDay(months, "2099-01-01"), null);
+});
+
+test("the page keeps this year's days while any is ahead, and adds next year's once it is out", () => {
+  // A stand-in for BS 2084's list, which comes with its calendar.
+  const both: SaaitFile = { schema: 1, years: { ...file.years, "2084": { marriage: [[1, 7]], bratabandha: [] } } };
+  assert.deepEqual(shownYears(file, toAD, 2083, "2026-12-29"), [2083]);
+  assert.deepEqual(shownYears(both, toAD, 2083, "2026-12-29"), [2083, 2084]);
+  // Chaitra 28, 2083 (2027-04-11) is its last saait, a bratabandha.
+  assert.equal(toAD({ year: 2083, month: 12, day: 28 }), "2027-04-11");
+  assert.deepEqual(shownYears(both, toAD, 2083, "2027-04-11"), [2083, 2084]);
+  assert.deepEqual(shownYears(both, toAD, 2083, "2027-04-12"), [2084]);
+  assert.deepEqual(shownYears(both, toAD, 2084, "2027-04-14"), [2084]);
+  // With no list for the year ahead, the newest stays, its days all past.
+  assert.deepEqual(shownYears(file, toAD, 2083, "2027-04-12"), [2083]);
+  assert.deepEqual(shownYears(file, toAD, 2084, "2027-04-14"), [2083]);
 });
