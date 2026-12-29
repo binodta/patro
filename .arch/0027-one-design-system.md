@@ -46,11 +46,16 @@ found the look already quiet after 0023, and the pages already light (9 to
   the same quiet row everywhere: all tools, widgets, About, Privacy, the
   Android app, and the tip jar.
 - **Every stylesheet is inlined** (`build.inlineStylesheets: "always"` in
-  both Astro configs). A page paints from its HTML alone. The bytes before
-  first paint stay the same or fall (each page's CSS is 1 to 3 KB gzipped).
-  The cost is disk: the 14,000 day pages each carry their CSS, about 200 MB
-  more in the image uncompressed. Transfer is gzip (nginx) or brotli
-  (Cloudflare), so readers don't pay it.
+  both Astro configs), except on the calendar's year, month and day pages.
+  A page paints from its HTML alone; the bytes before first paint stay the
+  same or fall (each page's CSS is 1 to 3 KB gzipped).
+- **The year, month and day pages share one file** per kind instead
+  (`apps/web/scripts/after-build.mjs`): three files in all, in place of three
+  per page before. Inlined, the 14,000 of them each carried about 16 KB of
+  CSS: the build grew from 532 to 728 MB and each deploy by about 80 MB,
+  which the owner didn't want. Now the calendar build is 523 MB and the
+  whole build compresses to 79 MB (77 MB before). Those pages wait for one
+  small file, which the browser keeps after the first.
 
 ## Not changed
 
