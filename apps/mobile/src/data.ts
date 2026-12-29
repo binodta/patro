@@ -68,6 +68,13 @@ export function eventsFor(year: number): EventsFile | undefined {
   return active.events[year];
 }
 
+const lastEventYear = Math.max(...Object.keys(active.events).map(Number));
+
+/** Whether a year with no festival data is still to come (after the last year that has it), not outside the data. */
+export function eventsComing(year: number): boolean {
+  return year > lastEventYear;
+}
+
 /**
  * Today's AD day in Nepal (`YYYY-MM-DD`). It turns over at Nepal midnight
  * while the app is open, and is rechecked whenever the app comes back.

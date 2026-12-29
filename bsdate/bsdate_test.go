@@ -122,6 +122,29 @@ func TestProvisionalYears(t *testing.T) {
 	}
 }
 
+// TestBS2084MonthStarts pins every month of BS 2084, which starts on
+// 2027-04-14. The Panchanga Samiti's approved 2084 calendar is due around Magh
+// 2083 (late January 2027); until then these agree in three places, read on
+// 2026-12-29: Hamro Patro's month pages, and the month-length tables of
+// nepali-datetime 1.0.8.5 (PyPI) and nepali-date-converter 3.4.2 (npm). Check
+// them again against the approved calendar when it is out (.arch/0001,
+// Phase 1b); a month that moves fails here first.
+func TestBS2084MonthStarts(t *testing.T) {
+	starts := []string{
+		"2027-04-14", "2027-05-15", "2027-06-15", "2027-07-17", "2027-08-17", "2027-09-17",
+		"2027-10-17", "2027-11-16", "2027-12-16", "2028-01-14", "2028-02-13", "2028-03-14",
+	}
+	for i, want := range starts {
+		got, ok := ToGregorian(Date{2084, i + 1, 1})
+		if !ok || got.Format("2006-01-02") != want {
+			t.Errorf("BS 2084 month %d starts %s, want %s", i+1, got.Format("2006-01-02"), want)
+		}
+	}
+	if got, _ := ToGregorian(Date{2085, 1, 1}); got.Format("2006-01-02") != "2028-04-13" {
+		t.Errorf("BS 2085 starts %s, want 2028-04-13 (BS 2084 has 365 days)", got.Format("2006-01-02"))
+	}
+}
+
 func TestAddMonthsAndClamp(t *testing.T) {
 	// Jestha 2082 has 32 days; the next year's Poush does not.
 	start := Date{2082, 1, 31}

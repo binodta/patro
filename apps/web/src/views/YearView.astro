@@ -2,7 +2,7 @@
 /** A BS year at a glance: twelve small months, red days marked, each linking to its month. */
 import { isRedDay, eventFor, monthInfo, numeral, redWeekdays, type Locale, type MonthInfo } from "@patro/core";
 import Base from "../layouts/Base.astro";
-import { eventsFor, pad2, range, today } from "../lib/data";
+import { eventsComing, eventsFor, pad2, range, today } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 import { breadcrumbs, yearMeta } from "../lib/seo";
 
@@ -16,6 +16,7 @@ const t = dictionary[lang];
 const events = eventsFor(year);
 const months = Array.from({ length: 12 }, (_, i) => monthInfo(range, year, i + 1) as MonthInfo);
 const provisional = months[0].provisional;
+const meta = yearMeta(year, lang, events !== undefined);
 const yearLink = (y: number) => (range.years[String(y)] ? `${prefix(lang)}/${y}` : null);
 const prev = yearLink(year - 1);
 const next = yearLink(year + 1);
@@ -29,8 +30,8 @@ const INITIALS = {
 <Base
   lang={lang}
   path={`/${year}`}
-  title={yearMeta(year, lang).title}
-  description={yearMeta(year, lang).description}
+  title={meta.title}
+  description={meta.description}
   jsonLd={[breadcrumbs(lang, range, { year })]}
 >
   <div class="bar">
@@ -42,6 +43,7 @@ const INITIALS = {
   </div>
   {provisional && <p class="provisional">{t.provisional}</p>}
   {events && <p class="holidays"><a href={`${prefix(lang)}/${year}/holidays`}>{t.navHolidays(numeral(year, lang))}</a></p>}
+  {!events && <p class="no-events">{t.noEvents(numeral(year, lang), eventsComing(year))}</p>}
   <ol class="months" role="list">
     {
       months.map((m) => (
@@ -87,7 +89,8 @@ const INITIALS = {
     text-decoration: none;
     padding: 0.25rem 0.5rem;
   }
-  .provisional {
+  .provisional,
+  .no-events {
     color: var(--muted);
   }
   .holidays {

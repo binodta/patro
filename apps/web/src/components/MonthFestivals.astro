@@ -7,7 +7,7 @@
  * its day page. Mirrors the app's MonthFestivals.tsx.
  */
 import { formatADDate, holidayNote, monthFestivals, numeral, weekdayName, type Locale, type MonthInfo } from "@patro/core";
-import { DAY_PAGES, eventsFor, pad2, range } from "../lib/data";
+import { DAY_PAGES, eventsComing, eventsFor, pad2, range } from "../lib/data";
 import { dictionary, prefix } from "../lib/i18n";
 
 interface Props {
@@ -32,7 +32,7 @@ const add = `${lang === "en" ? "/ics/en" : "/ics"}?${selectedDay ? `date=${info.
 
 <section class="month-festivals no-print" aria-labelledby={id}>
   <h2 id={id}>{t.monthFestivals(name)}</h2>
-  {!events && <p class="empty">{t.noEvents}</p>}
+  {!events && <p class="empty">{t.noEvents(numeral(info.year, lang), eventsComing(info.year))}</p>}
   {
     items.length > 0 && (
       <ol role="list">

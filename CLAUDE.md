@@ -44,6 +44,7 @@ npm run desktop:preview    # the desktop widget's page in a browser, at localhos
 gradle -p apps/mobile/widget-test test   # the widget's lookup vs golden, no Android needed (CI runs it)
 node apps/tools/scripts/check-rates.mjs  # are the yearly tax rates about to run out? (rates.yml asks weekly)
 python3 tools/festivals/build.py <path-to-sajilo-repo> [years...]   # refresh festivals/seed/ (checks every day against data/range.json)
+node tools/festivals/check-year.mjs [YYYY-MM-DD]   # is the next BS year's seed, saait or holiday list in, or late? (calendar.yml asks weekly)
 tools/fonts/subset.sh node_modules/@fontsource/eczar/files     # rebuild the display font subsets
 CHROME=<headless chrome> node apps/tools/scripts/og.mjs        # redraw the tools' share images after adding a tool
 python3 -I tools/og/festivals.py <dir with Noto Sans TTFs>     # redraw each festival page's share image when a new year's festival data comes in
@@ -204,5 +205,7 @@ python3 -m unittest discover tools/loksewa             # the Loksewa tools' own 
 
 Festival data for **BS 2084** must be live before **2027-04-14**, the day BS
 2084 starts (`.arch/0001` Phase 1b), and so must its official holiday list
-(due from the Ministry around 2027-03). Eid al-Fitr 2083 (about March 2027)
+(due from the Ministry around 2027-03). The Samiti's approved 2084 calendar is
+expected by Magh 2083 (late January 2027); the steps for taking it in are in
+`.arch/0001` Phase 1b. Eid al-Fitr 2083 (about March 2027)
 is still to be added to `festivals/holidays/2083.json` once it is declared.
