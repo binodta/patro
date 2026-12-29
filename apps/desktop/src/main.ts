@@ -36,6 +36,7 @@ const range = rangeFile as RangeFile;
 const files = import.meta.glob<EventsFile>("../../../data/events/*.json", { eager: true, import: "default" });
 const events = new Map(Object.values(files).map((file) => [file.year, file]));
 const eventsFor = (year: number) => events.get(year);
+const lastEventYear = Math.max(...events.keys());
 
 const words = {
   ne: {
@@ -107,7 +108,7 @@ function dayPart(day: BSDate) {
       h("p", { class: "wide muted" }, [tibetanLine(view.event, lang), tibetanNames(view.event, eventsFor(day.year), lang)].filter(Boolean).join(" · ")),
     info.provisional
       ? h("p", { class: "wide muted" }, t.provisional)
-      : !eventsFor(day.year) && h("p", { class: "wide muted" }, t.noEvents),
+      : !eventsFor(day.year) && h("p", { class: "wide muted" }, t.noEvents(numeral(day.year, lang), day.year > lastEventYear)),
     !!next &&
       h(
         "p",

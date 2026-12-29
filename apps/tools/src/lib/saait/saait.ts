@@ -64,3 +64,17 @@ export function nextDay(months: SaaitMonth[], today: string): SaaitDay | null {
   for (const m of months) for (const d of m.days) if (d.ad >= today) return d;
   return null;
 }
+
+/**
+ * The years the page lists, oldest first: this BS year while any of its days
+ * is still ahead, then the next year once its calendar is out. A new year's
+ * list arrives months before the year starts (BS 2084's around Magh 2083), so
+ * the rest of this year, Falgun's weddings among them, stays on the page
+ * beside it. With neither, the newest year, whose days have all passed.
+ */
+export function shownYears(file: SaaitFile, toAD: ToAD, todayYear: number, todayAD: string): number[] {
+  const ahead = (year: number) =>
+    kinds.some((k) => (file.years[String(year)]?.[k] ?? []).some(([month, day]) => (toAD({ year, month, day }) ?? "") >= todayAD));
+  const out = [todayYear, todayYear + 1].filter((y) => file.years[String(y)] && (y > todayYear || ahead(y)));
+  return out.length ? out : saaitYears(file).slice(0, 1);
+}

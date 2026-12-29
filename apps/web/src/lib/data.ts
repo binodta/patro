@@ -47,6 +47,13 @@ export const eventYears: number[] = Object.keys(range.years)
   .map(Number)
   .filter((y) => eventsFor(y) !== undefined);
 
+/**
+ * Whether a year with no festival data is still to come: after the last year
+ * that has it, so its festivals are added once its calendar is approved. An
+ * earlier year is simply outside the data.
+ */
+export const eventsComing = (year: number) => year > (eventYears.at(-1) ?? Infinity);
+
 /** Day pages are pre-rendered for this window (.arch/0001 §3a). */
 export const DAY_PAGES = { from: 2075, to: 2090 };
 

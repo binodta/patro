@@ -25,6 +25,11 @@ compatible with the MIT project license.
 - **Calendar data provenance** — Bikram Sambat month lengths and festival dates
   are set and published by the Nepal Panchanga Nirnayak Samiti; they are facts,
   not copyrightable expression.
+  BS 2084's month lengths were cross-checked on 2026-12-29, before the Samiti's
+  approved 2084 calendar was out, against Hamro Patro's month pages and the
+  month-length tables of `nepali-datetime` (PyPI, MIT) and
+  `nepali-date-converter` (npm). They were read for checking only; nothing was
+  copied from them.
 
 ### Not used, and why
 

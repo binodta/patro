@@ -1,0 +1,27 @@
+# A weekly reminder about the next BS year's calendar data: fails, which
+# GitHub emails, when Sajilo has a year this repository has not taken in, or
+# when the next year's festival seed, saait or official holiday list is late
+# (tools/festivals/check-year.mjs, .arch/0001 Phase 1b). Apart from ci.yml,
+# so it never makes a code change look broken or stops a deploy.
+name: calendar
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  next-year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/festivals/check-year.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

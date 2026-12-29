@@ -24,7 +24,11 @@ export const dictionary = {
     thisMonth: "यो महिना",
     provisional:
       "यो वर्षको पात्रो अझै प्रकाशित भएको छैन। मितिहरू अनुमानित हुन्।",
-    noEvents: "यो वर्षका चाडपर्व अझै उपलब्ध छैनन्।",
+    /** A year with no festival data. `coming`: after the last year that has it, so it is still to be published. */
+    noEvents: (year: string, coming: boolean) =>
+      coming
+        ? `बि.सं. ${year} का चाडपर्व, तिथि र सार्वजनिक बिदा नेपाल पञ्चाङ्ग निर्णायक विकास समितिले त्यस वर्षको पात्रो स्वीकृत गरेपछि थपिनेछन्।`
+        : `यो पात्रोमा बि.सं. ${year} का चाडपर्व र तिथि छैनन्।`,
     switchLang: "English",
     darkTheme: "गाढा रङ",
     print: "छाप्नुहोस्",
@@ -163,7 +167,10 @@ export const dictionary = {
     thisMonth: "This month",
     provisional:
       "This year's calendar is not published yet. Dates are projected.",
-    noEvents: "Festivals for this year are not available yet.",
+    noEvents: (year: string, coming: boolean) =>
+      coming
+        ? `BS ${year}'s festivals, tithi and public holidays will be added once the Nepal Panchanga Nirnayak Samiti approves the year's calendar.`
+        : `This calendar has no festivals or tithi for BS ${year}.`,
     switchLang: "नेपाली",
     darkTheme: "Dark theme",
     print: "Print",

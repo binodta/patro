@@ -18,7 +18,7 @@ import {
   type MonthInfo,
 } from "@patro/core";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { eventsFor, range } from "../data";
+import { eventsComing, eventsFor, range } from "../data";
 import { usePalette } from "../theme";
 
 interface Props {
@@ -40,7 +40,7 @@ export function MonthFestivals({ info, lang, selected, onPress }: Props) {
       <Text style={[styles.heading, { color: p.ink }]} accessibilityRole="header">
         {t.monthFestivals(name)}
       </Text>
-      {!events ? <Text style={[styles.empty, { color: p.muted }]}>{t.noEvents}</Text> : null}
+      {!events ? <Text style={[styles.empty, { color: p.muted }]}>{t.noEvents(numeral(info.year, lang), eventsComing(info.year))}</Text> : null}
       {items.map((item) => {
         const note = holidayNote(item.event, item.weekday, events, lang);
         const holiday = note === t.holiday;
